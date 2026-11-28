@@ -15,7 +15,10 @@ void main() {
 
   group('StagingEnvConfig (the staging server)', () {
     test('defaults to the staging server on MonsterASP', () {
-      expect(const StagingEnvConfig().baseUrl, 'http://mal3abk-staging.runasp.net');
+      expect(
+        const StagingEnvConfig().baseUrl,
+        'http://mal3abk-staging.runasp.net',
+      );
     });
 
     test('is a debug environment named staging', () {
@@ -34,6 +37,12 @@ void main() {
 
     test('points at the remote host', () {
       expect(const ProdEnvConfig().baseUrl, contains('mal3abk.runasp.net'));
+    });
+
+    test('asks the API for the sign-in code, not Firebase', () {
+      // The live API sends codes on WhatsApp (CodeFiye); with Firebase on,
+      // the app never called it and players got no code.
+      expect(const ProdEnvConfig().useFirebasePhoneAuth, isFalse);
     });
 
     test('is not a debug environment and is named prod', () {

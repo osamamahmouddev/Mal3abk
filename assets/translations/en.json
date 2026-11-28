@@ -177,8 +177,8 @@
   "auth": {
     "login": {
       "title": "Log In",
-      "otp_sent_hint": "Enter verification code sent to your phone",
-      "phone_hint_subtitle": "We'll send a verification code to your phone",
+      "otp_sent_hint": "Enter the verification code we sent you on WhatsApp",
+      "phone_hint_subtitle": "We'll send a verification code to your number on WhatsApp",
       "phone_label": "Phone Number",
       "send_code": "Send Code",
       "new_account_notice": "First time? We'll create your account automatically.",
@@ -1121,17 +1121,17 @@
   "phone_change": {
     "title": "Change Phone Number",
     "how_it_works_title": "How it works",
-    "how_it_works_body": "We'll send a code to your current number, then a code to your new number. After the change you'll log in again with the new number.",
+    "how_it_works_body": "We'll send a code on WhatsApp to your current number, then one to your new number. After the change you'll log in again with the new number.",
     "new_phone_label": "New phone number",
     "send_code": "Continue",
     "verify_old": {
       "step": "Step 1 of 2",
-      "description": "Enter the code we sent to your current number.",
+      "description": "Enter the code we sent on WhatsApp to your current number.",
       "submit": "Confirm current number"
     },
     "verify_new": {
       "step": "Step 2 of 2",
-      "description": "Enter the code we sent to your new number.",
+      "description": "Enter the code we sent on WhatsApp to your new number.",
       "submit": "Confirm new number",
       "success": "Phone number changed. Log in with your new number."
     },
@@ -1150,7 +1150,7 @@
   },
   "step_up": {
     "title": "Confirm it's you",
-    "description": "We texted a 6-digit code to your current number. Enter it to continue.",
+    "description": "We sent a 6-digit code on WhatsApp to your current number. Enter it to continue.",
     "confirm": "Confirm"
   },
   "reference": {
