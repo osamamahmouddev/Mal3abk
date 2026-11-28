@@ -104,7 +104,10 @@ class ProdEnvConfig implements EnvConfig {
     defaultValue: 'dev-mobile-turnstile',
   );
 
+  /// Off: the API sends the sign-in code (WhatsApp through CodeFiye on the
+  /// live server), the same channel as phone change and step-up codes.
+  /// `--dart-define=FIREBASE_PHONE_AUTH=true` switches back to Firebase SMS.
   @override
   bool get useFirebasePhoneAuth =>
-      const bool.fromEnvironment('FIREBASE_PHONE_AUTH', defaultValue: true);
+      const bool.fromEnvironment('FIREBASE_PHONE_AUTH');
 }
