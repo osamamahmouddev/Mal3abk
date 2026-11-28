@@ -3,7 +3,11 @@ import 'secure_storage.dart';
 /// Keeps the session tokens in `flutter_secure_storage`, with an in-memory
 /// copy so every request does not hit the platform keystore.
 class AuthTokenStorage {
-  AuthTokenStorage();
+  AuthTokenStorage({this.onCleared});
+
+  /// Runs after the tokens are removed (sign-out, rejected session), e.g. to
+  /// wipe the offline cache so the next account never sees this one's data.
+  final Future<void> Function()? onCleared;
 
   static const String _accessTokenKey = 'auth_access_token';
   static const String _refreshTokenKey = 'auth_refresh_token';
@@ -63,5 +67,10 @@ class AuthTokenStorage {
     await SharedPrefHelper.removeSecuredData(_accessTokenKey);
     await SharedPrefHelper.removeSecuredData(_refreshTokenKey);
     await SharedPrefHelper.removeSecuredData(_venueSessionKey);
+    try {
+      await onCleared?.call();
+    } catch (_) {
+      // Signing out must not fail because of local clean-up.
+    }
   }
 }
