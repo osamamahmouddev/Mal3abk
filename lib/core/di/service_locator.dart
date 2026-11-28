@@ -193,6 +193,10 @@ import '../device/device_identity_provider.dart';
 import '../local_storage/auth_token_storage.dart';
 import '../local_storage/device_id_storage.dart';
 import '../network/auth_interceptor.dart';
+import '../offline/network_status.dart';
+import '../offline/offline_cache_interceptor.dart';
+import '../offline/offline_cache_store.dart';
+import '../offline/offline_cache_store_factory.dart';
 import '../network/dio_factory.dart';
 import '../network/token_refresh_api_service.dart';
 import '../network/turnstile_token_provider.dart';
@@ -211,7 +215,11 @@ Future<void> setupServiceLocator(EnvConfig envConfig) async {
     () => AppAttestationProvider(envConfig: sl<EnvConfig>()),
   );
   sl.registerLazySingleton<LocationService>(LocationService.new);
-  sl.registerLazySingleton<AuthTokenStorage>(AuthTokenStorage.new);
+  sl.registerLazySingleton<NetworkStatus>(NetworkStatus.new);
+  sl.registerLazySingleton<OfflineCacheStore>(createOfflineCacheStore);
+  sl.registerLazySingleton<AuthTokenStorage>(
+    () => AuthTokenStorage(onCleared: () => sl<OfflineCacheStore>().clear()),
+  );
   sl.registerLazySingleton<DeviceIdStorage>(DeviceIdStorage.new);
   sl.registerLazySingleton<DeviceIdentityProvider>(DeviceIdentityProvider.new);
   sl.registerLazySingleton<TurnstileTokenProvider>(
@@ -234,6 +242,14 @@ Future<void> setupServiceLocator(EnvConfig envConfig) async {
       deviceIdStorage: sl<DeviceIdStorage>(),
       deviceIdentityProvider: sl<DeviceIdentityProvider>(),
       attestationProvider: sl<AppAttestationProvider>(),
+    );
+    // Before AuthInterceptor: with no network a saved answer is returned
+    // without trying a token refresh first.
+    dio.interceptors.add(
+      OfflineCacheInterceptor(
+        store: sl<OfflineCacheStore>(),
+        networkStatus: sl<NetworkStatus>(),
+      ),
     );
     dio.interceptors.add(
       AuthInterceptor(

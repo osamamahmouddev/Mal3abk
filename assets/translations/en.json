@@ -53,6 +53,10 @@
       "proof_subtitle": "Make sure the amount and transaction number are readable."
     }
   },
+  "offline": {
+    "showing_saved": "No internet. Last updated: {}. Times may have changed.",
+    "no_connection": "No internet. We'll carry on once you're back online."
+  },
   "errors": {
     "network": "Unable to connect to the server. Please check your internet connection.",
     "timeout": "Request timed out. Please try again.",

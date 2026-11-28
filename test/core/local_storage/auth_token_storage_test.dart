@@ -31,5 +31,22 @@ void main() {
       expect(await storage.hasSession(), isFalse);
       expect(await AuthTokenStorage().readAccessToken(), isEmpty);
     });
+
+    test('clear also wipes local data, and a failure there does not '
+        'stop sign-out', () async {
+      var wipes = 0;
+      final storage = AuthTokenStorage(
+        onCleared: () async {
+          wipes++;
+          throw StateError('disk full');
+        },
+      );
+      await storage.saveTokens(accessToken: 'access', refreshToken: 'refresh');
+
+      await storage.clear();
+
+      expect(wipes, 1);
+      expect(await storage.hasSession(), isFalse);
+    });
   });
 }

@@ -6,12 +6,14 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import 'core/app/app_locale.dart';
 import 'core/di/service_locator.dart';
+import 'core/offline/network_status.dart';
 import 'core/routes/app_navigator.dart';
 import 'core/routes/app_router.dart';
 import 'core/routes/navigation_logger_observer.dart';
 import 'core/routes/routes.dart';
 import 'core/theme/app_system_ui.dart';
 import 'core/theme/app_theme.dart';
+import 'core/widgets/offline_banner_widget.dart';
 import 'features/reference/presentation/cubit/governorates_cubit.dart';
 
 class Mal3abkApp extends StatelessWidget {
@@ -45,7 +47,10 @@ class Mal3abkApp extends StatelessWidget {
           create: (_) => sl<GovernoratesCubit>()..load(),
           child: AnnotatedRegion<SystemUiOverlayStyle>(
             value: AppSystemUi.onLight,
-            child: child!,
+            child: OfflineBannerWidget(
+              status: sl<NetworkStatus>().state,
+              child: child!,
+            ),
           ),
         ),
       ),

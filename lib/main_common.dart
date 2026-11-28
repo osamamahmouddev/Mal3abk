@@ -9,6 +9,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'core/config/env_config.dart';
 import 'core/di/service_locator.dart';
+import 'core/offline/network_status.dart';
 import 'core/routes/invite_link_observer.dart';
 import 'core/security/app_attestation_provider.dart';
 import 'core/services/crash_reporter.dart';
@@ -101,6 +102,7 @@ Future<void> mainCommon(EnvConfig envConfig) async {
   await EasyLocalization.ensureInitialized();
   await setupServiceLocator(envConfig);
   await sl<AppAttestationProvider>().activate();
+  unawaited(sl<NetworkStatus>().start());
 
   // Before the app's own route handling, so invite links are taken first.
   WidgetsBinding.instance.addObserver(
