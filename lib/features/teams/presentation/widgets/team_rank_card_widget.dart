@@ -117,7 +117,7 @@ class _TeamAvatar extends StatelessWidget {
       height: size.r,
       alignment: Alignment.center,
       clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: AppColors.lightSurface,
         shape: BoxShape.circle,
       ),

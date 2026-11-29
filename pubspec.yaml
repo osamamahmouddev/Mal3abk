@@ -54,7 +54,7 @@ dependencies:
   firebase_crashlytics: 6.0.1
   firebase_app_check: 0.5.1
   signalr_netcore: ^1.4.4
-  sqlite3: ^3.9.2
+  sqlite3: ">=3.5.0 <3.9.0"
   # 7.3.2+ needs dbus 0.8, which clashes with geolocator_linux.
   connectivity_plus: ">=7.3.1 <7.3.2"
   path_provider: ^2.1.6
