@@ -1,3 +1,4 @@
+import '../../../venue_shell/presentation/widgets/venue_empty_state_widget.dart';
 import '../../../../core/widgets/load_more_footer_widget.dart';
 import 'dart:convert';
 
@@ -79,6 +80,7 @@ class VenueCustomersScreen extends StatelessWidget {
                         hSpace(8),
                         Wrap(
                           spacing: 8.w,
+                          runSpacing: 6.h,
                           children: [
                             for (final f in VenueCustomersFilter.values)
                               ChoiceChip(
@@ -124,14 +126,11 @@ class VenueCustomersScreen extends StatelessWidget {
                                     ),
                                   if (state.visible.isEmpty &&
                                       state.error == null)
-                                    Padding(
-                                      padding: EdgeInsets.all(24.r),
-                                      child: Text(
-                                        state.search.isEmpty
-                                            ? t('empty')
-                                            : t('no_match'),
-                                        textAlign: TextAlign.center,
-                                      ),
+                                    VenueEmptyStateWidget(
+                                      icon: Icons.groups_outlined,
+                                      text: state.search.isEmpty
+                                          ? t('empty')
+                                          : t('no_match'),
                                     ),
                                   for (final c in state.visible) ...[
                                     _CustomerTile(
@@ -246,8 +245,9 @@ class _CustomerTile extends StatelessWidget {
                   style: AppTextStyles.font14Bold,
                 ),
                 Text(
-                  c.phone ?? (c.isRegisteredPlayer ? t('app_player') : ''),
-                  textDirection: TextDirection.ltr,
+                  c.phone == null
+                      ? (c.isRegisteredPlayer ? t('app_player') : '—')
+                      : VenueFormat.ltr(c.phone!),
                   style: AppTextStyles.font12Regular.copyWith(
                     color: AppColors.textSecondary,
                   ),
@@ -268,6 +268,7 @@ class _CustomerTile extends StatelessWidget {
               ],
             ),
           ),
+          SizedBox(width: 8.w),
           AppBadgeWidget(text: tag, type: type),
         ],
       ),

@@ -72,7 +72,7 @@ class TeamProfileFooterWidget extends StatelessWidget {
         children: [
           Expanded(
             child: CustomButton(
-              text: 'محادثة الفريق',
+              text: 'chat.team_title'.tr(context: context),
               type: CustomButtonType.outline,
               height: 52.h,
               borderRadius: 12,

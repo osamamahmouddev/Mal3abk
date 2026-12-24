@@ -80,7 +80,6 @@ class VenueBookingCardWidget extends StatelessWidget {
           hSpace(4),
           Text(
             '${b.isManual ? t('manual') : t('from_app')} · ${b.reference}',
-            textDirection: TextDirection.rtl,
             style: AppTextStyles.font12Regular.copyWith(
               color: AppColors.textMuted,
             ),
@@ -88,7 +87,8 @@ class VenueBookingCardWidget extends StatelessWidget {
           hSpace(8),
           _Line(
             icon: Icons.schedule_rounded,
-            text: '$pitchName · ${VenueFormat.dateTime(context, b.startUtc)}',
+            text:
+                '${VenueFormat.isolate(pitchName)} · ${VenueFormat.dateTime(context, b.startUtc)}',
           ),
           hSpace(4),
           _Line(

@@ -57,31 +57,33 @@ class VenueFinanceStripWidget extends StatelessWidget {
           color: AppColors.brandNavy,
           borderRadius: BorderRadius.circular(18.r),
         ),
-        child: Wrap(
-          spacing: 12.w,
-          runSpacing: 14.h,
-          children: [
-            for (final (label, value, color) in items)
-              SizedBox(
-                width: 140.w,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      label,
-                      style: AppTextStyles.font11Regular.copyWith(
-                        color: AppColors.onNavySubtle,
+        child: LayoutBuilder(
+          builder: (context, constraints) => Wrap(
+            spacing: 12.w,
+            runSpacing: 14.h,
+            children: [
+              for (final (label, value, color) in items)
+                SizedBox(
+                  width: (constraints.maxWidth - 12.w) / 2,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        label,
+                        style: AppTextStyles.font11Regular.copyWith(
+                          color: AppColors.onNavySubtle,
+                        ),
                       ),
-                    ),
-                    hSpace(4),
-                    Text(
-                      value,
-                      style: AppTextStyles.font16Bold.copyWith(color: color),
-                    ),
-                  ],
+                      hSpace(4),
+                      Text(
+                        value,
+                        style: AppTextStyles.font16Bold.copyWith(color: color),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-          ],
+            ],
+          ),
         ),
       ),
     );

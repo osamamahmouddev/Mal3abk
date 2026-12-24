@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
+import '../../../venue_shell/presentation/widgets/venue_empty_state_widget.dart';
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/routes/routes.dart';
@@ -87,27 +88,19 @@ class VenueBookingsListWidget extends StatelessWidget {
                   ),
                   VenueBookingsSuccess(:final items) when items.isEmpty =>
                     ListView(
-                      padding: EdgeInsets.all(24.r),
                       children: [
-                        Icon(
-                          Icons.inbox_outlined,
-                          size: 48.r,
-                          color: AppColors.textMuted,
+                        VenueEmptyStateWidget(
+                          icon: Icons.inbox_outlined,
+                          text: t('empty'),
+                          action: query.hasFilters
+                              ? TextButton(
+                                  onPressed: () => cubit.setQuery(
+                                    const VenueBookingsQuery(),
+                                  ),
+                                  child: Text(t('clear_filters')),
+                                )
+                              : null,
                         ),
-                        hSpace(8),
-                        Text(
-                          t('empty'),
-                          textAlign: TextAlign.center,
-                          style: AppTextStyles.font14Regular.copyWith(
-                            color: AppColors.textSecondary,
-                          ),
-                        ),
-                        if (query.hasFilters)
-                          TextButton(
-                            onPressed: () =>
-                                cubit.setQuery(const VenueBookingsQuery()),
-                            child: Text(t('clear_filters')),
-                          ),
                       ],
                     ),
                   VenueBookingsSuccess() =>

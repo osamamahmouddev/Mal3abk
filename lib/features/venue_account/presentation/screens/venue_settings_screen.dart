@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
+import '../../../venue_shell/presentation/venue_format.dart';
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/di/service_locator.dart';
 import '../../../../core/extensions/context_extensions.dart';
@@ -423,9 +424,7 @@ class _Row extends StatelessWidget {
         ),
       ),
       subtitle: Text(
-        value,
-        textDirection: ltr ? TextDirection.ltr : null,
-        textAlign: TextAlign.start,
+        ltr ? VenueFormat.ltr(value) : value,
         style: AppTextStyles.font14SemiBold,
       ),
       trailing: onEdit == null

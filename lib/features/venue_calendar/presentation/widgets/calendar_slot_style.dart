@@ -33,14 +33,14 @@ abstract final class CalendarSlotStyle {
         borderRadius: radius,
       ),
       CalendarSlotKind.tentative => BoxDecoration(
-        color: const Color(0xFFEEF1F7),
+        color: AppColors.slotTentative,
         borderRadius: radius,
         border: Border.all(color: AppColors.brandNavy, width: 1.5),
       ),
       CalendarSlotKind.review => BoxDecoration(
         color: AppColors.goldLight,
         borderRadius: radius,
-        border: Border.all(color: const Color(0xFFD9A21B), width: 1.5),
+        border: Border.all(color: AppColors.slotReviewBorder, width: 1.5),
       ),
       CalendarSlotKind.waiting => BoxDecoration(
         color: AppColors.white,
@@ -53,7 +53,7 @@ abstract final class CalendarSlotStyle {
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment(-0.6, -0.4),
-          colors: [AppColors.lightSurfaceDeep, Color(0xFFEEF0F5)],
+          colors: [AppColors.lightSurfaceDeep, AppColors.lightSurface],
           stops: [0.5, 0.5],
           tileMode: TileMode.repeated,
         ),

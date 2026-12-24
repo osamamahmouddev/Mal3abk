@@ -76,10 +76,7 @@ class PitchCardWidget extends StatelessWidget {
                   height: 88.r,
                   color: AppColors.pitchGreenLight,
                   foregroundDecoration: BoxDecoration(
-                    border: Border.all(
-                      color: AppColors.navyShadow4,
-                      width: 1,
-                    ),
+                    border: Border.all(color: AppColors.navyShadow4, width: 1),
                     borderRadius: BorderRadius.circular(16.r),
                   ),
                   child: resolvedUrl != null && resolvedUrl.isNotEmpty
@@ -145,11 +142,17 @@ class PitchCardWidget extends StatelessWidget {
                             if (oldPricePerHour case final old?
                                 when old.isNotEmpty)
                               TextSpan(
-                                text: '  $old',
-                                style: AppTextStyles.font12Regular.copyWith(
-                                  color: AppColors.textSecondary,
-                                  decoration: TextDecoration.lineThrough,
-                                ),
+                                // The gap stays outside the strike-through.
+                                text: '\u00A0\u00A0',
+                                children: [
+                                  TextSpan(
+                                    text: old,
+                                    style: AppTextStyles.font12Regular.copyWith(
+                                      color: AppColors.textSecondary,
+                                      decoration: TextDecoration.lineThrough,
+                                    ),
+                                  ),
+                                ],
                               ),
                           ],
                         ),
@@ -170,15 +173,16 @@ class PitchCardWidget extends StatelessWidget {
                     Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(
-                          '★',
-                          style: AppTextStyles.font12Bold.copyWith(
-                            color: AppColors.goldDark,
-                          ),
+                        Icon(
+                          Icons.star_rounded,
+                          size: 16.r,
+                          color: AppColors.goldDark,
                         ),
                         SizedBox(width: 3.w),
                         Text(
-                          rating!.toArabicDigits(),
+                          context.locale.languageCode == 'ar'
+                              ? rating!.toArabicDigits()
+                              : rating!,
                           style: AppTextStyles.font13Bold.copyWith(
                             color: AppColors.goldDark,
                           ),
@@ -211,7 +215,7 @@ class PitchCardWidget extends StatelessWidget {
               children: [
                 for (final slot in availableSlots)
                   SlotChipWidget(
-                    label: slot.toArabicDigits(),
+                    label: slot,
                     onTap: () => onSlotTap?.call(slot),
                   ),
               ],

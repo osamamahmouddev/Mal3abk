@@ -31,6 +31,40 @@ class CustomTabBarWidget extends StatelessWidget {
   /// 15px labels instead of 14px.
   final bool large;
 
+  /// Equal widths while every label fits. When one doesn't, each tab gets
+  /// room in proportion to its own label and badge.
+  List<double> _tabWidths(BuildContext context, double total) {
+    final equal = total / tabs.length;
+    final natural = [
+      for (final (index, tab) in tabs.indexed)
+        _labelWidth(context, tab) +
+            ((badgeCounts?[index] ?? 0) > 0 ? 18.r + 6.w : 0) +
+            12.w,
+    ];
+    if (natural.every((width) => width <= equal)) {
+      return List.filled(tabs.length, equal);
+    }
+    final sum = natural.fold<double>(0, (a, b) => a + b);
+    return [for (final width in natural) width * total / sum];
+  }
+
+  double _labelWidth(BuildContext context, String text) {
+    final painter = TextPainter(
+      text: TextSpan(
+        text: text,
+        style: AppTextStyles.font14Bold.copyWith(
+          fontSize: (large ? 15 : 14).sp,
+        ),
+      ),
+      maxLines: 1,
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+    )..layout();
+    final width = painter.width;
+    painter.dispose();
+    return width;
+  }
+
   @override
   Widget build(BuildContext context) {
     final duration = AppAnimations.duration(context, AppAnimations.base);
@@ -49,7 +83,11 @@ class CustomTabBarWidget extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 8.w),
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final tabWidth = constraints.maxWidth / tabs.length;
+          final widths = _tabWidths(context, constraints.maxWidth);
+          final tabWidth = widths[selectedIndex];
+          final tabStart = widths
+              .take(selectedIndex)
+              .fold<double>(0, (sum, width) => sum + width);
           final indicatorWidth = tabWidth * 0.56;
           return SizedBox(
             height: 48.h,
@@ -59,7 +97,8 @@ class CustomTabBarWidget extends StatelessWidget {
                   children: List.generate(tabs.length, (index) {
                     final isSelected = selectedIndex == index;
                     final count = badgeCounts?[index];
-                    return Expanded(
+                    return SizedBox(
+                      width: widths[index],
                       child: Material(
                         color: Colors.transparent,
                         child: InkWell(
@@ -72,24 +111,31 @@ class CustomTabBarWidget extends StatelessWidget {
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                AnimatedDefaultTextStyle(
-                                  duration: duration,
-                                  curve: AppAnimations.standard,
-                                  style:
-                                      (isSelected
-                                              ? AppTextStyles.font14Bold
-                                              : AppTextStyles.font14Medium)
-                                          .copyWith(
-                                            fontSize: (large ? 15 : 14).sp,
-                                            color: isSelected
-                                                ? AppColors.brandNavy
-                                                : AppColors.textSecondary,
-                                          ),
-                                  child: AnimatedScale(
+                                Flexible(
+                                  child: AnimatedDefaultTextStyle(
                                     duration: duration,
                                     curve: AppAnimations.standard,
-                                    scale: isSelected ? 1 : 0.96,
-                                    child: Text(tabs[index]),
+                                    style:
+                                        (isSelected
+                                                ? AppTextStyles.font14Bold
+                                                : AppTextStyles.font14Medium)
+                                            .copyWith(
+                                              fontSize: (large ? 15 : 14).sp,
+                                              color: isSelected
+                                                  ? AppColors.brandNavy
+                                                  : AppColors.textSecondary,
+                                            ),
+                                    child: AnimatedScale(
+                                      duration: duration,
+                                      curve: AppAnimations.standard,
+                                      scale: isSelected ? 1 : 0.96,
+                                      // A long label shrinks instead of running
+                                      // into the next tab.
+                                      child: FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        child: Text(tabs[index], maxLines: 1),
+                                      ),
+                                    ),
                                   ),
                                 ),
                                 if (count != null && count > 0) ...[
@@ -129,9 +175,7 @@ class CustomTabBarWidget extends StatelessWidget {
                 AnimatedPositionedDirectional(
                   duration: AppAnimations.duration(context, AppAnimations.slow),
                   curve: AppAnimations.emphasized,
-                  start:
-                      selectedIndex * tabWidth +
-                      (tabWidth - indicatorWidth) / 2,
+                  start: tabStart + (tabWidth - indicatorWidth) / 2,
                   bottom: 0,
                   width: indicatorWidth,
                   height: 3.h,

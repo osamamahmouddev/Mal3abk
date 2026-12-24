@@ -76,7 +76,7 @@ void main() {
 
     // Summary banner
     expect(find.text('المرافق والخدمات'), findsOneWidget);
-    expect(find.text('3 مرافق متوفرة بالمنشأة'), findsOneWidget);
+    expect(find.text('عدد المرافق المتوفرة: ٣'), findsOneWidget);
 
     // Items in grid
     expect(find.text('إضاءة ليلية'), findsOneWidget);

@@ -4,6 +4,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
+import '../../../../core/widgets/picker_field_widget.dart';
+import '../../../../core/widgets/custom_dropdown_widget.dart';
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
@@ -58,37 +60,32 @@ class PricePreviewCardWidget extends HookWidget {
         builder: (context, state) => Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            DropdownButton<String>(
-              isExpanded: true,
+            CustomDropdownWidget<String>(
               value: pitchId.value,
-              items: [
-                for (final p in venue.pitches)
-                  DropdownMenuItem(value: p.id, child: Text(p.name)),
-              ],
+              items: [for (final p in venue.pitches) (p.id, p.name)],
               onChanged: (v) => pitchId.value = v ?? pitchId.value,
             ),
+            hSpace(8),
+            PickerFieldWidget(
+              hint: '',
+              value: VenueFormat.day(context, date.value),
+              icon: Icons.calendar_today_rounded,
+              emphasized: false,
+              onTap: () async {
+                final picked = await showDatePicker(
+                  context: context,
+                  initialDate: date.value,
+                  firstDate: DateTime(date.value.year - 1),
+                  lastDate: DateTime(date.value.year + 1, 12, 31),
+                );
+                if (picked != null) {
+                  date.value = DateTime(picked.year, picked.month, picked.day);
+                }
+              },
+            ),
+            hSpace(8),
             Row(
               children: [
-                Expanded(
-                  child: TextButton(
-                    onPressed: () async {
-                      final picked = await showDatePicker(
-                        context: context,
-                        initialDate: date.value,
-                        firstDate: DateTime(date.value.year - 1),
-                        lastDate: DateTime(date.value.year + 1, 12, 31),
-                      );
-                      if (picked != null) {
-                        date.value = DateTime(
-                          picked.year,
-                          picked.month,
-                          picked.day,
-                        );
-                      }
-                    },
-                    child: Text(VenueFormat.day(context, date.value)),
-                  ),
-                ),
                 Expanded(
                   child: HalfHourTimeDropdownWidget(
                     value: time.value,
@@ -96,21 +93,21 @@ class PricePreviewCardWidget extends HookWidget {
                   ),
                 ),
                 SizedBox(width: 8.w),
-                DropdownButton<double>(
-                  value: hours.value,
-                  items: [
-                    for (final h in _hours)
-                      DropdownMenuItem(
-                        value: h,
-                        child: Text(
+                Expanded(
+                  child: CustomDropdownWidget<double>(
+                    value: hours.value,
+                    items: [
+                      for (final h in _hours)
+                        (
+                          h,
                           'venue.pricing.preview.hours'.tr(
                             context: context,
                             args: [VenueFormat.number(context, h)],
                           ),
                         ),
-                      ),
-                  ],
-                  onChanged: (v) => hours.value = v ?? 1,
+                    ],
+                    onChanged: (v) => hours.value = v ?? 1,
+                  ),
                 ),
               ],
             ),

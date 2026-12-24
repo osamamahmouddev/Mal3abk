@@ -129,7 +129,20 @@ class DepositInstructionsScreen extends StatelessWidget {
                 index: 4 + i,
                 child: DepositStepWidget(
                   number: (i + 1).toLocalizedDigits(lang),
-                  text: 'booking.deposit.$key'.tr(context: context),
+                  text: 'booking.deposit.$key'.tr(
+                    context: context,
+                    args: [
+                      if (key == 'step1')
+                        'common.price_egp'.tr(
+                          context: context,
+                          args: [
+                            booking.depositAmount.round().toLocalizedDigits(
+                              lang,
+                            ),
+                          ],
+                        ),
+                    ],
+                  ),
                 ),
               ),
               hSpace(10),

@@ -14,6 +14,7 @@ class PickerFieldWidget extends StatelessWidget {
     required this.onTap,
     this.value,
     this.icon,
+    this.emphasized = true,
     super.key,
   });
 
@@ -21,6 +22,10 @@ class PickerFieldWidget extends StatelessWidget {
   final String? value;
   final IconData? icon;
   final VoidCallback onTap;
+
+  /// Navy border once a value is chosen. Off next to dropdowns, which keep
+  /// the plain border.
+  final bool emphasized;
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +44,9 @@ class PickerFieldWidget extends StatelessWidget {
               color: AppColors.white,
               borderRadius: BorderRadius.circular(12.r),
               border: Border.all(
-                color: hasValue ? AppColors.brandNavy : AppColors.borderInput,
+                color: hasValue && emphasized
+                    ? AppColors.brandNavy
+                    : AppColors.borderInput,
               ),
             ),
             child: Row(

@@ -7,6 +7,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
+import '../../../../core/widgets/custom_state_widget.dart';
+import '../../../../core/widgets/app_top_snack_bar.dart';
 import '../../../../core/routes/routes.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
@@ -41,7 +43,9 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
     super.initState();
     _chatCubit = context.read<TeamChatCubit>();
     _scrollController.addListener(() {
-      if (_scrollController.position.pixels <= 80 && !_loadingOlderRequest) {
+      // The list is reversed: older messages are at its far end.
+      if (_scrollController.position.extentAfter <= 80 &&
+          !_loadingOlderRequest) {
         _loadingOlderRequest = true;
         _chatCubit.loadOlder().whenComplete(() {
           _loadingOlderRequest = false;
@@ -64,7 +68,7 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
             padding: EdgeInsets.only(bottom: 24.h),
             children: [
               SwitchListTile(
-                title: const Text('منشن الفريق كله'),
+                title: Text('chat.mention_all'.tr(context: context)),
                 value: _mentionTeam,
                 onChanged: (value) {
                   setState(() => _mentionTeam = value);
@@ -73,7 +77,10 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
               ),
               ...state.members.map(
                 (member) => CheckboxListTile(
-                  title: Text(member.playerName ?? 'عضو في الفريق'),
+                  title: Text(
+                    member.playerName ??
+                        'chat.team_member'.tr(context: context),
+                  ),
                   value: _mentionedUserIds.contains(member.playerId),
                   onChanged: (value) {
                     final next = {..._mentionedUserIds};
@@ -98,13 +105,13 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
           ..addAll(selected);
       });
       final mentionLabel = _mentionTeam
-          ? 'الفريق'
+          ? 'chat.mention_team'.tr()
           : chatCubit.state.members
                 .where((member) => selected.contains(member.playerId))
                 .map((member) => member.playerName)
                 .firstWhere(
                   (name) => name != null && name.isNotEmpty,
-                  orElse: () => 'عضو',
+                  orElse: () => 'chat.team_member'.tr(),
                 );
       final current = _controller.text;
       if (current.endsWith('@')) {
@@ -116,6 +123,23 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
       }
     }
     _mentionSheetOpen = false;
+  }
+
+  /// Sends [text] with its mentions; both come back if it did not go out.
+  Future<void> _send(String text) async {
+    final userIds = _mentionedUserIds.toList();
+    final mentionTeam = _mentionTeam;
+    _mentionedUserIds.clear();
+    _mentionTeam = false;
+    final sent = await _chatCubit.send(
+      text,
+      mentionedUserIds: userIds,
+      mentionedTeamIds: mentionTeam ? [widget.teamId] : const [],
+    );
+    if (sent || !mounted || _controller.text.isNotEmpty) return;
+    _controller.text = text;
+    _mentionedUserIds.addAll(userIds);
+    _mentionTeam = mentionTeam;
   }
 
   @override
@@ -134,7 +158,7 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
       title: BlocBuilder<TeamChatCubit, TeamChatState>(
         buildWhen: (previous, current) => previous.teamName != current.teamName,
         builder: (context, state) => Text(
-          state.teamName ?? 'محادثة الفريق',
+          state.teamName ?? 'chat.team_title'.tr(context: context),
           style: AppTextStyles.font18SemiBold,
         ),
       ),
@@ -144,7 +168,7 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
       scrolledUnderElevation: 0,
       actions: [
         IconButton(
-          tooltip: 'إعدادات الشات',
+          tooltip: 'chat.settings.title'.tr(context: context),
           onPressed: () => Navigator.pushNamed(
             context,
             AppRoutes.chatSettings,
@@ -157,24 +181,44 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
     body: Column(
       children: [
         Expanded(
-          child: BlocBuilder<TeamChatCubit, TeamChatState>(
+          child: BlocConsumer<TeamChatCubit, TeamChatState>(
+            listenWhen: (previous, current) =>
+                current.error != null &&
+                current.error != previous.error &&
+                current.error != TeamChatCubit.loadFailed,
+            listener: (context, state) => AppTopSnackBar.showError(
+              context,
+              state.error!.tr(context: context),
+            ),
             builder: (context, state) {
               if (state.isLoading) {
                 return const ChatLoadingSkeletonWidget();
               }
+              if (state.messages.isEmpty &&
+                  state.error == TeamChatCubit.loadFailed) {
+                return CustomStateWidget(
+                  icon: const Icon(Icons.wifi_off_rounded, size: 48),
+                  title: state.error!.tr(context: context),
+                  description: '',
+                  actionText: 'common.retry'.tr(context: context),
+                  onActionTap: () => _chatCubit.load(widget.teamId),
+                );
+              }
               if (state.messages.isEmpty) {
-                return const ChatEmptyState(
-                  title: 'ابدأوا كلامكم الأول',
-                  subtitle: 'خلي التواصل بين أفراد الفريق أسهل وأسرع.',
+                return ChatEmptyState(
+                  title: 'chat.team_empty_title'.tr(context: context),
+                  subtitle: 'chat.team_empty_desc'.tr(context: context),
                 );
               }
               return ListView.builder(
                 controller: _scrollController,
+                // Opens on the newest message and stays there as more arrive.
+                reverse: true,
                 padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 18.h),
                 itemCount:
                     state.messages.length + (state.isLoadingMore ? 1 : 0),
                 itemBuilder: (messageContext, index) {
-                  if (state.isLoadingMore && index == 0) {
+                  if (index == state.messages.length) {
                     return Padding(
                       padding: EdgeInsets.only(bottom: 10.h),
                       child: Center(
@@ -189,7 +233,7 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
                     );
                   }
                   final message =
-                      state.messages[index - (state.isLoadingMore ? 1 : 0)];
+                      state.messages[state.messages.length - 1 - index];
                   return TweenAnimationBuilder<double>(
                     key: ValueKey(message.id),
                     tween: Tween(begin: 0, end: 1),
@@ -233,8 +277,12 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
                             borderRadius: BorderRadiusDirectional.only(
                               topStart: Radius.circular(18.r),
                               topEnd: Radius.circular(18.r),
-                              bottomEnd: Radius.circular(18.r),
-                              bottomStart: Radius.circular(5.r),
+                              bottomEnd: Radius.circular(
+                                message.isMine ? 5.r : 18.r,
+                              ),
+                              bottomStart: Radius.circular(
+                                message.isMine ? 18.r : 5.r,
+                              ),
                             ),
                             boxShadow: const [
                               BoxShadow(
@@ -248,7 +296,8 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                message.senderName ?? 'لاعب',
+                                message.senderName ??
+                                    'chat.player'.tr(context: context),
                                 style: AppTextStyles.font12SemiBold.copyWith(
                                   color: message.isMine
                                       ? AppColors.white60
@@ -309,7 +358,7 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
                   if (state.replyTo != null)
                     ListTile(
                       dense: true,
-                      title: const Text('الرد على رسالة'),
+                      title: Text('chat.replying'.tr(context: context)),
                       subtitle: Text(
                         state.replyTo!.body,
                         maxLines: 1,
@@ -347,13 +396,7 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
                       _controller.clear();
                       _typingTimer?.cancel();
                       context.read<TeamChatCubit>().setTyping(false);
-                      context.read<TeamChatCubit>().send(
-                        text,
-                        mentionedUserIds: _mentionedUserIds.toList(),
-                        mentionedTeamIds: _mentionTeam
-                            ? [widget.teamId]
-                            : const [],
-                      );
+                      _send(text);
                     },
                   ),
                 ],

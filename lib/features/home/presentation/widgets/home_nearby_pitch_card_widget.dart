@@ -1,3 +1,4 @@
+import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/widgets/sponsored_badge_widget.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -43,12 +44,19 @@ class HomeNearbyPitchCardWidget extends StatelessWidget {
   /// when the venue has none.
   final String? imageUrl;
 
+  /// Height of the rails that show these cards: the photo, plus text that
+  /// grows with the user's text size.
+  static double heightOf(BuildContext context) =>
+      _photoHeight.h + context.textHeight(91.h);
+
+  static const double _photoHeight = 96;
+
   @override
   Widget build(BuildContext context) {
     final radius = BorderRadius.circular(20.r);
     final placeholder = SvgPicture.asset(
       AppAssets.pitchThumbWide,
-      height: 96.h,
+      height: _photoHeight.h,
       fit: BoxFit.cover,
     );
     final resolvedUrl = MediaUrl.resolve(imageUrl);
@@ -72,7 +80,7 @@ class HomeNearbyPitchCardWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               SizedBox(
-                height: 96.h,
+                height: _photoHeight.h,
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
@@ -145,7 +153,8 @@ class HomeNearbyPitchCardWidget extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
-                        if (price.isNotEmpty)
+                        if (price.isNotEmpty) ...[
+                          vSpace(6),
                           Text(
                             price,
                             style: AppTextStyles.font12Bold.copyWith(
@@ -154,6 +163,7 @@ class HomeNearbyPitchCardWidget extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
+                        ],
                       ],
                     ),
                     hSpace(4),

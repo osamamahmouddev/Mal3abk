@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
@@ -5,6 +7,11 @@ import '../routes/routes.dart';
 import '../styles/app_font_family.dart';
 
 extension ContextExt on BuildContext {
+  /// [height] at the default text size, taller when the user enlarges text, so
+  /// boxes with a set height still fit their labels.
+  double textHeight(double height) =>
+      math.max(height, MediaQuery.textScalerOf(this).scale(height));
+
   NavigatorState get navigator => Navigator.of(this);
 
   String get currentFontFamily {

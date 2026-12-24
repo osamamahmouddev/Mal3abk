@@ -8,6 +8,8 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:share_plus/share_plus.dart';
 
+import '../../../../core/widgets/app_badge_widget.dart';
+import '../../../../core/widgets/custom_dropdown_widget.dart';
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/di/service_locator.dart';
 import '../../../../core/extensions/app_display_extensions.dart';
@@ -153,6 +155,7 @@ class _Body extends StatelessWidget {
               hSpace(8),
               Wrap(
                 spacing: 8.w,
+                runSpacing: 6.h,
                 children: [
                   for (final p in ReportPreset.values)
                     ChoiceChip(
@@ -162,41 +165,40 @@ class _Body extends StatelessWidget {
                     ),
                 ],
               ),
-              if (state.preset == ReportPreset.custom)
+              if (state.preset == ReportPreset.custom) ...[
+                hSpace(8),
                 Row(
+                  spacing: 8.w,
                   children: [
                     Expanded(
-                      child: TextButton(
+                      child: OutlinedButton(
                         onPressed: () => pick(true),
                         child: Text(
-                          '${t('from')} ${VenueFormat.day(context, state.customFrom)}',
+                          '${t('from')} ${VenueFormat.calendarDate(context, VenueFormat.apiDate(state.customFrom))}',
                         ),
                       ),
                     ),
                     Expanded(
-                      child: TextButton(
+                      child: OutlinedButton(
                         onPressed: () => pick(false),
                         child: Text(
-                          '${t('to')} ${VenueFormat.day(context, state.customTo)}',
+                          '${t('to')} ${VenueFormat.calendarDate(context, VenueFormat.apiDate(state.customTo))}',
                         ),
                       ),
                     ),
                   ],
                 ),
-              DropdownButton<String?>(
-                isExpanded: true,
+              ],
+              hSpace(10),
+              CustomDropdownWidget<String?>(
                 value: state.pitchId,
                 items: [
-                  DropdownMenuItem<String?>(
-                    value: null,
-                    child: Text(t('all_pitches')),
-                  ),
-                  for (final p in venue.pitches)
-                    DropdownMenuItem<String?>(value: p.id, child: Text(p.name)),
+                  (null, t('all_pitches')),
+                  for (final p in venue.pitches) (p.id, p.name),
                 ],
                 onChanged: cubit.setPitch,
               ),
-              hSpace(8),
+              hSpace(12),
               if (state.error case final e?)
                 AlertBannerWidget(
                   type: AlertBannerType.error,
@@ -247,7 +249,12 @@ class _Body extends StatelessWidget {
                             label,
                             style: AppTextStyles.font13SemiBold,
                           ),
-                          subtitle: Text(hint),
+                          subtitle: Text(
+                            hint,
+                            style: AppTextStyles.font12Regular.copyWith(
+                              color: AppColors.textSecondary,
+                            ),
+                          ),
                           trailing: Text(
                             m(value, r.revenue.currency),
                             style: AppTextStyles.font14Bold,
@@ -306,11 +313,15 @@ class _Body extends StatelessWidget {
                                 width: 90.w,
                                 child: Text(
                                   p.name,
+                                  maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
+                                  style: AppTextStyles.font13Regular,
                                 ),
                               ),
+                              SizedBox(width: 8.w),
                               Expanded(
                                 child: LinearProgressIndicator(
+                                  borderRadius: BorderRadius.circular(4.r),
                                   value: (p.percent / 100)
                                       .clamp(0, 1)
                                       .toDouble(),
@@ -320,7 +331,14 @@ class _Body extends StatelessWidget {
                                 ),
                               ),
                               SizedBox(width: 8.w),
-                              Text(VenueFormat.percent(context, p.percent)),
+                              SizedBox(
+                                width: 40.w,
+                                child: Text(
+                                  VenueFormat.percent(context, p.percent),
+                                  textAlign: TextAlign.end,
+                                  style: AppTextStyles.font13SemiBold,
+                                ),
+                              ),
                             ],
                           ),
                         ),
@@ -345,10 +363,13 @@ class _Body extends StatelessWidget {
                         runSpacing: 8.h,
                         children: [
                           for (final h in hours.take(8))
-                            Chip(
-                              label: Text(
-                                '${intl.DateFormat('EEE', lang).format(DateTime(2026, 1, 4 + h.dayOfWeek))} ${digits(intl.DateFormat('h a', lang).format(DateTime(2000, 1, 1, h.hour)))} · ${VenueFormat.number(context, h.bookings)}',
+                            AppBadgeWidget(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 12.w,
+                                vertical: 8.h,
                               ),
+                              text:
+                                  '${intl.DateFormat('EEE', lang).format(DateTime(2026, 1, 4 + h.dayOfWeek))} ${digits(intl.DateFormat('h a', lang).format(DateTime(2000, 1, 1, h.hour)))} · ${VenueFormat.number(context, h.bookings)}',
                             ),
                         ],
                       );
@@ -366,19 +387,26 @@ class _Body extends StatelessWidget {
                       : Column(
                           children: [
                             for (final e in r.statusDistribution.entries)
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: Text(
-                                      VenueBookingStatus.keyOfName(e.key) ==
-                                              null
-                                          ? e.key
-                                          : 'venue.status.${VenueBookingStatus.keyOfName(e.key)}'
-                                                .tr(context: context),
+                              Padding(
+                                padding: EdgeInsets.symmetric(vertical: 5.h),
+                                child: Row(
+                                  children: [
+                                    Expanded(
+                                      child: Text(
+                                        VenueBookingStatus.keyOfName(e.key) ==
+                                                null
+                                            ? e.key
+                                            : 'venue.status.${VenueBookingStatus.keyOfName(e.key)}'
+                                                  .tr(context: context),
+                                        style: AppTextStyles.font13Regular,
+                                      ),
                                     ),
-                                  ),
-                                  Text(VenueFormat.number(context, e.value)),
-                                ],
+                                    Text(
+                                      VenueFormat.number(context, e.value),
+                                      style: AppTextStyles.font13SemiBold,
+                                    ),
+                                  ],
+                                ),
                               ),
                           ],
                         ),
@@ -388,28 +416,40 @@ class _Body extends StatelessWidget {
                   title: t('periods_title'),
                   child: Column(
                     children: [
+                      if (r.bookings.isEmpty)
+                        VenueEmptyLineWidget(
+                          icon: Icons.event_note_outlined,
+                          text: t('no_bookings'),
+                        ),
                       for (final b in r.bookings)
                         Padding(
                           padding: EdgeInsets.symmetric(vertical: 4.h),
                           child: Row(
                             children: [
-                              Expanded(
-                                child: Text(period(b.periodStart, r.groupBy)),
-                              ),
-                              Text(
-                                'venue.reports.period_line'.tr(
-                                  context: context,
-                                  args: [
-                                    VenueFormat.number(context, b.total),
-                                    VenueFormat.number(
-                                      context,
-                                      b.confirmed + b.completed,
-                                    ),
-                                    VenueFormat.number(context, b.cancelled),
-                                    VenueFormat.number(context, b.noShows),
-                                  ],
+                              SizedBox(
+                                width: 92.w,
+                                child: Text(
+                                  period(b.periodStart, r.groupBy),
+                                  style: AppTextStyles.font13SemiBold,
                                 ),
-                                style: AppTextStyles.font12Regular,
+                              ),
+                              Expanded(
+                                child: Text(
+                                  'venue.reports.period_line'.tr(
+                                    context: context,
+                                    args: [
+                                      VenueFormat.number(context, b.total),
+                                      VenueFormat.number(
+                                        context,
+                                        b.confirmed + b.completed,
+                                      ),
+                                      VenueFormat.number(context, b.cancelled),
+                                      VenueFormat.number(context, b.noShows),
+                                    ],
+                                  ),
+                                  textAlign: TextAlign.end,
+                                  style: AppTextStyles.font12Regular,
+                                ),
                               ),
                             ],
                           ),
@@ -434,48 +474,123 @@ class _Bars extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (items.isEmpty) return const SizedBox.shrink();
+    if (items.isEmpty) {
+      return VenueEmptyLineWidget(
+        icon: Icons.bar_chart_rounded,
+        text: 'venue.reports.no_bookings'.tr(context: context),
+      );
+    }
     final max = items.fold<double>(
       1,
       (m, i) => math.max(m, math.max(i.$2, i.$3)),
     );
-    return SizedBox(
-      height: 140.h,
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
+    String t(String key) => 'venue.reports.$key'.tr(context: context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Wrap(
+          spacing: 14.w,
+          runSpacing: 4.h,
           children: [
-            for (final (label, booked, recognized) in items)
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 6.w),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Container(
-                          width: 10.w,
-                          height: math.max(2, booked / max * 100.h),
-                          color: const Color(0xFFC9D3E6),
-                        ),
-                        SizedBox(width: 2.w),
-                        Container(
-                          width: 10.w,
-                          height: math.max(2, recognized / max * 100.h),
-                          color: AppColors.pitchGreenLight,
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 4.h),
-                    Text(label, style: AppTextStyles.font10Regular),
-                  ],
-                ),
-              ),
+            _Legend(color: AppColors.chartMuted, text: t('booked')),
+            _Legend(color: AppColors.pitchGreenLight, text: t('recognized')),
           ],
         ),
+        hSpace(10),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            // Few periods share the card's width; many scroll.
+            final width = math.max(40.w, constraints.maxWidth / items.length);
+            return SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  for (final (label, booked, recognized) in items)
+                    SizedBox(
+                      width: width,
+                      child: Column(
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              _Bar(
+                                fraction: booked / max,
+                                color: AppColors.chartMuted,
+                              ),
+                              SizedBox(width: 2.w),
+                              _Bar(
+                                fraction: recognized / max,
+                                color: AppColors.pitchGreenLight,
+                              ),
+                            ],
+                          ),
+                          hSpace(4),
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 2.w),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                label,
+                                style: AppTextStyles.font10Regular,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            );
+          },
+        ),
+      ],
+    );
+  }
+}
+
+class _Bar extends StatelessWidget {
+  const _Bar({required this.fraction, required this.color});
+
+  final double fraction;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 12.w,
+      height: math.max(2, fraction * 100.h),
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(3.r)),
       ),
+    );
+  }
+}
+
+class _Legend extends StatelessWidget {
+  const _Legend({required this.color, required this.text});
+
+  final Color color;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 10.r,
+          height: 10.r,
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(3.r),
+          ),
+        ),
+        SizedBox(width: 6.w),
+        Flexible(child: Text(text, style: AppTextStyles.font12Regular)),
+      ],
     );
   }
 }

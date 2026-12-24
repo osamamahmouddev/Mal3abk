@@ -62,6 +62,7 @@ class TeamMemberRowWidget extends StatelessWidget {
               ],
             ),
           ),
+          vSpace(8),
           if (isCaptain)
             AppBadgeWidget(
               text: 'teams.manage.captain'.tr(context: context),

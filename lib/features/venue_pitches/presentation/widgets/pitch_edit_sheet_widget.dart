@@ -4,6 +4,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
+import '../../../../core/widgets/picker_field_widget.dart';
+import '../../../../core/widgets/form_field_label_widget.dart';
+import '../../../../core/widgets/custom_dropdown_widget.dart';
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
@@ -40,17 +43,19 @@ class PitchEditSheetWidget extends HookWidget {
     ),
   );
 
+  /// 40.0 → "40", 40.5 → "40.5".
+  static String _meters(double? value) =>
+      value?.toString().replaceFirst(RegExp(r'\.0$'), '') ?? '';
+
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<VenuePitchesCubit>();
     final initial = cubit.state.pitches.firstWhere((p) => p.id == pitchId);
     final name = useTextEditingController(text: initial.name);
     final length = useTextEditingController(
-      text: initial.lengthMeters?.toString() ?? '',
+      text: _meters(initial.lengthMeters),
     );
-    final width = useTextEditingController(
-      text: initial.widthMeters?.toString() ?? '',
-    );
+    final width = useTextEditingController(text: _meters(initial.widthMeters));
     final capacity = useState(initial.capacity);
     final turf = useState(initial.turfType);
     final lang = context.locale.languageCode;
@@ -97,59 +102,50 @@ class PitchEditSheetWidget extends HookWidget {
                     ),
                   ),
                   hSpace(12),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: OutlinedButton(
-                          onPressed: state.surfaces.isEmpty
-                              ? null
-                              : () async {
-                                  final i =
-                                      await SearchablePickerSheetWidget.show(
-                                        context,
-                                        title: 'venue.setup.pitches.surface'.tr(
-                                          context: context,
-                                        ),
-                                        options: [
-                                          for (final s in state.surfaces)
-                                            s.nameFor(lang),
-                                        ],
-                                        searchHint: 'venue.setup.pitches.search'
-                                            .tr(context: context),
-                                        emptyText: 'venue.shell.no_match'.tr(
-                                          context: context,
-                                        ),
-                                      );
-                                  if (i != null) {
-                                    turf.value = state.surfaces[i].code;
-                                  }
-                                },
-                          child: Text(
-                            '${'venue.setup.pitches.surface'.tr(context: context)}: ${surface?.nameFor(lang) ?? turf.value}',
-                            overflow: TextOverflow.ellipsis,
+                  FormFieldLabelWidget(
+                    label: 'venue.setup.pitches.surface'.tr(context: context),
+                  ),
+                  hSpace(8),
+                  PickerFieldWidget(
+                    emphasized: false,
+                    hint: 'venue.setup.pitches.surface'.tr(context: context),
+                    value: surface?.nameFor(lang) ?? turf.value,
+                    onTap: () async {
+                      if (state.surfaces.isEmpty) return;
+                      final i = await SearchablePickerSheetWidget.show(
+                        context,
+                        title: 'venue.setup.pitches.surface'.tr(
+                          context: context,
+                        ),
+                        options: [
+                          for (final s in state.surfaces) s.nameFor(lang),
+                        ],
+                        searchHint: 'venue.setup.pitches.search'.tr(
+                          context: context,
+                        ),
+                        emptyText: 'venue.shell.no_match'.tr(context: context),
+                      );
+                      if (i != null) turf.value = state.surfaces[i].code;
+                    },
+                  ),
+                  hSpace(10),
+                  CustomDropdownWidget<int>(
+                    value: capacity.value,
+                    items: [
+                      // A size saved elsewhere, like 10, still shows.
+                      for (final c in {
+                        ...DayHours.capacities,
+                        initial.capacity,
+                      }.toList()..sort())
+                        (
+                          c,
+                          'venue.setup.pitches.capacity'.tr(
+                            context: context,
+                            args: [VenueFormat.number(context, c)],
                           ),
                         ),
-                      ),
-                      SizedBox(width: 8.w),
-                      DropdownButton<int>(
-                        value: DayHours.capacities.contains(capacity.value)
-                            ? capacity.value
-                            : null,
-                        items: [
-                          for (final c in DayHours.capacities)
-                            DropdownMenuItem(
-                              value: c,
-                              child: Text(
-                                'venue.setup.pitches.capacity'.tr(
-                                  context: context,
-                                  args: [VenueFormat.number(context, c)],
-                                ),
-                              ),
-                            ),
-                        ],
-                        onChanged: (c) => capacity.value = c ?? 5,
-                      ),
                     ],
+                    onChanged: (c) => capacity.value = c ?? 5,
                   ),
                   hSpace(12),
                   Row(

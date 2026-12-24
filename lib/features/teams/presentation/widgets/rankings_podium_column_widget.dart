@@ -160,20 +160,24 @@ class _RankingsPodiumColumnWidgetState extends State<RankingsPodiumColumnWidget>
                         top: Radius.circular(10.r),
                       ),
                     ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          widget.rank,
-                          style: AppTextStyles.font20Bold.copyWith(color: fg),
-                        ),
-                        Text(
-                          widget.points,
-                          style: AppTextStyles.font11Regular.copyWith(
-                            color: fg,
+                    // The block's height is its rank, so the text shrinks to fit.
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            widget.rank,
+                            style: AppTextStyles.font20Bold.copyWith(color: fg),
                           ),
-                        ),
-                      ],
+                          Text(
+                            widget.points,
+                            style: AppTextStyles.font11Regular.copyWith(
+                              color: fg,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ],

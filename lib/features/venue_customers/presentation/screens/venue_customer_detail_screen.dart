@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
+import '../../../../core/widgets/custom_card_widget.dart';
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/di/service_locator.dart';
 import '../../../../core/extensions/context_extensions.dart';
@@ -82,61 +83,83 @@ class VenueCustomerDetailScreen extends HookWidget {
                   padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 32.h),
                   children: [
                     Text(
-                      c.phone ?? t('app_player_hint'),
-                      textDirection: c.phone == null ? null : TextDirection.ltr,
+                      c.phone == null
+                          ? t('app_player_hint')
+                          : VenueFormat.ltr(c.phone!),
                       style: AppTextStyles.font13Regular.copyWith(
                         color: AppColors.textSecondary,
                       ),
                     ),
                     hSpace(10),
-                    Row(
-                      children: [
-                        for (final (value, label) in [
-                          (
-                            VenueFormat.number(context, c.totalBookings),
-                            t('stat_bookings'),
-                          ),
-                          (
-                            VenueFormat.money(
-                              context,
-                              c.totalSpent,
-                              c.currency,
+                    CustomCardWidget(
+                      padding: EdgeInsets.all(14.r),
+                      borderRadius: 18,
+                      child: Row(
+                        children: [
+                          for (final (value, label) in [
+                            (
+                              VenueFormat.number(context, c.totalBookings),
+                              t('stat_bookings'),
                             ),
-                            t('stat_spent'),
-                          ),
-                          (
-                            VenueFormat.number(context, c.noShows),
-                            t('stat_no_shows'),
-                          ),
-                        ])
-                          Expanded(
-                            child: Column(
-                              children: [
-                                Text(value, style: AppTextStyles.font16Bold),
-                                Text(
-                                  label,
-                                  style: AppTextStyles.font11Regular.copyWith(
-                                    color: AppColors.textMuted,
+                            (
+                              VenueFormat.money(
+                                context,
+                                c.totalSpent,
+                                c.currency,
+                              ),
+                              t('stat_spent'),
+                            ),
+                            (
+                              VenueFormat.number(context, c.noShows),
+                              t('stat_no_shows'),
+                            ),
+                          ])
+                            Expanded(
+                              child: Column(
+                                children: [
+                                  FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Text(
+                                      value,
+                                      style: AppTextStyles.font16Bold,
+                                    ),
                                   ),
-                                ),
-                              ],
+                                  Text(
+                                    label,
+                                    textAlign: TextAlign.center,
+                                    style: AppTextStyles.font11Regular.copyWith(
+                                      color: AppColors.textMuted,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
-                      ],
+                        ],
+                      ),
                     ),
-                    hSpace(14),
+                    hSpace(12),
                     VenueSectionCardWidget(
                       title: t('last_bookings'),
                       child: Column(
                         children: [
+                          if (d.bookings.isEmpty)
+                            VenueEmptyLineWidget(
+                              icon: Icons.event_busy_outlined,
+                              text: 'venue.customers.no_bookings'.tr(
+                                context: context,
+                              ),
+                            ),
                           for (final b in d.bookings)
                             ListTile(
                               contentPadding: EdgeInsets.zero,
                               title: Text(
-                                '${pitchName(b.pitchId)} · ${VenueFormat.dateTime(context, b.startUtc)}',
+                                '${VenueFormat.isolate(pitchName(b.pitchId))} · ${VenueFormat.dateTime(context, b.startUtc)}',
                                 style: AppTextStyles.font13SemiBold,
                               ),
-                              subtitle: Text(b.reference),
+                              subtitle: Text(
+                                b.reference,
+                                style: AppTextStyles.font12Regular,
+                              ),
                               trailing: AppBadgeWidget(
                                 text: VenueFormat.statusLabel(
                                   context,

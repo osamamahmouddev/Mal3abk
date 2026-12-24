@@ -97,34 +97,45 @@ class ManualBookingCustomerSheetWidget extends HookWidget {
                     separatorBuilder: (_, _) => const Divider(height: 1),
                     itemBuilder: (context, i) {
                       final c = state.customers[i];
-                      return ListTile(
-                        contentPadding: EdgeInsets.zero,
-                        title: Text(c.name, style: AppTextStyles.font14Bold),
-                        subtitle: Text(
-                          [
-                            c.phone ?? t('no_phone'),
-                            if (c.totalBookings > 0)
-                              'venue.manual.customers.bookings'.tr(
-                                context: context,
-                                args: [
-                                  VenueFormat.number(context, c.totalBookings),
-                                ],
-                              ),
-                            if (c.noShows > 0)
-                              'venue.manual.customers.no_shows'.tr(
-                                context: context,
-                                args: [VenueFormat.number(context, c.noShows)],
-                              ),
-                          ].join(' · '),
-                          style: AppTextStyles.font12Regular,
-                        ),
-                        trailing: Text(
-                          t('pick'),
-                          style: AppTextStyles.font13Bold.copyWith(
-                            color: AppColors.brandRed,
+                      return Material(
+                        type: MaterialType.transparency,
+                        child: ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          title: Text(c.name, style: AppTextStyles.font14Bold),
+                          subtitle: Text(
+                            [
+                              if (c.phone case final phone?)
+                                VenueFormat.ltr(phone)
+                              else
+                                t('no_phone'),
+                              if (c.totalBookings > 0)
+                                'venue.manual.customers.bookings'.tr(
+                                  context: context,
+                                  args: [
+                                    VenueFormat.number(
+                                      context,
+                                      c.totalBookings,
+                                    ),
+                                  ],
+                                ),
+                              if (c.noShows > 0)
+                                'venue.manual.customers.no_shows'.tr(
+                                  context: context,
+                                  args: [
+                                    VenueFormat.number(context, c.noShows),
+                                  ],
+                                ),
+                            ].join(' · '),
+                            style: AppTextStyles.font12Regular,
                           ),
+                          trailing: Text(
+                            t('pick'),
+                            style: AppTextStyles.font13Bold.copyWith(
+                              color: AppColors.brandRed,
+                            ),
+                          ),
+                          onTap: () => Navigator.of(context).pop(c),
                         ),
-                        onTap: () => Navigator.of(context).pop(c),
                       );
                     },
                   );

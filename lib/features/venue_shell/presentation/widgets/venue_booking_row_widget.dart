@@ -44,7 +44,9 @@ class VenueBookingRowWidget extends StatelessWidget {
     final remaining = totalPrice - depositAmount;
     final depositLine = [
       deposit,
-      VenueFormat.depositState(context, depositState),
+      if (VenueFormat.depositState(context, depositState) case final state
+          when state != '—')
+        state,
       if (remaining > 0 && depositAmount > 0)
         'venue.booking_row.remaining'.tr(
           context: context,
@@ -75,7 +77,9 @@ class VenueBookingRowWidget extends StatelessWidget {
                 children: [
                   Text(
                     [
-                      if (customerName.isEmpty) '—' else customerName,
+                      customerName.isEmpty
+                          ? '—'
+                          : VenueFormat.isolate(customerName),
                       if (isManual) t('manual'),
                     ].join(' · '),
                     style: AppTextStyles.font14SemiBold,

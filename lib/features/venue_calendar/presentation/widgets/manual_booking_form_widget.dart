@@ -129,6 +129,7 @@ class ManualBookingFormWidget extends HookWidget {
                   hSpace(8),
                   Wrap(
                     spacing: 8.w,
+                    runSpacing: 6.h,
                     children: [
                       for (final d in _durations)
                         ChoiceChip(

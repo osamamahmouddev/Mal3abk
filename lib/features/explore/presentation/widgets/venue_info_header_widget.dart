@@ -12,10 +12,14 @@ class VenueInfoHeaderWidget extends StatelessWidget {
     required this.name,
     required this.address,
     super.key,
+    this.rating,
   });
 
   final String name;
   final String address;
+
+  /// "٤٫٧ (١٢٤٠)"; null hides the row for a venue nobody rated yet.
+  final String? rating;
 
   @override
   Widget build(BuildContext context) {
@@ -28,6 +32,17 @@ class VenueInfoHeaderWidget extends StatelessWidget {
           Row(
             children: [
               Expanded(child: Text(name, style: AppTextStyles.font21Bold)),
+              if (rating case final rating?) ...[
+                vSpace(10),
+                Icon(Icons.star_rounded, size: 18.r, color: AppColors.goldDark),
+                vSpace(3),
+                Text(
+                  rating,
+                  style: AppTextStyles.font14Bold.copyWith(
+                    color: AppColors.goldDark,
+                  ),
+                ),
+              ],
             ],
           ),
           hSpace(12),

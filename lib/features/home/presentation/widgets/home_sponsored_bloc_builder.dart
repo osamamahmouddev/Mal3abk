@@ -69,7 +69,7 @@ class SponsoredVenuesStripWidget extends StatelessWidget {
         ),
         hSpace(12),
         SizedBox(
-          height: 187.h,
+          height: HomeNearbyPitchCardWidget.heightOf(context),
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             physics: const BouncingScrollPhysics(),

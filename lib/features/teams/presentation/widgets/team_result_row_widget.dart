@@ -42,8 +42,8 @@ class TeamResultRowWidget extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Container(
-        height: 69.h,
-        padding: EdgeInsets.symmetric(horizontal: 14.w),
+        constraints: BoxConstraints(minHeight: 69.h),
+        padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
         decoration: BoxDecoration(
           border: showDivider
               ? const Border(bottom: BorderSide(color: AppColors.lightSurface))
@@ -70,12 +70,18 @@ class TeamResultRowWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title, style: AppTextStyles.font14SemiBold),
+                  Text(
+                    title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.font14SemiBold,
+                  ),
                   hSpace(2),
                   Text(meta, style: AppTextStyles.font11Regular),
                 ],
               ),
             ),
+            vSpace(8),
             trailing ?? Text(score, style: AppTextStyles.font15Bold),
           ],
         ),

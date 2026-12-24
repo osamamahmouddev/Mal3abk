@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
+import '../../../../core/widgets/custom_dropdown_widget.dart';
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
@@ -67,11 +68,14 @@ class PriceRuleEditorSheetWidget extends HookWidget {
     );
 
     Future<void> pickDate(bool start) async {
-      final existing = start ? d.startDate : d.endDate;
+      final existing =
+          DateTime.tryParse(start ? d.startDate : d.endDate) ?? today;
+      final firstDate = DateTime(today.year - 1);
       final picked = await showDatePicker(
         context: context,
-        initialDate: DateTime.tryParse(existing) ?? today,
-        firstDate: DateTime(today.year - 1),
+        // An old rule can start before the picker's first day.
+        initialDate: existing.isBefore(firstDate) ? firstDate : existing,
+        firstDate: firstDate,
         lastDate: DateTime(today.year + 3, 12, 31),
       );
       if (picked == null) return;
@@ -94,11 +98,12 @@ class PriceRuleEditorSheetWidget extends HookWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(label, style: AppTextStyles.font12SemiBold),
+              hSpace(6),
               Row(
                 children: [
                   Expanded(
                     child: v.isEmpty
-                        ? TextButton(
+                        ? OutlinedButton(
                             onPressed: () => onChanged('18:00'),
                             child: Text(t('set_time')),
                           )
@@ -109,6 +114,10 @@ class PriceRuleEditorSheetWidget extends HookWidget {
                   ),
                   if (v.isNotEmpty)
                     IconButton(
+                      tooltip: MaterialLocalizations.of(
+                        context,
+                      ).deleteButtonTooltip,
+                      visualDensity: VisualDensity.compact,
                       onPressed: () => onChanged(''),
                       icon: const Icon(Icons.close_rounded, size: 18),
                     ),
@@ -189,6 +198,7 @@ class PriceRuleEditorSheetWidget extends HookWidget {
                 hSpace(6),
                 Wrap(
                   spacing: 6.w,
+                  runSpacing: 6.h,
                   children: [
                     for (final a in PriceRuleDraft.allowed[d.kind]!)
                       ChoiceChip(
@@ -225,18 +235,12 @@ class PriceRuleEditorSheetWidget extends HookWidget {
               ),
               hSpace(12),
               Text(t('pitch'), style: AppTextStyles.font13SemiBold),
-              DropdownButton<String?>(
-                isExpanded: true,
+              hSpace(6),
+              CustomDropdownWidget<String?>(
                 value: pitchIndex < 0 ? null : d.pitchId,
                 items: [
-                  DropdownMenuItem<String?>(
-                    value: null,
-                    child: Text(
-                      'venue.pricing.all_pitches'.tr(context: context),
-                    ),
-                  ),
-                  for (final p in venue.pitches)
-                    DropdownMenuItem<String?>(value: p.id, child: Text(p.name)),
+                  (null, 'venue.pricing.all_pitches'.tr(context: context)),
+                  for (final p in venue.pitches) (p.id, p.name),
                 ],
                 onChanged: (v) =>
                     draft.value = draft.value.copyWith(pitchId: () => v),
@@ -262,6 +266,7 @@ class PriceRuleEditorSheetWidget extends HookWidget {
                   hSpace(8),
                   Wrap(
                     spacing: 6.w,
+                    runSpacing: 6.h,
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       Text(t('quick'), style: AppTextStyles.font12Medium),
@@ -294,7 +299,7 @@ class PriceRuleEditorSheetWidget extends HookWidget {
                           child: Text(
                             d.startDate.isEmpty
                                 ? t('from_date')
-                                : '${t('from_date')}: ${d.startDate}',
+                                : '${t('from_date')}: ${VenueFormat.calendarDate(context, d.startDate)}',
                           ),
                         ),
                       ),
@@ -305,7 +310,7 @@ class PriceRuleEditorSheetWidget extends HookWidget {
                           child: Text(
                             d.endDate.isEmpty
                                 ? t('to_date')
-                                : '${t('to_date')}: ${d.endDate}',
+                                : '${t('to_date')}: ${VenueFormat.calendarDate(context, d.endDate)}',
                           ),
                         ),
                       ),
@@ -347,12 +352,15 @@ class PriceRuleEditorSheetWidget extends HookWidget {
                   ),
                 ],
               ],
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(t('active')),
-                value: d.isActive,
-                onChanged: (v) =>
-                    draft.value = draft.value.copyWith(isActive: v),
+              Material(
+                type: MaterialType.transparency,
+                child: SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(t('active'), style: AppTextStyles.font14SemiBold),
+                  value: d.isActive,
+                  onChanged: (v) =>
+                      draft.value = draft.value.copyWith(isActive: v),
+                ),
               ),
               if (error.value case final e?) ...[
                 Text(

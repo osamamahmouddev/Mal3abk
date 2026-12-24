@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
+import '../../../venue_shell/presentation/widgets/venue_empty_state_widget.dart';
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/di/service_locator.dart';
 import '../../../../core/styles/app_colors.dart';
@@ -79,12 +80,9 @@ class VenueNotificationsScreen extends StatelessWidget {
                             onActionTap: cubit.load,
                           ),
                         if (state.items.isEmpty && state.error == null)
-                          Padding(
-                            padding: EdgeInsets.all(24.r),
-                            child: Text(
-                              t('empty'),
-                              textAlign: TextAlign.center,
-                            ),
+                          VenueEmptyStateWidget(
+                            icon: Icons.notifications_none_rounded,
+                            text: t('empty'),
                           ),
                         for (final n in state.items) ...[
                           CustomCardWidget(
@@ -92,7 +90,7 @@ class VenueNotificationsScreen extends StatelessWidget {
                             borderRadius: 14,
                             backgroundColor: n.isRead
                                 ? AppColors.white
-                                : AppColors.tableHead,
+                                : AppColors.unreadBackground,
                             onTap: () async {
                               final navigator = Navigator.of(context);
                               await cubit.markRead(n);
@@ -106,7 +104,10 @@ class VenueNotificationsScreen extends StatelessWidget {
                               children: [
                                 if (!n.isRead)
                                   Padding(
-                                    padding: EdgeInsets.only(top: 6.h),
+                                    padding: EdgeInsetsDirectional.only(
+                                      top: 6.h,
+                                      end: 8.w,
+                                    ),
                                     child: Container(
                                       width: 8.r,
                                       height: 8.r,
@@ -116,7 +117,6 @@ class VenueNotificationsScreen extends StatelessWidget {
                                       ),
                                     ),
                                   ),
-                                SizedBox(width: 8.w),
                                 Expanded(
                                   child: Column(
                                     crossAxisAlignment:
@@ -153,9 +153,9 @@ class VenueNotificationsScreen extends StatelessWidget {
                         if (state.loadingMore)
                           const Center(child: CircularProgressIndicator()),
                         hSpace(16),
-                        Text(t('preferences'), style: AppTextStyles.font15Bold),
-                        hSpace(8),
-                        const NotificationPreferencesBlocBuilder(),
+                        NotificationPreferencesBlocBuilder(
+                          title: t('preferences'),
+                        ),
                       ],
                     ),
                   ),

@@ -37,7 +37,8 @@ class BookingDetailsBlocBuilder extends StatelessWidget {
             padding: EdgeInsets.all(16.r),
             children: [
               BookingPassHeroWidget(booking: booking),
-              if (booking.status.hasPass && booking.endAt.isBefore(DateTime.now().toUtc())) ...[
+              if (booking.status.hasPass &&
+                  booking.endAt.isBefore(DateTime.now().toUtc())) ...[
                 hSpace(12),
                 FilledButton.icon(
                   onPressed: () => Navigator.of(context).pushNamed(
@@ -45,11 +46,15 @@ class BookingDetailsBlocBuilder extends StatelessWidget {
                     arguments: <String, String>{
                       'venueId': booking.venueId,
                       'bookingId': booking.id,
-                      'venueName': booking.venue?.name ?? 'الملعب',
+                      'venueName':
+                          booking.venue?.name ??
+                          'explore.venue.title'.tr(context: context),
                     },
                   ),
                   icon: const Icon(Icons.star_border),
-                  label: const Text('قيّم الملعب'),
+                  label: Text(
+                    'explore.venue.review.title'.tr(context: context),
+                  ),
                 ),
               ],
               hSpace(12),

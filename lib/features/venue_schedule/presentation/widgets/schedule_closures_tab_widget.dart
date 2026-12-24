@@ -83,7 +83,7 @@ class ScheduleClosuresTabWidget extends HookWidget {
                           kindLabel(x.kind),
                           if (x.fromTime != null && x.toTime != null)
                             '${HalfHourTimeDropdownWidget.label(context, x.fromTime!.substring(0, 5))} – ${HalfHourTimeDropdownWidget.label(context, x.toTime!.substring(0, 5))}',
-                          pitchName(x.pitchId),
+                          VenueFormat.isolate(pitchName(x.pitchId)),
                         ].join(' · '),
                         style: AppTextStyles.font12Regular,
                       ),
@@ -158,6 +158,7 @@ class ScheduleClosuresTabWidget extends HookWidget {
                 children: [
                   Wrap(
                     spacing: 8.w,
+                    runSpacing: 6.h,
                     children: [
                       for (final k in ScheduleOverrideKind.values)
                         ChoiceChip(
@@ -178,7 +179,7 @@ class ScheduleClosuresTabWidget extends HookWidget {
                             if (d != null) start.value = d;
                           },
                           child: Text(
-                            '${t('from_day')}: ${VenueFormat.day(context, start.value)}',
+                            '${t('from_day')}: ${VenueFormat.calendarDate(context, VenueFormat.apiDate(start.value))}',
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
@@ -188,12 +189,13 @@ class ScheduleClosuresTabWidget extends HookWidget {
                         child: OutlinedButton(
                           onPressed: () async {
                             final d = await pickDate(end.value ?? start.value);
-                            end.value = d;
+                            // Closing the picker keeps the date chosen before.
+                            if (d != null) end.value = d;
                           },
                           child: Text(
                             end.value == null
                                 ? t('to_day')
-                                : '${t('to_day_short')}: ${VenueFormat.day(context, end.value!)}',
+                                : '${t('to_day_short')}: ${VenueFormat.calendarDate(context, VenueFormat.apiDate(end.value!))}',
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),

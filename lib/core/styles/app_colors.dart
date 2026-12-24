@@ -71,6 +71,11 @@ class AppColors {
   static const Color white8 = Color(0x14FFFFFF);
   static const Color white18 = Color(0x2EFFFFFF);
   static const Color lightSurfaceDeep = Color(0xFFDCE0EA);
+  static const Color slotTentative = Color(0xFFEEF1F7);
+  static const Color slotReviewBorder = Color(0xFFD9A21B);
+  static const Color infoLight = Color(0xFFEEF2FF);
+  static const Color unreadBackground = Color(0xFFFFF7F6);
+  static const Color chartMuted = Color(0xFFC9D3E6);
 
   // Neutral scale & Surfaces
   static const Color white = Color(0xFFFFFFFF);

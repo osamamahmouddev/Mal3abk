@@ -126,9 +126,9 @@ class VenueOverviewSectionsWidget extends StatelessWidget {
                       _LineRow(
                         icon: Icons.receipt_long_outlined,
                         title:
-                            '${p.customerName.isEmpty ? t('player_fallback') : p.customerName} · ${VenueFormat.money(context, p.depositAmount, p.currency)}',
+                            '${VenueFormat.isolate(p.customerName.isEmpty ? t('player_fallback') : p.customerName)} · ${VenueFormat.money(context, p.depositAmount, p.currency)}',
                         subtitle:
-                            '${pitchName(p.pitchId)} · ${VenueFormat.dateTime(context, p.startUtc)}',
+                            '${VenueFormat.isolate(pitchName(p.pitchId))} · ${VenueFormat.dateTime(context, p.startUtc)}',
                         trailing: AppBadgeWidget(
                           text: t('in_review'),
                           type: AppBadgeType.warning,
@@ -156,7 +156,7 @@ class VenueOverviewSectionsWidget extends StatelessWidget {
                       _LineRow(
                         title: VenueFormat.dateTime(context, b.startUtc),
                         subtitle:
-                            '${b.customerName.isEmpty ? '—' : b.customerName} · ${pitchName(b.pitchId)}',
+                            '${VenueFormat.isolate(b.customerName.isEmpty ? '—' : b.customerName)} · ${VenueFormat.isolate(pitchName(b.pitchId))}',
                         trailing: AppBadgeWidget(
                           text: VenueFormat.statusLabel(
                             context,

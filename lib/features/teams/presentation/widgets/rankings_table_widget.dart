@@ -66,7 +66,7 @@ class RankingsTableWidget extends StatelessWidget {
                     ),
                   ),
                   Container(
-                    width: 32.w,
+                    width: 48.w,
                     alignment: AlignmentDirectional.centerEnd,
                     child: Text(t('col_points'), style: headStyle),
                   ),

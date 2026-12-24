@@ -65,17 +65,23 @@ class VenueKpiGridWidget extends StatelessWidget {
       ),
     ];
 
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final width = (constraints.maxWidth - 10.w) / 2;
-        return Wrap(
-          spacing: 10.w,
-          runSpacing: 10.w,
-          children: [
-            for (final card in cards) SizedBox(width: width, child: card),
-          ],
-        );
-      },
+    return Column(
+      children: [
+        for (var i = 0; i < cards.length; i += 2) ...[
+          if (i > 0) SizedBox(height: 10.w),
+          // Cards of one row share a height, whatever their text wraps to.
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(child: cards[i]),
+                SizedBox(width: 10.w),
+                Expanded(child: cards[i + 1]),
+              ],
+            ),
+          ),
+        ],
+      ],
     );
   }
 }

@@ -22,6 +22,7 @@ import '../cubit/explore_list_state.dart';
 import '../cubit/favorite_toggle_cubit.dart';
 import '../cubit/favorite_toggle_state.dart';
 import 'explore_suggestions_widget.dart';
+import 'pitch_types_text.dart';
 import 'venue_offer_text.dart';
 import '../../../../core/animations/ball_refresh_indicator.dart';
 
@@ -36,7 +37,7 @@ class ExploreListBlocBuilder extends StatelessWidget {
 
     String specs(ExploreVenueCardModel item) => [
       if (item.pitchTypes.isNotEmpty)
-        item.pitchTypes.join(' · ')
+        item.pitchTypes.pitchTypesLabel(context)
       else
         item.area,
       if (item.distanceKm case final km?)

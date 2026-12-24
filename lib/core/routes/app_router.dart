@@ -1,4 +1,5 @@
 import '../../features/explore/presentation/cubit/featured_venues_cubit.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -1005,7 +1006,7 @@ class AppRouter {
               onPressed: () => Navigator.of(
                 context,
               ).pushNamedAndRemoveUntil(AppRoutes.main, (_) => false),
-              child: const Text('العودة للرئيسية'),
+              child: Text('common.back_home'.tr()),
             ),
           ],
         ),

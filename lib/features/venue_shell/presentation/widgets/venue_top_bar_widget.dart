@@ -29,7 +29,13 @@ class VenueTopBarWidget extends StatelessWidget implements PreferredSizeWidget {
         final canSwitch = (ready?.venues.length ?? 0) > 1;
         return AppBar(
           backgroundColor: AppColors.brandNavy,
-          foregroundColor: AppColors.white,
+          surfaceTintColor: AppColors.transparent,
+          scrolledUnderElevation: 0,
+          centerTitle: false,
+          // The app theme sets a dark icon colour, which wins over
+          // foregroundColor and hides the actions on navy.
+          iconTheme: const IconThemeData(color: AppColors.white),
+          actionsIconTheme: const IconThemeData(color: AppColors.white),
           systemOverlayStyle: SystemUiOverlayStyle.light,
           elevation: 0,
           toolbarHeight: 64.h,

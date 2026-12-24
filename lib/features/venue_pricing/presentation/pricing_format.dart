@@ -44,13 +44,16 @@ abstract final class PricingFormat {
             .map((d) => PriceRuleDraft.dayNames.indexOf(d))
             .where((d) => d >= 0)
             .map((d) => dayName(context, d))
-            .join('، '),
+            .join(context.locale.languageCode == 'ar' ? '، ' : ', '),
       if (r.startTime != null && r.endTime != null)
         '${HalfHourTimeDropdownWidget.label(context, r.startTime!.substring(0, 5))} – ${HalfHourTimeDropdownWidget.label(context, r.endTime!.substring(0, 5))}',
       if (r.startDate != null && r.endDate != null)
         'venue.pricing.when.dates'.tr(
           context: context,
-          args: [r.startDate!, r.endDate!],
+          args: [
+            VenueFormat.calendarDate(context, r.startDate!),
+            VenueFormat.calendarDate(context, r.endDate!),
+          ],
         ),
       if (r.minDurationMinutes != null)
         'venue.pricing.when.min_hours'.tr(
@@ -78,7 +81,7 @@ abstract final class PricingFormat {
       return (
         'venue.pricing.status.starts'.tr(
           context: context,
-          args: [r.startDate!],
+          args: [VenueFormat.calendarDate(context, r.startDate!)],
         ),
         true,
       );

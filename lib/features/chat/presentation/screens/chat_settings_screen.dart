@@ -1,7 +1,9 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
+import '../../../../core/widgets/app_top_snack_bar.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../cubit/global_chat_cubit.dart';
@@ -25,7 +27,10 @@ class ChatSettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: AppColors.pageBackground,
     appBar: AppBar(
-      title: Text('إعدادات الشات', style: AppTextStyles.font18SemiBold),
+      title: Text(
+        'chat.settings.title'.tr(context: context),
+        style: AppTextStyles.font18SemiBold,
+      ),
       centerTitle: true,
       backgroundColor: AppColors.pageBackground,
       elevation: 0,
@@ -33,12 +38,24 @@ class ChatSettingsScreen extends StatelessWidget {
     ),
     body: SafeArea(
       child: args.isGlobal
-          ? BlocBuilder<GlobalChatCubit, GlobalChatState>(
+          ? BlocConsumer<GlobalChatCubit, GlobalChatState>(
+              listenWhen: (previous, current) =>
+                  current.error != null && current.error != previous.error,
+              listener: (context, state) => AppTopSnackBar.showError(
+                context,
+                state.error!.tr(context: context),
+              ),
               builder: (context, state) => state.isLoading
                   ? const ChatSettingsLoadingSkeletonWidget()
                   : _SettingsContent(args: args),
             )
-          : BlocBuilder<TeamChatCubit, TeamChatState>(
+          : BlocConsumer<TeamChatCubit, TeamChatState>(
+              listenWhen: (previous, current) =>
+                  current.error != null && current.error != previous.error,
+              listener: (context, state) => AppTopSnackBar.showError(
+                context,
+                state.error!.tr(context: context),
+              ),
               builder: (context, state) => state.isLoading
                   ? const ChatSettingsLoadingSkeletonWidget()
                   : _SettingsContent(args: args),
@@ -55,7 +72,7 @@ class _SettingsContent extends StatelessWidget {
   Widget build(BuildContext context) => ListView(
     padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 32.h),
     children: [
-      const _SectionTitle('الإشعارات'),
+      _SectionTitle('chat.settings.notifications'.tr(context: context)),
       _SettingsCard(
         child: args.isGlobal
             ? BlocBuilder<GlobalChatCubit, GlobalChatState>(
@@ -63,48 +80,48 @@ class _SettingsContent extends StatelessWidget {
                   isMuted: state.isMuted,
                   onChanged: (_) =>
                       context.read<GlobalChatCubit>().toggleMute(),
-                  label: 'كتم إشعارات الشات العام',
+                  label: 'chat.settings.mute_global'.tr(context: context),
                 ),
               )
             : BlocBuilder<TeamChatCubit, TeamChatState>(
                 builder: (context, state) => _MuteTile(
                   isMuted: state.isMuted,
                   onChanged: (_) => context.read<TeamChatCubit>().toggleMute(),
-                  label: 'كتم إشعارات الفريق',
+                  label: 'chat.settings.mute_team'.tr(context: context),
                 ),
               ),
       ),
       SizedBox(height: 28.h),
-      const _SectionTitle('سياسات الجروب'),
-      const _SettingsCard(
+      _SectionTitle('chat.settings.policies'.tr(context: context)),
+      _SettingsCard(
         child: Column(
           children: [
             _PolicyRow(
               icon: Icons.volunteer_activism_outlined,
-              text: 'احترم كل أفراد الجروب وتكلم بأسلوب لائق.',
+              text: 'chat.settings.policy_respect'.tr(context: context),
             ),
             _PolicyRow(
               icon: Icons.block_outlined,
-              text: 'ممنوع الشتائم أو المحتوى المخِل أو أي إساءة.',
+              text: 'chat.settings.policy_abuse'.tr(context: context),
             ),
             _PolicyRow(
               icon: Icons.campaign_outlined,
-              text: 'ممنوع السبام والإعلانات غير المصرّح بها.',
+              text: 'chat.settings.policy_spam'.tr(context: context),
             ),
             _PolicyRow(
               icon: Icons.lock_outline,
-              text: 'لا تشارك أرقام الهاتف أو أي بيانات شخصية.',
+              text: 'chat.settings.policy_privacy'.tr(context: context),
             ),
             _PolicyRow(
               icon: Icons.flag_outlined,
-              text: 'استخدم الإبلاغ عند وجود رسالة مخالفة.',
+              text: 'chat.settings.policy_report'.tr(context: context),
             ),
           ],
         ),
       ),
       SizedBox(height: 16.h),
       Text(
-        'الرسائل المخالفة قد تُحذف، وقد يتم إيقاف صاحبها من الشات بواسطة الإدارة.',
+        'chat.settings.footer'.tr(context: context),
         textAlign: TextAlign.center,
         style: AppTextStyles.font13Regular.copyWith(
           color: AppColors.textSecondary,
@@ -142,7 +159,7 @@ class _SettingsCard extends StatelessWidget {
         ),
       ],
     ),
-    child: child,
+    child: Material(type: MaterialType.transparency, child: child),
   );
 }
 
@@ -162,7 +179,7 @@ class _MuteTile extends StatelessWidget {
     onChanged: onChanged,
     title: Text(label, style: AppTextStyles.font15SemiBold),
     subtitle: Text(
-      'الرسائل تظل موجودة داخل الشات',
+      'chat.settings.mute_hint'.tr(context: context),
       style: AppTextStyles.font13Regular,
     ),
     secondary: Icon(

@@ -51,7 +51,10 @@ class VenuePitchesTabWidget extends StatelessWidget {
                 ]),
                 lang == 'ar' ? pitch.surface.nameAr : pitch.surface.nameEn,
                 if (pitch.lengthMeters != null && pitch.widthMeters != null)
-                  '${pitch.lengthMeters!.round().toLocalizedDigits(lang)} × ${pitch.widthMeters!.round().toLocalizedDigits(lang)} م',
+                  t('meters', [
+                    pitch.lengthMeters!.round().toLocalizedDigits(lang),
+                    pitch.widthMeters!.round().toLocalizedDigits(lang),
+                  ]),
               ].join(' · '),
               price: pitch.baseHourlyPrice == null
                   ? ''

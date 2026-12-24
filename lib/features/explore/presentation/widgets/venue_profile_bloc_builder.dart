@@ -114,14 +114,12 @@ class VenueProfileBlocBuilder extends StatelessWidget {
                               venue.address,
                               venue.area,
                             ].where((p) => p.isNotEmpty).join('، '),
+                            rating: switch (venue.ratingAverage) {
+                              null => null,
+                              final average =>
+                                '${lang == 'ar' ? average.toStringAsFixed(1).toArabicDigits() : average.toStringAsFixed(1)} (${venue.ratingCount.toLocalizedDigits(lang)})',
+                            },
                           ),
-                          if (venue.ratingAverage != null)
-                            Padding(
-                              padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 10.h),
-                              child: Text(
-                                '★ ${venue.ratingAverage!.toStringAsFixed(1)}  (${venue.ratingCount})',
-                              ),
-                            ),
                           if (venue.offer case final offer?)
                             Padding(
                               padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 12.h),

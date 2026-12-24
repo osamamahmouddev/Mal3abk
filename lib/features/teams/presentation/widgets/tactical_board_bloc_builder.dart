@@ -1,8 +1,11 @@
+import 'dart:math' as math;
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
+import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/extensions/app_display_extensions.dart';
 import '../../../../core/styles/app_text_styles.dart';
@@ -62,7 +65,11 @@ class TacticalBoardBlocBuilder extends StatelessWidget {
                             duration: const Duration(milliseconds: 260),
                             curve: Curves.easeOutCubic,
                             left: position.dx * w - 36.w,
-                            top: (1 - position.dy) * h - 28.r,
+                            // The goalkeeper's name stays above the goal line.
+                            top: math.min(
+                              (1 - position.dy) * h - 28.r,
+                              h - context.textHeight(78),
+                            ),
                             child: TacticalPlayerDiscWidget(
                               slot: slot,
                               avatarUrl: switch (board.slots[slot]) {

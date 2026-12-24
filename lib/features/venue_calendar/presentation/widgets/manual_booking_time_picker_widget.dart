@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:intl/intl.dart' as intl;
 
+import '../../../../core/widgets/custom_dropdown_widget.dart';
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/extensions/app_display_extensions.dart';
 import '../../../../core/styles/app_colors.dart';
@@ -57,7 +58,7 @@ class ManualBookingTimePickerWidget extends StatelessWidget {
               VenueFormat.time(context, startUtc.toIso8601String()),
             ],
           )
-        : '$day، ${VenueFormat.time(context, startUtc.toIso8601String())}';
+        : '$day${lang == 'ar' ? '،' : ','} ${VenueFormat.time(context, startUtc.toIso8601String())}';
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -72,43 +73,52 @@ class ManualBookingTimePickerWidget extends StatelessWidget {
         ),
         hSpace(8),
         Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
-              child: DropdownButtonFormField<int>(
-                initialValue: parts.hour12,
-                decoration: InputDecoration(
-                  labelText: t('hour'),
-                  border: const OutlineInputBorder(),
-                  isDense: true,
-                ),
-                items: [
-                  for (var h = 1; h <= 12; h++)
-                    DropdownMenuItem(value: h, child: Text(n(h))),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(t('hour'), style: AppTextStyles.font12Medium),
+                  hSpace(4),
+                  CustomDropdownWidget<int>(
+                    semanticLabel: t('hour'),
+                    value: parts.hour12,
+                    items: [for (var h = 1; h <= 12; h++) (h, n(h))],
+                    onChanged: (h) => onChanged(
+                      BusinessClock.toMinutes(
+                        h!,
+                        parts.minute,
+                        night: parts.night,
+                      ),
+                    ),
+                  ),
                 ],
-                onChanged: (h) => onChanged(
-                  BusinessClock.toMinutes(h!, parts.minute, night: parts.night),
-                ),
               ),
             ),
             SizedBox(width: 8.w),
             Expanded(
-              child: DropdownButtonFormField<int>(
-                initialValue: parts.minute,
-                decoration: InputDecoration(
-                  labelText: t('minute'),
-                  border: const OutlineInputBorder(),
-                  isDense: true,
-                ),
-                items: [
-                  for (final m in const [0, 15, 30, 45])
-                    DropdownMenuItem(
-                      value: m,
-                      child: Text(n(m).padLeft(2, lang == 'ar' ? '٠' : '0')),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(t('minute'), style: AppTextStyles.font12Medium),
+                  hSpace(4),
+                  CustomDropdownWidget<int>(
+                    semanticLabel: t('minute'),
+                    value: parts.minute,
+                    items: [
+                      for (final m in const [0, 15, 30, 45])
+                        (m, n(m).padLeft(2, lang == 'ar' ? '٠' : '0')),
+                    ],
+                    onChanged: (m) => onChanged(
+                      BusinessClock.toMinutes(
+                        parts.hour12,
+                        m!,
+                        night: parts.night,
+                      ),
                     ),
+                  ),
                 ],
-                onChanged: (m) => onChanged(
-                  BusinessClock.toMinutes(parts.hour12, m!, night: parts.night),
-                ),
               ),
             ),
           ],
@@ -132,10 +142,6 @@ class ManualBookingTimePickerWidget extends StatelessWidget {
           onSelectionChanged: (s) => onChanged(
             BusinessClock.toMinutes(parts.hour12, parts.minute, night: s.first),
           ),
-          style: SegmentedButton.styleFrom(
-            selectedBackgroundColor: AppColors.brandNavy,
-            selectedForegroundColor: AppColors.white,
-          ),
         ),
         hSpace(10),
         Wrap(
@@ -146,10 +152,13 @@ class ManualBookingTimePickerWidget extends StatelessWidget {
             Text(t('quick'), style: AppTextStyles.font12Medium),
             for (final h in _quick)
               ChoiceChip(
+                // The real clock time: hours past midnight are AM.
                 label: Text(
-                  'venue.manual.time.night_at'.tr(
-                    context: context,
-                    args: [n(h % 12 == 0 ? 12 : h % 12)],
+                  VenueFormat.time(
+                    context,
+                    VenueCalendarCubit.dayStartUtc(
+                      date,
+                    ).add(Duration(hours: h)).toIso8601String(),
                   ),
                 ),
                 selected: minutes == h * 60,
@@ -164,7 +173,7 @@ class ManualBookingTimePickerWidget extends StatelessWidget {
           padding: EdgeInsets.all(10.r),
           decoration: BoxDecoration(
             color: minutes >= 1440
-                ? const Color(0xFFEEF2FF)
+                ? AppColors.infoLight
                 : AppColors.successLight,
             borderRadius: BorderRadius.circular(12.r),
           ),

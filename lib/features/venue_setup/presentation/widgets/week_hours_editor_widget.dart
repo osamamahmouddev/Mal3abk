@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:intl/intl.dart' as intl;
 
+import '../../../../core/widgets/custom_dropdown_widget.dart';
 import '../../../../core/extensions/app_display_extensions.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
@@ -140,14 +141,10 @@ class HalfHourTimeDropdownWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DropdownButton<String>(
-      isExpanded: true,
+    return CustomDropdownWidget<String>(
       value: times.contains(value) ? value : null,
-      hint: Text(label(context, value)),
-      items: [
-        for (final v in times)
-          DropdownMenuItem(value: v, child: Text(label(context, v))),
-      ],
+      hint: label(context, value),
+      items: [for (final v in times) (v, label(context, v))],
       onChanged: (v) {
         if (v != null) onChanged(v);
       },

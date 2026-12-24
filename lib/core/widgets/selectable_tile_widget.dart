@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
+import '../extensions/context_extensions.dart';
 import '../styles/app_colors.dart';
 import '../styles/app_motion.dart';
 import '../styles/app_text_styles.dart';
@@ -62,7 +63,7 @@ class SelectableTileWidget extends StatelessWidget {
             onTap: onTap,
             borderRadius: radius,
             child: Container(
-              height: height.h,
+              height: context.textHeight(height.h),
               padding: EdgeInsets.symmetric(horizontal: horizontalPadding.w),
               // widthFactor keeps chips hugging their label inside a Wrap
               // instead of stretching to the full row.

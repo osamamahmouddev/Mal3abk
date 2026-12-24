@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
+import 'home_nearby_pitch_card_widget.dart';
 import '../../../../core/animations/turf_shimmer_widget.dart';
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/styles/app_colors.dart';
@@ -27,7 +28,7 @@ class HomeNearbyPitchesSkeletonWidget extends StatelessWidget {
 
     return TurfShimmerWidget(
       child: SizedBox(
-        height: 187.h,
+        height: HomeNearbyPitchCardWidget.heightOf(context),
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
           physics: const NeverScrollableScrollPhysics(),
@@ -52,19 +53,11 @@ class HomeNearbyPitchesSkeletonWidget extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Container(
-                        width: 120.w,
-                        height: 14.h,
-                        decoration: block,
-                      ),
+                      Container(width: 120.w, height: 14.h, decoration: block),
                       hSpace(8),
                       Container(width: 90.w, height: 11.h, decoration: block),
                       hSpace(8),
-                      Container(
-                        width: 100.w,
-                        height: 11.h,
-                        decoration: block,
-                      ),
+                      Container(width: 100.w, height: 11.h, decoration: block),
                     ],
                   ),
                 ),

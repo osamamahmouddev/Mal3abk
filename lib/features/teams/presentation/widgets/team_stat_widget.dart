@@ -22,6 +22,7 @@ class TeamStatWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final isZero = value == '٠' || value == '0';
     return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Text(
           value,

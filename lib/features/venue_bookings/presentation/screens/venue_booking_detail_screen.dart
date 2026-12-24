@@ -137,7 +137,10 @@ class _Body extends StatelessWidget {
       ),
       (t('venue_net'), m(b.venueNetAmount)),
       if (b.totalPrice > b.depositAmount) (t('due_at_venue'), m(dueAtVenue)),
-      (t('phone'), b.customerPhone ?? '—'),
+      (
+        t('phone'),
+        b.customerPhone == null ? '—' : VenueFormat.ltr(b.customerPhone!),
+      ),
       if (pending && b.holdExpiresAtUtc != null)
         (
           t('deposit_deadline'),

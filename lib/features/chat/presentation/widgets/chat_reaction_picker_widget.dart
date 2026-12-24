@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
@@ -33,7 +34,10 @@ class ChatReactionPickerWidget extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('اختار تفاعل', style: AppTextStyles.font16SemiBold),
+            Text(
+              'chat.pick_reaction'.tr(context: context),
+              style: AppTextStyles.font16SemiBold,
+            ),
             SizedBox(height: 14.h),
             Wrap(
               alignment: WrapAlignment.center,

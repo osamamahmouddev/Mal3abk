@@ -154,7 +154,10 @@ class VenuePayoutsScreen extends StatelessWidget {
                                     style: AppTextStyles.font14Bold,
                                   ),
                                   subtitle: Text(
-                                    '${'venue.payouts.method.${p.method}'.tr(context: context)} · ${'venue.payouts.reference'.tr(context: context, args: [p.reference])}',
+                                    '${'venue.payouts.method.${p.method}'.tr(context: context)} · ${'venue.payouts.reference'.tr(context: context, args: [VenueFormat.ltr(p.reference)])}',
+                                    style: AppTextStyles.font12Regular.copyWith(
+                                      color: AppColors.textSecondary,
+                                    ),
                                   ),
                                   trailing: Text(
                                     VenueFormat.dateTime(context, p.paidAtUtc),
@@ -199,6 +202,9 @@ class VenuePayoutsScreen extends StatelessWidget {
                                         context: context,
                                       ),
                                     ].join(' · '),
+                                    style: AppTextStyles.font12Regular.copyWith(
+                                      color: AppColors.textSecondary,
+                                    ),
                                   ),
                                   trailing: Text(
                                     m(line.venueShare),

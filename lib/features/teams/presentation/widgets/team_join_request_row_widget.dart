@@ -49,6 +49,7 @@ class TeamJoinRequestRowWidget extends StatelessWidget {
               ],
             ),
           ),
+          vSpace(10),
           CustomButton(
             text: 'teams.requests.decline'.tr(context: context),
             type: CustomButtonType.outline,

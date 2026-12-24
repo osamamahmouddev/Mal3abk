@@ -12,12 +12,16 @@ import 'settings_section_skeleton_widget.dart';
 import 'settings_switch_tile_widget.dart';
 
 class NotificationPreferencesBlocBuilder extends StatelessWidget {
-  const NotificationPreferencesBlocBuilder({super.key});
+  const NotificationPreferencesBlocBuilder({this.title, super.key});
+
+  /// Replaces the settings screen's section title.
+  final String? title;
 
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<NotificationPreferencesCubit>();
-    final title = 'settings.notifications_section'.tr(context: context);
+    final title =
+        this.title ?? 'settings.notifications_section'.tr(context: context);
 
     return BlocConsumer<
       NotificationPreferencesCubit,

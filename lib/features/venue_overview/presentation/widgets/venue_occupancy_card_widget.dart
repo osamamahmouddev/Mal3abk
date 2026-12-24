@@ -63,7 +63,7 @@ class VenueOccupancyCardWidget extends HookWidget {
           args: [
             points
                 .map((p) => '${weekday(p.date)} ${p.percent.round()}')
-                .join('، '),
+                .join(context.locale.languageCode == 'ar' ? '، ' : ', '),
           ],
         ),
         child: ExcludeSemantics(
@@ -99,10 +99,13 @@ class VenueOccupancyCardWidget extends HookWidget {
                             ),
                           ),
                           hSpace(6),
-                          Text(
-                            weekday(p.date),
-                            style: AppTextStyles.font10Regular.copyWith(
-                              color: AppColors.textMuted,
+                          FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              weekday(p.date),
+                              style: AppTextStyles.font10Regular.copyWith(
+                                color: AppColors.textMuted,
+                              ),
                             ),
                           ),
                         ],

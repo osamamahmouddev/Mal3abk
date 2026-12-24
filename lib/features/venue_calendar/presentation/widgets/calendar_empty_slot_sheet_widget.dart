@@ -93,10 +93,6 @@ class CalendarEmptySlotSheetWidget extends HookWidget {
                   selected: {blockMode.value},
                   showSelectedIcon: false,
                   onSelectionChanged: (s) => blockMode.value = s.first,
-                  style: SegmentedButton.styleFrom(
-                    selectedBackgroundColor: AppColors.brandNavy,
-                    selectedForegroundColor: AppColors.white,
-                  ),
                 ),
                 hSpace(16),
               ],

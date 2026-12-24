@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
+import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_font_family.dart';
@@ -22,7 +23,7 @@ class TeamStatBoxWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final isZero = value == '٠' || value == '0';
     return Container(
-      height: 69.h,
+      height: context.textHeight(69.h),
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: AppColors.white,

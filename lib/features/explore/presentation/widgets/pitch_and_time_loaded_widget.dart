@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
+import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/widgets/fade_slide_in_widget.dart';
 import '../../../../core/animations/app_animations.dart';
 import '../../../../core/app/app_spaces.dart';
@@ -111,7 +112,7 @@ class PitchAndTimeLoadedWidget extends StatelessWidget {
           hSpace(16),
           if (pitches.length > 1) ...[
             SizedBox(
-              height: 76.h,
+              height: context.textHeight(76.h),
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 physics: const BouncingScrollPhysics(),

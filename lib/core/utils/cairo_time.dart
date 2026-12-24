@@ -72,8 +72,16 @@ class CairoTime {
   /// "السبت ٢ أغسطس · ٩:٠٠ م"
   static String dayAndTime(DateTime utc, String languageCode) {
     final local = fromUtc(utc);
-    final day = DateFormat('EEEE d MMMM', languageCode).format(local);
-    final time = DateFormat('h:mm a', languageCode).format(local);
+    // English names are long enough to cut the time off a card.
+    final day = DateFormat(
+      languageCode == 'ar' ? 'EEEE d MMMM' : 'EEE d MMM',
+      languageCode,
+    ).format(local);
+    // "م" never wraps onto a line of its own.
+    final time = DateFormat(
+      'h:mm a',
+      languageCode,
+    ).format(local).replaceAll(' ', '\u00A0');
     return '$day · $time';
   }
 
@@ -81,8 +89,10 @@ class CairoTime {
   static String shortDate(DateTime utc, String languageCode) =>
       DateFormat('d MMMM', languageCode).format(fromUtc(utc));
 
-  static String time(DateTime utc, String languageCode) =>
-      DateFormat('h:mm a', languageCode).format(fromUtc(utc));
+  static String time(DateTime utc, String languageCode) => DateFormat(
+    'h:mm a',
+    languageCode,
+  ).format(fromUtc(utc)).replaceAll(' ', '\u00A0');
 
   /// "9:00 ص" for a slot tile: always Latin digits, whatever the locale,
   /// since a slot grid reads faster as plain numbers.

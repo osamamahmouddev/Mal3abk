@@ -80,11 +80,34 @@ abstract final class VenueFormat {
         : '$text $currency';
   }
 
-  static String number(BuildContext context, num value) =>
-      _ar(context) ? '$value'.toArabicDigits() : '$value';
+  /// Whole numbers never show a decimal part: 15.0 reads "١٥".
+  static String number(BuildContext context, num value) {
+    final text = value == value.roundToDouble() ? '${value.round()}' : '$value';
+    return _digits(context, text);
+  }
 
   static String percent(BuildContext context, num value) =>
-      '${number(context, value.round())}٪';
+      '${number(context, value.round())}${_ar(context) ? '٪' : '%'}';
+
+  /// Keeps a phone number or email reading left to right inside Arabic text,
+  /// so "+20…" doesn't end up as "…20+".
+  static String ltr(String text) => '\u2066$text\u2069';
+
+  /// Keeps a name in its own direction next to dates and numbers. Without it
+  /// an Arabic pitch name in the English app pulls the day out of its date
+  /// ("24 · الملعب December").
+  static String isolate(String text) => '\u2068$text\u2069';
+
+  /// "2026-11-05" → "٥ نوفمبر", with the year when it isn't this year.
+  static String calendarDate(BuildContext context, String apiDate) {
+    final date = DateTime.tryParse(apiDate);
+    if (date == null) return apiDate;
+    final pattern = date.year == CairoTime.today().year ? 'd MMMM' : 'd MMMM y';
+    return _digits(
+      context,
+      intl.DateFormat(pattern, _lang(context)).format(date),
+    );
+  }
 
   static String time(BuildContext context, String utc) =>
       _digits(context, CairoTime.time(CairoTime.parseUtc(utc), _lang(context)));
@@ -95,7 +118,8 @@ abstract final class VenueFormat {
     final lang = _lang(context);
     return _digits(
       context,
-      '${CairoTime.shortDate(parsed, lang)}، ${CairoTime.time(parsed, lang)}',
+      '${CairoTime.shortDate(parsed, lang)}${_ar(context) ? '،' : ','} '
+      '${CairoTime.time(parsed, lang)}',
     );
   }
 

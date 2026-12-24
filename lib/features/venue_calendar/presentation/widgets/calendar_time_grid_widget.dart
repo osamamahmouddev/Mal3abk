@@ -75,7 +75,9 @@ class CalendarTimeGridWidget extends StatelessWidget {
                 width: labelWidth,
                 child: Column(
                   children: [
-                    SizedBox(height: picking ? 64.h : 40.h),
+                    SizedBox(
+                      height: _Header.heightOf(context, picking: picking),
+                    ),
                     for (final h in hours)
                       SizedBox(
                         height: rowHeight,
@@ -171,10 +173,17 @@ class _Header extends StatelessWidget {
   final bool picking;
   final VoidCallback onPickAll;
 
+  /// Room for the pitch name, plus the "whole day" button while picking, at
+  /// the user's text size.
+  static double heightOf(BuildContext context, {required bool picking}) {
+    final line = MediaQuery.textScalerOf(context).scale(12.sp) * 1.6;
+    return picking ? line + 40 : math.max(40.h, line + 8);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: picking ? 64.h : 40.h,
+      height: heightOf(context, picking: picking),
       alignment: Alignment.center,
       decoration: const BoxDecoration(
         color: AppColors.white,
@@ -196,7 +205,8 @@ class _Header extends StatelessWidget {
             TextButton(
               onPressed: onPickAll,
               style: TextButton.styleFrom(
-                minimumSize: Size(0, 28.h),
+                minimumSize: const Size(0, 32),
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 padding: EdgeInsets.symmetric(horizontal: 8.w),
               ),
               child: Text(
@@ -371,7 +381,7 @@ class _EmptyCell extends StatelessWidget {
           decoration: BoxDecoration(
             color: picked ? AppColors.redLight : AppColors.white,
             border: Border(
-              top: const BorderSide(color: Color(0xFFF1F3F7)),
+              top: const BorderSide(color: AppColors.lightSurface),
               left: const BorderSide(color: AppColors.borderCard),
               bottom: picked
                   ? const BorderSide(color: AppColors.brandRed)

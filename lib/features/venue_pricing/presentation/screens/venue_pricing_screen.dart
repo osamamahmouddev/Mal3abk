@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
+import '../../../venue_shell/presentation/widgets/venue_pitch_chips_widget.dart';
+import '../../../venue_shell/presentation/widgets/venue_empty_state_widget.dart';
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/di/service_locator.dart';
 import '../../../../core/styles/app_colors.dart';
@@ -119,20 +121,19 @@ class _Body extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
+                  Wrap(
+                    spacing: 6.w,
+                    runSpacing: 4.h,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
-                      Flexible(
-                        child: Text(r.name, style: AppTextStyles.font14Bold),
-                      ),
-                      if (isDiscount) ...[
-                        SizedBox(width: 6.w),
+                      Text(r.name, style: AppTextStyles.font14Bold),
+                      if (isDiscount)
                         AppBadgeWidget(
                           text: statusText,
                           type: ok
                               ? AppBadgeType.success
                               : AppBadgeType.neutral,
                         ),
-                      ],
                     ],
                   ),
                   hSpace(2),
@@ -143,7 +144,7 @@ class _Body extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    '${pitchName(r.pitchId)} · ${PricingFormat.when(context, r)}',
+                    '${VenueFormat.isolate(pitchName(r.pitchId))} · ${PricingFormat.when(context, r)}',
                     style: AppTextStyles.font12Regular.copyWith(
                       color: AppColors.textSecondary,
                     ),
@@ -152,6 +153,7 @@ class _Body extends StatelessWidget {
               ),
             ),
             if (editable) ...[
+              SizedBox(width: 8.w),
               Switch(
                 value: r.isActive,
                 onChanged: (_) async {
@@ -193,25 +195,11 @@ class _Body extends StatelessWidget {
                 ),
               ),
               hSpace(10),
-              SizedBox(
-                height: 40.h,
-                child: ListView(
-                  scrollDirection: Axis.horizontal,
-                  children: [
-                    for (final (id, label) in [
-                      (null, t('all_pitches')),
-                      for (final p in venue.pitches) (p.id, p.name),
-                    ])
-                      Padding(
-                        padding: EdgeInsetsDirectional.only(end: 8.w),
-                        child: ChoiceChip(
-                          label: Text(label),
-                          selected: state.pitchFilter == id,
-                          onSelected: (_) => cubit.setPitchFilter(id),
-                        ),
-                      ),
-                  ],
-                ),
+              VenuePitchChipsWidget(
+                venue: venue,
+                allLabel: t('all_pitches'),
+                selectedId: state.pitchFilter,
+                onSelected: cubit.setPitchFilter,
               ),
               hSpace(10),
               if (state.error case final e?) ...[
@@ -231,40 +219,43 @@ class _Body extends StatelessWidget {
                 hSpace(10),
               ],
               if (editable)
-                Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        onPressed: () => edit(
-                          PriceRuleDraft.discount(
-                            name: t('discount_default_name'),
-                            today: VenueFormat.apiDate(today),
-                            weekLater: VenueFormat.apiDate(
-                              today.add(const Duration(days: 7)),
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          onPressed: () => edit(
+                            PriceRuleDraft.discount(
+                              name: t('discount_default_name'),
+                              today: VenueFormat.apiDate(today),
+                              weekLater: VenueFormat.apiDate(
+                                today.add(const Duration(days: 7)),
+                              ),
                             ),
                           ),
+                          icon: const Icon(Icons.sell_outlined),
+                          label: Text(t('add_discount')),
                         ),
-                        icon: const Icon(Icons.sell_outlined),
-                        label: Text(t('add_discount')),
                       ),
-                    ),
-                    SizedBox(width: 8.w),
-                    Expanded(
-                      child: FilledButton.icon(
-                        onPressed: () {
-                          final kind = state.hasBase ? 'Peak' : 'Base';
-                          edit(
-                            PriceRuleDraft.empty(
-                              kind,
-                              PricingFormat.kindLabel(context, kind),
-                            ),
-                          );
-                        },
-                        icon: const Icon(Icons.add_rounded),
-                        label: Text(t('add_rule')),
+                      SizedBox(width: 8.w),
+                      Expanded(
+                        child: FilledButton.icon(
+                          onPressed: () {
+                            final kind = state.hasBase ? 'Peak' : 'Base';
+                            edit(
+                              PriceRuleDraft.empty(
+                                kind,
+                                PricingFormat.kindLabel(context, kind),
+                              ),
+                            );
+                          },
+                          icon: const Icon(Icons.add_rounded),
+                          label: Text(t('add_rule')),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               hSpace(14),
               VenueSectionCardWidget(
@@ -299,8 +290,11 @@ class _Body extends StatelessWidget {
                   ),
                   hSpace(12),
                 ],
-              if (state.rules.isEmpty)
-                Text(t('empty'), style: AppTextStyles.font13Regular),
+              if (state.rules.isEmpty && state.error == null)
+                VenueEmptyStateWidget(
+                  icon: Icons.sell_outlined,
+                  text: t('empty'),
+                ),
               if (venue.pitches.isNotEmpty) ...[
                 hSpace(12),
                 PricePreviewCardWidget(venue: venue),

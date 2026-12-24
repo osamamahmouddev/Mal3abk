@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
+import '../../../explore/presentation/widgets/pitch_types_text.dart';
 import '../../../../core/animations/state_switcher_widget.dart';
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/extensions/app_display_extensions.dart';
@@ -30,7 +31,7 @@ class HomeNearbyPitchesBlocBuilder extends StatelessWidget {
           HomeFeedSuccess(located: LocatedHomeFeedModel(:final feed))
               when feed.nearby.items.isNotEmpty =>
             SizedBox(
-              height: 187.h,
+              height: HomeNearbyPitchCardWidget.heightOf(context),
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 physics: const BouncingScrollPhysics(),
@@ -65,7 +66,7 @@ class HomeNearbyPitchesBlocBuilder extends StatelessWidget {
                       dist: [
                         venue.area,
                         if (venue.pitchTypes.isNotEmpty)
-                          venue.pitchTypes.join(' · '),
+                          venue.pitchTypes.pitchTypesLabel(context),
                       ].join(' · '),
                       slot: next == null
                           ? 'home.no_slots_soon'.tr(context: context)

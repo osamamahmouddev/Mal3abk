@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
+import '../../../venue_shell/presentation/widgets/venue_empty_state_widget.dart';
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/di/service_locator.dart';
 import '../../../../core/extensions/context_extensions.dart';
@@ -133,8 +134,11 @@ class _PitchesTab extends StatelessWidget {
                 ),
               ),
               hSpace(12),
-              if (state.pitches.isEmpty)
-                Text(t('empty'), style: AppTextStyles.font14Regular),
+              if (state.pitches.isEmpty && state.error == null)
+                VenueEmptyStateWidget(
+                  icon: Icons.stadium_outlined,
+                  text: t('empty'),
+                ),
               for (final p in state.pitches) ...[
                 CustomCardWidget(
                   padding: EdgeInsets.all(14.r),
@@ -145,15 +149,12 @@ class _PitchesTab extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Row(
+                            Wrap(
+                              spacing: 8.w,
+                              runSpacing: 4.h,
+                              crossAxisAlignment: WrapCrossAlignment.center,
                               children: [
-                                Flexible(
-                                  child: Text(
-                                    p.name,
-                                    style: AppTextStyles.font15Bold,
-                                  ),
-                                ),
-                                SizedBox(width: 8.w),
+                                Text(p.name, style: AppTextStyles.font15Bold),
                                 AppBadgeWidget(
                                   text: p.isActive ? t('active') : t('paused'),
                                   type: p.isActive
@@ -318,9 +319,13 @@ class _BranchesTab extends StatelessWidget {
                   if (v.isApproved)
                     SwitchListTile(
                       contentPadding: EdgeInsets.zero,
-                      title: Text(t('visible')),
+                      title: Text(
+                        t('visible'),
+                        style: AppTextStyles.font14SemiBold,
+                      ),
                       subtitle: Text(
                         v.isPublished ? t('visible_on') : t('visible_off'),
+                        style: AppTextStyles.font12Regular,
                       ),
                       value: v.isPublished,
                       onChanged:

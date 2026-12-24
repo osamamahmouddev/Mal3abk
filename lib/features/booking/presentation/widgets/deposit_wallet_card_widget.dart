@@ -58,6 +58,7 @@ class DepositWalletCardWidget extends StatelessWidget {
                   ),
                 ),
               ),
+              vSpace(12),
               CustomButton(
                 text: 'booking.deposit.copy'.tr(context: context),
                 type: CustomButtonType.outline,

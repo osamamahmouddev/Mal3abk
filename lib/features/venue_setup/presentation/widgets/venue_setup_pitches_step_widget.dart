@@ -4,6 +4,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
+import '../../../../core/widgets/picker_field_widget.dart';
+import '../../../../core/widgets/form_field_label_widget.dart';
+import '../../../../core/widgets/custom_dropdown_widget.dart';
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
@@ -98,54 +101,40 @@ class VenueSetupPitchesStepWidget extends HookWidget {
                     hintText: t('name_hint'),
                   ),
                   hSpace(12),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: OutlinedButton(
-                          onPressed: state.surfaces.isEmpty
-                              ? null
-                              : () async {
-                                  final i =
-                                      await SearchablePickerSheetWidget.show(
-                                        context,
-                                        title: t('surface'),
-                                        options: [
-                                          for (final s in state.surfaces)
-                                            s.nameFor(lang),
-                                        ],
-                                        searchHint: t('search'),
-                                        emptyText: 'venue.shell.no_match'.tr(
-                                          context: context,
-                                        ),
-                                      );
-                                  if (i != null) {
-                                    turf.value = state.surfaces[i].code;
-                                  }
-                                },
-                          child: Text(
-                            '${t('surface')}: ${surface?.nameFor(lang) ?? turf.value}',
-                            overflow: TextOverflow.ellipsis,
+                  FormFieldLabelWidget(label: t('surface')),
+                  hSpace(8),
+                  PickerFieldWidget(
+                    emphasized: false,
+                    hint: t('surface'),
+                    value: surface?.nameFor(lang) ?? turf.value,
+                    onTap: () async {
+                      if (state.surfaces.isEmpty) return;
+                      final i = await SearchablePickerSheetWidget.show(
+                        context,
+                        title: t('surface'),
+                        options: [
+                          for (final s in state.surfaces) s.nameFor(lang),
+                        ],
+                        searchHint: t('search'),
+                        emptyText: 'venue.shell.no_match'.tr(context: context),
+                      );
+                      if (i != null) turf.value = state.surfaces[i].code;
+                    },
+                  ),
+                  hSpace(10),
+                  CustomDropdownWidget<int>(
+                    value: capacity.value,
+                    items: [
+                      for (final c in DayHours.capacities)
+                        (
+                          c,
+                          'venue.setup.pitches.capacity'.tr(
+                            context: context,
+                            args: [VenueFormat.number(context, c)],
                           ),
                         ),
-                      ),
-                      SizedBox(width: 8.w),
-                      DropdownButton<int>(
-                        value: capacity.value,
-                        items: [
-                          for (final c in DayHours.capacities)
-                            DropdownMenuItem(
-                              value: c,
-                              child: Text(
-                                'venue.setup.pitches.capacity'.tr(
-                                  context: context,
-                                  args: [VenueFormat.number(context, c)],
-                                ),
-                              ),
-                            ),
-                        ],
-                        onChanged: (c) => capacity.value = c ?? 5,
-                      ),
                     ],
+                    onChanged: (c) => capacity.value = c ?? 5,
                   ),
                   hSpace(12),
                   Text(t('draft_photos'), style: AppTextStyles.font13SemiBold),

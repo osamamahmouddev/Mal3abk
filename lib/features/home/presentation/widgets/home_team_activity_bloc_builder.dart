@@ -81,7 +81,8 @@ class HomeTeamActivityBlocBuilder extends StatelessWidget {
                             : 'home.activity.submit_result')
                         .tr(context: context),
                 subtitle: [
-                  '${pending.match.homeTeamName} – ${pending.match.awayTeamName}',
+                  // Isolated, so an Arabic name keeps the date after it in English.
+                  '\u2068${pending.match.homeTeamName} – ${pending.match.awayTeamName}\u2069',
                   CairoTime.shortDate(pending.match.scheduledStartUtc, lang),
                 ].join(' · '),
                 onTap: () => open(AppRoutes.matchDetails, pending.match.id),

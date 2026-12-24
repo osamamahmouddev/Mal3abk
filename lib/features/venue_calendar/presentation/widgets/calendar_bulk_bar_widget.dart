@@ -231,10 +231,6 @@ class _BulkBookSheet extends HookWidget {
                 selected: {tentative.value && !hasPast},
                 showSelectedIcon: false,
                 onSelectionChanged: (s) => tentative.value = s.first,
-                style: SegmentedButton.styleFrom(
-                  selectedBackgroundColor: AppColors.brandNavy,
-                  selectedForegroundColor: AppColors.white,
-                ),
               ),
               if (hasPast) ...[
                 hSpace(6),

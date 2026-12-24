@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/services/realtime_service.dart';
+import '../../../../core/utils/safe_emit_cubit_mixin.dart';
 import '../../data/apis/chat_api_service.dart';
 import '../../data/models/chat_message_model.dart';
 import '../../data/models/send_chat_message_request.dart';
@@ -53,7 +54,11 @@ class GlobalChatState {
   );
 }
 
-class GlobalChatCubit extends Cubit<GlobalChatState> {
+class GlobalChatCubit extends Cubit<GlobalChatState>
+    with SafeEmitCubitMixin<GlobalChatState> {
+  /// The error the screen answers with a full retry view.
+  static const loadFailed = 'chat.errors.load';
+
   GlobalChatCubit({required this.api, required this.realtime})
     : super(const GlobalChatState()) {
     _messageSubscription = realtime.chatMessageUpdates.listen(_onCreated);
@@ -76,11 +81,11 @@ class GlobalChatCubit extends Cubit<GlobalChatState> {
   String? _nextBeforeId;
 
   Future<void> load() async {
-    emit(state.copyWith(isLoading: true, clearError: true));
+    emitIfOpen(state.copyWith(isLoading: true, clearError: true));
     try {
       final page = await api.getGlobalMessages(pageSize: 20);
       final mute = await api.getGlobalMute();
-      emit(
+      emitIfOpen(
         state.copyWith(
           messages: page.items.reversed.toList(),
           isLoading: false,
@@ -93,9 +98,7 @@ class GlobalChatCubit extends Cubit<GlobalChatState> {
       await api.markGlobalRead();
       await realtime.joinGlobalChat();
     } catch (_) {
-      emit(
-        state.copyWith(isLoading: false, error: 'تعذر تحميل المحادثة العامة'),
-      );
+      emitIfOpen(state.copyWith(isLoading: false, error: loadFailed));
     }
   }
 
@@ -106,7 +109,7 @@ class GlobalChatCubit extends Cubit<GlobalChatState> {
         _nextBeforeId == null) {
       return;
     }
-    emit(state.copyWith(isLoadingMore: true));
+    emitIfOpen(state.copyWith(isLoadingMore: true));
     try {
       final page = await api.getGlobalMessages(
         beforeUtc: _nextBeforeUtc!.toIso8601String(),
@@ -114,7 +117,7 @@ class GlobalChatCubit extends Cubit<GlobalChatState> {
         pageSize: 20,
       );
       final older = page.items.reversed.toList();
-      emit(
+      emitIfOpen(
         state.copyWith(
           messages: [...older, ...state.messages],
           isLoadingMore: false,
@@ -124,7 +127,7 @@ class GlobalChatCubit extends Cubit<GlobalChatState> {
       _nextBeforeUtc = page.nextBeforeUtc;
       _nextBeforeId = page.nextBeforeId;
     } catch (_) {
-      emit(state.copyWith(isLoadingMore: false));
+      emitIfOpen(state.copyWith(isLoadingMore: false));
     }
   }
 
@@ -132,27 +135,32 @@ class GlobalChatCubit extends Cubit<GlobalChatState> {
     final current = message.reactions
         .where((item) => item.reactedByMe)
         .firstOrNull;
-    final result = current?.reaction == reaction
-        ? await api.clearReaction(message.id)
-        : await api.setReaction(message.id, reaction);
-    emit(
-      state.copyWith(
-        messages: [
-          for (final item in state.messages)
-            if (item.id == message.id)
-              item.copyWithReactions(result.items)
-            else
-              item,
-        ],
-      ),
-    );
+    emitIfOpen(state.copyWith(clearError: true));
+    try {
+      final result = current?.reaction == reaction
+          ? await api.clearReaction(message.id)
+          : await api.setReaction(message.id, reaction);
+      emitIfOpen(
+        state.copyWith(
+          messages: [
+            for (final item in state.messages)
+              if (item.id == message.id)
+                item.copyWithReactions(result.items)
+              else
+                item,
+          ],
+        ),
+      );
+    } catch (_) {
+      emitIfOpen(state.copyWith(error: 'chat.errors.action'));
+    }
   }
 
   void setTyping(bool value) => realtime.sendGlobalTyping(value);
 
   void _onReaction(ChatReactionUpdate update) {
     if (update.isGlobal) {
-      emit(
+      emitIfOpen(
         state.copyWith(
           messages: [
             for (final message in state.messages)
@@ -175,7 +183,7 @@ class GlobalChatCubit extends Cubit<GlobalChatState> {
 
   void _onTyping(ChatTypingUpdate update) {
     if (update.isGlobal) {
-      emit(
+      emitIfOpen(
         state.copyWith(
           typingUserName: update.isTyping ? update.displayName : null,
           clearTypingUser: !update.isTyping,
@@ -185,19 +193,25 @@ class GlobalChatCubit extends Cubit<GlobalChatState> {
   }
 
   Future<void> toggleMute() async {
-    if (state.isMuted) {
-      await api.clearGlobalMute();
-      emit(state.copyWith(isMuted: false));
-    } else {
-      final mute = await api.setGlobalMute();
-      emit(state.copyWith(isMuted: mute.isMuted));
+    emitIfOpen(state.copyWith(clearError: true));
+    try {
+      if (state.isMuted) {
+        await api.clearGlobalMute();
+        emitIfOpen(state.copyWith(isMuted: false));
+      } else {
+        final mute = await api.setGlobalMute();
+        emitIfOpen(state.copyWith(isMuted: mute.isMuted));
+      }
+    } catch (_) {
+      emitIfOpen(state.copyWith(error: 'chat.errors.action'));
     }
   }
 
-  Future<void> send(String body) async {
+  /// True once the message went out; the screen keeps the text otherwise.
+  Future<bool> send(String body) async {
     final text = body.trim();
-    if (text.isEmpty || state.isSending) return;
-    emit(state.copyWith(isSending: true, clearError: true));
+    if (text.isEmpty || state.isSending) return false;
+    emitIfOpen(state.copyWith(isSending: true, clearError: true));
     try {
       final message = await api.sendGlobalMessage(
         SendChatMessageRequest(body: text),
@@ -223,9 +237,11 @@ class GlobalChatCubit extends Cubit<GlobalChatState> {
               .toList(growable: false),
         ),
       );
-      emit(state.copyWith(isSending: false));
+      emitIfOpen(state.copyWith(isSending: false));
+      return true;
     } catch (_) {
-      emit(state.copyWith(isSending: false, error: 'تعذر إرسال الرسالة'));
+      emitIfOpen(state.copyWith(isSending: false, error: 'chat.errors.send'));
+      return false;
     }
   }
 
@@ -234,7 +250,7 @@ class GlobalChatCubit extends Cubit<GlobalChatState> {
         state.messages.any((message) => message.id == update.id)) {
       return;
     }
-    emit(
+    emitIfOpen(
       state.copyWith(
         messages: [
           ...state.messages,
@@ -267,13 +283,13 @@ class GlobalChatCubit extends Cubit<GlobalChatState> {
         .where((message) => message.id != update.messageId)
         .toList();
     if (messages.length != state.messages.length) {
-      emit(state.copyWith(messages: messages));
+      emitIfOpen(state.copyWith(messages: messages));
     }
   }
 
   void _onBanned(ChatUserBannedUpdate update) {
     if (update.roomId == null) {
-      emit(state.copyWith(error: 'تم إيقافك عن استخدام المحادثة'));
+      emitIfOpen(state.copyWith(error: 'chat.errors.banned'));
     }
   }
 

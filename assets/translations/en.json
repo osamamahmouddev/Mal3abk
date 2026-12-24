@@ -10,6 +10,7 @@
     "ok": "OK",
     "cancel": "Cancel",
     "back": "Back",
+    "back_home": "Back to home",
     "confirm": "Confirm",
     "save": "Save",
     "continue": "Continue",
@@ -423,11 +424,21 @@
         "empty_title": "No reviews yet",
         "empty_description": "Reviews from players who played here will show up here."
       },
+      "meters": "{} × {} m",
+      "review": {
+        "title": "Rate the venue",
+        "hint": "Your rating helps other players choose well",
+        "comment": "Comment (optional)",
+        "submit": "Send rating",
+        "pick_stars": "Pick a star rating first",
+        "sent": "Your rating was sent for review",
+        "star": "{} out of 5 stars"
+      },
       "facility_photos_badge": "Facility & Amenities Photos",
       "pitches_photos_hint": "Turf surface photos and pitch specs are shown separately for booking.",
       "pitch_photos_count": "{} pitch photos",
       "payment_title": "Payment & deposit",
-      "payment_body": "Vodafone Cash or InstaPay. Deposit is 50 EGP per hour and is deducted from the booking. The rest is paid at the venue.",
+      "payment_body": "Vodafone Cash or InstaPay. The deposit is deducted from the booking, and you see the amount before you transfer. The rest is paid at the venue.",
       "starts_from": "Starts from",
       "book": "Book pitch",
       "title": "Venue",
@@ -471,6 +482,7 @@
     },
     "favorites_empty_title": "No favourite pitches",
     "favorites_empty_desc": "Tap the heart on any pitch to find it here quickly.",
+    "pitch_type": "{}v{}",
     "next_available": "Next free: {}",
     "no_results_title": "No matching pitches",
     "no_results_desc": "Try another area or clear some filters.",
@@ -577,7 +589,7 @@
       "recipient": "Recipient name",
       "tip": "Write booking no. {} in the transfer note so the venue can match the amount quickly.",
       "steps": "Steps",
-      "step1": "Transfer exactly 50 EGP to the number or account",
+      "step1": "Transfer exactly {} to the number or account",
       "step2": "Take a clear photo of the transfer receipt",
       "step3": "Upload the receipt — the venue reviews within 2 hours",
       "cta": "I've transferred — upload receipt",
@@ -908,7 +920,7 @@
       "confirm": "Leave"
     },
     "common": {
-      "meta_members": "{} · {} members",
+      "meta_members": "\u2068{}\u2069 · {} members",
       "rating": "Rating"
     },
     "requests": {
@@ -1790,7 +1802,6 @@
         "night": "Night",
         "morning": "Day",
         "quick": "Quick times:",
-        "night_at": "{}:00 pm",
         "selected": "Selected:",
         "late_summary": "{} night — (calendar: early {}, {})"
       },
@@ -2202,6 +2213,7 @@
       "stat_bookings": "bookings",
       "stat_spent": "paid",
       "stat_no_shows": "confirmed no-shows",
+      "no_bookings": "No bookings for this customer yet.",
       "last_bookings": "Latest bookings",
       "notes_title": "Staff notes",
       "notes_hint": "Not shown to the customer",
@@ -2318,6 +2330,8 @@
       },
       "pending_title": "Pending invitations",
       "invite_valid": "{} · valid until {}",
+      "allowed": "Allowed",
+      "not_allowed": "Not allowed",
       "waiting": "Pending",
       "resend": "Send again",
       "cancel": "Cancel",
@@ -2391,6 +2405,40 @@
     }
   },
   "chat": {
-    "composer_placeholder": "Write a message ..."
+    "composer_placeholder": "Write a message ...",
+    "player": "Player",
+    "team_member": "Team member",
+    "mention_team": "team",
+    "mention_all": "Mention the whole team",
+    "team_title": "Team chat",
+    "team_empty_title": "Start the conversation",
+    "team_empty_desc": "Keep in touch with your teammates, all in one place.",
+    "replying": "Replying to a message",
+    "typing": "{} is typing...",
+    "pick_reaction": "Pick a reaction",
+    "global_title": "Public chat",
+    "global_rules": "Respect everyone. Messages that break the rules are reviewed and removed.",
+    "global_empty_title": "No messages yet",
+    "global_empty_desc": "Start a useful topic with Mal3abk players across Egypt.",
+    "errors": {
+      "load": "We couldn't load the chat",
+      "send": "Your message wasn't sent. Try again.",
+      "action": "Something went wrong. Try again.",
+      "banned": "You've been suspended from the chat"
+    },
+    "settings": {
+      "title": "Chat settings",
+      "notifications": "Notifications",
+      "mute_global": "Mute public chat notifications",
+      "mute_team": "Mute team notifications",
+      "mute_hint": "Messages still show up in the chat",
+      "policies": "Group rules",
+      "policy_respect": "Respect everyone in the group and keep it polite.",
+      "policy_abuse": "No insults, offensive content or abuse of any kind.",
+      "policy_spam": "No spam or unauthorised ads.",
+      "policy_privacy": "Don't share phone numbers or personal details.",
+      "policy_report": "Report any message that breaks the rules.",
+      "footer": "Messages that break the rules may be removed, and their sender may be suspended from the chat."
+    }
   }
 }

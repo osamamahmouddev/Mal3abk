@@ -60,8 +60,6 @@ class CalendarToolbarWidget extends StatelessWidget {
             showSelectedIcon: false,
             onSelectionChanged: (s) => cubit.setView(s.first),
             style: SegmentedButton.styleFrom(
-              selectedBackgroundColor: AppColors.brandNavy,
-              selectedForegroundColor: AppColors.white,
               textStyle: AppTextStyles.font13Bold,
               visualDensity: VisualDensity.compact,
             ),

@@ -87,9 +87,12 @@ class TeamRankCardWidget extends StatelessWidget {
             ),
           ),
           Container(
-            width: 32.w,
+            width: 48.w,
             alignment: AlignmentDirectional.centerEnd,
-            child: Text(points, style: AppTextStyles.font14Bold),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(points, style: AppTextStyles.font14Bold),
+            ),
           ),
         ],
       ),

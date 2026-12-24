@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
+import '../../../venue_shell/presentation/widgets/venue_pitch_chips_widget.dart';
 import '../../../../core/di/service_locator.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/widgets/app_top_snack_bar.dart';
@@ -48,33 +49,17 @@ class _VenueScheduleScreenState extends State<VenueScheduleScreen> {
             final cubit = context.read<VenueScheduleCubit>();
             return Column(
               children: [
-                SizedBox(
-                  height: 52.h,
-                  child: ListView(
-                    scrollDirection: Axis.horizontal,
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: VenuePitchChipsWidget(
+                    venue: session.venue,
+                    allLabel: t('all_pitches'),
+                    selectedId: state.pitchId,
+                    onSelected: cubit.selectPitch,
                     padding: EdgeInsets.symmetric(
                       horizontal: 16.w,
-                      vertical: 8.h,
+                      vertical: 6.h,
                     ),
-                    children: [
-                      Padding(
-                        padding: EdgeInsetsDirectional.only(end: 8.w),
-                        child: ChoiceChip(
-                          label: Text(t('all_pitches')),
-                          selected: state.pitchId == null,
-                          onSelected: (_) => cubit.selectPitch(null),
-                        ),
-                      ),
-                      for (final p in session.venue.pitches)
-                        Padding(
-                          padding: EdgeInsetsDirectional.only(end: 8.w),
-                          child: ChoiceChip(
-                            label: Text(p.name),
-                            selected: state.pitchId == p.id,
-                            onSelected: (_) => cubit.selectPitch(p.id),
-                          ),
-                        ),
-                    ],
                   ),
                 ),
                 Container(
