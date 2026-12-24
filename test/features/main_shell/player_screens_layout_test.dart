@@ -1,0 +1,224 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mal3abk/core/routes/routes.dart';
+import 'package:mal3abk/core/widgets/custom_bottom_nav_bar_item_widget.dart';
+import 'package:mal3abk/features/booking/data/models/create_booking_response_model.dart';
+import 'package:mal3abk/features/chat/presentation/screens/chat_settings_screen.dart';
+import 'package:mal3abk/features/explore/data/models/explore_filter_model.dart';
+import 'package:mal3abk/features/explore/presentation/screens/pitch_and_time_screen.dart';
+import 'package:mal3abk/features/matches/data/models/match_details_model.dart';
+import 'package:mal3abk/features/matches/data/models/match_model.dart';
+import 'package:mal3abk/features/notifications/data/models/notification_model.dart';
+import 'package:mal3abk/features/teams/data/models/team_profile_model.dart';
+import 'package:mal3abk/features/teams/data/models/team_summary_model.dart';
+
+import '../../helpers/player_api_fixtures.dart';
+import '../../helpers/screen_harness.dart';
+
+/// Opens every player screen on several phones, in both languages and with
+/// large text, and fails on any layout overflow or build error.
+void main() {
+  setUpAll(ScreenHarness.setUpAll);
+  tearDownAll(() {
+    if (PlayerApiFixtures.missing.isNotEmpty) {
+      debugPrint('No fixture for: ${PlayerApiFixtures.missing}');
+    }
+  });
+
+  const tall = 2600.0;
+
+  void screenTest(
+    ScreenDevice device,
+    String name,
+    PlayerApiFixtures fixtures,
+    Future<void> Function(WidgetTester tester) open,
+  ) {
+    testWidgets(name, (tester) async {
+      ScreenHarness.answerWith(fixtures.respond);
+      final problems = await ScreenHarness.collectProblems(tester, () async {
+        await open(tester);
+        await ScreenHarness.screenshot(tester, '${device.name}/p_$name');
+      });
+      expect(problems, isEmpty);
+    });
+  }
+
+  for (final device in ScreenDevice.all) {
+    group(device.name, () {
+      for (final isEmpty in [false, true]) {
+        final suffix = isEmpty ? '_empty' : '';
+        final fixtures = PlayerApiFixtures(isEmpty: isEmpty);
+
+        for (final (i, tab) in [
+          'home',
+          'explore',
+          'bookings',
+          'teams',
+          'profile',
+        ].indexed) {
+          screenTest(device, '$tab$suffix', fixtures, (tester) async {
+            await ScreenHarness.open(
+              tester,
+              device,
+              routeName: AppRoutes.main,
+              tall: tall,
+            );
+            if (i == 0) return;
+            await tester.tap(find.byType(CustomBottomNavBarItemWidget).at(i));
+            await ScreenHarness.settle(tester);
+          });
+        }
+
+        final mine = TeamProfileModel.fromJson(fixtures.teamProfile());
+        final opponent = TeamProfileModel.fromJson(
+          fixtures.teamProfile(isMine: false),
+        );
+        for (final (name, route, args) in <(String, String, Object?)>[
+          ('venue', AppRoutes.venueProfile, 'v1'),
+          ('favorites', AppRoutes.favorites, null),
+          (
+            'pitch_and_time',
+            AppRoutes.pitchAndTime,
+            const PitchAndTimeArgs(venueId: 'v1', venueName: 'ملعب النجوم'),
+          ),
+          ('cancel_booking', AppRoutes.cancelBooking, 'b1'),
+          ('team', AppRoutes.teamProfile, 't1'),
+          ('other_team', AppRoutes.teamProfile, 't2'),
+          ('team_chat', AppRoutes.teamChat, 't1'),
+          ('global_chat', AppRoutes.globalChat, null),
+          ('invite_players', AppRoutes.invitePlayers, 't1'),
+          ('manage_members', AppRoutes.manageMembers, 't1'),
+          ('rankings', AppRoutes.rankings, null),
+          ('tactical_board', AppRoutes.tacticalBoard, mine),
+          ('leave_team', AppRoutes.leaveTeam, mine),
+          ('challenge_team', AppRoutes.challengeTeam, opponent),
+          ('team_challenges', AppRoutes.teamChallenges, 't1'),
+          ('player_profile', AppRoutes.playerProfile, 'u2'),
+          ('notifications', AppRoutes.notifications, null),
+          ('settings', AppRoutes.settings, null),
+        ]) {
+          screenTest(
+            device,
+            '$name$suffix',
+            fixtures,
+            (tester) => ScreenHarness.open(
+              tester,
+              device,
+              routeName: route,
+              arguments: args,
+              tall: tall,
+            ),
+          );
+        }
+      }
+
+      const fixtures = PlayerApiFixtures();
+      final match = MatchModel.fromJson(fixtures.matchToScore());
+      final myTeam = TeamSummaryModel.fromJson(fixtures.myTeam);
+      for (final (name, route, args) in <(String, String, Object?)>[
+        ('welcome', AppRoutes.welcome, null),
+        ('profile_setup', AppRoutes.profileSetup, null),
+        ('location_permission', AppRoutes.locationPermission, null),
+        ('notifications_permission', AppRoutes.notificationsPermission, null),
+        ('force_update', AppRoutes.forceUpdate, null),
+        (
+          'filters',
+          AppRoutes.filtersAndSort,
+          (const ExploreFilterModel(), true),
+        ),
+        (
+          'submit_review',
+          AppRoutes.submitVenueReview,
+          <String, String>{
+            'venueId': 'v1',
+            'bookingId': 'b1',
+            'venueName': 'ملاعب نادي الشرقية الرياضي الاجتماعي',
+          },
+        ),
+        (
+          'deposit_instructions',
+          AppRoutes.depositInstructions,
+          CreateBookingResponseModel.fromJson(
+            PlayerApiFixtures.createdBooking(),
+          ),
+        ),
+        ('create_team', AppRoutes.createTeam, null),
+        ('join_team', AppRoutes.joinTeamByCode, null),
+        ('join_team_code', AppRoutes.joinTeamByCode, 'ABC234'),
+        (
+          'chat_settings',
+          AppRoutes.chatSettings,
+          const ChatSettingsArgs.team('t1'),
+        ),
+        ('challenge', AppRoutes.challengeDetails, 'c0'),
+        ('match_upcoming', AppRoutes.matchDetails, 'm0'),
+        ('match_played', AppRoutes.matchDetails, 'm1'),
+        ('match_done', AppRoutes.matchDetails, 'm2'),
+        (
+          'submit_result',
+          AppRoutes.submitResult,
+          MatchDetailsModel(match: match, myTeam: myTeam),
+        ),
+        (
+          'notification',
+          AppRoutes.notificationDetail,
+          NotificationModel.fromJson({
+            'id': 'n1',
+            'type': 'BookingConfirmed',
+            'category': 'Bookings',
+            'title': 'حجزك في ملاعب نادي الشرقية اتأكد',
+            'body': 'ميعادك يوم الجمعة الساعة ٨ مساءً في الملعب الرئيسي.',
+            'isRead': false,
+            'createdAtUtc': '2026-12-24T10:00:00Z',
+          }),
+        ),
+        ('sessions', AppRoutes.activeSessions, null),
+        ('help', AppRoutes.helpAndSupport, null),
+        ('change_phone', AppRoutes.changePhone, null),
+        ('verify_old_phone', AppRoutes.verifyOldPhone, 'r1'),
+        ('verify_new_phone', AppRoutes.verifyNewPhone, 'r1'),
+        ('recover_phone', AppRoutes.recoverPhone, 'token'),
+      ]) {
+        screenTest(
+          device,
+          name,
+          fixtures,
+          (tester) => ScreenHarness.open(
+            tester,
+            device,
+            routeName: route,
+            arguments: args,
+            tall: tall,
+          ),
+        );
+      }
+
+      for (final (status, name) in [
+        (2, 'pending_deposit'),
+        (4, 'under_review'),
+        (5, 'confirmed'),
+        (6, 'rejected'),
+        (8, 'cancelled'),
+        (9, 'completed'),
+      ]) {
+        for (final (page, route) in [
+          ('booking', AppRoutes.bookingDetails),
+          if (status == 2) ('upload_proof', AppRoutes.uploadProof),
+        ]) {
+          screenTest(
+            device,
+            '${page}_$name',
+            PlayerApiFixtures(bookingStatus: status),
+            (tester) => ScreenHarness.open(
+              tester,
+              device,
+              routeName: route,
+              arguments: 'b0',
+              tall: tall,
+            ),
+          );
+        }
+      }
+    });
+  }
+}
