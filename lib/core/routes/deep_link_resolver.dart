@@ -34,6 +34,10 @@ class DeepLinkResolver {
         route: AppRoutes.teamProfile,
         arguments: id,
       ),
+      'join' when hasId => DeepLinkTarget(
+        route: AppRoutes.joinTeamByCode,
+        arguments: id,
+      ),
       'match' when hasId => DeepLinkTarget(
         route: AppRoutes.matchDetails,
         arguments: id,
@@ -42,6 +46,11 @@ class DeepLinkResolver {
         route: AppRoutes.challengeDetails,
         arguments: id,
       ),
+      'support' when uri.pathSegments.length == 2 && id == 'tickets' =>
+        DeepLinkTarget(
+          route: AppRoutes.supportTicketThread,
+          arguments: uri.pathSegments[1],
+        ),
       'settings' => const DeepLinkTarget(route: AppRoutes.settings),
       _ => null,
     };

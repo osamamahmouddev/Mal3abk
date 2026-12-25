@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mal3abk/core/routes/routes.dart';
 import 'package:mal3abk/core/widgets/custom_bottom_nav_bar_item_widget.dart';
 import 'package:mal3abk/features/booking/data/models/create_booking_response_model.dart';
-import 'package:mal3abk/features/chat/presentation/screens/chat_settings_screen.dart';
+import 'package:mal3abk/features/chat/presentation/screens/chat_settings_args.dart';
 import 'package:mal3abk/features/explore/data/models/explore_filter_model.dart';
 import 'package:mal3abk/features/explore/presentation/screens/pitch_and_time_screen.dart';
 import 'package:mal3abk/features/matches/data/models/match_details_model.dart';

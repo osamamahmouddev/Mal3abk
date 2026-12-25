@@ -6,17 +6,20 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:easy_localization/easy_localization.dart';
 
 import '../../../../core/styles/app_colors.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class ChatComposer extends StatelessWidget {
   const ChatComposer({
     required this.controller,
     required this.onSend,
+    this.isSending = false,
     this.onTextChanged,
     super.key,
   });
 
   final TextEditingController controller;
   final VoidCallback onSend;
+  final bool isSending;
   final ValueChanged<String>? onTextChanged;
 
   @override
@@ -71,8 +74,8 @@ class ChatComposer extends StatelessWidget {
             foregroundColor: AppColors.white,
             minimumSize: Size(48.w, 48.h),
           ),
-          icon: const Icon(Icons.arrow_upward_rounded),
-          onPressed: onSend,
+          icon: const Icon(AppIcons.arrowUpwardRounded),
+          onPressed: isSending ? null : onSend,
         ),
       ),
     ],

@@ -1,7 +1,7 @@
 name: mal3abk
 description: "Mal3abk - Sports field booking and management application"
 publish_to: 'none'
-version: 1.1.2+19
+version: 1.1.4+25
 
 environment:
   sdk: ^3.10.4
@@ -61,6 +61,7 @@ dependencies:
   path_provider: ^2.1.6
   path: ^1.9.1
   geocoding: ^5.0.1
+  phosphoricons_flutter: ^1.1.1
 
 dev_dependencies:
   flutter_test:
@@ -83,6 +84,7 @@ flutter:
   uses-material-design: true
 
   assets:
+    - shorebird.yaml
     - assets/images/pngs/
     - assets/images/svgs/
     - assets/translations/

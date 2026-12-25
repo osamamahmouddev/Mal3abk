@@ -1,4 +1,4 @@
-import '../../../venue_shell/presentation/widgets/venue_empty_state_widget.dart';
+import '../../../../core/animations/ball_refresh_indicator.dart';
 import '../../../../core/widgets/load_more_footer_widget.dart';
 import 'dart:convert';
 
@@ -27,6 +27,7 @@ import '../../../venue_shell/presentation/venue_page_route.dart';
 import '../../domain/repos/venue_customers_repo.dart';
 import '../cubit/venue_customers_cubit.dart';
 import 'venue_customer_detail_screen.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// Customers who booked at this venue, with search, filters, export and
 /// each customer's profile.
@@ -53,7 +54,7 @@ class VenueCustomersScreen extends StatelessWidget {
               actions: [
                 IconButton(
                   tooltip: t('export'),
-                  icon: const Icon(Icons.ios_share_rounded),
+                  icon: const Icon(AppIcons.iosShareRounded),
                   onPressed: () => _export(context, cubit.state.visible),
                 ),
               ],
@@ -80,7 +81,6 @@ class VenueCustomersScreen extends StatelessWidget {
                         hSpace(8),
                         Wrap(
                           spacing: 8.w,
-                          runSpacing: 6.h,
                           children: [
                             for (final f in VenueCustomersFilter.values)
                               ChoiceChip(
@@ -96,7 +96,7 @@ class VenueCustomersScreen extends StatelessWidget {
                   Expanded(
                     child: state.loading && state.items.isEmpty
                         ? const ShimmerListSkeletonWidget(itemHeight: 76)
-                        : RefreshIndicator(
+                        : BallRefreshIndicator(
                             onRefresh: cubit.load,
                             // Near the end of the list, the next 10 load.
                             child: NotificationListener<ScrollNotification>(
@@ -126,11 +126,14 @@ class VenueCustomersScreen extends StatelessWidget {
                                     ),
                                   if (state.visible.isEmpty &&
                                       state.error == null)
-                                    VenueEmptyStateWidget(
-                                      icon: Icons.groups_outlined,
-                                      text: state.search.isEmpty
-                                          ? t('empty')
-                                          : t('no_match'),
+                                    Padding(
+                                      padding: EdgeInsets.all(24.r),
+                                      child: Text(
+                                        state.search.isEmpty
+                                            ? t('empty')
+                                            : t('no_match'),
+                                        textAlign: TextAlign.center,
+                                      ),
                                     ),
                                   for (final c in state.visible) ...[
                                     _CustomerTile(
@@ -245,9 +248,8 @@ class _CustomerTile extends StatelessWidget {
                   style: AppTextStyles.font14Bold,
                 ),
                 Text(
-                  c.phone == null
-                      ? (c.isRegisteredPlayer ? t('app_player') : '—')
-                      : VenueFormat.ltr(c.phone!),
+                  c.phone ?? (c.isRegisteredPlayer ? t('app_player') : ''),
+                  textDirection: TextDirection.ltr,
                   style: AppTextStyles.font12Regular.copyWith(
                     color: AppColors.textSecondary,
                   ),
@@ -268,7 +270,6 @@ class _CustomerTile extends StatelessWidget {
               ],
             ),
           ),
-          SizedBox(width: 8.w),
           AppBadgeWidget(text: tag, type: type),
         ],
       ),

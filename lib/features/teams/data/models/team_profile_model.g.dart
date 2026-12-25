@@ -13,6 +13,7 @@ TeamProfileModel _$TeamProfileModelFromJson(
   name: json['name'] as String,
   description: json['description'] as String?,
   logoUrl: json['logoUrl'] as String?,
+  teamColor: json['teamColor'] as String?,
   city: json['city'] as String,
   governorate: json['governorate'] as String,
   district: json['district'] as String?,
@@ -43,6 +44,7 @@ TeamProfileModel _$TeamProfileModelFromJson(
   tactics: json['tactics'] == null
       ? null
       : TacticsBoardModel.fromJson(json['tactics'] as Map<String, dynamic>),
+  pendingInviteCode: json['pendingInviteCode'] as String?,
 );
 
 Map<String, dynamic> _$TeamProfileModelToJson(TeamProfileModel instance) =>
@@ -51,6 +53,7 @@ Map<String, dynamic> _$TeamProfileModelToJson(TeamProfileModel instance) =>
       'name': instance.name,
       'description': instance.description,
       'logoUrl': instance.logoUrl,
+      'teamColor': instance.teamColor,
       'city': instance.city,
       'governorate': instance.governorate,
       'district': instance.district,
@@ -67,4 +70,5 @@ Map<String, dynamic> _$TeamProfileModelToJson(TeamProfileModel instance) =>
       'recentMatches': instance.recentMatches,
       'upcomingMatches': instance.upcomingMatches,
       'tactics': instance.tactics,
+      'pendingInviteCode': instance.pendingInviteCode,
     };

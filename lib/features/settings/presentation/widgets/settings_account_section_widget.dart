@@ -15,6 +15,7 @@ import 'logout_bloc_listener.dart';
 import 'logout_tiles_bloc_builder.dart';
 import 'settings_action_tile_widget.dart';
 import 'settings_section_card_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class SettingsAccountSectionWidget extends StatelessWidget {
   const SettingsAccountSectionWidget({super.key});
@@ -62,30 +63,35 @@ class SettingsAccountSectionWidget extends StatelessWidget {
           return SettingsSectionCardWidget(
             title: 'settings.account_section'.tr(context: context),
             children: [
-              SettingsActionTileWidget(
-                icon: Icons.phone_iphone_rounded,
-                title: 'settings.change_phone'.tr(context: context),
-                onTap: () => context.pushNamed(AppRoutes.changePhone),
-              ),
-              const BiometricLockBlocBuilder(),
-              SettingsActionTileWidget(
-                icon: Icons.devices_rounded,
-                title: 'settings.sessions.title'.tr(context: context),
-                onTap: () => context.pushNamed(AppRoutes.activeSessions),
-              ),
-              SettingsActionTileWidget(
-                icon: Icons.download_rounded,
-                title: 'settings.export.title'.tr(context: context),
-                isLoading: loading(AccountAction.exportData),
-                onTap: exportData,
-              ),
               const LogoutTilesBlocBuilder(),
               SettingsActionTileWidget(
-                icon: Icons.delete_forever_rounded,
+                icon: AppIcons.deleteForeverRounded,
                 title: 'settings.delete.title'.tr(context: context),
                 isDestructive: true,
                 isLoading: loading(AccountAction.deleteAccount),
                 onTap: confirmDelete,
+              ),
+              ExpansionTile(
+                title: Text('settings.more_options'.tr(context: context)),
+                children: [
+                  SettingsActionTileWidget(
+                    icon: AppIcons.phoneIphoneRounded,
+                    title: 'settings.change_phone'.tr(context: context),
+                    onTap: () => context.pushNamed(AppRoutes.changePhone),
+                  ),
+                  const BiometricLockBlocBuilder(),
+                  SettingsActionTileWidget(
+                    icon: AppIcons.devicesRounded,
+                    title: 'settings.sessions.title'.tr(context: context),
+                    onTap: () => context.pushNamed(AppRoutes.activeSessions),
+                  ),
+                  SettingsActionTileWidget(
+                    icon: AppIcons.downloadRounded,
+                    title: 'settings.export.title'.tr(context: context),
+                    isLoading: loading(AccountAction.exportData),
+                    onTap: exportData,
+                  ),
+                ],
               ),
             ],
           );

@@ -15,7 +15,6 @@ import '../../../matches/presentation/widgets/all_challenges_tab_widget.dart';
 import '../widgets/discover_teams_tab_widget.dart';
 import '../widgets/my_teams_bloc_builder.dart';
 import '../widgets/my_teams_header_actions_widget.dart';
-import '../widgets/teams_quick_actions_widget.dart';
 
 class MyTeamsScreen extends HookWidget {
   const MyTeamsScreen({super.key});
@@ -42,7 +41,6 @@ class MyTeamsScreen extends HookWidget {
               bottom: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const TeamsQuickActionsWidget(),
                   CustomTabBarWidget(
                     tabs: [
                       'teams.list.tab_mine'.tr(context: context),
@@ -50,7 +48,7 @@ class MyTeamsScreen extends HookWidget {
                       'teams.list.tab_discover'.tr(context: context),
                     ],
                     selectedIndex: selectedTab.value,
-                    indicatorColor: AppColors.brandNavy,
+                    indicatorColor: AppColors.brandRed,
                     showTopBorder: false,
                     large: true,
                     onTabSelected: (index) => selectedTab.value = index,

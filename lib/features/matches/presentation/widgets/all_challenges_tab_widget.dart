@@ -17,6 +17,7 @@ import '../../data/models/global_challenge_model.dart';
 import '../../data/models/team_challenge_model.dart';
 import '../cubit/all_challenges_cubit.dart';
 import '../cubit/all_challenges_state.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class AllChallengesTabWidget extends StatefulWidget {
   const AllChallengesTabWidget({super.key});
@@ -34,9 +35,32 @@ class _AllChallengesTabWidgetState extends State<AllChallengesTabWidget> {
 
     return BlocBuilder<AllChallengesCubit, AllChallengesState>(
       builder: (context, state) {
+        void pick(ChallengeStatus? value) {
+          setState(() => _filter = value);
+          cubit.load(status: value);
+        }
+
         return switch (state) {
+          // The filter stays on screen when nothing matches, so the player can
+          // switch back instead of being stuck on an empty page.
           AllChallengesSuccess(:final items) when items.isEmpty =>
-            _EmptyChallenges(onRefresh: () => cubit.load(status: _filter)),
+            BallRefreshIndicator(
+              onRefresh: () => cubit.load(status: _filter),
+              child: ListView(
+                physics: const AlwaysScrollableScrollPhysics(
+                  parent: BouncingScrollPhysics(),
+                ),
+                padding: EdgeInsets.fromLTRB(16.w, 10.h, 16.w, 24.h),
+                children: [
+                  _GlobalChallengeFilterBar(selected: _filter, onChanged: pick),
+                  hSpace(40),
+                  _EmptyChallenges(
+                    filtered: _filter != null,
+                    onShowAll: () => pick(null),
+                  ),
+                ],
+              ),
+            ),
           AllChallengesSuccess(
             :final items,
             :final hasMore,
@@ -59,10 +83,7 @@ class _AllChallengesTabWidgetState extends State<AllChallengesTabWidget> {
                   children: [
                     _GlobalChallengeFilterBar(
                       selected: _filter,
-                      onChanged: (value) {
-                        setState(() => _filter = value);
-                        cubit.load(status: value);
-                      },
+                      onChanged: pick,
                     ),
                     hSpace(12),
                     Text(
@@ -174,7 +195,7 @@ class _GlobalChallengeCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12.r),
                 ),
                 child: Icon(
-                  Icons.sports_soccer_rounded,
+                  AppIcons.sportsSoccerRounded,
                   color: AppColors.brandNavy,
                   size: 20.r,
                 ),
@@ -204,7 +225,7 @@ class _GlobalChallengeCard extends StatelessWidget {
           Row(
             children: [
               Icon(
-                Icons.calendar_today_outlined,
+                AppIcons.calendarTodayOutlined,
                 color: AppColors.textSecondary,
                 size: 16.r,
               ),
@@ -229,7 +250,7 @@ class _GlobalChallengeCard extends StatelessWidget {
             Row(
               children: [
                 Icon(
-                  Icons.location_on_outlined,
+                  AppIcons.locationOnOutlined,
                   color: AppColors.textSecondary,
                   size: 16.r,
                 ),
@@ -255,17 +276,26 @@ class _GlobalChallengeCard extends StatelessWidget {
   };
 }
 
+/// Nothing to show: with a status picked, says so and offers every
+/// challenge; without one, explains challenges appear once teams play.
 class _EmptyChallenges extends StatelessWidget {
-  const _EmptyChallenges({required this.onRefresh});
+  const _EmptyChallenges({required this.filtered, required this.onShowAll});
 
-  final VoidCallback onRefresh;
+  final bool filtered;
+  final VoidCallback onShowAll;
 
   @override
   Widget build(BuildContext context) => CustomStateWidget(
-    icon: const Icon(Icons.sports_soccer_outlined, size: 48),
-    title: 'teams.list.challenges_empty'.tr(context: context),
+    icon: const Icon(AppIcons.sportsSoccerOutlined, size: 48),
+    title:
+        (filtered
+                ? 'teams.list.challenges_empty_filtered'
+                : 'teams.list.challenges_empty')
+            .tr(context: context),
     description: 'teams.list.challenges_empty_desc'.tr(context: context),
-    actionText: 'common.retry'.tr(context: context),
-    onActionTap: onRefresh,
+    actionText: filtered
+        ? 'matches.challenge_filters.show_all'.tr(context: context)
+        : null,
+    onActionTap: filtered ? onShowAll : null,
   );
 }

@@ -4,10 +4,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
-import '../../../../core/styles/app_assets.dart';
 import '../../../../core/styles/app_colors.dart';
+import '../../../../core/styles/app_icons.dart';
 import '../../../../core/widgets/custom_bottom_nav_bar_widget.dart';
 import '../../../../core/widgets/custom_state_widget.dart';
+import '../../../../core/widgets/mal3abak_loading_widget.dart';
 import '../../../auth/presentation/cubit/logout_cubit.dart';
 import '../../../settings/presentation/widgets/logout_bloc_listener.dart';
 import '../../../venue_bookings/presentation/screens/venue_bookings_screen.dart';
@@ -47,7 +48,7 @@ class VenueShellScreen extends HookWidget {
         builder: (context, state) => switch (state) {
           VenueSessionLoading() => const Scaffold(
             backgroundColor: AppColors.pageBackground,
-            body: Center(child: CircularProgressIndicator()),
+            body: Center(child: Mal3abakLoadingWidget()),
           ),
           VenueSessionError(:final message) => Scaffold(
             backgroundColor: AppColors.pageBackground,
@@ -84,19 +85,23 @@ class VenueShellScreen extends HookWidget {
                 items: [
                   CustomBottomNavBarItem(
                     title: 'venue.nav.overview'.tr(context: context),
-                    iconAsset: AppAssets.icNavHome,
+                    icon: AppIcons.home,
+                    selectedIcon: AppIcons.homeActive,
                   ),
                   CustomBottomNavBarItem(
                     title: 'venue.nav.calendar'.tr(context: context),
-                    iconAsset: AppAssets.icNavCalendar,
+                    icon: AppIcons.calendarMenu,
+                    selectedIcon: AppIcons.calendarMenuActive,
                   ),
                   CustomBottomNavBarItem(
                     title: 'venue.nav.bookings'.tr(context: context),
-                    iconAsset: AppAssets.icNavBookings,
+                    icon: AppIcons.bookings,
+                    selectedIcon: AppIcons.bookingsActive,
                   ),
                   CustomBottomNavBarItem(
                     title: 'venue.nav.more'.tr(context: context),
-                    iconAsset: AppAssets.icNavMenu,
+                    icon: AppIcons.more,
+                    selectedIcon: AppIcons.moreActive,
                   ),
                 ],
               ),

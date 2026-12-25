@@ -1,5 +1,5 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/styles/app_colors.dart';
@@ -35,7 +35,7 @@ class ChatReactionPickerWidget extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              'chat.pick_reaction'.tr(context: context),
+              'chat.choose_reaction'.tr(),
               style: AppTextStyles.font16SemiBold,
             ),
             SizedBox(height: 14.h),

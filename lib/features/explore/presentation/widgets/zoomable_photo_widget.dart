@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import '../../../../core/styles/app_colors.dart';
+import '../../../../core/widgets/mal3abak_loading_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// One gallery photo: pinch or double-tap to zoom, double-tap again to reset.
 class ZoomablePhotoWidget extends HookWidget {
@@ -57,12 +59,10 @@ class ZoomablePhotoWidget extends HookWidget {
             imageUrl: url,
             fit: BoxFit.contain,
             memCacheWidth: 2048,
-            placeholder: (_, _) => const Center(
-              child: CircularProgressIndicator(color: AppColors.white),
-            ),
+            placeholder: (_, _) => const Center(child: Mal3abakLoadingWidget()),
             errorWidget: (_, _, _) => const Center(
               child: Icon(
-                Icons.broken_image_outlined,
+                AppIcons.brokenImageOutlined,
                 color: AppColors.white60,
                 size: 48,
               ),

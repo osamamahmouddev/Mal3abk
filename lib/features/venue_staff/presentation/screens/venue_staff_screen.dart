@@ -1,3 +1,4 @@
+import '../../../../core/animations/ball_refresh_indicator.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -24,6 +25,7 @@ import '../../../venue_shell/presentation/widgets/venue_section_card_widget.dart
 import '../../data/models/venue_staff_model.dart';
 import '../../domain/repos/venue_staff_repo.dart';
 import '../cubit/venue_staff_cubit.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// Staff and their roles, like the web "staff and permissions" page.
 class VenueStaffScreen extends StatelessWidget {
@@ -86,7 +88,7 @@ class _Body extends HookWidget {
         if (state.loading) {
           return const ShimmerListSkeletonWidget(itemHeight: 80);
         }
-        return RefreshIndicator(
+        return BallRefreshIndicator(
           onRefresh: cubit.load,
           child: ListView(
             padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 32.h),
@@ -106,12 +108,8 @@ class _Body extends HookWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     if (state.staff.members.isEmpty)
-                      VenueEmptyLineWidget(
-                        icon: Icons.group_outlined,
-                        text: t('empty'),
-                      ),
-                    for (final (i, m) in state.staff.members.indexed) ...[
-                      if (i > 0) const Divider(height: 24),
+                      Text(t('empty'), style: AppTextStyles.font13Regular),
+                    for (final m in state.staff.members) ...[
                       Row(
                         children: [
                           CircleAvatar(
@@ -121,7 +119,6 @@ class _Body extends HookWidget {
                               (m.fullName?.isNotEmpty ?? false)
                                   ? m.fullName!.characters.first
                                   : '؟',
-                              style: AppTextStyles.font14Bold,
                             ),
                           ),
                           SizedBox(width: 10.w),
@@ -184,28 +181,24 @@ class _Body extends HookWidget {
                           ),
                         ],
                       ),
-                      hSpace(8),
                       Wrap(
                         spacing: 6.w,
-                        runSpacing: 6.h,
                         children: [
                           for (final r in StaffRoles.all)
                             ChoiceChip(
                               label: Text(roleLabel(r)),
                               selected: m.role == r,
                               showCheckmark: false,
-                              onSelected: state.busy
+                              onSelected: state.busy || m.role == r
                                   ? null
-                                  : (_) {
-                                      if (m.role == r) return;
-                                      report(
-                                        cubit.changeRole(m.memberId, r),
-                                        t('role_changed'),
-                                      );
-                                    },
+                                  : (_) => report(
+                                      cubit.changeRole(m.memberId, r),
+                                      t('role_changed'),
+                                    ),
                             ),
                         ],
                       ),
+                      const Divider(),
                     ],
                   ],
                 ),
@@ -226,9 +219,8 @@ class _Body extends HookWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      VenueFormat.ltr(
-                                        inv.email ?? inv.phoneNumber ?? '',
-                                      ),
+                                      inv.email ?? inv.phoneNumber ?? '',
+                                      textDirection: TextDirection.ltr,
                                       style: AppTextStyles.font13SemiBold,
                                     ),
                                     Text(
@@ -247,7 +239,6 @@ class _Body extends HookWidget {
                                   ],
                                 ),
                               ),
-                              SizedBox(width: 8.w),
                               AppBadgeWidget(
                                 text: t('waiting'),
                                 type: AppBadgeType.warning,
@@ -297,10 +288,8 @@ class _Body extends HookWidget {
                     ),
                     hSpace(10),
                     Text(t('role_label'), style: AppTextStyles.font13SemiBold),
-                    hSpace(6),
                     Wrap(
                       spacing: 6.w,
-                      runSpacing: 6.h,
                       children: [
                         for (final r in StaffRoles.all)
                           ChoiceChip(
@@ -361,12 +350,10 @@ class _Body extends HookWidget {
                       children: [
                         const SizedBox.shrink(),
                         for (final r in ['Owner', ...StaffRoles.all])
-                          FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Text(
-                              roleLabel(r),
-                              style: AppTextStyles.font11Bold,
-                            ),
+                          Text(
+                            roleLabel(r),
+                            textAlign: TextAlign.center,
+                            style: AppTextStyles.font11Bold,
                           ),
                       ],
                     ),
@@ -381,19 +368,14 @@ class _Body extends HookWidget {
                             ),
                           ),
                           for (final ok in allowed)
-                            TableCell(
-                              verticalAlignment:
-                                  TableCellVerticalAlignment.middle,
-                              child: Icon(
-                                ok ? Icons.check_rounded : Icons.remove_rounded,
-                                size: 16.r,
-                                color: ok
-                                    ? AppColors.successGreen
-                                    : AppColors.textMuted,
-                                semanticLabel: ok
-                                    ? t('allowed')
-                                    : t('not_allowed'),
-                              ),
+                            Icon(
+                              ok
+                                  ? AppIcons.checkRounded
+                                  : AppIcons.removeRounded,
+                              size: 16.r,
+                              color: ok
+                                  ? AppColors.successGreen
+                                  : AppColors.textMuted,
                             ),
                         ],
                       ),

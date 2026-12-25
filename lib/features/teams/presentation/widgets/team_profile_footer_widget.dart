@@ -11,8 +11,10 @@ import '../../../../core/styles/app_shadows.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/bottom_action_bar_widget.dart';
 import '../../../../core/widgets/custom_button.dart';
+import '../../../matches/presentation/models/team_challenge_opponent.dart';
 import '../../data/models/team_profile_model.dart';
 import '../cubit/team_action_cubit.dart';
+import '../screens/invite_players_screen.dart';
 
 class TeamProfileFooterWidget extends StatelessWidget {
   const TeamProfileFooterWidget({required this.profile, super.key});
@@ -30,10 +32,30 @@ class TeamProfileFooterWidget extends StatelessWidget {
     );
 
     if (!profile.isCallerMember) {
+      final hasInvite =
+          profile.pendingInviteCode != null &&
+          profile.pendingInviteCode!.isNotEmpty;
       return BottomActionBarWidget(
         child: Row(
           children: [
-            if (profile.isRecruiting)
+            if (hasInvite)
+              Expanded(
+                child: CustomButton(
+                  text: 'teams.profile.accept_invitation'.tr(),
+                  height: 54.h,
+                  borderRadius: 16,
+                  boxShadow: AppShadows.redGlow,
+                  textStyle: primaryStyle,
+                  onTap: () {
+                    HapticFeedback.lightImpact();
+                    navigator.pushNamed(
+                      AppRoutes.joinTeamByCode,
+                      arguments: profile.pendingInviteCode,
+                    );
+                  },
+                ),
+              )
+            else if (profile.isRecruiting)
               Expanded(
                 child: CustomButton(
                   text: 'teams.profile.request_join'.tr(context: context),
@@ -47,7 +69,8 @@ class TeamProfileFooterWidget extends StatelessWidget {
                   },
                 ),
               ),
-            if (profile.isRecruiting && profile.canBeChallenged) vSpace(8),
+            if ((hasInvite || profile.isRecruiting) && profile.canBeChallenged)
+              vSpace(8),
             if (profile.canBeChallenged)
               Expanded(
                 child: CustomButton(
@@ -58,7 +81,12 @@ class TeamProfileFooterWidget extends StatelessWidget {
                   textStyle: primaryStyle,
                   onTap: () => navigator.pushNamed(
                     AppRoutes.challengeTeam,
-                    arguments: profile,
+                    arguments: TeamChallengeOpponent(
+                      id: profile.id,
+                      name: profile.name,
+                      city: profile.city,
+                      rank: profile.stats.rank,
+                    ),
                   ),
                 ),
               ),
@@ -72,7 +100,7 @@ class TeamProfileFooterWidget extends StatelessWidget {
         children: [
           Expanded(
             child: CustomButton(
-              text: 'chat.team_title'.tr(context: context),
+              text: 'teams.profile.team_chat'.tr(context: context),
               type: CustomButtonType.outline,
               height: 52.h,
               borderRadius: 12,
@@ -108,7 +136,10 @@ class TeamProfileFooterWidget extends StatelessWidget {
                     textStyle: primaryStyle,
                     onTap: () => navigator.pushNamed(
                       AppRoutes.invitePlayers,
-                      arguments: profile.id,
+                      arguments: InvitePlayersArgs(
+                        teamId: profile.id,
+                        teamName: profile.name,
+                      ),
                     ),
                   )
                 : CustomButton(
