@@ -62,6 +62,7 @@ import '../../features/home/domain/use_cases/get_home_team_activity_use_case.dar
 import '../../features/home/presentation/cubit/recently_viewed_cubit.dart';
 import '../../features/home/presentation/cubit/home_team_activity_cubit.dart';
 import '../../features/matches/data/apis/matches_api_service.dart';
+import '../../features/matches/data/apis/team_availability_api_service.dart';
 import '../../features/notifications/data/apis/notifications_api_service.dart';
 import '../../features/settings/data/apis/account_api_service.dart';
 import '../../features/settings/data/repos/account_repo_impl.dart';
@@ -76,6 +77,10 @@ import '../../features/step_up/data/apis/step_up_api_service.dart';
 import '../../features/step_up/data/repos/step_up_repo_impl.dart';
 import '../../features/step_up/domain/repos/step_up_repo.dart';
 import '../../features/step_up/presentation/cubit/step_up_cubit.dart';
+import '../../features/support/data/apis/support_api_service.dart';
+import '../../features/support/data/repos/support_repo_impl.dart';
+import '../../features/support/domain/repos/support_repo.dart';
+import '../../features/support/presentation/cubit/support_tickets_cubit.dart';
 import '../../features/notifications/data/repos/notifications_repo_impl.dart';
 import '../../features/notifications/domain/repos/notifications_repo.dart';
 import '../../features/notifications/presentation/cubit/notifications_cubit.dart';
@@ -88,13 +93,16 @@ import '../../features/matches/domain/use_cases/get_match_details_use_case.dart'
 import '../../features/matches/domain/use_cases/respond_to_challenge_use_case.dart';
 import '../../features/matches/domain/use_cases/send_challenge_use_case.dart';
 import '../../features/matches/presentation/cubit/challenge_details_cubit.dart';
+import '../../features/matches/presentation/cubit/challenge_history_cubit.dart';
 import '../../features/matches/presentation/cubit/challenge_response_cubit.dart';
 import '../../features/matches/presentation/cubit/cancel_match_cubit.dart';
 import '../../features/matches/presentation/cubit/team_challenges_cubit.dart';
 import '../../features/matches/presentation/cubit/all_challenges_cubit.dart';
 import '../../features/matches/presentation/cubit/match_details_cubit.dart';
+import '../../features/matches/presentation/cubit/match_attendance_cubit.dart';
 import '../../features/matches/presentation/cubit/match_result_cubit.dart';
 import '../../features/matches/presentation/cubit/send_challenge_cubit.dart';
+import '../../features/matches/presentation/cubit/team_availability_cubit.dart';
 import '../location/location_service.dart';
 import '../security/app_attestation_provider.dart';
 import '../security/biometric_lock.dart';
@@ -184,12 +192,15 @@ import '../../features/teams/domain/repos/tactics_repo.dart';
 import '../../features/teams/presentation/cubit/tactical_board_cubit.dart';
 import '../../features/teams/domain/repos/teams_repo.dart';
 import '../../features/teams/domain/use_cases/create_team_use_case.dart';
+import '../../features/teams/domain/use_cases/update_team_profile_use_case.dart';
 import '../../features/teams/domain/use_cases/get_leaderboard_use_case.dart';
 import '../../features/teams/domain/use_cases/get_team_dashboard_use_case.dart';
 import '../../features/teams/domain/use_cases/get_team_invite_code_use_case.dart';
 import '../../features/teams/domain/use_cases/join_team_by_code_use_case.dart';
 import '../../features/teams/domain/use_cases/preview_team_invite_use_case.dart';
 import '../../features/teams/presentation/cubit/create_team_cubit.dart';
+import '../../features/teams/presentation/cubit/edit_team_profile_cubit.dart';
+import '../../features/teams/presentation/cubit/team_name_availability_cubit.dart';
 import '../../features/teams/presentation/cubit/discover_teams_cubit.dart';
 import '../../features/teams/presentation/cubit/join_team_cubit.dart';
 import '../../features/teams/presentation/cubit/team_invite_preview_cubit.dart';
@@ -285,6 +296,12 @@ Future<void> setupServiceLocator(EnvConfig envConfig) async {
     () => SignalRRealtimeService(dio: sl<Dio>(), envConfig: sl<EnvConfig>()),
   );
   sl.registerLazySingleton<ChatApiService>(() => ChatApiService(sl<Dio>()));
+  sl.registerLazySingleton<SupportApiService>(
+    () => SupportApiService(sl<Dio>()),
+  );
+  sl.registerLazySingleton<SupportRepo>(
+    () => SupportRepoImpl(api: sl<SupportApiService>()),
+  );
 
   // Splash Feature
   sl.registerLazySingleton<SplashRepo>(
@@ -596,6 +613,9 @@ Future<void> setupServiceLocator(EnvConfig envConfig) async {
   sl.registerLazySingleton<MatchesApiService>(
     () => MatchesApiService(sl<Dio>()),
   );
+  sl.registerLazySingleton<TeamAvailabilityApiService>(
+    () => TeamAvailabilityApiService(sl<Dio>()),
+  );
   sl.registerLazySingleton<MatchesRepo>(
     () => MatchesRepoImpl(matchesApiService: sl<MatchesApiService>()),
   );
@@ -623,10 +643,16 @@ Future<void> setupServiceLocator(EnvConfig envConfig) async {
   sl.registerFactory<SendChallengeCubit>(
     () => SendChallengeCubit(sendChallengeUseCase: sl<SendChallengeUseCase>()),
   );
+  sl.registerFactory<TeamAvailabilityCubit>(
+    () => TeamAvailabilityCubit(api: sl<TeamAvailabilityApiService>()),
+  );
   sl.registerFactory<ChallengeDetailsCubit>(
     () => ChallengeDetailsCubit(
       getChallengeDetailsUseCase: sl<GetChallengeDetailsUseCase>(),
     ),
+  );
+  sl.registerFactory<ChallengeHistoryCubit>(
+    () => ChallengeHistoryCubit(matchesRepo: sl<MatchesRepo>()),
   );
   sl.registerFactory<ChallengeResponseCubit>(
     () => ChallengeResponseCubit(
@@ -645,6 +671,9 @@ Future<void> setupServiceLocator(EnvConfig envConfig) async {
   sl.registerFactory<MatchDetailsCubit>(
     () =>
         MatchDetailsCubit(getMatchDetailsUseCase: sl<GetMatchDetailsUseCase>()),
+  );
+  sl.registerFactory<MatchAttendanceCubit>(
+    () => MatchAttendanceCubit(matchesRepo: sl<MatchesRepo>()),
   );
   sl.registerLazySingleton<StepUpApiService>(() => StepUpApiService(sl<Dio>()));
   sl.registerLazySingleton<StepUpRepo>(
@@ -672,6 +701,9 @@ Future<void> setupServiceLocator(EnvConfig envConfig) async {
   );
   sl.registerFactory<UnreadNotificationsCubit>(
     () => UnreadNotificationsCubit(notificationsRepo: sl<NotificationsRepo>()),
+  );
+  sl.registerFactory<SupportTicketsCubit>(
+    () => SupportTicketsCubit(repo: sl<SupportRepo>()),
   );
   sl.registerLazySingleton<AccountApiService>(
     () => AccountApiService(sl<Dio>()),
@@ -745,7 +777,11 @@ Future<void> setupServiceLocator(EnvConfig envConfig) async {
     () => MatchResultCubit(matchesRepo: sl<MatchesRepo>()),
   );
   sl.registerLazySingleton<TeamsRepo>(
-    () => TeamsRepoImpl(teamsApiService: sl<TeamsApiService>()),
+    () => TeamsRepoImpl(
+      teamsApiService: sl<TeamsApiService>(),
+      dio: sl<Dio>(),
+      profileApiService: sl<ProfileApiService>(),
+    ),
   );
   sl.registerLazySingleton<GetTeamDashboardUseCase>(
     () => GetTeamDashboardUseCase(
@@ -755,6 +791,9 @@ Future<void> setupServiceLocator(EnvConfig envConfig) async {
   );
   sl.registerLazySingleton<CreateTeamUseCase>(
     () => CreateTeamUseCase(teamsRepo: sl<TeamsRepo>()),
+  );
+  sl.registerLazySingleton<UpdateTeamProfileUseCase>(
+    () => UpdateTeamProfileUseCase(teamsRepo: sl<TeamsRepo>()),
   );
   sl.registerLazySingleton<GetLeaderboardUseCase>(
     () => GetLeaderboardUseCase(teamsRepo: sl<TeamsRepo>()),
@@ -778,6 +817,14 @@ Future<void> setupServiceLocator(EnvConfig envConfig) async {
   );
   sl.registerFactory<CreateTeamCubit>(
     () => CreateTeamCubit(createTeamUseCase: sl<CreateTeamUseCase>()),
+  );
+  sl.registerFactory<EditTeamProfileCubit>(
+    () => EditTeamProfileCubit(
+      updateTeamProfileUseCase: sl<UpdateTeamProfileUseCase>(),
+    ),
+  );
+  sl.registerFactory<TeamNameAvailabilityCubit>(
+    () => TeamNameAvailabilityCubit(teamsRepo: sl<TeamsRepo>()),
   );
   sl.registerLazySingleton<PreviewTeamInviteUseCase>(
     () => PreviewTeamInviteUseCase(teamsRepo: sl<TeamsRepo>()),

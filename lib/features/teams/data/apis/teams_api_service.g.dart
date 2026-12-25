@@ -55,8 +55,15 @@ class _TeamsApiService implements TeamsApiService {
   Future<TeamDiscoveryPageModel> discoverTeams({
     String? search,
     String? governorate,
+    String? city,
+    String? district,
+    double? minRating,
+    double? maxRating,
+    int? minAge,
+    int? maxAge,
     bool? isRecruiting,
     bool? isOpenForChallenges,
+    String? sortBy,
     int page = 1,
     int pageSize = 10,
   }) async {
@@ -64,8 +71,15 @@ class _TeamsApiService implements TeamsApiService {
     final queryParameters = <String, dynamic>{
       r'search': search,
       r'governorate': governorate,
+      r'city': city,
+      r'district': district,
+      r'minRating': minRating,
+      r'maxRating': maxRating,
+      r'minAge': minAge,
+      r'maxAge': maxAge,
       r'isRecruiting': isRecruiting,
       r'isOpenForChallenges': isOpenForChallenges,
+      r'sortBy': sortBy,
       r'page': page,
       r'pageSize': pageSize,
     };
@@ -86,6 +100,36 @@ class _TeamsApiService implements TeamsApiService {
     late TeamDiscoveryPageModel _value;
     try {
       _value = TeamDiscoveryPageModel.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<TeamNameAvailabilityModel> checkTeamNameAvailability({
+    required String name,
+    required String city,
+  }) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'name': name, r'city': city};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<TeamNameAvailabilityModel>(
+      Options(method: 'GET', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/api/v1/teams/name-availability',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late TeamNameAvailabilityModel _value;
+    try {
+      _value = TeamNameAvailabilityModel.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);
       rethrow;
@@ -145,6 +189,52 @@ class _TeamsApiService implements TeamsApiService {
       rethrow;
     }
     return _value;
+  }
+
+  @override
+  Future<void> submitFairPlayReport(
+    String reportedTeamId,
+    Map<String, dynamic> body,
+  ) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(body);
+    final _options = _setStreamType<void>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/api/v1/teams/${reportedTeamId}/report',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    await _dio.fetch<void>(_options);
+  }
+
+  @override
+  Future<void> updateTeamProfile(
+    String teamId,
+    UpdateTeamProfileRequestBody body,
+  ) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(body.toJson());
+    final _options = _setStreamType<void>(
+      Options(method: 'PUT', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/api/v1/teams/${teamId}/profile',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    await _dio.fetch<void>(_options);
   }
 
   @override
@@ -281,6 +371,59 @@ class _TeamsApiService implements TeamsApiService {
       rethrow;
     }
     return _value;
+  }
+
+  @override
+  Future<List<PendingTeamInvitationModel>> getPendingInvitations(
+    String teamId,
+  ) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<List<PendingTeamInvitationModel>>(
+      Options(method: 'GET', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/api/v1/teams/${teamId}/invitations/pending',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<List<dynamic>>(_options);
+    late List<PendingTeamInvitationModel> _value;
+    try {
+      _value = _result.data!
+          .map(
+            (dynamic i) =>
+                PendingTeamInvitationModel.fromJson(i as Map<String, dynamic>),
+          )
+          .toList();
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<void> cancelInvitation(String teamId, String invitationId) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<void>(
+      Options(method: 'DELETE', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/api/v1/teams/${teamId}/invitations/${invitationId}',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    await _dio.fetch<void>(_options);
   }
 
   @override
@@ -488,6 +631,117 @@ class _TeamsApiService implements TeamsApiService {
           .compose(
             _dio.options,
             '/api/v1/teams/${teamId}/transfer-captaincy',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    await _dio.fetch<void>(_options);
+  }
+
+  @override
+  Future<CaptaincyOfferModel> createCaptaincyOffer(
+    String teamId,
+    Map<String, dynamic> body,
+  ) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(body);
+    final _options = _setStreamType<CaptaincyOfferModel>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/api/v1/teams/${teamId}/captaincy/offers',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late CaptaincyOfferModel _value;
+    try {
+      _value = CaptaincyOfferModel.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<CaptaincyOfferModel?> getPendingCaptaincyOffer(String teamId) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<CaptaincyOfferModel?>(
+      Options(method: 'GET', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/api/v1/teams/${teamId}/captaincy/offers/pending',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>?>(_options);
+    late CaptaincyOfferModel? _value;
+    try {
+      _value = _result.data == null
+          ? null
+          : CaptaincyOfferModel.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<CaptaincyOfferModel> respondCaptaincyOffer(
+    String teamId,
+    String offerId,
+    RespondCaptaincyOfferRequestBody body,
+  ) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(body.toJson());
+    final _options = _setStreamType<CaptaincyOfferModel>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/api/v1/teams/${teamId}/captaincy/offers/${offerId}/respond',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late CaptaincyOfferModel _value;
+    try {
+      _value = CaptaincyOfferModel.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<void> cancelCaptaincyOffer(String teamId, String offerId) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<void>(
+      Options(method: 'DELETE', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/api/v1/teams/${teamId}/captaincy/offers/${offerId}',
             queryParameters: queryParameters,
             data: _data,
           )

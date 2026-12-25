@@ -59,6 +59,10 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
   /// Newest change seen per slot: a late, older update is ignored.
   final Map<String, DateTime> _lastChange = {};
 
+  /// A match booking can be created as a team-linked booking. A normal pitch
+  /// booking stays individual because it has no team context to attach.
+  bool get canBookForTeam => _matchId != null && _teamId != null;
+
   String _formatDate(DateTime dt) {
     final y = dt.year.toString().padLeft(4, '0');
     final m = dt.month.toString().padLeft(2, '0');
@@ -127,13 +131,29 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
           availability: availability,
           selectedPitchIndex: validPitchIndex,
           selectedDayIndex: dayIndex,
-          selectedSlot: initialSlot,
+          selectedDurationMinutes: initialSlot == null
+              ? 60
+              : _durationForSlot(
+                  availability.pitches[validPitchIndex],
+                  initialSlot,
+                  60,
+                ),
+          selectedSlot: initialSlot == null
+              ? null
+              : _withDuration(
+                  initialSlot,
+                  _durationForSlot(
+                    availability.pitches[validPitchIndex],
+                    initialSlot,
+                    60,
+                  ),
+                ),
         );
         emitIfOpen(loadedState);
         _watch(venueId, dateStr);
 
         if (initialSlot != null) {
-          await fetchQuoteForSlot(initialSlot);
+          await fetchQuoteForSlot(loadedState.selectedSlot!);
         }
       },
       failure: (failure) {
@@ -185,12 +205,27 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
           }
         }
 
+        final pitch = availability.pitches.isEmpty
+            ? null
+            : availability.pitches[validPitchIndex];
+        final duration = initialSlot == null || pitch == null
+            ? current.selectedDurationMinutes
+            : _durationForSlot(
+                pitch,
+                initialSlot,
+                current.selectedDurationMinutes,
+              );
+        final selectedSlot = initialSlot == null || pitch == null
+            ? null
+            : _withDuration(initialSlot, duration);
+
         emitIfOpen(
           current.copyWith(
             availability: availability,
             selectedPitchIndex: validPitchIndex,
             selectedDayIndex: dayIndex,
-            selectedSlot: initialSlot,
+            selectedDurationMinutes: duration,
+            selectedSlot: selectedSlot,
             // A day with nothing free must not keep the previous day's slot.
             clearSelectedSlot: initialSlot == null,
             clearQuote: true,
@@ -200,7 +235,7 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
         _watch(_currentVenueId!, dateStr);
 
         if (initialSlot != null) {
-          await fetchQuoteForSlot(initialSlot);
+          await fetchQuoteForSlot(selectedSlot!);
         }
       },
       failure: (failure) {
@@ -219,7 +254,8 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
     if (current is! PitchBookingLoaded) return;
     if (pitchIndex >= current.availability.pitches.length) return;
 
-    final slots = current.availability.pitches[pitchIndex].slots;
+    final pitch = current.availability.pitches[pitchIndex];
+    final slots = pitch.slots;
     SlotModel? nextSlot;
     for (final s in slots) {
       if (s.isAvailable) {
@@ -228,17 +264,24 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
       }
     }
 
+    final duration = nextSlot == null
+        ? current.selectedDurationMinutes
+        : _durationForSlot(pitch, nextSlot, current.selectedDurationMinutes);
+    final selected = nextSlot == null
+        ? null
+        : _withDuration(nextSlot, duration);
     emitIfOpen(
       current.copyWith(
         selectedPitchIndex: pitchIndex,
-        selectedSlot: nextSlot,
+        selectedDurationMinutes: duration,
+        selectedSlot: selected,
         clearQuote: true,
         clearQuoteError: true,
       ),
     );
 
     if (nextSlot != null) {
-      await fetchQuoteForSlot(nextSlot);
+      await fetchQuoteForSlot(selected!);
     }
   }
 
@@ -246,15 +289,74 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
     final current = state;
     if (current is! PitchBookingLoaded) return;
 
+    final pitch = current.currentPitch;
+    if (pitch == null) return;
+    final duration = _durationForSlot(
+      pitch,
+      slot,
+      current.selectedDurationMinutes,
+    );
+    final adjusted = _withDuration(slot, duration);
     emitIfOpen(
       current.copyWith(
-        selectedSlot: slot,
+        selectedDurationMinutes: duration,
+        selectedSlot: adjusted,
         clearQuote: true,
         clearQuoteError: true,
       ),
     );
 
-    await fetchQuoteForSlot(slot);
+    await fetchQuoteForSlot(adjusted);
+  }
+
+  Future<void> selectDuration(int minutes) async {
+    final current = state;
+    if (current is! PitchBookingLoaded ||
+        (minutes != 60 && minutes != 120) ||
+        !current.canSelectDuration(minutes)) {
+      return;
+    }
+    final slot = current.selectedSlot;
+    final adjusted = slot == null ? null : _withDuration(slot, minutes);
+    emitIfOpen(
+      current.copyWith(
+        selectedDurationMinutes: minutes,
+        selectedSlot: adjusted,
+        clearQuote: true,
+        clearQuoteError: true,
+        isQuoting: adjusted != null,
+      ),
+    );
+    if (adjusted != null) await fetchQuoteForSlot(adjusted);
+  }
+
+  SlotModel _withDuration(SlotModel slot, int minutes) {
+    final end = DateTime.parse(slot.startUtc).add(Duration(minutes: minutes));
+    final localStart = DateTime.tryParse(slot.startLocal);
+    return SlotModel(
+      startUtc: slot.startUtc,
+      endUtc: end.toUtc().toIso8601String(),
+      startLocal: slot.startLocal,
+      endLocal:
+          localStart?.add(Duration(minutes: minutes)).toIso8601String() ??
+          slot.endLocal,
+      state: slot.state,
+      price: minutes == 60 ? slot.price : null,
+    );
+  }
+
+  int _durationForSlot(
+    PitchSlotsModel pitch,
+    SlotModel slot,
+    int preferredDuration,
+  ) {
+    if (pitch.canBookDurationFrom(slot, preferredDuration)) {
+      return preferredDuration;
+    }
+    for (final duration in const [60, 120]) {
+      if (pitch.canBookDurationFrom(slot, duration)) return duration;
+    }
+    return preferredDuration;
   }
 
   /// Shows only the slots of [filter]; tapping the active filter again shows
@@ -303,7 +405,10 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
 
     final updated = state;
     if (updated is! PitchBookingLoaded || request != _quoteRequest) return;
-    if (updated.selectedSlot?.startUtc != slot.startUtc) return;
+    if (updated.selectedSlot?.startUtc != slot.startUtc ||
+        updated.selectedSlot?.endUtc != slot.endUtc) {
+      return;
+    }
 
     result.when(
       success: (quote) {
@@ -319,7 +424,7 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
 
   /// Holds the slot for the signed-in player; the server books it under
   /// their own account.
-  Future<bool> createBookingHold() async {
+  Future<bool> createBookingHold({bool bookForTeam = false}) async {
     final current = state;
     if (current is! PitchBookingLoaded) return false;
     final pitch = current.currentPitch;
@@ -331,7 +436,7 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
     emitIfOpen(current.copyWith(isBooking: true, clearBookingError: true));
 
     final operation =
-        'create:${pitch.pitchId}:${slot.startUtc}:${quote.quoteToken}';
+        'create:${pitch.pitchId}:${slot.startUtc}:${quote.quoteToken}:$bookForTeam';
     final idempotencyKey = _idempotencyKeys.keyFor(operation);
     final body = CreateBookingRequestBody(
       pitchId: pitch.pitchId,
@@ -341,7 +446,10 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
       expectedPrice: quote.total,
     );
     final result =
-        _matchId != null && _teamId != null && createMatchBookingUseCase != null
+        bookForTeam &&
+            _matchId != null &&
+            _teamId != null &&
+            createMatchBookingUseCase != null
         ? await createMatchBookingUseCase!(
             matchId: _matchId!,
             teamId: _teamId!,
@@ -393,16 +501,7 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
     result.maybeWhen(
       success: (availability) {
         _lastChange.clear();
-        final selected = latest.selectedSlot;
-        final fresh = selected == null
-            ? null
-            : _findSlot(availability, latest.currentPitch?.pitchId, selected);
-        emitIfOpen(
-          latest.copyWith(
-            availability: availability,
-            selectedSlotTaken: _takenByOthers(latest, fresh),
-          ),
-        );
+        _applyAvailability(latest, availability);
       },
       orElse: () {},
     );
@@ -429,6 +528,7 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
             name: pitch.name,
             slotMinutes: pitch.slotMinutes,
             incrementMinutes: pitch.incrementMinutes,
+            maxDurationMinutes: pitch.maxDurationMinutes,
             slots: [
               for (final slot in pitch.slots)
                 if (_sameStart(slot, update.startUtc) &&
@@ -460,16 +560,45 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
       generatedAtUtc: current.availability.generatedAtUtc,
       nextChangeUtc: current.availability.nextChangeUtc,
     );
+    _applyAvailability(current, availability);
+  }
+
+  void _applyAvailability(
+    PitchBookingLoaded current,
+    VenueAvailabilityModel availability,
+  ) {
     final selected = current.selectedSlot;
+    final selectedPitchId = current.currentPitch?.pitchId;
     final fresh = selected == null
         ? null
-        : _findSlot(availability, current.currentPitch?.pitchId, selected);
+        : _findSlot(availability, selectedPitchId, selected);
+    final pitch = availability.pitches
+        .where((item) => item.pitchId == selectedPitchId)
+        .firstOrNull;
+    final duration = fresh == null || pitch == null
+        ? current.selectedDurationMinutes
+        : _durationForSlot(pitch, fresh, current.selectedDurationMinutes);
+    final adjusted = fresh == null ? null : _withDuration(fresh, duration);
+    final selectionChanged =
+        duration != current.selectedDurationMinutes ||
+        (selected != null && fresh == null);
+
     emitIfOpen(
       current.copyWith(
         availability: availability,
+        selectedDurationMinutes: duration,
+        selectedSlot: adjusted,
+        clearSelectedSlot: selected != null && fresh == null,
+        clearQuote: selectionChanged,
+        clearQuoteError: selectionChanged,
+        isQuoting: selectionChanged && fresh?.isAvailable == true,
         selectedSlotTaken: _takenByOthers(current, fresh),
       ),
     );
+
+    if (selectionChanged && fresh?.isAvailable == true && adjusted != null) {
+      unawaited(fetchQuoteForSlot(adjusted));
+    }
   }
 
   /// Whether the selected slot, as it stands now ([fresh]), was taken by

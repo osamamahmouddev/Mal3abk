@@ -30,11 +30,13 @@ class PitchBookingLoaded extends PitchBookingState {
     this.isSlotsLoading = false,
     this.slotFilter = PitchSlotFilter.all,
     this.selectedSlotTaken = false,
+    this.selectedDurationMinutes = 60,
   });
 
   /// Someone else just held or booked [selectedSlot] (a live update): the
   /// player has to pick another time.
   final bool selectedSlotTaken;
+  final int selectedDurationMinutes;
 
   final VenueAvailabilityModel availability;
   final int selectedPitchIndex;
@@ -57,6 +59,36 @@ class PitchBookingLoaded extends PitchBookingState {
     return availability.pitches.first;
   }
 
+  bool canSelectDuration(int minutes) {
+    final pitch = currentPitch;
+    if (pitch == null) return false;
+    if (selectedSlot case final slot?) {
+      return pitch.canBookDurationFrom(slot, minutes);
+    }
+    return pitch.slots.any(
+      (slot) => slot.isAvailable && pitch.canBookDurationFrom(slot, minutes),
+    );
+  }
+
+  /// Every hourly tile covered by the selected booking is highlighted, so a
+  /// two-hour selection is visible as two selected starts.
+  bool isSlotWithinSelectedDuration(SlotModel slot) {
+    final selected = selectedSlot;
+    if (selected == null) return false;
+
+    final selectedStart = DateTime.tryParse(selected.startUtc)?.toUtc();
+    final selectedEnd = DateTime.tryParse(selected.endUtc)?.toUtc();
+    final candidateStart = DateTime.tryParse(slot.startUtc)?.toUtc();
+    if (selectedStart == null ||
+        selectedEnd == null ||
+        candidateStart == null) {
+      return false;
+    }
+
+    return !candidateStart.isBefore(selectedStart) &&
+        candidateStart.isBefore(selectedEnd);
+  }
+
   /// The current pitch's slots that pass [slotFilter].
   List<SlotModel> get visibleSlots {
     final slots = currentPitch?.slots ?? const <SlotModel>[];
@@ -64,7 +96,7 @@ class PitchBookingLoaded extends PitchBookingState {
       PitchSlotFilter.all => slots,
       PitchSlotFilter.selected => [
         for (final s in slots)
-          if (s.startUtc == selectedSlot?.startUtc) s,
+          if (isSlotWithinSelectedDuration(s)) s,
       ],
       PitchSlotFilter.available => [
         for (final s in slots)
@@ -95,6 +127,7 @@ class PitchBookingLoaded extends PitchBookingState {
     bool? isSlotsLoading,
     PitchSlotFilter? slotFilter,
     bool? selectedSlotTaken,
+    int? selectedDurationMinutes,
   }) {
     return PitchBookingLoaded(
       availability: availability ?? this.availability,
@@ -113,6 +146,8 @@ class PitchBookingLoaded extends PitchBookingState {
           : (bookingError ?? this.bookingError),
       isSlotsLoading: isSlotsLoading ?? this.isSlotsLoading,
       slotFilter: slotFilter ?? this.slotFilter,
+      selectedDurationMinutes:
+          selectedDurationMinutes ?? this.selectedDurationMinutes,
       // A different slot starts with no warning.
       selectedSlotTaken:
           selectedSlotTaken ??

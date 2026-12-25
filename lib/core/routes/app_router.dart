@@ -1,5 +1,7 @@
-import '../../features/explore/presentation/cubit/featured_venues_cubit.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
+import 'package:flutter/cupertino.dart';
+import '../../features/explore/presentation/cubit/featured_venues_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -56,15 +58,19 @@ import '../../features/settings/presentation/cubit/sessions_cubit.dart';
 import '../../features/settings/presentation/screens/active_sessions_screen.dart';
 import '../../features/notifications/presentation/cubit/notifications_cubit.dart';
 import '../../features/matches/presentation/cubit/challenge_details_cubit.dart';
+import '../../features/matches/presentation/cubit/challenge_history_cubit.dart';
 import '../../features/matches/presentation/cubit/challenge_response_cubit.dart';
 import '../../features/matches/presentation/cubit/cancel_match_cubit.dart';
 import '../../features/matches/presentation/cubit/all_challenges_cubit.dart';
 import '../../features/matches/presentation/cubit/team_challenges_cubit.dart';
 import '../../features/matches/presentation/cubit/match_details_cubit.dart';
+import '../../features/matches/presentation/cubit/match_attendance_cubit.dart';
 import '../../features/matches/presentation/cubit/match_result_cubit.dart';
 import '../../features/matches/presentation/cubit/send_challenge_cubit.dart';
+import '../../features/matches/presentation/cubit/team_availability_cubit.dart';
 import '../../features/matches/presentation/screens/challenge_details_screen.dart';
 import '../../features/matches/presentation/screens/challenge_team_screen.dart';
+import '../../features/matches/presentation/models/team_challenge_opponent.dart';
 import '../../features/matches/presentation/screens/match_details_screen.dart';
 import '../../features/matches/presentation/screens/submit_result_screen.dart';
 import '../../features/matches/presentation/screens/team_challenges_screen.dart';
@@ -89,12 +95,18 @@ import '../../features/profile/presentation/screens/my_profile_screen.dart';
 import '../../features/profile/presentation/screens/public_player_profile_screen.dart';
 import '../../features/settings/presentation/screens/help_and_support_screen.dart';
 import '../../features/settings/presentation/screens/settings_screen.dart';
+import '../../features/support/presentation/cubit/support_tickets_cubit.dart';
+import '../../features/support/presentation/screens/support_new_ticket_screen.dart';
+import '../../features/support/presentation/screens/support_ticket_thread_screen.dart';
+import '../../features/support/presentation/screens/support_tickets_screen.dart';
 import '../../features/splash/presentation/cubit/splash_cubit.dart';
 import '../../features/splash/presentation/screens/force_update_screen.dart';
 import '../../features/splash/presentation/screens/splash_screen.dart';
 import '../../features/reference/presentation/cubit/governorates_cubit.dart';
 import '../../features/teams/data/models/team_profile_model.dart';
 import '../../features/teams/presentation/cubit/create_team_cubit.dart';
+import '../../features/teams/presentation/cubit/edit_team_profile_cubit.dart';
+import '../../features/teams/presentation/cubit/team_name_availability_cubit.dart';
 import '../../features/teams/presentation/cubit/discover_teams_cubit.dart';
 import '../../features/teams/presentation/cubit/join_team_cubit.dart';
 import '../../features/teams/presentation/cubit/team_invite_preview_cubit.dart';
@@ -106,6 +118,7 @@ import '../../features/teams/presentation/cubit/team_dashboard_cubit.dart';
 import '../../features/teams/presentation/cubit/team_invite_cubit.dart';
 import '../../features/teams/presentation/screens/tactical_board_screen.dart';
 import '../../features/teams/presentation/screens/create_team_screen.dart';
+import '../../features/teams/presentation/screens/edit_team_profile_screen.dart';
 import '../../features/teams/presentation/screens/invite_players_screen.dart';
 import '../../features/teams/presentation/screens/join_team_by_code_screen.dart';
 import '../../features/teams/presentation/screens/leave_team_screen.dart';
@@ -115,6 +128,7 @@ import '../../features/teams/presentation/screens/rankings_screen.dart';
 import '../../features/teams/presentation/screens/team_profile_screen.dart';
 import '../../features/chat/presentation/screens/team_chat_screen.dart';
 import '../../features/chat/presentation/screens/global_chat_screen.dart';
+import '../../features/chat/presentation/screens/chat_settings_args.dart';
 import '../../features/chat/presentation/screens/chat_settings_screen.dart';
 import '../../features/chat/presentation/cubit/team_chat_cubit.dart';
 import '../../features/chat/presentation/cubit/global_chat_cubit.dart';
@@ -334,24 +348,39 @@ class AppRouter {
         );
 
       case AppRoutes.venueProfile:
-        final venueId = settings.arguments;
-        if (venueId is! String) return _errorRoute('Missing venue id');
-        return MaterialPageRoute(
-          settings: settings,
-          builder: (_) => MultiBlocProvider(
-            providers: [
-              BlocProvider<VenueProfileCubit>(
-                create: (_) => sl<VenueProfileCubit>()..loadVenue(venueId),
-              ),
-              BlocProvider<FavoriteToggleCubit>(
-                create: (_) => sl<FavoriteToggleCubit>(),
-              ),
-              BlocProvider<VenueReviewsCubit>(
-                create: (_) => sl<VenueReviewsCubit>()..load(venueId),
-              ),
-            ],
-            child: VenueProfileScreen(venueId: venueId),
+        final venueArgs = switch (settings.arguments) {
+          final String venueId => (venueId: venueId, heroPhotoUrl: null),
+          final ({String venueId, String? heroPhotoUrl}) args => args,
+          _ => null,
+        };
+        if (venueArgs == null) return _errorRoute('Missing venue id');
+        Widget venueBuilder(BuildContext _) => MultiBlocProvider(
+          providers: [
+            BlocProvider<VenueProfileCubit>(
+              create: (_) =>
+                  sl<VenueProfileCubit>()..loadVenue(venueArgs.venueId),
+            ),
+            BlocProvider<FavoriteToggleCubit>(
+              create: (_) => sl<FavoriteToggleCubit>(),
+            ),
+            BlocProvider<VenueReviewsCubit>(
+              create: (_) => sl<VenueReviewsCubit>()..load(venueArgs.venueId),
+            ),
+          ],
+          child: VenueProfileScreen(
+            venueId: venueArgs.venueId,
+            heroPhotoUrl: venueArgs.heroPhotoUrl,
           ),
+        );
+        if (defaultTargetPlatform == TargetPlatform.iOS) {
+          return CupertinoPageRoute<void>(
+            settings: settings,
+            builder: venueBuilder,
+          );
+        }
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: venueBuilder,
         );
 
       case AppRoutes.submitVenueReview:
@@ -528,6 +557,24 @@ class AppRouter {
           ),
         );
 
+      case AppRoutes.editTeamProfile:
+        final profile = settings.arguments;
+        if (profile is! TeamProfileModel) return _errorRoute('Missing team');
+        return MaterialPageRoute<bool>(
+          settings: settings,
+          builder: (_) => MultiBlocProvider(
+            providers: [
+              BlocProvider<EditTeamProfileCubit>(
+                create: (_) => sl<EditTeamProfileCubit>(),
+              ),
+              BlocProvider<GovernoratesCubit>(
+                create: (_) => sl<GovernoratesCubit>()..load(),
+              ),
+            ],
+            child: EditTeamProfileScreen(profile: profile),
+          ),
+        );
+
       case AppRoutes.teamChat:
         final teamId = settings.arguments;
         if (teamId is! String) return _errorRoute('Missing team id');
@@ -539,12 +586,33 @@ class AppRouter {
           ),
         );
 
+      case AppRoutes.teamDirectChat:
+        final args = settings.arguments;
+        if (args is! TeamDirectChatArgs) {
+          return _errorRoute('Missing team chat details');
+        }
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => BlocProvider<TeamChatCubit>(
+            create: (_) =>
+                sl<TeamChatCubit>()..loadDirect(args.teamId, args.otherTeamId),
+            child: TeamChatScreen(
+              teamId: args.teamId,
+              otherTeamId: args.otherTeamId,
+            ),
+          ),
+        );
+
       case AppRoutes.globalChat:
+        final teamId = settings.arguments;
+        if (teamId != null && teamId is! String) {
+          return _errorRoute('Invalid team id');
+        }
         return MaterialPageRoute(
           settings: settings,
           builder: (_) => BlocProvider<GlobalChatCubit>(
-            create: (_) => sl<GlobalChatCubit>()..load(),
-            child: const GlobalChatScreen(),
+            create: (_) => sl<GlobalChatCubit>()..load(teamId: teamId),
+            child: GlobalChatScreen(teamId: teamId as String?),
           ),
         );
 
@@ -557,7 +625,7 @@ class AppRouter {
           return MaterialPageRoute(
             settings: settings,
             builder: (_) => BlocProvider<GlobalChatCubit>(
-              create: (_) => sl<GlobalChatCubit>()..load(),
+              create: (_) => sl<GlobalChatCubit>()..load(teamId: args.teamId),
               child: ChatSettingsScreen(args: args),
             ),
           );
@@ -578,6 +646,9 @@ class AppRouter {
               BlocProvider<CreateTeamCubit>(
                 create: (_) => sl<CreateTeamCubit>(),
               ),
+              BlocProvider<TeamNameAvailabilityCubit>(
+                create: (_) => sl<TeamNameAvailabilityCubit>(),
+              ),
               BlocProvider<GovernoratesCubit>(
                 create: (_) => sl<GovernoratesCubit>()..load(),
               ),
@@ -587,13 +658,17 @@ class AppRouter {
         );
 
       case AppRoutes.invitePlayers:
-        final teamId = settings.arguments;
+        final args = settings.arguments;
+        final teamId = args is InvitePlayersArgs ? args.teamId : args;
         if (teamId is! String) return _errorRoute('Missing team id');
         return MaterialPageRoute(
           settings: settings,
           builder: (_) => BlocProvider<TeamInviteCubit>(
             create: (_) => sl<TeamInviteCubit>()..load(teamId),
-            child: InvitePlayersScreen(teamId: teamId),
+            child: InvitePlayersScreen(
+              teamId: teamId,
+              teamName: args is InvitePlayersArgs ? args.teamName : null,
+            ),
           ),
         );
 
@@ -675,7 +750,9 @@ class AppRouter {
 
       case AppRoutes.challengeTeam:
         final opponent = settings.arguments;
-        if (opponent is! TeamProfileModel) return _errorRoute('Missing team');
+        if (opponent is! TeamChallengeOpponent) {
+          return _errorRoute('Missing team');
+        }
         return MaterialPageRoute(
           settings: settings,
           builder: (_) => MultiBlocProvider(
@@ -685,6 +762,9 @@ class AppRouter {
               ),
               BlocProvider<SendChallengeCubit>(
                 create: (_) => sl<SendChallengeCubit>(),
+              ),
+              BlocProvider<TeamAvailabilityCubit>(
+                create: (_) => sl<TeamAvailabilityCubit>(),
               ),
             ],
             child: ChallengeTeamScreen(opponent: opponent),
@@ -700,6 +780,9 @@ class AppRouter {
             providers: [
               BlocProvider<ChallengeDetailsCubit>(
                 create: (_) => sl<ChallengeDetailsCubit>()..load(challengeId),
+              ),
+              BlocProvider<ChallengeHistoryCubit>(
+                create: (_) => sl<ChallengeHistoryCubit>()..load(challengeId),
               ),
               BlocProvider<ChallengeResponseCubit>(
                 create: (_) => sl<ChallengeResponseCubit>(),
@@ -733,8 +816,14 @@ class AppRouter {
               BlocProvider<MatchDetailsCubit>(
                 create: (_) => sl<MatchDetailsCubit>()..load(matchId),
               ),
+              BlocProvider<MatchAttendanceCubit>(
+                create: (_) => sl<MatchAttendanceCubit>()..load(matchId),
+              ),
               BlocProvider<MatchResultCubit>(
                 create: (_) => sl<MatchResultCubit>(),
+              ),
+              BlocProvider<CancelMatchCubit>(
+                create: (_) => sl<CancelMatchCubit>(),
               ),
             ],
             child: MatchDetailsScreen(matchId: matchId),
@@ -831,6 +920,37 @@ class AppRouter {
         return MaterialPageRoute(
           settings: const RouteSettings(name: AppRoutes.helpAndSupport),
           builder: (_) => const HelpAndSupportScreen(),
+        );
+
+      case AppRoutes.supportTickets:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => BlocProvider<SupportTicketsCubit>(
+            create: (_) => sl<SupportTicketsCubit>()..load(),
+            child: const SupportTicketsScreen(),
+          ),
+        );
+
+      case AppRoutes.supportNewTicket:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => BlocProvider<SupportTicketsCubit>(
+            create: (_) => sl<SupportTicketsCubit>(),
+            child: const SupportNewTicketScreen(),
+          ),
+        );
+
+      case AppRoutes.supportTicketThread:
+        final ticketId = settings.arguments;
+        if (ticketId is! String || ticketId.isEmpty) {
+          return _errorRoute('Missing support ticket id');
+        }
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => BlocProvider<SupportTicketsCubit>(
+            create: (_) => sl<SupportTicketsCubit>()..loadDetail(ticketId),
+            child: SupportTicketThreadScreen(ticketId: ticketId),
+          ),
         );
 
       case AppRoutes.changePhone:
@@ -1006,7 +1126,7 @@ class AppRouter {
               onPressed: () => Navigator.of(
                 context,
               ).pushNamedAndRemoveUntil(AppRoutes.main, (_) => false),
-              child: Text('common.back_home'.tr()),
+              child: Text('common.back_to_home'.tr(context: context)),
             ),
           ],
         ),

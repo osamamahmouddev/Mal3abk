@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import '../../../../core/widgets/custom_state_widget.dart';
+import '../../../../core/widgets/mal3abak_loading_widget.dart';
 import '../../data/models/review_models.dart';
 import '../cubit/reviews_cubit.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class VenueReviewsScreen extends StatelessWidget {
   const VenueReviewsScreen({required this.venueId, super.key});
@@ -15,7 +17,7 @@ class VenueReviewsScreen extends StatelessWidget {
         builder: (context, state) => switch (state) {
           VenueReviewsSuccess(:final data) when data.items.isEmpty =>
             CustomStateWidget(
-              icon: const Icon(Icons.star_outline_rounded, size: 48),
+              icon: const Icon(AppIcons.starOutlineRounded, size: 48),
               title: 'explore.venue.reviews.empty_title'.tr(context: context),
               description: 'explore.venue.reviews.empty_description'.tr(
                 context: context,
@@ -30,7 +32,7 @@ class VenueReviewsScreen extends StatelessWidget {
           ),
           _ => Padding(
             padding: EdgeInsets.symmetric(vertical: 40.h),
-            child: const Center(child: CircularProgressIndicator()),
+            child: const Center(child: Mal3abakLoadingWidget()),
           ),
         },
       );
@@ -45,7 +47,7 @@ class _ReviewsBody extends StatelessWidget {
     children: [
       Row(
         children: [
-          const Icon(Icons.star, color: Colors.amber),
+          const Icon(AppIcons.star, color: Colors.amber),
           const SizedBox(width: 6),
           Text(
             data.average?.toStringAsFixed(1) ?? '—',

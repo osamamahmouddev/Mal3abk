@@ -3,20 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
-import '../../../../core/widgets/app_top_snack_bar.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../cubit/global_chat_cubit.dart';
 import '../cubit/team_chat_cubit.dart';
 import '../widgets/chat_loading_skeleton_widget.dart';
-
-class ChatSettingsArgs {
-  const ChatSettingsArgs.global() : isGlobal = true, teamId = null;
-  const ChatSettingsArgs.team(this.teamId) : isGlobal = false;
-
-  final bool isGlobal;
-  final String? teamId;
-}
+import 'chat_settings_args.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class ChatSettingsScreen extends StatelessWidget {
   const ChatSettingsScreen({required this.args, super.key});
@@ -28,7 +21,7 @@ class ChatSettingsScreen extends StatelessWidget {
     backgroundColor: AppColors.pageBackground,
     appBar: AppBar(
       title: Text(
-        'chat.settings.title'.tr(context: context),
+        'chat.settings_title'.tr(),
         style: AppTextStyles.font18SemiBold,
       ),
       centerTitle: true,
@@ -38,24 +31,12 @@ class ChatSettingsScreen extends StatelessWidget {
     ),
     body: SafeArea(
       child: args.isGlobal
-          ? BlocConsumer<GlobalChatCubit, GlobalChatState>(
-              listenWhen: (previous, current) =>
-                  current.error != null && current.error != previous.error,
-              listener: (context, state) => AppTopSnackBar.showError(
-                context,
-                state.error!.tr(context: context),
-              ),
+          ? BlocBuilder<GlobalChatCubit, GlobalChatState>(
               builder: (context, state) => state.isLoading
                   ? const ChatSettingsLoadingSkeletonWidget()
                   : _SettingsContent(args: args),
             )
-          : BlocConsumer<TeamChatCubit, TeamChatState>(
-              listenWhen: (previous, current) =>
-                  current.error != null && current.error != previous.error,
-              listener: (context, state) => AppTopSnackBar.showError(
-                context,
-                state.error!.tr(context: context),
-              ),
+          : BlocBuilder<TeamChatCubit, TeamChatState>(
               builder: (context, state) => state.isLoading
                   ? const ChatSettingsLoadingSkeletonWidget()
                   : _SettingsContent(args: args),
@@ -72,7 +53,7 @@ class _SettingsContent extends StatelessWidget {
   Widget build(BuildContext context) => ListView(
     padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 32.h),
     children: [
-      _SectionTitle('chat.settings.notifications'.tr(context: context)),
+      _SectionTitle('chat.settings_notifications_title'.tr()),
       _SettingsCard(
         child: args.isGlobal
             ? BlocBuilder<GlobalChatCubit, GlobalChatState>(
@@ -80,48 +61,48 @@ class _SettingsContent extends StatelessWidget {
                   isMuted: state.isMuted,
                   onChanged: (_) =>
                       context.read<GlobalChatCubit>().toggleMute(),
-                  label: 'chat.settings.mute_global'.tr(context: context),
+                  label: 'chat.settings_mute_global'.tr(),
                 ),
               )
             : BlocBuilder<TeamChatCubit, TeamChatState>(
                 builder: (context, state) => _MuteTile(
                   isMuted: state.isMuted,
                   onChanged: (_) => context.read<TeamChatCubit>().toggleMute(),
-                  label: 'chat.settings.mute_team'.tr(context: context),
+                  label: 'chat.settings_mute_team'.tr(),
                 ),
               ),
       ),
       SizedBox(height: 28.h),
-      _SectionTitle('chat.settings.policies'.tr(context: context)),
+      _SectionTitle('chat.settings_policies_title'.tr()),
       _SettingsCard(
         child: Column(
           children: [
             _PolicyRow(
-              icon: Icons.volunteer_activism_outlined,
-              text: 'chat.settings.policy_respect'.tr(context: context),
+              icon: AppIcons.volunteerActivismOutlined,
+              text: 'chat.settings_policy_respect'.tr(),
             ),
             _PolicyRow(
-              icon: Icons.block_outlined,
-              text: 'chat.settings.policy_abuse'.tr(context: context),
+              icon: AppIcons.blockOutlined,
+              text: 'chat.settings_policy_abuse'.tr(),
             ),
             _PolicyRow(
-              icon: Icons.campaign_outlined,
-              text: 'chat.settings.policy_spam'.tr(context: context),
+              icon: AppIcons.campaignOutlined,
+              text: 'chat.settings_policy_spam'.tr(),
             ),
             _PolicyRow(
-              icon: Icons.lock_outline,
-              text: 'chat.settings.policy_privacy'.tr(context: context),
+              icon: AppIcons.lockOutline,
+              text: 'chat.settings_policy_private_data'.tr(),
             ),
             _PolicyRow(
-              icon: Icons.flag_outlined,
-              text: 'chat.settings.policy_report'.tr(context: context),
+              icon: AppIcons.flagOutlined,
+              text: 'chat.settings_policy_report'.tr(),
             ),
           ],
         ),
       ),
       SizedBox(height: 16.h),
       Text(
-        'chat.settings.footer'.tr(context: context),
+        'chat.settings_moderation_notice'.tr(),
         textAlign: TextAlign.center,
         style: AppTextStyles.font13Regular.copyWith(
           color: AppColors.textSecondary,
@@ -159,7 +140,7 @@ class _SettingsCard extends StatelessWidget {
         ),
       ],
     ),
-    child: Material(type: MaterialType.transparency, child: child),
+    child: child,
   );
 }
 
@@ -179,13 +160,13 @@ class _MuteTile extends StatelessWidget {
     onChanged: onChanged,
     title: Text(label, style: AppTextStyles.font15SemiBold),
     subtitle: Text(
-      'chat.settings.mute_hint'.tr(context: context),
+      'chat.settings_mute_description'.tr(),
       style: AppTextStyles.font13Regular,
     ),
     secondary: Icon(
       isMuted
-          ? Icons.notifications_off_outlined
-          : Icons.notifications_none_outlined,
+          ? AppIcons.notificationsOffOutlined
+          : AppIcons.notificationsNoneOutlined,
       color: AppColors.brandNavy,
     ),
   );

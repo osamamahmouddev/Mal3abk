@@ -13,12 +13,14 @@ import '../../../../core/widgets/custom_state_widget.dart';
 import '../../../../core/widgets/fade_slide_in_widget.dart';
 import '../../../../core/widgets/shimmer_list_skeleton_widget.dart';
 import '../../../main_shell/presentation/widgets/main_shell_scope_widget.dart';
+import '../../data/models/booking_status.dart';
 import '../../data/models/player_booking_summary_model.dart';
 import '../cubit/my_bookings_cubit.dart';
 import '../cubit/my_bookings_state.dart';
 import '../cubit/my_bookings_tab.dart';
 import 'booking_status_style.dart';
 import '../../../../core/animations/ball_refresh_indicator.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class MyBookingsBlocBuilder extends StatelessWidget {
   const MyBookingsBlocBuilder({super.key});
@@ -49,6 +51,12 @@ class MyBookingsBlocBuilder extends StatelessWidget {
 
     Widget card(PlayerBookingSummaryModel booking, int index) {
       final canUpload = booking.allowedActions.canUploadProof;
+      final rejectionReason = booking.rejectionReason?.trim();
+      final isReceiptRejected =
+          booking.status == BookingStatus.rejected ||
+          ((booking.status == BookingStatus.expired ||
+                  booking.status == BookingStatus.cancelled) &&
+              (rejectionReason?.isNotEmpty ?? false));
       return FadeSlideInWidget(
         index: index,
         child: BookingCardWidget(
@@ -58,17 +66,33 @@ class MyBookingsBlocBuilder extends StatelessWidget {
           dateTime:
               '${CairoTime.dayAndTime(booking.startAt, lang)} – ${CairoTime.time(booking.endAt, lang)}',
           bookingCode: booking.reference,
-          status: BookingStatusStyle.tone(booking.status),
-          statusText: BookingStatusStyle.labelKey(
-            booking.status,
-          ).tr(context: context),
-          depositRowText: 'booking.deposit_receipt'.tr(context: context),
+          status: isReceiptRejected
+              ? BookingCardTone.rejected
+              : BookingStatusStyle.tone(booking.status),
+          statusText: isReceiptRejected
+              ? 'booking.receipt_rejected'.tr(context: context)
+              : BookingStatusStyle.labelKey(
+                  booking.status,
+                ).tr(context: context),
+          depositRowText: isReceiptRejected
+              ? 'booking.deposit_required_label'.tr(context: context)
+              : 'booking.deposit_receipt'.tr(context: context),
           depositAmount: 'common.price_egp'.tr(
             context: context,
             args: [booking.depositAmount.round().toLocalizedDigits(lang)],
           ),
+          noteText: isReceiptRejected
+              ? rejectionReason == null || rejectionReason.isEmpty
+                    ? 'booking.details.rejected_fallback'.tr(context: context)
+                    : 'booking.list.receipt_rejection_note'.tr(
+                        context: context,
+                        args: [rejectionReason],
+                      )
+              : null,
           primaryActionText: canUpload
-              ? 'booking.upload.cta'.tr(context: context)
+              ? (isReceiptRejected
+                    ? 'booking.details.reupload_receipt'.tr(context: context)
+                    : 'booking.upload.cta'.tr(context: context))
               : null,
           onPrimaryAction: canUpload
               ? () => open(AppRoutes.uploadProof, booking.id)
@@ -88,10 +112,10 @@ class MyBookingsBlocBuilder extends StatelessWidget {
             MyBookingsSuccess(:final items, :final tab) when items.isEmpty =>
               CustomStateWidget(
                 icon: Icon(switch (tab) {
-                  MyBookingsTab.upcoming => Icons.event_available_rounded,
-                  MyBookingsTab.pending => Icons.hourglass_top_rounded,
-                  MyBookingsTab.completed => Icons.sports_soccer_rounded,
-                  MyBookingsTab.cancelled => Icons.event_busy_rounded,
+                  MyBookingsTab.upcoming => AppIcons.eventAvailableRounded,
+                  MyBookingsTab.pending => AppIcons.hourglassTopRounded,
+                  MyBookingsTab.completed => AppIcons.sportsSoccerRounded,
+                  MyBookingsTab.cancelled => AppIcons.eventBusyRounded,
                 }),
                 title: 'booking.list.empty_${tab.name}'.tr(context: context),
                 description: 'booking.list.empty_desc_${tab.name}'.tr(

@@ -1,3 +1,4 @@
+import '../../../../core/animations/ball_refresh_indicator.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -19,6 +20,7 @@ import '../../../venue_shell/presentation/widgets/venue_section_card_widget.dart
 import '../../data/models/venue_report_models.dart';
 import '../../domain/repos/venue_reports_repo.dart';
 import '../cubit/venue_reports_cubit.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// What the platform owes the venue, what it paid and the bookings behind
 /// it, like the web "your payouts" page.
@@ -58,7 +60,7 @@ class VenuePayoutsScreen extends StatelessWidget {
             final s = (result as Success<VenuePayoutStatementModel>).data;
             final b = s.balance;
             String m(num v) => VenueFormat.money(context, v, b.currency);
-            return RefreshIndicator(
+            return BallRefreshIndicator(
               onRefresh: cubit.load,
               child: ListView(
                 padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 32.h),
@@ -141,7 +143,7 @@ class VenuePayoutsScreen extends StatelessWidget {
                     title: t('transfers_title'),
                     child: s.payouts.isEmpty
                         ? VenueEmptyLineWidget(
-                            icon: Icons.account_balance_wallet_outlined,
+                            icon: AppIcons.accountBalanceWalletOutlined,
                             text: t('no_transfers'),
                           )
                         : Column(
@@ -172,7 +174,7 @@ class VenuePayoutsScreen extends StatelessWidget {
                     title: t('bookings_title'),
                     child: s.bookings.isEmpty
                         ? VenueEmptyLineWidget(
-                            icon: Icons.receipt_long_outlined,
+                            icon: AppIcons.receiptLongOutlined,
                             text: t('no_bookings'),
                           )
                         : Column(

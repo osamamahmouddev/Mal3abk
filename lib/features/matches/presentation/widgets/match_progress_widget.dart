@@ -8,13 +8,15 @@ import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
 import '../../domain/match_progress.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// The road from challenge to played match as numbered steps, with what is
 /// needed next (and from whom) under the current one.
 class MatchProgressWidget extends StatelessWidget {
-  const MatchProgressWidget({required this.steps, super.key});
+  const MatchProgressWidget({required this.steps, this.onPitchChat, super.key});
 
   final List<ProgressStep> steps;
+  final VoidCallback? onPitchChat;
 
   @override
   Widget build(BuildContext context) {
@@ -58,17 +60,45 @@ class MatchProgressWidget extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            t('steps.${step.title}'),
-                            style: switch (step.state) {
-                              ProgressStepState.current =>
-                                AppTextStyles.font14Bold,
-                              ProgressStepState.upcoming =>
-                                AppTextStyles.font14Regular.copyWith(
-                                  color: AppColors.textMuted,
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  t('steps.${step.title}'),
+                                  style: switch (step.state) {
+                                    ProgressStepState.current =>
+                                      AppTextStyles.font14Bold,
+                                    ProgressStepState.upcoming =>
+                                      AppTextStyles.font14Regular.copyWith(
+                                        color: AppColors.textMuted,
+                                      ),
+                                    _ => AppTextStyles.font14SemiBold,
+                                  },
                                 ),
-                              _ => AppTextStyles.font14SemiBold,
-                            },
+                              ),
+                              if (step.title == MatchProgress.pitch) ...[
+                                _PitchBookingBadge(
+                                  booked: step.state == ProgressStepState.done,
+                                  failed:
+                                      step.state == ProgressStepState.failed,
+                                  label: t(
+                                    step.state == ProgressStepState.done
+                                        ? 'pitch_booked'
+                                        : 'pitch_not_booked',
+                                  ),
+                                ),
+                                if (onPitchChat != null)
+                                  IconButton(
+                                    onPressed: onPitchChat,
+                                    tooltip: t('chat_about_pitch'),
+                                    visualDensity: VisualDensity.compact,
+                                    icon: Icon(
+                                      AppIcons.chatBubbleOutline,
+                                      size: 19.r,
+                                    ),
+                                  ),
+                              ],
+                            ],
                           ),
                           if (step.note case final note?) ...[
                             hSpace(4),
@@ -106,6 +136,43 @@ class MatchProgressWidget extends StatelessWidget {
   }
 }
 
+class _PitchBookingBadge extends StatelessWidget {
+  const _PitchBookingBadge({
+    required this.booked,
+    required this.failed,
+    required this.label,
+  });
+
+  final bool booked;
+  final bool failed;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final background = booked
+        ? AppColors.successLight
+        : failed
+        ? AppColors.redLight
+        : AppColors.goldLight;
+    final foreground = booked
+        ? AppColors.successText
+        : failed
+        ? AppColors.redText
+        : AppColors.goldDark;
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 4.h),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(20.r),
+      ),
+      child: Text(
+        label,
+        style: AppTextStyles.font12SemiBold.copyWith(color: foreground),
+      ),
+    );
+  }
+}
+
 class _Dot extends StatelessWidget {
   const _Dot({required this.state, required this.number});
 
@@ -119,12 +186,12 @@ class _Dot extends StatelessWidget {
       ProgressStepState.done => (
         AppColors.successGreen,
         AppColors.white,
-        Icon(Icons.check_rounded, size: 16.r, color: AppColors.white),
+        Icon(AppIcons.checkRounded, size: 16.r, color: AppColors.white),
       ),
       ProgressStepState.failed => (
         AppColors.redText,
         AppColors.white,
-        Icon(Icons.close_rounded, size: 16.r, color: AppColors.white),
+        Icon(AppIcons.closeRounded, size: 16.r, color: AppColors.white),
       ),
       ProgressStepState.current => (
         AppColors.accentGold,

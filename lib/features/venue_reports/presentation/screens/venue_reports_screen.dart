@@ -1,3 +1,4 @@
+import '../../../../core/animations/ball_refresh_indicator.dart';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
@@ -19,6 +20,7 @@ import '../../../../core/widgets/alert_banner_widget.dart';
 import '../../../../core/widgets/app_top_snack_bar.dart';
 import '../../../../core/widgets/custom_app_bar_widget.dart';
 import '../../../../core/widgets/shimmer_list_skeleton_widget.dart';
+import '../../../../core/widgets/mal3abak_loading_widget.dart';
 import '../../../venue_shell/data/models/venue_model.dart';
 import '../../../venue_shell/presentation/cubit/venue_session_cubit.dart';
 import '../../../venue_shell/presentation/cubit/venue_session_state.dart';
@@ -26,6 +28,7 @@ import '../../../venue_shell/presentation/venue_format.dart';
 import '../../../venue_shell/presentation/widgets/venue_section_card_widget.dart';
 import '../../domain/repos/venue_reports_repo.dart';
 import '../cubit/venue_reports_cubit.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// Bookings, revenue, occupancy per pitch, peak hours and status split for
 /// a period, with the bookings CSV, like the web reports page.
@@ -85,9 +88,9 @@ class VenueReportsScreen extends StatelessWidget {
                     icon: state.exporting
                         ? const SizedBox.square(
                             dimension: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2),
+                            child: Mal3abakLoadingWidget(),
                           )
-                        : const Icon(Icons.ios_share_rounded),
+                        : const Icon(AppIcons.iosShareRounded),
                   ),
                 ),
               ],
@@ -141,7 +144,7 @@ class _Body extends StatelessWidget {
     return BlocBuilder<VenueReportsCubit, VenueReportsState>(
       builder: (context, state) {
         final r = state.report;
-        return RefreshIndicator(
+        return BallRefreshIndicator(
           onRefresh: cubit.load,
           child: ListView(
             padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 32.h),
@@ -213,7 +216,7 @@ class _Body extends StatelessWidget {
                   padding: EdgeInsets.zero,
                 ),
               if (r != null) ...[
-                if (state.loading) const LinearProgressIndicator(minHeight: 2),
+                if (state.loading) const Mal3abakLoadingWidget(),
                 VenueSectionCardWidget(
                   title: t('money_title'),
                   child: Column(
@@ -301,7 +304,7 @@ class _Body extends StatelessWidget {
                     children: [
                       if (r.pitchUtilization.isEmpty)
                         VenueEmptyLineWidget(
-                          icon: Icons.stadium_outlined,
+                          icon: AppIcons.stadiumOutlined,
                           text: t('no_pitches'),
                         ),
                       for (final p in r.pitchUtilization)
@@ -354,7 +357,7 @@ class _Body extends StatelessWidget {
                         ..sort((a, b) => b.bookings.compareTo(a.bookings));
                       if (hours.isEmpty) {
                         return VenueEmptyLineWidget(
-                          icon: Icons.schedule_rounded,
+                          icon: AppIcons.scheduleRounded,
                           text: t('no_bookings'),
                         );
                       }
@@ -381,7 +384,7 @@ class _Body extends StatelessWidget {
                   title: t('status_title'),
                   child: r.statusDistribution.isEmpty
                       ? VenueEmptyLineWidget(
-                          icon: Icons.pie_chart_outline_rounded,
+                          icon: AppIcons.pieChartOutlineRounded,
                           text: t('no_bookings'),
                         )
                       : Column(

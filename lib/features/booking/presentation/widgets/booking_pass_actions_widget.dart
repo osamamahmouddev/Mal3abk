@@ -1,4 +1,3 @@
-import 'package:add_2_calendar/add_2_calendar.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -6,7 +5,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/app/app_spaces.dart';
-import '../../../../core/styles/app_assets.dart';
+import '../../../../core/styles/app_icons.dart';
 import '../../../../core/utils/cairo_time.dart';
 import '../../../../core/widgets/app_top_snack_bar.dart';
 import '../../data/models/player_booking_detail_model.dart';
@@ -40,21 +39,20 @@ class BookingPassActionsWidget extends StatelessWidget {
       }
     }
 
-    Future<void> addToCalendar() async {
+    Future<void> callVenue() async {
       HapticFeedback.selectionClick();
-      await Add2Calendar.addEvent2Cal(
-        Event(
-          title: title,
-          description: 'booking.pass.calendar_note'.tr(
-            context: context,
-            args: [booking.reference],
-          ),
-          location: venue?.address,
-          startDate: booking.startAt,
-          endDate: booking.endAt,
-          timeZone: 'Africa/Cairo',
-        ),
+      final phone = venue?.phoneNumber?.trim();
+      if (phone == null || phone.isEmpty) return;
+      final opened = await launchUrl(
+        Uri(scheme: 'tel', path: phone),
+        mode: LaunchMode.externalApplication,
       );
+      if (!opened && context.mounted) {
+        AppTopSnackBar.showError(
+          context,
+          'booking.details.call_unavailable'.tr(context: context),
+        );
+      }
     }
 
     Future<void> share() async {
@@ -71,9 +69,10 @@ class BookingPassActionsWidget extends StatelessWidget {
 
     final actions = [
       if (venue?.hasLocation ?? false)
-        (AppAssets.icDirections, 'directions', directions),
-      (AppAssets.icCalendar, 'calendar', addToCalendar),
-      (AppAssets.icShare, 'share', share),
+        (AppIcons.directions, 'directions', directions),
+      if (venue?.phoneNumber?.isNotEmpty ?? false)
+        (AppIcons.callRounded, 'call', callVenue),
+      (AppIcons.share, 'share', share),
     ];
 
     return Row(
@@ -82,8 +81,8 @@ class BookingPassActionsWidget extends StatelessWidget {
           if (i > 0) vSpace(8),
           Expanded(
             child: BookingQuickActionWidget(
-              iconAsset: icon,
-              label: 'booking.pass.$key'.tr(context: context),
+              icon: icon,
+              label: 'booking.details.$key'.tr(context: context),
               onTap: onTap,
             ),
           ),

@@ -6,11 +6,11 @@
     "english": "English",
     "arabic": "Arabic",
     "loading": "Loading...",
+    "sending": "Sending...",
     "retry": "Retry",
     "ok": "OK",
     "cancel": "Cancel",
     "back": "Back",
-    "back_home": "Back to home",
     "confirm": "Confirm",
     "save": "Save",
     "continue": "Continue",
@@ -29,15 +29,24 @@
       "now": "Just now",
       "minutes": {
         "one": "1 min ago",
-        "other": "{} min ago"
+        "other": "{} min ago",
+        "two": "2 min",
+        "few": "{} min",
+        "many": "{} min"
       },
       "hours": {
         "one": "1 hour ago",
-        "other": "{} hours ago"
+        "other": "{} hours ago",
+        "two": "2 hours",
+        "few": "{} hours",
+        "many": "{} hours"
       },
       "days": {
         "one": "Yesterday",
-        "other": "{} days ago"
+        "other": "{} days ago",
+        "two": "2 days",
+        "few": "{} days",
+        "many": "{} days"
       }
     },
     "resend_in": "You can request a new code in {}",
@@ -52,7 +61,9 @@
       "avatar_subtitle": "A clear photo of your face helps teammates recognise you.",
       "proof_title": "Transfer receipt",
       "proof_subtitle": "Make sure the amount and transaction number are readable."
-    }
+    },
+    "back_to_home": "Back to home",
+    "venue": "venue"
   },
   "offline": {
     "showing_saved": "No internet. Last updated: {}. Times may have changed.",
@@ -104,6 +115,7 @@
       "removed_from_team": "A team leader removed you from this team. Ask them for a new invite or send a join request.",
       "suspended": "This team is suspended by Malabak and cannot do this right now.",
       "invalid_location": "Choose the governorate and city.",
+      "invalid_color": "Choose one of the available team colors.",
       "invalid_name": "The team name must be 3 to 40 characters.",
       "invite_code_expired": "This invite code has expired. Ask the captain for a new one.",
       "join_request_already_handled": "This request was already handled.",
@@ -122,7 +134,10 @@
       "player_not_in_team": "You're not in this team.",
       "roster_full": "The squad is full.",
       "settings_not_saved": "The team was created, but its privacy choice was not saved. Change it from the team settings.",
-      "self_removal_must_transfer_captaincy": "Hand over the captaincy before leaving."
+      "self_removal_must_transfer_captaincy": "Hand over the captaincy before leaving.",
+      "captaincy_offer_already_pending": "There is already a pending captaincy offer for this team.",
+      "captaincy_offer_expired": "This captaincy offer is no longer available.",
+      "captaincy_offer_not_recipient": "Only the receiving player can respond to this offer."
     },
     "matches": {
       "cannot_challenge_self": "You can't challenge your own team.",
@@ -298,6 +313,9 @@
     "tomorrow": "Tomorrow",
     "play_day": "Day",
     "play_hour": "Kick-off time",
+    "pitch_size": "Size",
+    "all_sizes": "All",
+    "hero_subtitle": "Pick a day and time to find a pitch",
     "search_pitch": "Find a Pitch",
     "upcoming_booking": "Upcoming Booking",
     "teams_activity": "Teams Activity",
@@ -338,10 +356,19 @@
     "show_all_egypt": "Show all of Egypt",
     "use_my_location": "Use my current location",
     "near_me": "Near you",
+    "available_at": "Available {}",
     "location_unavailable": "Unable to determine your current location. You can enable it in Settings.",
     "sponsored": "Featured pitches",
     "sponsored_badge": "Ad",
-    "sponsored_cta": "Book now"
+    "sponsored_cta": "Book now",
+    "quick_booking": {
+      "nav_action": "Book",
+      "dismiss": "Close quick booking",
+      "title": "Book a pitch",
+      "subtitle": "Find a nearby pitch or return to your bookings",
+      "find_pitch": "Find a pitch",
+      "my_bookings": "My bookings"
+    }
   },
   "explore": {
     "list_title": "Explore Pitches",
@@ -394,6 +421,9 @@
     "pin_180": "180 EGP",
     "pin_140": "140 EGP",
     "filters": {
+      "pitch_cover": "Pitch cover",
+      "covered": "Covered",
+      "open": "Open-air",
       "title": "Filters",
       "clear": "Clear",
       "clear_all": "Clear all",
@@ -424,21 +454,11 @@
         "empty_title": "No reviews yet",
         "empty_description": "Reviews from players who played here will show up here."
       },
-      "meters": "{} × {} m",
-      "review": {
-        "title": "Rate the venue",
-        "hint": "Your rating helps other players choose well",
-        "comment": "Comment (optional)",
-        "submit": "Send rating",
-        "pick_stars": "Pick a star rating first",
-        "sent": "Your rating was sent for review",
-        "star": "{} out of 5 stars"
-      },
       "facility_photos_badge": "Facility & Amenities Photos",
       "pitches_photos_hint": "Turf surface photos and pitch specs are shown separately for booking.",
       "pitch_photos_count": "{} pitch photos",
       "payment_title": "Payment & deposit",
-      "payment_body": "Vodafone Cash or InstaPay. The deposit is deducted from the booking, and you see the amount before you transfer. The rest is paid at the venue.",
+      "payment_body": "Vodafone Cash or InstaPay. Deposit is 50 EGP per hour and is deducted from the booking. The rest is paid at the venue.",
       "starts_from": "Starts from",
       "book": "Book pitch",
       "title": "Venue",
@@ -466,6 +486,9 @@
       "per_hour_short": "/hr"
     },
     "slots": {
+      "duration": "Duration",
+      "one_hour": "1 hour",
+      "two_hours": "2 hours",
       "title": "Choose pitch & time",
       "section": "Times — {}",
       "booked": "Booked",
@@ -482,7 +505,6 @@
     },
     "favorites_empty_title": "No favourite pitches",
     "favorites_empty_desc": "Tap the heart on any pitch to find it here quickly.",
-    "pitch_type": "{}v{}",
     "next_available": "Next free: {}",
     "no_results_title": "No matching pitches",
     "no_results_desc": "Try another area or clear some filters.",
@@ -552,6 +574,13 @@
     "pending_tab": "Pending",
     "submit_request": "Send Booking Request",
     "individual_booking": "Individual Booking",
+    "team_booking": "Book for Team",
+    "booking_type_title": "Who is this booking for?",
+    "booking_type_hint": "Team bookings are linked to the challenge; individual bookings stay under your account.",
+    "team_booking_unavailable_hint": "Team booking is available when choosing a pitch for an agreed match.",
+    "team_booking_context": "This booking will be linked to the team challenge",
+    "slot_taken_title": "This slot was taken",
+    "slot_taken_body": "That hour is no longer available. Go back and choose another slot to continue.",
     "price_summary": "Price Summary",
     "one_hour_rate": "1 Hour × 150 EGP",
     "service_fee": "Service Fee",
@@ -580,6 +609,13 @@
       "title": "Pay deposit",
       "timer_title": "Slot held temporarily — {} left",
       "timer_body": "Upload the transfer receipt before time runs out. The booking isn't confirmed until the venue reviews the transfer.",
+      "timer_critical_title": "Last 5 minutes — {} left",
+      "timer_critical_body": "Upload the receipt now so the hold does not expire and the slot returns to others.",
+      "timer_expired_title": "The booking hold expired",
+      "timer_expired_body": "The slot is available to others now. Go back and choose a new time if you still want to book.",
+      "expired_cta": "Hold expired",
+      "choose_new_time": "Choose another time",
+      "expired_paid_note": "If you already transferred, contact the venue from the booking page.",
       "booking_no": "Booking no.",
       "choose_method": "Choose transfer method",
       "instapay": "InstaPay",
@@ -589,7 +625,7 @@
       "recipient": "Recipient name",
       "tip": "Write booking no. {} in the transfer note so the venue can match the amount quickly.",
       "steps": "Steps",
-      "step1": "Transfer exactly {} to the number or account",
+      "step1": "Transfer exactly 50 EGP to the number or account",
       "step2": "Take a clear photo of the transfer receipt",
       "step3": "Upload the receipt — the venue reviews within 2 hours",
       "cta": "I've transferred — upload receipt",
@@ -663,6 +699,20 @@
       "deposit_approved": "✓ Approved by venue",
       "pay_at_venue": "Pay at venue",
       "view_receipt": "View uploaded transfer receipt",
+      "rejected_title": "The venue rejected the transfer receipt",
+      "rejection_meta": "Rejection reason from the venue · {}",
+      "rejected_fallback": "The receipt is unclear or the transfer details do not match the requested amount.",
+      "hold_remaining": "The slot is held for {} more minutes. Then the request expires and the slot opens to others.",
+      "hold_expired": "The receipt upload window expired and the slot is no longer held.",
+      "reupload_prompt": "Upload a valid receipt before the hold expires to keep the booking.",
+      "reupload_receipt": "Re-upload receipt",
+      "receipt_title": "Uploaded receipt",
+      "receipt_rejected": "Rejected",
+      "receipt_unavailable": "Couldn't open the transfer receipt right now.",
+      "call_unavailable": "Couldn't call the venue.",
+      "deposit_required": "Deposit required",
+      "paid_to_date": "Approved so far",
+      "policy_unavailable": "Booking policy is currently unavailable.",
       "address": "42 El Tayaran St, Nasr City",
       "address_meta": "2.5 km from you · Parking · Changing rooms",
       "policy_title": "This booking's policy",
@@ -677,7 +727,8 @@
       "t1": "Tue 29 · 4:10 PM",
       "t2": "Tue 29 · 4:22 PM",
       "t3": "Tue 29 · 5:05 PM",
-      "cancel": "Cancel booking"
+      "cancel": "Cancel booking",
+      "receipt_uploaded": "Receipt uploaded at {}"
     },
     "amount_200": "200 EGP",
     "amount_70": "70 EGP",
@@ -686,6 +737,7 @@
       "sample2_venue": "Al Madina Pitch",
       "sample2_time": "Mon, Jul 28 · 10:00 – 11:00 PM",
       "sample2_note": "Reason: the receipt shows 30 EGP. Re-upload within 45 minutes.",
+      "receipt_rejection_note": "Rejection reason: {}",
       "details": "Details",
       "empty_upcoming": "No upcoming bookings",
       "empty_pending": "Nothing pending",
@@ -717,7 +769,18 @@
       "not_allowed": "This booking can't be cancelled now.",
       "refund_amount": "You'll get back EGP {} ({}% of the deposit)",
       "no_refund": "The deposit isn't refundable under the venue's policy.",
-      "deadline": "Free cancellation until {}"
+      "deadline": "Free cancellation until {}",
+      "free_remaining": "Free cancellation — {} left before the deadline",
+      "expired_header": "Free cancellation deadline passed ({})",
+      "venue_booking": "{} — {}",
+      "booking_reference": "{} · {}",
+      "remaining_time": "{} h {} min left before the deadline",
+      "paid_deposit_amount": "Deposit paid",
+      "refund_amount_short": "You'll get back",
+      "late_refund_amount": "Deposit is non-refundable",
+      "expired_cancel_blocked": "The free cancellation deadline has passed. You can keep the booking, but cancellation is unavailable.",
+      "venue_fallback": "Venue",
+      "pitch_fallback": "Pitch"
     },
     "status": {
       "draft": "New",
@@ -798,15 +861,37 @@
       "open_challenges": "Open to challenges",
       "recruiting": "Recruiting",
       "search_hint": "Search by team name",
+      "challenge_action": "Challenge",
+      "last_five": "Last 5:",
+      "not_played_yet": "No matches played yet",
+      "result_win_short": "W",
+      "result_win": "Won",
+      "result_draw_short": "D",
+      "result_draw": "Draw",
+      "result_loss_short": "L",
+      "result_loss": "Lost",
+      "result_unknown_short": "?",
+      "result_unknown": "Unknown result",
+      "filters": "Filters",
+      "filters_title": "Filter teams",
+      "location": "Location",
+      "age_filter": "Age range",
+      "rating_filter": "Minimum rating",
+      "any_rating": "Any rating",
+      "nearest": "Teams nearest to me",
+      "apply_filters": "Apply filters",
+      "clear_filters": "Clear filters",
+      "age_range_value": "Ages {} - {}",
       "new_team_hint": "Build your squad and invite friends",
-      "join_code_hint": "Got a code from a captain? Use it here"
-      ,"global_chat": "Global chat"
-      ,"global_chat_hint": "Talk to players across Egypt respectfully"
-      ,"invitation_badge": "New invitation"
-      ,"invitation_join": "Join team"
-      ,"invitation_dismiss": "Dismiss"
-      ,"invitation_joined": "You joined {}"
-      ,"invitation_dismissed": "Invitation hidden"
+      "join_code_hint": "Got a code from a captain? Use it here",
+      "global_chat": "Global chat",
+      "global_chat_hint": "Talk to players across Egypt respectfully",
+      "invitation_badge": "New invitation",
+      "invitation_join": "Join team",
+      "invitation_dismiss": "Dismiss",
+      "invitation_joined": "You joined {}",
+      "invitation_dismissed": "Invitation hidden",
+      "challenges_empty_filtered": "No challenges with this status"
     },
     "profile": {
       "goals_for": "Goals for",
@@ -828,12 +913,23 @@
       "meta": "{} · Captain: {} · {} players",
       "rank_badge": "#{} in {}",
       "request_join": "Ask to join",
+      "team_chat": "Team chat",
       "tactics": "Line-up board",
       "unranked": "Not ranked yet — needs confirmed matches",
       "upcoming": "Upcoming matches",
       "vs": "vs {}",
       "pitch_booked": "Pitch booked",
-      "pitch_needs_booking": "Needs booking"
+      "pitch_needs_booking": "Needs booking",
+      "accept_invitation": "Accept invitation"
+    },
+    "edit_profile": {
+      "title": "Edit team details",
+      "edit_short": "Edit",
+      "save": "Save changes",
+      "saved": "Team details updated",
+      "remove_logo": "Remove current logo",
+      "invalid_fields": "Enter a valid team name and location",
+      "invalid_name": "Team name must be at least 2 characters"
     },
     "positions": {
       "gk": "GK",
@@ -845,9 +941,16 @@
       "title": "New team",
       "name": "Team name",
       "name_hint": "Al Nogoum",
+      "name_checking": "Checking name availability…",
+      "name_available": "This name is available here",
+      "name_taken": "This name is already used here",
+      "logo_label": "Team logo",
+      "upload_logo": "Or upload a photo",
       "bio": "Short bio",
       "bio_hint": "A match every Saturday night. We play for fun but love to win.",
       "area": "Team area",
+      "age_range": "Preferred player age",
+      "age_range_hint": "Choose the team's age range",
       "visibility": "Who can see the team?",
       "public": "Public",
       "public_sub": "Shows in search and any captain can challenge you",
@@ -869,7 +972,20 @@
       "new_code_desc": "The old code stops working right away, and nobody can join with it.",
       "done": "Done — view members",
       "join_note": "Players open \"Join with code\" on My teams and enter it.",
-      "share_message": "Join my team on Malabak! Tap the link: {}\nOr open the app → My teams → Join with code, and enter: {}"
+      "share_message": "Join my team on Malabak! Tap the link: {}\nOr open the app → My teams → Join with code, and enter: {}",
+      "search_title": "Or find a registered player",
+      "search_subtitle": "Find a registered player and send a direct invitation.",
+      "search_hint": "Name or mobile number",
+      "search_empty": "No players found with that name",
+      "send": "Invite",
+      "player_sent": "Invitation sent to the player",
+      "sent": "Sent ✓",
+      "sent_summary": "Sent {} invitation · it expires in 7 days",
+      "pending_title": "Invitations awaiting a response",
+      "pending_player": "Unnamed player",
+      "pending_until": "Expires {{date}}",
+      "cancel": "Cancel",
+      "player_city_unknown": "Location unavailable"
     },
     "join": {
       "title": "Join a team",
@@ -885,7 +1001,7 @@
       "captain": "Captain",
       "joined": "In the team since {}",
       "make_captain": "Make {} captain",
-      "make_captain_desc": "{} becomes captain right away and you stay a member.",
+      "make_captain_desc": "{} will receive a captaincy offer. The transfer happens only after they accept.",
       "make_vice": "Make {} vice-captain",
       "make_vice_desc": "{} will be able to invite players, accept join requests, remove members and change team settings.",
       "make_member": "Make {} a member again",
@@ -895,6 +1011,15 @@
       "disband": "Close the team",
       "disband_title": "Close the team?",
       "disband_desc": "You are the only member, so leaving closes the team and hides it from everyone. Its past results stay on record."
+    },
+    "captaincy": {
+      "waiting_title": "Captaincy offer awaiting a response",
+      "waiting_description": "The offer was sent to {}. Captaincy moves only after they accept.",
+      "received_title": "You received a captaincy offer",
+      "received_description": "{} offered to transfer captaincy to you. Decide within 48 hours.",
+      "accept": "Accept",
+      "decline": "Decline",
+      "cancel": "Cancel offer"
     },
     "rankings": {
       "title": "Rankings",
@@ -920,7 +1045,7 @@
       "confirm": "Leave"
     },
     "common": {
-      "meta_members": "\u2068{}\u2069 · {} members",
+      "meta_members": "{} · {} members",
       "rating": "Rating"
     },
     "requests": {
@@ -959,6 +1084,10 @@
       "declineRequest": "Request declined.",
       "removeMember": "Player removed.",
       "transferCaptaincy": "Captaincy transferred.",
+      "offerCaptaincy": "Captaincy offer sent.",
+      "acceptCaptaincyOffer": "You are now the team captain.",
+      "declineCaptaincyOffer": "Captaincy offer declined.",
+      "cancelCaptaincyOffer": "Captaincy offer cancelled.",
       "makeViceCaptain": "The player is now vice-captain.",
       "makeMember": "The player is a member again.",
       "leaveTeam": "You left the team.",
@@ -979,7 +1108,8 @@
     "challenges_title": "Team challenges",
     "no_challenges": "No challenges found",
     "challenge_filters": {
-      "all": "All"
+      "all": "All",
+      "show_all": "Show all"
     },
     "challenge_team_title": "Challenge Team",
     "challenge_details_title": "Challenge Details",
@@ -987,7 +1117,7 @@
     "submit_result_title": "Submit Result",
     "accept_challenge": "Accept Challenge",
     "decline_challenge": "Decline Challenge",
-      "apologize_to_team": "Apologize to team",
+    "apologize_to_team": "Apologize to team",
     "submit_result_btn": "Confirm & Submit Result",
     "minutes": "{} min",
     "schedule": {
@@ -997,6 +1127,9 @@
       "today": "Today"
     },
     "challenge": {
+      "contact_team": "Message the team before challenging",
+      "available_times": "Opponent team's available times for this day",
+      "no_available_times": "The opposing team is busy that day. Choose another day.",
       "my_team": "Your team",
       "your_team": "Your team",
       "pick_team": "Challenge with which team?",
@@ -1009,12 +1142,22 @@
       "when": "When",
       "duration": "Length",
       "venue": "Pitch",
+      "pitch_booking": "Pitch booking",
+      "pitch_booked": "Booked",
+      "pitch_not_booked": "Not booked",
       "venue_tbd": "To be agreed",
       "notes_label": "Message",
       "declined_reason": "Decline reason",
       "your_turn": "Your turn to reply — accept, decline or suggest another time.",
       "waiting": "Waiting for {} to reply.",
       "accepted_note": "Challenge accepted — the match is on both teams' schedules.",
+      "report_deposit_issue": "Report a deposit commitment issue",
+      "report_deposit_title": "Report a deposit issue",
+      "report_deposit_notice": "Your report will be reviewed by the admins. Submitting a report does not penalize the other team.",
+      "report_deposit_hint": "Describe the agreement and what happened",
+      "send_report": "Send report",
+      "report_sent_title": "Report submitted",
+      "report_sent_notice": "Admins will review the report and its evidence before taking action.",
       "counter": "Suggest another time",
       "counter_send": "Send suggestion",
       "view_match": "Match details",
@@ -1043,10 +1186,39 @@
         "decline": "Challenge declined",
         "counterPropose": "Your suggestion was sent",
         "cancel": "Challenge cancelled"
+      },
+      "history": {
+        "title": "Challenge history",
+        "empty": "No events recorded yet",
+        "load_error": "We couldn't load the challenge history",
+        "sent": "Challenge sent",
+        "counter_proposed": "A new time was proposed",
+        "accepted": "Challenge accepted",
+        "declined": "Challenge declined",
+        "cancelled": "Challenge cancelled",
+        "updated": "Challenge updated"
       }
     },
     "match": {
+      "attendance": {
+        "title": "Who's coming?",
+        "subtitle": "Each player confirms only their own attendance",
+        "going": "Going",
+        "maybe": "Maybe",
+        "not_going": "Can't make it",
+        "players": "Player responses",
+        "empty": "No one has confirmed yet. Each player can respond from their own account.",
+        "load_error": "We couldn't load attendance",
+        "saving": "Updating your attendance"
+      },
       "venue_tbd": "Pitch not set yet",
+      "challenge_label": "Challenge",
+      "challenge_accepted": "Accepted",
+      "pitch_booking": "Pitch booking",
+      "pitch_not_booked": "Not booked",
+      "pitch_booked": "Booked",
+      "choose_pitch_in_chat": "Agree on a pitch in chat, then book it at least one hour before kick-off.",
+      "book_pitch_by": "Book the pitch before {}. Kick-off is {}.",
       "booking_title": "Club booking",
       "booking_pending": "The time is agreed. Book the pitch here to attach it to this match.",
       "book_venue": "Book the pitch",
@@ -1072,6 +1244,8 @@
       "awaiting_verification_note": "The {} result is waiting for the other team to confirm.",
       "disputed_note": "The result is disputed and under admin review. Reason: {}",
       "submit_note": "Match over? Report the score so it counts in the rankings.",
+      "submission_expired_note": "The result submission window has closed, so this result will not affect rankings.",
+      "no_booking_result_note": "You cannot submit a result because the pitch was not booked before kick-off.",
       "not_started_note": "You can report the score once the match starts.",
       "confirm": "Confirm result",
       "dispute": "Dispute",
@@ -1148,7 +1322,7 @@
       "steps": {
         "sent": "Challenge sent",
         "agreed": "Both teams agreed on the time",
-        "pitch": "Pitch booked",
+        "pitch": "Pitch booking",
         "result": "Result"
       },
       "note_your_turn": "Your turn: accept or propose another time",
@@ -1159,11 +1333,40 @@
       "note_expired": "The time passed without a reply",
       "note_follow_in_match": "Open the match: someone calls the pitch, books it and taps \"Booked\"",
       "note_book_pitch": "Call the pitch to book, then tap \"Booked\" below",
-      "note_pitch_pending": "Waiting for someone from either team to book the pitch",
+      "note_pitch_pending": "You agreed on the match time, but the pitch isn't booked yet. Coordinate with the team and book it at least one hour before kick-off.",
       "note_enter_result": "The match has started — the captain enters the result when it ends",
       "note_verifying": "The result is waiting for the other team to confirm",
       "note_disputed": "The result is disputed and under admin review",
-      "note_match_cancelled": "The match was cancelled"
+      "note_match_cancelled": "The match was cancelled",
+      "note_book_by": "Book the pitch before {}. Kick-off is {}; the match is cancelled if it's still unbooked one hour before.",
+      "note_hour_taken": "Someone else booked this hour at the venue — pick another hour",
+      "note_cancelled_not_booked": "The match was cancelled because the pitch wasn't booked. Kick-off was {}; the booking deadline was {} (one hour earlier).",
+      "pitch_booked": "Booked",
+      "pitch_not_booked": "Not booked",
+      "chat_about_pitch": "Chat with the team about booking",
+      "note_cancelled_withdrew": "{} withdrew from the match",
+      "note_cancelled_late": "{} withdrew late (on their record)",
+      "note_cancelled_moved": "Moved to another hour — see the new challenge"
+    },
+    "deadline": {
+      "hour_taken_title": "That hour is gone",
+      "hour_taken_body": "Someone else booked the same hour at {}. Pick another free hour and the other team will confirm it.",
+      "pick_another_hour": "Pick another hour",
+      "waiting_captain": "Waiting for the captain to pick another hour.",
+      "pick_note": "Free hours at the same venue. It goes to the other team as a new challenge.",
+      "no_free_hours": "No free hours that day. Try another day.",
+      "moved_done": "Sent to the other team to confirm the new hour",
+      "withdraw": "Withdraw the team",
+      "withdrawn": "Your withdrawal was sent to the other team",
+      "withdraw_title": "Withdraw from the match?",
+      "withdraw_body": "The match is called off and the other team is told why.",
+      "withdraw_late_warning": "Less than 3 hours to kick-off, so this counts as a late withdrawal on your team's record.",
+      "withdraw_reason": "Reason",
+      "withdraw_reason_hint": "e.g. we're short of players",
+      "withdraw_confirm": "Confirm withdrawal"
+    },
+    "availability": {
+      "load_failed": "Could not load the team availability."
     }
   },
   "profile": {
@@ -1201,7 +1404,49 @@
     "empty_desc": "Bookings, challenges and match results will show up here.",
     "view": "View"
   },
+  "support": {
+    "tickets": {
+      "title": "Support requests",
+      "subtitle": "Follow your questions and issues with the support team in one place.",
+      "new": "New support request",
+      "empty_title": "No support requests yet",
+      "empty_body": "If something is wrong with a booking or your account, tell us and we will help."
+    },
+    "new": {
+      "title": "New support request",
+      "subtitle": "Share the details so we can follow up quickly.",
+      "category": "Request type",
+      "subject": "Subject",
+      "subject_hint": "For example: My booking is still pending",
+      "message": "Details",
+      "message_hint": "Explain what happened",
+      "submit": "Send request"
+    },
+    "thread": {
+      "title": "Support conversation",
+      "reply_hint": "Write a reply...",
+      "send": "Send",
+      "resolution": "Resolved:"
+    },
+    "status": {
+      "Open": "Open",
+      "InProgress": "In progress",
+      "WaitingOnRequester": "Your reply needed",
+      "Resolved": "Resolved",
+      "Closed": "Closed"
+    },
+    "categories": {
+      "Booking": "Booking",
+      "Deposit": "Deposit",
+      "Refund": "Refund",
+      "Account": "Account",
+      "TeamMatchDispute": "Team or match",
+      "Subscription": "Subscription",
+      "Other": "Other"
+    }
+  },
   "settings": {
+    "more_options": "More account settings",
     "title": "Settings",
     "notifications_section": "Notifications",
     "privacy_section": "Privacy",
@@ -1213,7 +1458,8 @@
       "faq2_q": "Does Mal3abk verify transfers?",
       "faq2_a": "The venue checks your transfer receipt itself and confirms the booking from its dashboard; you get a notification as soon as it does.",
       "faq3_q": "When do I get my deposit refunded upon cancellation?",
-      "faq3_a": "Refunds follow each venue's cancellation policy, shown on its page before you book; the cancel screen shows the exact amount you'll get back."
+      "faq3_a": "Refunds follow each venue's cancellation policy, shown on its page before you book; the cancel screen shows the exact amount you'll get back.",
+      "open_tickets": "Contact support"
     },
     "account_section": "Account",
     "change_phone": "Change phone number",
@@ -1468,20 +1714,15 @@
       },
       "submitted": {
         "title": "Your venue is under review",
-        "body": "Malabak is reviewing your venue (usually within two working days). It shows to players once approved.",
-        "admin_prefix": "",
-        "action": ""
+        "body": "Malabak is reviewing your venue (usually within two working days). It shows to players once approved."
       },
       "suspended": {
         "title": "The venue is suspended",
-        "body": "The venue is hidden and can't be booked until Malabak reactivates it.",
-        "admin_prefix": "",
-        "action": ""
+        "body": "The venue is hidden and can't be booked until Malabak reactivates it."
       },
       "draft": {
         "title": "Venue setup is incomplete",
         "body": "The venue isn't visible to players yet. Finish its details and photos and send it for review.",
-        "admin_prefix": "",
         "action": "Finish setup now"
       }
     },
@@ -1802,6 +2043,7 @@
         "night": "Night",
         "morning": "Day",
         "quick": "Quick times:",
+        "night_at": "{}:00 pm",
         "selected": "Selected:",
         "late_summary": "{} night — (calendar: early {}, {})"
       },
@@ -2150,7 +2392,6 @@
         "pending_blocks": "If yes, nobody else can book it during review",
         "free_cancel": "before the match",
         "refund": "of the deposit",
-        "no_show": "",
         "late": "After that the venue may give the slot away",
         "reschedule": "before the match"
       },
@@ -2213,7 +2454,6 @@
       "stat_bookings": "bookings",
       "stat_spent": "paid",
       "stat_no_shows": "confirmed no-shows",
-      "no_bookings": "No bookings for this customer yet.",
       "last_bookings": "Latest bookings",
       "notes_title": "Staff notes",
       "notes_hint": "Not shown to the customer",
@@ -2330,8 +2570,6 @@
       },
       "pending_title": "Pending invitations",
       "invite_valid": "{} · valid until {}",
-      "allowed": "Allowed",
-      "not_allowed": "Not allowed",
       "waiting": "Pending",
       "resend": "Send again",
       "cancel": "Cancel",
@@ -2405,40 +2643,73 @@
     }
   },
   "chat": {
-    "composer_placeholder": "Write a message ...",
-    "player": "Player",
-    "team_member": "Team member",
-    "mention_team": "team",
-    "mention_all": "Mention the whole team",
-    "team_title": "Team chat",
-    "team_empty_title": "Start the conversation",
-    "team_empty_desc": "Keep in touch with your teammates, all in one place.",
-    "replying": "Replying to a message",
-    "typing": "{} is typing...",
-    "pick_reaction": "Pick a reaction",
-    "global_title": "Public chat",
-    "global_rules": "Respect everyone. Messages that break the rules are reviewed and removed.",
-    "global_empty_title": "No messages yet",
-    "global_empty_desc": "Start a useful topic with Mal3abk players across Egypt.",
     "errors": {
-      "load": "We couldn't load the chat",
-      "send": "Your message wasn't sent. Try again.",
-      "action": "Something went wrong. Try again.",
-      "banned": "You've been suspended from the chat"
+      "load_global": "Couldn't load the global chat. Please try again.",
+      "load_team": "Couldn't load the team chat. Please try again.",
+      "load_direct": "Couldn't load the private chat. Please try again.",
+      "send": "Couldn't send the message. Please try again.",
+      "banned": "You have been restricted from using chat."
     },
-    "settings": {
-      "title": "Chat settings",
-      "notifications": "Notifications",
-      "mute_global": "Mute public chat notifications",
-      "mute_team": "Mute team notifications",
-      "mute_hint": "Messages still show up in the chat",
-      "policies": "Group rules",
-      "policy_respect": "Respect everyone in the group and keep it polite.",
-      "policy_abuse": "No insults, offensive content or abuse of any kind.",
-      "policy_spam": "No spam or unauthorised ads.",
-      "policy_privacy": "Don't share phone numbers or personal details.",
-      "policy_report": "Report any message that breaks the rules.",
-      "footer": "Messages that break the rules may be removed, and their sender may be suspended from the chat."
+    "composer_placeholder": "Write a message ...",
+    "team_tab": "My team",
+    "global_tab": "Global chat",
+    "settings_title": "Chat settings",
+    "settings_notifications_title": "Notifications",
+    "settings_mute_global": "Mute global chat notifications",
+    "settings_mute_team": "Mute team notifications",
+    "settings_policies_title": "Group policies",
+    "settings_policy_respect": "Respect everyone in the group and keep the conversation polite.",
+    "settings_policy_abuse": "No insults, inappropriate content, or abuse.",
+    "settings_policy_spam": "No spam or unauthorized advertising.",
+    "settings_policy_private_data": "Do not share phone numbers or personal data.",
+    "settings_policy_report": "Report a message when it breaks the rules.",
+    "settings_done": "Done",
+    "global_subtitle": "Malabak players from across Egypt",
+    "global_policy_notice": "Be respectful. Messages that break the rules are removed and reviewed.",
+    "global_empty_title": "The chat is empty",
+    "global_empty_subtitle": "Start a useful conversation with players across Egypt.",
+    "typing": "{name} is typing...",
+    "reply_preview": "Reply to {name}: {message}",
+    "message_fallback": "message",
+    "mention_everyone": "Mention the whole team",
+    "team_member_fallback": "Team member",
+    "team_fallback": "team",
+    "member_fallback": "member",
+    "report_sent": "Your report was sent for review.",
+    "report_failed": "Could not send the report.",
+    "direct_subtitle": "Private chat between the captains",
+    "team_subtitle": "Chat with your teammates",
+    "team_empty_title": "Start the conversation",
+    "team_empty_subtitle": "Keep in touch with your teammates.",
+    "direct_title": "Private chat",
+    "team_title": "Team chat",
+    "choose_reaction": "Choose a reaction",
+    "readers_load_failed": "Could not load the readers list.",
+    "readers_title": "Seen by ({count})",
+    "readers_empty": "No one has seen this message yet.",
+    "reader_initial": "P",
+    "reply": "Reply to message",
+    "seen_by_count": "Seen by ({count})",
+    "seen_by": "Seen by",
+    "report_message": "Report message",
+    "settings_moderation_notice": "Messages that break the rules may be removed, and their senders may be restricted by the admins.",
+    "settings_mute_description": "Messages will remain in the chat.",
+    "player_fallback": "Player"
+  },
+  "reviews": {
+    "submit": {
+      "title": "Rate this venue",
+      "help": "Your review helps other players choose the right venue.",
+      "comment_hint": "Comment (optional)",
+      "send": "Submit review",
+      "success": "Your review was sent for review."
     }
+  },
+  "app_state": {
+    "maintenance_title": "The app is under maintenance",
+    "update_title": "Update required",
+    "maintenance_description": "We are improving the service. We will be back soon; please try again later.",
+    "update_description": "Update Malabak to the latest version for the best experience and to keep your account secure.",
+    "update_action": "Update from the store"
   }
 }

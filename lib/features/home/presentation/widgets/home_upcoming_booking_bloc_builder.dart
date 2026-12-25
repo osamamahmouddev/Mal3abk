@@ -28,7 +28,6 @@ class HomeUpcomingBookingBlocBuilder extends StatelessWidget {
           MyBookingsSuccess(:final items) when items.isNotEmpty => Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              hSpace(18),
               SectionHeaderWidget(
                 title: 'home.upcoming_booking'.tr(context: context),
                 actionText: 'home.bookings'.tr(context: context),
@@ -59,7 +58,6 @@ class HomeUpcomingBookingBlocBuilder extends StatelessWidget {
           _ => Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              hSpace(18),
               SectionHeaderWidget(
                 title: 'home.upcoming_booking'.tr(context: context),
                 actionText: 'home.bookings'.tr(context: context),
