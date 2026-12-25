@@ -82,7 +82,7 @@ class HomeLocationHeaderWidget extends StatelessWidget {
                 onTap: changeArea,
                 borderRadius: BorderRadius.circular(14.r),
                 child: Padding(
-                  padding: EdgeInsets.symmetric(vertical: 4.h),
+                  padding: EdgeInsets.symmetric(vertical: 2.h),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -111,7 +111,6 @@ class HomeLocationHeaderWidget extends StatelessWidget {
                                 color: AppColors.onNavyMuted,
                               ),
                             ),
-                            hSpace(1),
                             Row(
                               children: [
                                 const Flexible(

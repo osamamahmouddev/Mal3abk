@@ -82,7 +82,8 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final padding = EdgeInsets.symmetric(horizontal: 16.w);
     final reduceMotion = AppAnimations.isReduced(context);
-    final homeHeaderExtent = 68.h;
+    final textScale = MediaQuery.textScalerOf(context).scale(12) / 12;
+    final homeHeaderExtent = 76.h + ((textScale - 1).clamp(0, 1) * 80).h;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,

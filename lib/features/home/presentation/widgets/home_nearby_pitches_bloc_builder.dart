@@ -32,6 +32,8 @@ class HomeNearbyPitchesBlocBuilder extends StatelessWidget {
   Widget build(BuildContext context) {
     final lang = context.locale.languageCode;
     final padding = EdgeInsets.symmetric(horizontal: 16.w);
+    final textScale = MediaQuery.textScalerOf(context).scale(14) / 14;
+    final cardListHeight = 190.h + ((textScale - 1).clamp(0, 1) * 80).h;
 
     return BlocBuilder<HomeFeedCubit, HomeFeedState>(
       builder: (context, state) {
@@ -74,7 +76,7 @@ class HomeNearbyPitchesBlocBuilder extends StatelessWidget {
                 HomeFeedSuccess(located: LocatedHomeFeedModel(:final feed))
                     when feed.nearby.items.isNotEmpty =>
                   SizedBox(
-                    height: 187.h,
+                    height: cardListHeight,
                     child: ListView.separated(
                       scrollDirection: Axis.horizontal,
                       physics: const BouncingScrollPhysics(),

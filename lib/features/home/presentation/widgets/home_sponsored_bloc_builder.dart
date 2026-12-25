@@ -59,6 +59,8 @@ class SponsoredVenuesStripWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final lang = context.locale.languageCode;
     final padding = EdgeInsets.symmetric(horizontal: sidePadding.w);
+    final textScale = MediaQuery.textScalerOf(context).scale(14) / 14;
+    final cardListHeight = 190.h + ((textScale - 1).clamp(0, 1) * 80).h;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -69,7 +71,7 @@ class SponsoredVenuesStripWidget extends StatelessWidget {
         ),
         hSpace(12),
         SizedBox(
-          height: HomeNearbyPitchCardWidget.heightOf(context),
+          height: cardListHeight,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             physics: const BouncingScrollPhysics(),
