@@ -63,13 +63,17 @@ class AppTheme {
         },
       ),
       useMaterial3: true,
-      fontFamily: AppFontFamily.ibmPlexSansArabic,
+      fontFamily: AppFontFamily.current,
+      fontFamilyFallback: const [
+        AppFontFamily.thmanyahSans,
+        AppFontFamily.clashDisplay,
+      ],
     );
   }
 
   static const _buttonRadius = BorderRadius.all(Radius.circular(12));
   static TextStyle get _buttonText => TextStyle(
-    fontFamily: AppFontFamily.ibmPlexSansArabic,
+    fontFamily: AppFontFamily.current,
     fontSize: 14.sp,
     fontWeight: FontWeight.w600,
   );
@@ -84,7 +88,7 @@ class AppTheme {
           : AppColors.white;
     }),
     labelStyle: TextStyle(
-      fontFamily: AppFontFamily.ibmPlexSansArabic,
+      fontFamily: AppFontFamily.current,
       fontSize: 13.sp,
       fontWeight: FontWeight.w500,
       color: WidgetStateColor.resolveWith((states) {

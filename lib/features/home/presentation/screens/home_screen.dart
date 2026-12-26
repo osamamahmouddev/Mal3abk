@@ -93,89 +93,102 @@ class _HomeScreenState extends State<HomeScreen> {
           bottom: false,
           child: ColoredBox(
             color: AppColors.pageBackground,
-            child: BallRefreshIndicator(
-              onRefresh: () => Future.wait([
-                context.read<HomeFeedCubit>().fetchFeed(),
-                context.read<HomeTeamActivityCubit>().load(),
-                context.read<MyBookingsCubit>().load(MyBookingsTab.upcoming),
-                context.read<ChatUnreadCubit>().load(),
-                context.read<RecentlyViewedCubit>().load(),
-              ]),
-              child: CustomScrollView(
-                key: const PageStorageKey<String>('home-scroll'),
-                controller: scrollController,
-                physics: const AlwaysScrollableScrollPhysics(
-                  parent: BouncingScrollPhysics(),
-                ),
-                slivers: [
-                  SliverPersistentHeader(
-                    pinned: true,
-                    delegate: HomeLocationHeaderSliverDelegate(
-                      extent: homeHeaderExtent,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                BallRefreshIndicator(
+                  onRefresh: () => Future.wait([
+                    context.read<HomeFeedCubit>().fetchFeed(),
+                    context.read<HomeTeamActivityCubit>().load(),
+                    context.read<MyBookingsCubit>().load(
+                      MyBookingsTab.upcoming,
                     ),
-                  ),
-                  SliverPersistentHeader(
-                    pinned: true,
-                    delegate: HomeHeroSearchSliverDelegate(
-                      expandedExtent: 218.h,
-                      collapsedExtent: 72.h,
-                      reduceMotion: reduceMotion,
+                    context.read<ChatUnreadCubit>().load(),
+                    context.read<RecentlyViewedCubit>().load(),
+                  ]),
+                  child: CustomScrollView(
+                    key: const PageStorageKey<String>('home-scroll'),
+                    controller: scrollController,
+                    physics: const AlwaysScrollableScrollPhysics(
+                      parent: BouncingScrollPhysics(),
                     ),
-                  ),
-                  SliverToBoxAdapter(
-                    child: HomeScrollRevealWidget(
-                      controller: scrollController,
-                      child: Padding(
-                        padding: padding,
-                        child: const HomeUpcomingBookingBlocBuilder(),
+                    slivers: [
+                      SliverPersistentHeader(
+                        pinned: true,
+                        delegate: HomeLocationHeaderSliverDelegate(
+                          extent: homeHeaderExtent,
+                        ),
                       ),
-                    ),
-                  ),
-                  SliverToBoxAdapter(child: hSpace(16)),
-                  SliverToBoxAdapter(
-                    child: HomeNearbyPitchesBlocBuilder(
-                      scrollController: scrollController,
-                      reduceMotion: reduceMotion,
-                    ),
-                  ),
-                  SliverToBoxAdapter(child: hSpace(20)),
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: padding,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          SectionHeaderWidget(
-                            title: 'home.teams_activity'.tr(context: context),
-                            actionText: 'home.my_teams'.tr(context: context),
-                            onAction: () => MainShellScopeWidget.switchTab(
-                              context,
-                              MainShellScopeWidget.teamsTab,
-                            ),
+                      SliverPersistentHeader(
+                        pinned: true,
+                        delegate: HomeHeroSearchSliverDelegate(
+                          expandedExtent: 218.h,
+                          collapsedExtent: 72.h,
+                          reduceMotion: reduceMotion,
+                        ),
+                      ),
+                      SliverToBoxAdapter(
+                        child: HomeScrollRevealWidget(
+                          controller: scrollController,
+                          child: Padding(
+                            padding: padding,
+                            child: const HomeUpcomingBookingBlocBuilder(),
                           ),
-                          hSpace(12),
-                          const HomeTeamActivityBlocBuilder(),
-                        ],
+                        ),
                       ),
-                    ),
+                      SliverToBoxAdapter(child: hSpace(16)),
+                      SliverToBoxAdapter(
+                        child: HomeNearbyPitchesBlocBuilder(
+                          scrollController: scrollController,
+                          reduceMotion: reduceMotion,
+                        ),
+                      ),
+                      SliverToBoxAdapter(child: hSpace(20)),
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: padding,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              SectionHeaderWidget(
+                                title: 'home.teams_activity'.tr(
+                                  context: context,
+                                ),
+                                actionText: 'home.my_teams'.tr(
+                                  context: context,
+                                ),
+                                onAction: () => MainShellScopeWidget.switchTab(
+                                  context,
+                                  MainShellScopeWidget.teamsTab,
+                                ),
+                              ),
+                              hSpace(12),
+                              const HomeTeamActivityBlocBuilder(),
+                            ],
+                          ),
+                        ),
+                      ),
+                      SliverToBoxAdapter(
+                        child: HomeScrollRevealWidget(
+                          controller: scrollController,
+                          child: const HomeRecentlyViewedBlocBuilder(),
+                        ),
+                      ),
+                      SliverToBoxAdapter(
+                        child: HomeScrollRevealWidget(
+                          controller: scrollController,
+                          child: const HomeAdsBannerBlocBuilder(),
+                        ),
+                      ),
+                      SliverToBoxAdapter(
+                        child: hSpace(
+                          16.h + MediaQuery.paddingOf(context).bottom,
+                        ),
+                      ),
+                    ],
                   ),
-                  SliverToBoxAdapter(
-                    child: HomeScrollRevealWidget(
-                      controller: scrollController,
-                      child: const HomeRecentlyViewedBlocBuilder(),
-                    ),
-                  ),
-                  SliverToBoxAdapter(
-                    child: HomeScrollRevealWidget(
-                      controller: scrollController,
-                      child: const HomeAdsBannerBlocBuilder(),
-                    ),
-                  ),
-                  SliverToBoxAdapter(
-                    child: hSpace(16.h + MediaQuery.paddingOf(context).bottom),
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ),

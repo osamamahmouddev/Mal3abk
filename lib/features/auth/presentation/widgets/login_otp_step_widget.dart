@@ -50,7 +50,10 @@ class LoginOtpStepWidget extends HookWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          'auth.login.otp_sent_hint'.tr(context: context),
+          (verificationId == null
+                  ? 'auth.login.otp_sent_hint'
+                  : 'auth.login.otp_sent_sms_hint')
+              .tr(context: context),
           style: AppTextStyles.font14Regular,
           textAlign: TextAlign.center,
         ),

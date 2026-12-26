@@ -16,6 +16,7 @@ import '../../../../core/utils/cairo_time.dart';
 import '../../../../core/widgets/app_top_snack_bar.dart';
 import '../../../../core/widgets/custom_app_bar_widget.dart';
 import '../../../../core/widgets/empty_note_box_widget.dart';
+import '../../../../core/widgets/login_required_bottom_sheet.dart';
 import '../../../../core/widgets/price_action_footer_widget.dart';
 import '../../../../core/widgets/selectable_tile_widget.dart';
 import '../../data/models/venue_availability_model.dart';
@@ -81,8 +82,24 @@ class PitchAndTimeLoadedWidget extends StatelessWidget {
               ].join(' · '),
         price: price == null ? '—' : egp(price),
         ctaText: t('continue'),
-        onTap: () {
+        onTap: () async {
           if (selected == null || state.selectedSlotTaken || quote == null) {
+            if (state.quoteError == 'errors.unauthorized') {
+              final signedIn = await LoginRequiredBottomSheet.requestSignIn(
+                context,
+                descriptionKey: 'auth.login_required.booking_description',
+              );
+              if (signedIn && context.mounted) {
+                final current = cubit.state;
+                if (current is PitchBookingLoaded) {
+                  final currentSlot = current.selectedSlot;
+                  if (currentSlot != null) {
+                    await cubit.fetchQuoteForSlot(currentSlot);
+                  }
+                }
+              }
+              return;
+            }
             AppTopSnackBar.showError(
               context,
               state.selectedSlotTaken

@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/routes/routes.dart';
 import '../../../../core/widgets/app_top_snack_bar.dart';
+import '../../../../core/widgets/login_required_bottom_sheet.dart';
 import '../../../explore/presentation/widgets/slot_taken_listener_widget.dart';
 import '../../../explore/presentation/cubit/pitch_booking_cubit.dart';
 import '../../../explore/presentation/cubit/pitch_booking_state.dart';
@@ -39,7 +40,7 @@ class BookingReviewBlocBuilder extends StatelessWidget {
     // why submission is blocked and can go back deliberately.
     return SlotTakenListenerWidget(
       child: BlocConsumer<PitchBookingCubit, PitchBookingState>(
-        listener: (context, state) {
+        listener: (context, state) async {
           switch (state) {
             case PitchBookingLoaded(
               :final bookingError,
@@ -47,11 +48,15 @@ class BookingReviewBlocBuilder extends StatelessWidget {
               :final currentPitch,
             ):
               if (bookingError == unauthorizedKey) {
-                AppTopSnackBar.showError(
+                final signedIn = await LoginRequiredBottomSheet.requestSignIn(
                   context,
-                  'booking.sign_in_to_book'.tr(context: context),
+                  descriptionKey: 'auth.login_required.booking_description',
                 );
-                Navigator.of(context).pushNamed(AppRoutes.login);
+                if (signedIn && context.mounted) {
+                  await context.read<PitchBookingCubit>().createBookingHold(
+                    bookForTeam: bookingForTeam,
+                  );
+                }
               } else if (bookingError case final error?) {
                 HapticFeedback.heavyImpact();
                 AppTopSnackBar.showError(context, error.tr(context: context));

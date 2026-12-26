@@ -1,11 +1,9 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/animations/turf_shimmer_widget.dart';
 import '../../../../core/app/app_spaces.dart';
-import '../../../../core/styles/app_assets.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/utils/media_url.dart';
 
@@ -44,16 +42,12 @@ class VenueProfileSkeletonWidget extends StatelessWidget {
                     CachedNetworkImage(
                       imageUrl: imageUrl,
                       fit: BoxFit.cover,
-                      placeholder: (_, _) => SvgPicture.asset(
-                        AppAssets.pitchHero,
-                        fit: BoxFit.cover,
-                      ),
-                      errorWidget: (_, _, _) => SvgPicture.asset(
-                        AppAssets.pitchHero,
-                        fit: BoxFit.cover,
-                      ),
+                      placeholder: (_, _) =>
+                          const ColoredBox(color: AppColors.lightSurface),
+                      errorWidget: (_, _, _) =>
+                          const ColoredBox(color: AppColors.lightSurface),
                     ),
-                  _ => SvgPicture.asset(AppAssets.pitchHero, fit: BoxFit.cover),
+                  _ => const ColoredBox(color: AppColors.lightSurface),
                 },
               ),
             ),

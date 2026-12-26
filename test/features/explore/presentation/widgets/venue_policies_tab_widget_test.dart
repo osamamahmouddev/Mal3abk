@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mal3abk/features/explore/data/models/public_deposit_policy_model.dart';
+import 'package:mal3abk/core/styles/app_icons.dart';
 import 'package:mal3abk/features/explore/presentation/widgets/venue_policies_tab_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -94,13 +95,13 @@ void main() {
     );
 
     // Icons
-    expect(find.byIcon(Icons.shield_outlined), findsOneWidget);
-    expect(find.byIcon(Icons.payments_outlined), findsOneWidget);
-    expect(find.byIcon(Icons.timer_outlined), findsOneWidget);
-    expect(find.byIcon(Icons.published_with_changes_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.schedule_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.person_off_outlined), findsOneWidget);
-    expect(find.byIcon(Icons.edit_calendar_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.info_outline_rounded), findsOneWidget);
+    expect(find.byIcon(AppIcons.shieldOutlined), findsOneWidget);
+    expect(find.byIcon(AppIcons.paymentsOutlined), findsOneWidget);
+    expect(find.byIcon(AppIcons.timerOutlined), findsOneWidget);
+    expect(find.byIcon(AppIcons.publishedWithChangesRounded), findsOneWidget);
+    expect(find.byIcon(AppIcons.scheduleRounded), findsOneWidget);
+    expect(find.byIcon(AppIcons.personOffOutlined), findsOneWidget);
+    expect(find.byIcon(AppIcons.editCalendarRounded), findsOneWidget);
+    expect(find.byIcon(AppIcons.infoOutlineRounded), findsOneWidget);
   });
 }

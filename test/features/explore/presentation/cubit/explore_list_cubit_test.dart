@@ -23,15 +23,18 @@ const _empty = ExploreResultModel(
 
 void main() {
   late MockExploreVenuesUseCase explore;
+  late MockLocationService location;
   late ExploreListCubit cubit;
 
   setUpAll(() => registerFallbackValue(const ExploreFilterModel()));
 
   setUp(() {
     explore = MockExploreVenuesUseCase();
+    location = MockLocationService();
+    when(() => location.lastKnown()).thenAnswer((_) async => null);
     cubit = ExploreListCubit(
       exploreVenuesUseCase: explore,
-      locationService: MockLocationService(),
+      locationService: location,
     );
     when(
       () => explore(
@@ -45,6 +48,31 @@ void main() {
     ).thenAnswer((_) async => const ApiResult.success(_empty));
   });
   tearDown(() => cubit.close());
+
+  test(
+    'first load uses cached location without waiting for a GPS fix',
+    () async {
+      const point = GeoPoint(latitude: 30.0444, longitude: 31.2357);
+      when(() => location.lastKnown()).thenAnswer((_) async => point);
+
+      await cubit.start();
+
+      expect(cubit.near, point);
+      expect(cubit.filter.sort, ExploreSortOption.distance);
+      verify(() => location.lastKnown()).called(1);
+      verifyNever(() => location.current(ask: any(named: 'ask')));
+      verify(
+        () => explore(
+          near: point,
+          city: any(named: 'city'),
+          area: any(named: 'area'),
+          filter: any(named: 'filter'),
+          page: 1,
+          pageSize: ExploreListCubit.pageSize,
+        ),
+      ).called(1);
+    },
+  );
 
   ExploreFilterModel searched() =>
       verify(

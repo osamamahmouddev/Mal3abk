@@ -12,6 +12,7 @@ import '../../../../core/extensions/app_display_extensions.dart';
 import '../../../../core/routes/routes.dart';
 import '../../../../core/utils/cairo_time.dart';
 import '../../../../core/widgets/app_top_snack_bar.dart';
+import '../../../../core/widgets/login_required_bottom_sheet.dart';
 import '../../../../core/widgets/custom_state_widget.dart';
 import '../../../../core/widgets/fade_slide_in_widget.dart';
 import '../../../../core/widgets/pitch_card_skeleton_widget.dart';
@@ -22,7 +23,7 @@ import '../cubit/explore_list_state.dart';
 import '../cubit/favorite_toggle_cubit.dart';
 import '../cubit/favorite_toggle_state.dart';
 import 'explore_suggestions_widget.dart';
-import 'pitch_types_text.dart';
+import '../../../../core/extensions/pitch_types_text.dart';
 import 'venue_offer_text.dart';
 import '../../../../core/animations/ball_refresh_indicator.dart';
 import '../../../../core/styles/app_icons.dart';
@@ -54,10 +55,20 @@ class ExploreListBlocBuilder extends StatelessWidget {
 
     return BlocListener<FavoriteToggleCubit, FavoriteToggleState>(
       listenWhen: (_, current) => current.failure != null,
-      listener: (context, state) => AppTopSnackBar.showError(
-        context,
-        state.failure!.tr(context: context),
-      ),
+      listener: (context, state) async {
+        final failure = state.failure!;
+        if (failure == 'errors.unauthorized') {
+          final signedIn = await LoginRequiredBottomSheet.requestSignIn(
+            context,
+            descriptionKey: 'auth.login_required.favorite_description',
+          );
+          if (signedIn && context.mounted) {
+            await context.read<FavoriteToggleCubit>().retryAfterSignIn();
+          }
+          return;
+        }
+        AppTopSnackBar.showError(context, failure.tr(context: context));
+      },
       child: BlocBuilder<ExploreListCubit, ExploreListState>(
         builder: (context, state) => StateSwitcherWidget(
           stateKey: state.runtimeType,

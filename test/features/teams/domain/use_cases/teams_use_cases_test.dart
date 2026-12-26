@@ -61,6 +61,9 @@ void main() {
           testChallenge(id: 'old', status: ChallengeStatus.declined),
         ]),
       );
+      when(
+        () => repo.getPendingCaptaincyOffer(testTeamId),
+      ).thenAnswer((_) async => const ApiResult.success(null));
     });
 
     test('gives the captain join requests and open challenges', () async {

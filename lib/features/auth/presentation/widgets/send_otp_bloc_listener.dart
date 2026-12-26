@@ -23,6 +23,25 @@ class SendOtpBlocListener extends StatelessWidget {
             AppTopSnackBar.showError(context, message.tr(context: context));
           case SendOtpSuccess(:final resendError?):
             AppTopSnackBar.showError(context, resendError.tr(context: context));
+          case SendOtpSuccess(
+            sendCount: 1,
+            verificationId: null,
+            autoCredential: null,
+          ):
+            AppTopSnackBar.showSuccess(
+              context,
+              'auth.login.otp_sent_success_whatsapp'.tr(context: context),
+            );
+          case SendOtpSuccess(
+                sendCount: 1,
+                :final verificationId,
+                autoCredential: null,
+              )
+              when verificationId != null:
+            AppTopSnackBar.showSuccess(
+              context,
+              'auth.login.otp_sent_success_sms'.tr(context: context),
+            );
           default:
             break;
         }

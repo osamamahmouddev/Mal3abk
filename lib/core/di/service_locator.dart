@@ -88,6 +88,7 @@ import '../../features/notifications/presentation/cubit/unread_notifications_cub
 import '../../features/matches/data/repos/matches_repo_impl.dart';
 import '../../features/matches/domain/repos/matches_repo.dart';
 import '../../features/matches/domain/use_cases/get_challenge_details_use_case.dart';
+import '../../features/matches/domain/use_cases/get_challenge_teams_use_case.dart';
 import '../../features/matches/domain/use_cases/cancel_match_use_case.dart';
 import '../../features/matches/domain/use_cases/get_match_details_use_case.dart';
 import '../../features/matches/domain/use_cases/respond_to_challenge_use_case.dart';
@@ -98,6 +99,7 @@ import '../../features/matches/presentation/cubit/challenge_response_cubit.dart'
 import '../../features/matches/presentation/cubit/cancel_match_cubit.dart';
 import '../../features/matches/presentation/cubit/team_challenges_cubit.dart';
 import '../../features/matches/presentation/cubit/all_challenges_cubit.dart';
+import '../../features/matches/presentation/cubit/challenge_teams_cubit.dart';
 import '../../features/matches/presentation/cubit/match_details_cubit.dart';
 import '../../features/matches/presentation/cubit/match_attendance_cubit.dart';
 import '../../features/matches/presentation/cubit/match_result_cubit.dart';
@@ -667,6 +669,14 @@ Future<void> setupServiceLocator(EnvConfig envConfig) async {
   );
   sl.registerFactory<AllChallengesCubit>(
     () => AllChallengesCubit(matchesRepo: sl<MatchesRepo>()),
+  );
+  sl.registerLazySingleton<GetChallengeTeamsUseCase>(
+    () => GetChallengeTeamsUseCase(teamsRepo: sl<TeamsRepo>()),
+  );
+  sl.registerFactory<ChallengeTeamsCubit>(
+    () => ChallengeTeamsCubit(
+      getChallengeTeamsUseCase: sl<GetChallengeTeamsUseCase>(),
+    ),
   );
   sl.registerFactory<MatchDetailsCubit>(
     () =>

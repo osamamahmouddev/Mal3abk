@@ -80,7 +80,7 @@ void main() {
       expect(shape(steps), [
         ('sent', ProgressStepState.done, null),
         ('agreed', ProgressStepState.done, null),
-        ('pitch', ProgressStepState.current, 'note_follow_in_match'),
+        ('pitch', ProgressStepState.current, 'note_pitch_pending'),
         ('result', ProgressStepState.upcoming, null),
       ]);
     });
@@ -115,7 +115,10 @@ void main() {
       final deadline = match.scheduledStartUtc.subtract(
         const Duration(hours: 1),
       );
-      expect(steps[2].noteArgs, [deadline.hour.toString()]);
+      expect(steps[2].noteArgs, [
+        deadline.hour.toString(),
+        match.scheduledStartUtc.hour.toString(),
+      ]);
     });
 
     test('a taken hour asks the teams to pick another', () {
@@ -145,8 +148,8 @@ void main() {
 
       expect(steps[2].state, ProgressStepState.failed);
       expect(steps[2].note, 'note_cancelled_not_booked');
-      expect(steps[3].state, ProgressStepState.failed);
-      expect(steps[3].note, 'note_cancelled_not_booked');
+      expect(steps[3].state, ProgressStepState.upcoming);
+      expect(steps[3].note, isNull);
     });
 
     test('booked and started asks for the result', () {

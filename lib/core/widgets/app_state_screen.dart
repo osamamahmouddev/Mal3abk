@@ -168,9 +168,9 @@ class _SplashContent extends StatelessWidget {
         ),
         hSpace(28),
         SizedBox(
-          width: 20.r,
-          height: 20.r,
-          child: const Mal3abakLoadingWidget(),
+          width: 40.r,
+          height: 24.r,
+          child: const Mal3abakLoadingWidget(horizontalMovement: true),
         ),
       ],
     ),

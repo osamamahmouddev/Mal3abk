@@ -70,11 +70,15 @@ class AppBadgeWidget extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (icon != null) ...[icon!, vSpace(4)],
-          Text(
-            text,
-            style:
-                textStyle ??
-                AppTextStyles.font12Bold.copyWith(color: effectiveFg),
+          Flexible(
+            child: Text(
+              text,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style:
+                  textStyle ??
+                  AppTextStyles.font12Bold.copyWith(color: effectiveFg),
+            ),
           ),
         ],
       ),

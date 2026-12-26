@@ -9,6 +9,7 @@ import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/brand_wordmark_widget.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../widgets/onboarding_feature_item_widget.dart';
+import '../widgets/welcome_ball_animation_widget.dart';
 import '../widgets/welcome_backdrop_widget.dart';
 import '../widgets/welcome_language_toggle_widget.dart';
 
@@ -23,6 +24,7 @@ class WelcomeScreen extends StatelessWidget {
         clipBehavior: Clip.hardEdge,
         children: [
           const WelcomeBackdropWidget(),
+          const WelcomeBallAnimationWidget(),
           SafeArea(
             child: Padding(
               padding: EdgeInsetsDirectional.fromSTEB(24.w, 16.h, 24.w, 24.h),

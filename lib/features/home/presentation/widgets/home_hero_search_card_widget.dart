@@ -3,12 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/local_storage/secure_storage.dart';
 import '../../../../core/styles/app_colors.dart';
-import '../../../../core/styles/app_assets.dart';
 import '../../../../core/styles/app_shadows.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/utils/cairo_time.dart';
@@ -19,6 +17,7 @@ import '../../data/models/play_time_model.dart';
 import '../cubit/home_feed_cubit.dart';
 import '../cubit/home_feed_state.dart';
 import 'home_hero_pill_widget.dart';
+import 'home_ambient_ball_widget.dart';
 import 'home_play_time_sheet_widget.dart';
 import '../../../../core/styles/app_icons.dart';
 
@@ -92,7 +91,18 @@ class HomeHeroSearchCardWidget extends HookWidget {
                 bottom: Radius.circular(26.r),
               ),
             ),
-            padding: EdgeInsetsDirectional.fromSTEB(20.w, 8.h, 20.w, 0),
+          ),
+          PositionedDirectional(
+            top: 0,
+            start: 0,
+            end: 0,
+            height: 142.h,
+            child: HomeAmbientBallWidget(reduceMotion: reduceMotion),
+          ),
+          PositionedDirectional(
+            top: 8.h,
+            start: 20.w,
+            end: 20.w,
             child: Opacity(
               opacity: 1 - collapse,
               child: Column(
@@ -112,21 +122,6 @@ class HomeHeroSearchCardWidget extends HookWidget {
                     ),
                   ),
                 ],
-              ),
-            ),
-          ),
-          PositionedDirectional(
-            top: 0,
-            end: 20.w,
-            child: Opacity(
-              opacity: 1 - collapse,
-              child: Transform.rotate(
-                angle: -0.244346,
-                child: SvgPicture.asset(
-                  AppAssets.homeSoccerBall,
-                  width: 74.r,
-                  height: 74.r,
-                ),
               ),
             ),
           ),

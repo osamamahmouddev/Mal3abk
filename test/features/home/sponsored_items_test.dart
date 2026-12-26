@@ -89,6 +89,7 @@ void main() {
         'label': 'sponsored',
         'title': 'ملعب ولاد البلد',
         'venue': venueJson('v1', 'ملعب ولاد البلد'),
+        'destinationType': 'Venue',
       });
       when(
         () => repo.getFeaturedVenues(),
@@ -99,6 +100,19 @@ void main() {
       await cubit.load();
 
       expect(cubit.state.single.venue!.venueId, 'v1');
+      expect(cubit.state.single.destinationType, 'Venue');
+    });
+
+    test('keeps a standalone team banner destination', () {
+      final ad = SponsoredItemModel.fromJson({
+        'label': 'sponsored',
+        'title': 'تحدي الفرق',
+        'imageUrl': 'https://cdn.example/banner.jpg',
+        'destinationType': 'Teams',
+      });
+
+      expect(ad.venue, isNull);
+      expect(ad.destinationType, 'Teams');
     });
 
     test(

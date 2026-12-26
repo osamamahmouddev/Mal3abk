@@ -46,8 +46,10 @@ import '../../features/booking/presentation/cubit/deposit_methods_cubit.dart';
 import '../../features/booking/presentation/cubit/my_bookings_tab.dart';
 import '../../features/booking/presentation/cubit/proof_upload_cubit.dart';
 import '../../features/matches/data/models/match_details_model.dart';
+import '../../features/matches/data/models/global_challenge_model.dart';
 import '../../features/onboarding/presentation/cubit/avatar_cubit.dart';
 import '../../features/onboarding/presentation/cubit/onboarding_consent_cubit.dart';
+import '../../features/onboarding/presentation/models/profile_setup_route_arguments.dart';
 import '../../features/profile/data/models/my_profile_model.dart';
 import '../../features/notifications/data/models/notification_model.dart';
 import '../../features/settings/presentation/cubit/account_action_cubit.dart';
@@ -58,6 +60,7 @@ import '../../features/settings/presentation/cubit/sessions_cubit.dart';
 import '../../features/settings/presentation/screens/active_sessions_screen.dart';
 import '../../features/notifications/presentation/cubit/notifications_cubit.dart';
 import '../../features/matches/presentation/cubit/challenge_details_cubit.dart';
+import '../../features/matches/presentation/cubit/challenge_teams_cubit.dart';
 import '../../features/matches/presentation/cubit/challenge_history_cubit.dart';
 import '../../features/matches/presentation/cubit/challenge_response_cubit.dart';
 import '../../features/matches/presentation/cubit/cancel_match_cubit.dart';
@@ -69,6 +72,7 @@ import '../../features/matches/presentation/cubit/match_result_cubit.dart';
 import '../../features/matches/presentation/cubit/send_challenge_cubit.dart';
 import '../../features/matches/presentation/cubit/team_availability_cubit.dart';
 import '../../features/matches/presentation/screens/challenge_details_screen.dart';
+import '../../features/matches/presentation/screens/challenge_matchup_screen.dart';
 import '../../features/matches/presentation/screens/challenge_team_screen.dart';
 import '../../features/matches/presentation/models/team_challenge_opponent.dart';
 import '../../features/matches/presentation/screens/match_details_screen.dart';
@@ -147,6 +151,7 @@ import '../../features/venue_calendar/presentation/screens/venue_manual_booking_
 import '../../features/reference/domain/repos/reference_repo.dart';
 import '../../features/venue_setup/domain/repos/venue_setup_repo.dart';
 import '../../features/venue_setup/presentation/cubit/venue_setup_cubit.dart';
+import '../../features/venue_setup/presentation/widgets/venue_setup_auth_gate.dart';
 import '../../features/venue_setup/presentation/screens/venue_setup_screen.dart';
 import '../../features/venue_shell/data/models/venue_model.dart';
 import '../../features/venue_shell/presentation/cubit/venue_session_cubit.dart';
@@ -227,10 +232,19 @@ class AppRouter {
 
       case AppRoutes.profileSetup:
         final arguments = settings.arguments;
-        if (arguments != null && arguments is! MyProfileModel) {
+        if (arguments != null &&
+            arguments is! MyProfileModel &&
+            arguments is! ProfileSetupRouteArguments) {
           return _errorRoute('Invalid profile');
         }
-        final profile = arguments as MyProfileModel?;
+        final profile = switch (arguments) {
+          final MyProfileModel value => value,
+          ProfileSetupRouteArguments(:final profile) => profile,
+          _ => null,
+        };
+        final resumeCurrentRoute =
+            arguments is ProfileSetupRouteArguments &&
+            arguments.resumeCurrentRoute;
         return MaterialPageRoute<MyProfileModel>(
           settings: settings,
           builder: (_) => MultiBlocProvider(
@@ -245,7 +259,10 @@ class AppRouter {
                 create: (_) => sl<GovernoratesCubit>()..load(),
               ),
             ],
-            child: ProfileSetupScreen(profile: profile),
+            child: ProfileSetupScreen(
+              profile: profile,
+              resumeCurrentRoute: resumeCurrentRoute,
+            ),
           ),
         );
 
@@ -795,6 +812,30 @@ class AppRouter {
           ),
         );
 
+      case AppRoutes.challengeMatchup:
+        final challenge = settings.arguments;
+        if (challenge is! GlobalChallengeModel) {
+          return _errorRoute('Missing challenge teams');
+        }
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => MultiBlocProvider(
+            providers: [
+              BlocProvider<ChallengeTeamsCubit>(
+                create: (_) => sl<ChallengeTeamsCubit>()
+                  ..load(
+                    challengerTeamId: challenge.challengerTeamId,
+                    challengedTeamId: challenge.challengedTeamId,
+                  ),
+              ),
+              BlocProvider<TeamActionCubit>(
+                create: (_) => sl<TeamActionCubit>(),
+              ),
+            ],
+            child: ChallengeMatchupScreen(challenge: challenge),
+          ),
+        );
+
       case AppRoutes.teamChallenges:
         final teamId = settings.arguments;
         if (teamId is! String) return _errorRoute('Missing team id');
@@ -1027,13 +1068,15 @@ class AppRouter {
         final venue = settings.arguments;
         return MaterialPageRoute<String>(
           settings: settings,
-          builder: (_) => BlocProvider<VenueSetupCubit>(
-            create: (_) => VenueSetupCubit(
-              venueSetupRepo: sl<VenueSetupRepo>(),
-              referenceRepo: sl<ReferenceRepo>(),
-              venue: venue is VenueModel ? venue : null,
-            )..init(),
-            child: const VenueSetupScreen(),
+          builder: (_) => VenueSetupAuthGate(
+            builder: (_) => BlocProvider<VenueSetupCubit>(
+              create: (_) => VenueSetupCubit(
+                venueSetupRepo: sl<VenueSetupRepo>(),
+                referenceRepo: sl<ReferenceRepo>(),
+                venue: venue is VenueModel ? venue : null,
+              )..init(),
+              child: const VenueSetupScreen(),
+            ),
           ),
         );
 

@@ -10,6 +10,7 @@ import 'core/offline/network_status.dart';
 import 'core/routes/app_navigator.dart';
 import 'core/routes/app_router.dart';
 import 'core/routes/navigation_logger_observer.dart';
+import 'core/styles/app_font_family.dart';
 import 'core/theme/app_system_ui.dart';
 import 'core/theme/app_theme.dart';
 import 'core/widgets/offline_banner_widget.dart';
@@ -52,10 +53,15 @@ class Mal3abkApp extends StatelessWidget {
             child: GestureDetector(
               behavior: HitTestBehavior.translucent,
               onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
-              child: MaintenanceGate(
-                child: OfflineBannerWidget(
-                  status: sl<NetworkStatus>().state,
-                  child: child!,
+              child: DefaultTextStyle.merge(
+                style: const TextStyle(
+                  fontFeatures: AppFontFamily.currentOpenTypeFeatures,
+                ),
+                child: MaintenanceGate(
+                  child: OfflineBannerWidget(
+                    status: sl<NetworkStatus>().state,
+                    child: child!,
+                  ),
                 ),
               ),
             ),

@@ -76,6 +76,25 @@ class _GlobalChatScreenState extends State<GlobalChatScreen> {
     }
   }
 
+  Future<void> _sendMessage() async {
+    final text = _controller.text;
+    if (text.trim().isEmpty) return;
+
+    _controller.clear();
+    _typingTimer?.cancel();
+    _chatCubit.setTyping(false);
+    await _chatCubit.send(text);
+
+    if (!mounted || _chatCubit.state.error != 'chat.errors.send') return;
+    AppTopSnackBar.showError(context, 'chat.errors.send'.tr(context: context));
+    if (_controller.text.isEmpty) {
+      _controller.value = TextEditingValue(
+        text: text,
+        selection: TextSelection.collapsed(offset: text.length),
+      );
+    }
+  }
+
   Future<void> _handleAction(
     ({ChatMessageModel message, ChatMessageAction action}) value,
   ) async {
@@ -236,13 +255,7 @@ class _GlobalChatScreenState extends State<GlobalChatScreen> {
                             : null,
                       );
                     },
-                    onSend: () {
-                      final text = _controller.text;
-                      _controller.clear();
-                      _typingTimer?.cancel();
-                      _chatCubit.setTyping(false);
-                      _chatCubit.send(text);
-                    },
+                    onSend: _sendMessage,
                   ),
                 ],
               ),

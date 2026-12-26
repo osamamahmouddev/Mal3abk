@@ -8,16 +8,13 @@ import '../../../../core/widgets/fade_slide_in_widget.dart';
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
-import '../../../../core/utils/cairo_time.dart';
-import '../../../../core/widgets/app_badge_widget.dart';
-import '../../../../core/widgets/custom_card_widget.dart';
 import '../../../../core/widgets/custom_state_widget.dart';
 import '../../../../core/widgets/shimmer_list_skeleton_widget.dart';
-import '../../data/models/global_challenge_model.dart';
 import '../../data/models/team_challenge_model.dart';
 import '../cubit/all_challenges_cubit.dart';
 import '../cubit/all_challenges_state.dart';
 import '../../../../core/styles/app_icons.dart';
+import 'global_challenge_matchup_card_widget.dart';
 
 class AllChallengesTabWidget extends StatefulWidget {
   const AllChallengesTabWidget({super.key});
@@ -32,6 +29,7 @@ class _AllChallengesTabWidgetState extends State<AllChallengesTabWidget> {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<AllChallengesCubit>();
+    final bottomNavClearance = MediaQuery.viewPaddingOf(context).bottom + 88.h;
 
     return BlocBuilder<AllChallengesCubit, AllChallengesState>(
       builder: (context, state) {
@@ -50,7 +48,12 @@ class _AllChallengesTabWidgetState extends State<AllChallengesTabWidget> {
                 physics: const AlwaysScrollableScrollPhysics(
                   parent: BouncingScrollPhysics(),
                 ),
-                padding: EdgeInsets.fromLTRB(16.w, 10.h, 16.w, 24.h),
+                padding: EdgeInsets.fromLTRB(
+                  16.w,
+                  10.h,
+                  16.w,
+                  bottomNavClearance,
+                ),
                 children: [
                   _GlobalChallengeFilterBar(selected: _filter, onChanged: pick),
                   hSpace(40),
@@ -79,7 +82,12 @@ class _AllChallengesTabWidgetState extends State<AllChallengesTabWidget> {
                   physics: const AlwaysScrollableScrollPhysics(
                     parent: BouncingScrollPhysics(),
                   ),
-                  padding: EdgeInsets.fromLTRB(16.w, 10.h, 16.w, 24.h),
+                  padding: EdgeInsets.fromLTRB(
+                    16.w,
+                    10.h,
+                    16.w,
+                    bottomNavClearance,
+                  ),
                   children: [
                     _GlobalChallengeFilterBar(
                       selected: _filter,
@@ -94,7 +102,9 @@ class _AllChallengesTabWidgetState extends State<AllChallengesTabWidget> {
                     for (final (index, challenge) in items.indexed)
                       FadeSlideInWidget(
                         index: index,
-                        child: _GlobalChallengeCard(challenge: challenge),
+                        child: GlobalChallengeMatchupCardWidget(
+                          challenge: challenge,
+                        ),
                       ),
                     if (hasMore && isLoadingMore)
                       const ShimmerListSkeletonWidget(
@@ -169,111 +179,6 @@ class _GlobalChallengeFilterBar extends StatelessWidget {
       ),
     );
   }
-}
-
-class _GlobalChallengeCard extends StatelessWidget {
-  const _GlobalChallengeCard({required this.challenge});
-
-  final GlobalChallengeModel challenge;
-
-  @override
-  Widget build(BuildContext context) {
-    final languageCode = context.locale.languageCode;
-    return CustomCardWidget(
-      margin: EdgeInsets.only(bottom: 12.h),
-      padding: EdgeInsets.all(14.w),
-      borderRadius: 18,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Container(
-                padding: EdgeInsets.all(8.w),
-                decoration: BoxDecoration(
-                  color: AppColors.lightSurface,
-                  borderRadius: BorderRadius.circular(12.r),
-                ),
-                child: Icon(
-                  AppIcons.sportsSoccerRounded,
-                  color: AppColors.brandNavy,
-                  size: 20.r,
-                ),
-              ),
-              hSpace(8),
-              Expanded(
-                child: Text(
-                  'teams.list.challenge_pair'.tr(
-                    context: context,
-                    args: [
-                      challenge.challengerTeamName,
-                      challenge.challengedTeamName,
-                    ],
-                  ),
-                  style: AppTextStyles.font15Bold,
-                ),
-              ),
-              AppBadgeWidget(
-                text: 'matches.challenge.status.${challenge.status.name}'.tr(
-                  context: context,
-                ),
-                type: _badgeType(challenge.status),
-              ),
-            ],
-          ),
-          hSpace(12),
-          Row(
-            children: [
-              Icon(
-                AppIcons.calendarTodayOutlined,
-                color: AppColors.textSecondary,
-                size: 16.r,
-              ),
-              hSpace(6),
-              Expanded(
-                child: Text(
-                  CairoTime.dayAndTime(challenge.proposedDateUtc, languageCode),
-                  style: AppTextStyles.font12Medium,
-                ),
-              ),
-              Text(
-                'matches.minutes'.tr(
-                  context: context,
-                  args: [challenge.proposedDurationMinutes.toString()],
-                ),
-                style: AppTextStyles.font11Regular,
-              ),
-            ],
-          ),
-          if (challenge.proposedVenueName case final venueName?) ...[
-            hSpace(7),
-            Row(
-              children: [
-                Icon(
-                  AppIcons.locationOnOutlined,
-                  color: AppColors.textSecondary,
-                  size: 16.r,
-                ),
-                hSpace(6),
-                Expanded(
-                  child: Text(venueName, style: AppTextStyles.font12Regular),
-                ),
-              ],
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-
-  AppBadgeType _badgeType(ChallengeStatus status) => switch (status) {
-    ChallengeStatus.pending ||
-    ChallengeStatus.counterProposed => AppBadgeType.warning,
-    ChallengeStatus.accepted => AppBadgeType.success,
-    ChallengeStatus.declined ||
-    ChallengeStatus.cancelled ||
-    ChallengeStatus.expired => AppBadgeType.neutral,
-  };
 }
 
 /// Nothing to show: with a status picked, says so and offers every

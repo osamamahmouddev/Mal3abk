@@ -200,6 +200,9 @@
     "login": {
       "title": "Log In",
       "otp_sent_hint": "Enter the verification code we sent you on WhatsApp",
+      "otp_sent_success_whatsapp": "Your verification code was sent on WhatsApp",
+      "otp_sent_success_sms": "Your verification code was sent by SMS",
+      "otp_sent_sms_hint": "Enter the verification code we sent you by SMS",
       "phone_hint_subtitle": "We'll send a verification code to your number on WhatsApp",
       "phone_label": "Phone Number",
       "send_code": "Send Code",
@@ -227,6 +230,14 @@
       "unlock": "Unlock with biometrics",
       "reason": "Confirm it's you to open Malabak",
       "use_phone": "Sign in with your phone number instead"
+    },
+    "login_required": {
+      "title": "Sign in to continue",
+      "booking_description": "Sign in with your phone number. You will return to this booking and continue where you left off.",
+      "venue_description": "Adding and managing a venue requires a venue account. Sign in with your venue account to continue.",
+      "sign_in": "Sign in",
+      "later": "Not now",
+      "favorite_description": "Sign in to save this venue to your favourites and find it again later."
     }
   },
   "validation": {
@@ -378,6 +389,7 @@
     "turf": "Artificial Turf",
     "seven_aside": "7-a-side",
     "five_aside": "5-a-side",
+    "pitch_type": "{}v{}",
     "filter_and_sort": "Filters & Sorting",
     "reset": "Reset",
     "apply": "Apply",
@@ -1069,7 +1081,7 @@
     },
     "tactics": {
       "title": "Line-up board",
-      "size": "{}-a-side",
+      "size": "{} vs {}",
       "bench": "Bench",
       "bench_hint": "Pick a spot on the pitch, then a player.",
       "empty": "Empty",
@@ -1114,6 +1126,19 @@
     "challenge_team_title": "Challenge Team",
     "challenge_details_title": "Challenge Details",
     "match_details_title": "Match Details",
+    "matchup_title": "Challenge & lineups",
+    "matchup_lineup_title": "Line-up",
+    "matchup_lineup_saved": "Saved line-up",
+    "matchup_lineup_missing": "This team has not shared a line-up yet",
+    "matchup_players_count": "{} players in the team",
+    "matchup_view_team": "View team page",
+    "matchup_recruiting": "This team is recruiting players",
+    "matchup_request_join": "Request to join and play this match",
+    "matchup_request_sent": "Join request sent to the captain",
+    "matchup_join_request_message": "I'd like to join to play the match against {} on {}.",
+    "matchup_join_note": "This requests membership in the team. Match participation is confirmed after the captain approves and adds you to the line-up.",
+    "matchup_view_details": "View line-ups and details",
+    "matchup_open_team": "Team page",
     "submit_result_title": "Submit Result",
     "accept_challenge": "Accept Challenge",
     "decline_challenge": "Decline Challenge",
@@ -1609,9 +1634,10 @@
       "submit": "Create account",
       "have_account": "Have an account? Sign in",
       "done_title": "Activate your account",
-      "done_body": "We texted the activation link to {}. Open it, then sign in and finish setting up your venue.",
-      "resend": "Send the link again",
-      "resent": "We sent the link again.",
+      "done_body": "We sent an account activation message to your WhatsApp number {}. Open the link, then sign in and finish setting up your venue.",
+      "sent_notice": "The account activation message was sent to your WhatsApp number {}.",
+      "resend": "Send the activation message again",
+      "resent": "The activation link was sent to your WhatsApp number.",
       "back_to_login": "Back to sign in",
       "name_required": "Enter your name.",
       "password_short": "The password must be at least 10 characters."
@@ -2455,6 +2481,7 @@
       "stat_spent": "paid",
       "stat_no_shows": "confirmed no-shows",
       "last_bookings": "Latest bookings",
+      "no_bookings": "No previous bookings for this customer.",
       "notes_title": "Staff notes",
       "notes_hint": "Not shown to the customer",
       "staff": "Staff",
@@ -2703,6 +2730,15 @@
       "comment_hint": "Comment (optional)",
       "send": "Submit review",
       "success": "Your review was sent for review."
+    }
+  },
+  "motion": {
+    "demo": {
+      "title": "Mal3abk motion",
+      "ball": "Ball loading",
+      "pitch": "Pitch lines",
+      "scoreboard": "Scoreboard",
+      "turf": "Turf shimmer"
     }
   },
   "app_state": {

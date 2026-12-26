@@ -14,10 +14,12 @@ class ProfileSetupBlocListener extends StatelessWidget {
   const ProfileSetupBlocListener({
     required this.isOnboarding,
     required this.child,
+    this.resumeCurrentRoute = false,
     super.key,
   });
 
   final bool isOnboarding;
+  final bool resumeCurrentRoute;
   final Widget child;
 
   @override
@@ -27,7 +29,9 @@ class ProfileSetupBlocListener extends StatelessWidget {
         switch (state) {
           case ProfileSetupSuccess(:final profile):
             HapticFeedback.mediumImpact();
-            if (isOnboarding) {
+            if (resumeCurrentRoute && Navigator.of(context).canPop()) {
+              Navigator.of(context).pop(profile);
+            } else if (isOnboarding) {
               Navigator.of(
                 context,
               ).pushReplacementNamed(AppRoutes.locationPermission);

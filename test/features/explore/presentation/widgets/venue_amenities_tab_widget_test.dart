@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mal3abk/features/explore/data/models/localized_item_model.dart';
+import 'package:mal3abk/core/styles/app_icons.dart';
 import 'package:mal3abk/features/explore/presentation/widgets/venue_amenities_tab_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -76,7 +77,7 @@ void main() {
 
     // Summary banner
     expect(find.text('المرافق والخدمات'), findsOneWidget);
-    expect(find.text('عدد المرافق المتوفرة: ٣'), findsOneWidget);
+    expect(find.text('٣ مرافق متوفرة بالمنشأة'), findsOneWidget);
 
     // Items in grid
     expect(find.text('إضاءة ليلية'), findsOneWidget);
@@ -84,8 +85,8 @@ void main() {
     expect(find.text('واي فاي'), findsOneWidget);
 
     // Dedicated icons
-    expect(find.byIcon(Icons.lightbulb_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.local_parking_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.wifi_rounded), findsOneWidget);
+    expect(find.byIcon(AppIcons.lightbulbRounded), findsOneWidget);
+    expect(find.byIcon(AppIcons.localParkingRounded), findsOneWidget);
+    expect(find.byIcon(AppIcons.wifiRounded), findsOneWidget);
   });
 }

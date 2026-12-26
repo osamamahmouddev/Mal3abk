@@ -31,10 +31,10 @@ class ExploreListCubit extends Cubit<ExploreListState>
   /// Where the player is, when they allowed it; enables "nearest first".
   GeoPoint? near;
 
-  /// First load: uses the location only if it was already allowed, sorting
-  /// nearest first, and never prompts.
+  /// First load: uses only a cached location, so opening Explore never waits
+  /// for a fresh GPS fix. If no cached location exists, venues load normally.
   Future<void> start() async {
-    near = await locationService.current();
+    near = await locationService.lastKnown();
     if (near != null) {
       filter = filter.copyWith(sort: ExploreSortOption.distance);
     }

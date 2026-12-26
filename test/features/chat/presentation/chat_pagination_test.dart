@@ -30,6 +30,9 @@ void main() {
       api = _ChatApiMock();
       realtime = _RealtimeMock();
       when(
+        () => realtime.chatRoomReadUpdates,
+      ).thenAnswer((_) => const Stream<ChatRoomReadUpdate>.empty());
+      when(
         () => realtime.chatMessageUpdates,
       ).thenAnswer((_) => const Stream<ChatMessageUpdate>.empty());
       when(

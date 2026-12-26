@@ -88,7 +88,7 @@ class BookingPassPaymentCardWidget extends StatelessWidget {
           if (booking.proofs.isNotEmpty && onViewReceipt != null) ...[
             hSpace(10),
             Align(
-              alignment: AlignmentDirectional.centerEnd,
+              alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(
                 onPressed: onViewReceipt,
                 icon: Icon(AppIcons.openInNewRounded, size: 16.r),

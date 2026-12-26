@@ -63,7 +63,7 @@ class DiscoverTeamCardWidget extends StatelessWidget {
           context,
         ).pushNamed(AppRoutes.teamProfile, arguments: team.id),
         child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 11.h),
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 11.h),
           decoration: BoxDecoration(
             color: AppColors.white,
             borderRadius: BorderRadius.circular(18.r),
@@ -129,7 +129,9 @@ class DiscoverTeamCardWidget extends StatelessWidget {
                         ),
                       )
                     else
-                      Row(
+                      Wrap(
+                        spacing: 5.w,
+                        runSpacing: 4.h,
                         children: [
                           Text(
                             'teams.list.last_five'.tr(context: context),
@@ -137,7 +139,6 @@ class DiscoverTeamCardWidget extends StatelessWidget {
                               color: AppColors.textSecondary,
                             ),
                           ),
-                          vSpace(5),
                           ...team.lastFiveResults.take(5).map((result) {
                             final normalizedResult = result.toLowerCase();
                             final (
@@ -208,7 +209,7 @@ class DiscoverTeamCardWidget extends StatelessWidget {
                 CustomButton(
                   text: 'teams.list.challenge_action'.tr(context: context),
                   type: CustomButtonType.outline,
-                  width: 58.w,
+                  width: lang == 'en' ? 82.w : 58.w,
                   height: 34.h,
                   borderRadius: 9,
                   backgroundColor: AppColors.white,

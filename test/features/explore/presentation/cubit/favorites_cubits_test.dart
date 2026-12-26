@@ -55,6 +55,30 @@ void main() {
       expect(cubit.state.failure, 'errors.network');
       await cubit.close();
     });
+
+    test('replays an unauthorized favourite action after sign-in', () async {
+      var attempts = 0;
+      when(() => repo.setFavorite('v-1', favorite: false)).thenAnswer((
+        _,
+      ) async {
+        attempts++;
+        return attempts == 1
+            ? const ApiResult<void>.failure(
+                AppApiFailure(message: 'errors.unauthorized'),
+              )
+            : const ApiResult<void>.success(null);
+      });
+      final cubit = FavoriteToggleCubit(exploreRepo: repo);
+
+      await cubit.toggle('v-1', loaded: true);
+      expect(cubit.isFavorite('v-1', loaded: true), isTrue);
+
+      await cubit.retryAfterSignIn();
+
+      expect(cubit.isFavorite('v-1', loaded: true), isFalse);
+      verify(() => repo.setFavorite('v-1', favorite: false)).called(2);
+      await cubit.close();
+    });
   });
 
   group('FavoritesCubit', () {

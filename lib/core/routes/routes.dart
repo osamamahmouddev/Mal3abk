@@ -44,6 +44,7 @@ class AppRoutes {
 
   static const String challengeTeam = '/challenge-team';
   static const String challengeDetails = '/challenge-details';
+  static const String challengeMatchup = '/challenge-matchup';
   static const String teamChallenges = '/team-challenges';
   static const String matchDetails = '/match-details';
   static const String submitResult = '/submit-result';
@@ -73,4 +74,17 @@ class AppRoutes {
 
   /// Deep link: `https://malabak.app/recover-phone?token=…`.
   static const String recoverPhone = '/recover-phone';
+}
+
+/// Optional navigation intent used when authentication is requested from an
+/// existing flow. The current route remains underneath login and is resumed
+/// after a successful sign-in.
+class LoginRouteArguments {
+  const LoginRouteArguments({
+    this.resumeCurrentRoute = false,
+    this.isVenueLogin = false,
+  });
+
+  final bool resumeCurrentRoute;
+  final bool isVenueLogin;
 }

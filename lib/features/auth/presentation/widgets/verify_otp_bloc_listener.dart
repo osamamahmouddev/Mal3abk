@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/routes/routes.dart';
 import '../../../../core/widgets/app_top_snack_bar.dart';
+import '../../../onboarding/presentation/models/profile_setup_route_arguments.dart';
 import '../cubit/send_otp_cubit.dart';
 import '../cubit/verify_otp_cubit.dart';
 import '../cubit/verify_otp_state.dart';
@@ -22,9 +23,24 @@ class VerifyOtpBlocListener extends StatelessWidget {
       listener: (context, state) {
         switch (state) {
           case VerifyOtpSuccess(:final data) when data.isNewUser:
-            context.pushReplacementNamed(AppRoutes.profileSetup);
+            final loginArguments = ModalRoute.of(context)?.settings.arguments;
+            context.pushReplacementNamed(
+              AppRoutes.profileSetup,
+              arguments: ProfileSetupRouteArguments(
+                resumeCurrentRoute:
+                    loginArguments is LoginRouteArguments &&
+                    loginArguments.resumeCurrentRoute,
+              ),
+            );
           case VerifyOtpSuccess():
-            context.openMainShell();
+            final loginArguments = ModalRoute.of(context)?.settings.arguments;
+            if (loginArguments is LoginRouteArguments &&
+                loginArguments.resumeCurrentRoute &&
+                Navigator.of(context).canPop()) {
+              Navigator.of(context).pop(true);
+            } else {
+              context.openMainShell();
+            }
           case VerifyOtpAccountPendingDeletion():
             RestoreAccountDialogWidget.show(
               context: context,

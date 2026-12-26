@@ -6,6 +6,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import '../../../../core/animations/state_switcher_widget.dart';
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/extensions/app_display_extensions.dart';
+import '../../../../core/extensions/pitch_types_text.dart';
 import '../../../../core/routes/routes.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
@@ -114,7 +115,7 @@ class HomeNearbyPitchesBlocBuilder extends StatelessWidget {
                           dist: [
                             venue.area,
                             if (venue.pitchTypes.isNotEmpty)
-                              venue.pitchTypes.join(' · '),
+                              venue.pitchTypes.pitchTypesLabel(context),
                           ].join(' · '),
                           slot: next == null
                               ? 'home.no_slots_soon'.tr(context: context)

@@ -89,8 +89,10 @@ class TeamActionCubit extends Cubit<TeamActionState>
     () => teamsRepo.updateSettings(teamId, body),
   );
 
-  Future<void> requestToJoin(String teamId) =>
-      run(TeamActionType.requestToJoin, () => teamsRepo.requestToJoin(teamId));
+  Future<void> requestToJoin(String teamId, {String? message}) => run(
+    TeamActionType.requestToJoin,
+    () => teamsRepo.requestToJoin(teamId, message: message),
+  );
 
   Future<void> run(
     TeamActionType action,

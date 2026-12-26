@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/styles/app_colors.dart';
+import '../../../../core/widgets/login_required_bottom_sheet.dart';
 import '../../../../core/widgets/custom_app_bar_widget.dart';
 import '../../../../core/widgets/custom_state_widget.dart';
 import '../cubit/pitch_booking_cubit.dart';
@@ -36,7 +37,14 @@ class PitchAndTimeBlocBuilder extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final title = 'explore.slots.title'.tr(context: context);
-    return BlocBuilder<PitchBookingCubit, PitchBookingState>(
+    return BlocConsumer<PitchBookingCubit, PitchBookingState>(
+      listener: (context, state) async {
+        if (state is! PitchBookingLoaded ||
+            state.quoteError != 'errors.unauthorized') {
+          return;
+        }
+        await _promptAndRefreshQuote(context);
+      },
       builder: (context, state) => switch (state) {
         PitchBookingLoaded() => SlotTakenListenerWidget(
           child: PitchAndTimeLoadedWidget(state: state, venueName: venueName),
@@ -67,5 +75,18 @@ class PitchAndTimeBlocBuilder extends StatelessWidget {
         ),
       },
     );
+  }
+
+  Future<void> _promptAndRefreshQuote(BuildContext context) async {
+    final cubit = context.read<PitchBookingCubit>();
+    final signedIn = await LoginRequiredBottomSheet.requestSignIn(
+      context,
+      descriptionKey: 'auth.login_required.booking_description',
+    );
+    if (!signedIn || !context.mounted) return;
+    final current = cubit.state;
+    if (current is! PitchBookingLoaded) return;
+    final slot = current.selectedSlot;
+    if (slot != null) await cubit.fetchQuoteForSlot(slot);
   }
 }

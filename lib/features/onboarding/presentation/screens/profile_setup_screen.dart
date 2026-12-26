@@ -26,9 +26,14 @@ import '../widgets/profile_setup_submit_bloc_builder.dart';
 
 /// First-run profile step, also reused to edit the profile later.
 class ProfileSetupScreen extends HookWidget {
-  const ProfileSetupScreen({super.key, this.profile});
+  const ProfileSetupScreen({
+    super.key,
+    this.profile,
+    this.resumeCurrentRoute = false,
+  });
 
   final MyProfileModel? profile;
+  final bool resumeCurrentRoute;
 
   @override
   Widget build(BuildContext context) {
@@ -61,6 +66,7 @@ class ProfileSetupScreen extends HookWidget {
 
     return ProfileSetupBlocListener(
       isOnboarding: isOnboarding,
+      resumeCurrentRoute: resumeCurrentRoute,
       child: Scaffold(
         backgroundColor: AppColors.pageBackground,
         appBar: isOnboarding

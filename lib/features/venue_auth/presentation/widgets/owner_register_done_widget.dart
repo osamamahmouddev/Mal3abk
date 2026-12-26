@@ -6,7 +6,6 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
-import '../../../../core/widgets/alert_banner_widget.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../cubit/owner_register_cubit.dart';
 import '../cubit/owner_register_state.dart';
@@ -41,14 +40,6 @@ class OwnerRegisterDoneWidget extends StatelessWidget {
               textAlign: TextAlign.center,
             ),
             hSpace(20),
-            if (state.resent) ...[
-              AlertBannerWidget(
-                type: AlertBannerType.info,
-                icon: AppIcons.checkCircleOutlineRounded,
-                message: t('resent'),
-              ),
-              hSpace(12),
-            ],
             CustomButton(
               text: t('resend'),
               type: CustomButtonType.secondary,

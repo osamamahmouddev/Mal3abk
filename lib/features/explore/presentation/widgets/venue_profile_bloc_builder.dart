@@ -11,6 +11,7 @@ import '../../../../core/widgets/app_top_snack_bar.dart';
 import '../../../../core/widgets/custom_app_bar_widget.dart';
 import '../../../../core/widgets/custom_state_widget.dart';
 import '../../../../core/widgets/custom_tab_bar_widget.dart';
+import '../../../../core/widgets/login_required_bottom_sheet.dart';
 import '../cubit/favorite_toggle_cubit.dart';
 import '../screens/pitch_and_time_screen.dart';
 import '../cubit/favorite_toggle_state.dart';
@@ -48,10 +49,20 @@ class VenueProfileBlocBuilder extends StatelessWidget {
 
     return BlocListener<FavoriteToggleCubit, FavoriteToggleState>(
       listenWhen: (_, current) => current.failure != null,
-      listener: (context, state) => AppTopSnackBar.showError(
-        context,
-        state.failure!.tr(context: context),
-      ),
+      listener: (context, state) async {
+        final failure = state.failure!;
+        if (failure == 'errors.unauthorized') {
+          final signedIn = await LoginRequiredBottomSheet.requestSignIn(
+            context,
+            descriptionKey: 'auth.login_required.favorite_description',
+          );
+          if (signedIn && context.mounted) {
+            await context.read<FavoriteToggleCubit>().retryAfterSignIn();
+          }
+          return;
+        }
+        AppTopSnackBar.showError(context, failure.tr(context: context));
+      },
       child: BlocBuilder<VenueProfileCubit, VenueProfileState>(
         builder: (context, state) => switch (state) {
           VenueProfileSuccess(

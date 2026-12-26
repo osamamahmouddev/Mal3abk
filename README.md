@@ -40,7 +40,7 @@ The Mal3abk brand mark combines a **location pin (Red Pin)** representing *"Find
 
 ### Typography
 * **Wordmark & Logo:** Tajawal ExtraBold (800)
-* **App Body & Headings:** IBM Plex Sans Arabic & Fustat (configured under `assets/Fonts/`)
+* **App Body & Headings:** Thmanyah Sans for Arabic and Clash Display for Latin text (configured under `assets/Fonts/`)
 
 ---
 
@@ -146,7 +146,7 @@ lib/
 │   └── home/                       # Home screen & field booking overview
 │
 ├── assets/
-│   ├── Fonts/                      # IBMPlexSansArabic and Fustat font assets
+│   ├── Fonts/                      # Thmanyah Sans and Clash Display font assets
 │   ├── images/
 │   │   ├── pngs/                   # App icons, marks, and horizontal/stacked logos
 │   │   └── svgs/                   # Scalable vector assets

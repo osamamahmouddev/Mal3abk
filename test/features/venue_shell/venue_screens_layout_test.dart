@@ -1,8 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mal3abk/core/routes/routes.dart';
+import 'package:mal3abk/core/styles/app_icons.dart';
 import 'package:mal3abk/core/widgets/custom_bottom_nav_bar_item_widget.dart';
 import 'package:mal3abk/features/settings/presentation/widgets/settings_action_tile_widget.dart';
 import 'package:mal3abk/features/venue_bookings/presentation/widgets/venue_bookings_list_widget.dart';
@@ -140,7 +140,7 @@ void main() {
             (
               'pitch_editor',
               'pitches',
-              (t) => tap(t, find.byIcon(Icons.edit_outlined)),
+              (t) => tap(t, find.byIcon(AppIcons.editOutlined)),
             ),
             (
               'branches',
@@ -186,7 +186,7 @@ void main() {
             ('calendar_month', (t) => tapKey(t, 'venue.calendar.view_month')),
             (
               'calendar_picking',
-              (t) => tap(t, find.byIcon(Icons.checklist_rounded)),
+              (t) => tap(t, find.byIcon(AppIcons.checklistRounded)),
             ),
             ('calendar_slot', (t) => tap(t, find.textContaining('كريم'))),
           ]) {
@@ -203,6 +203,7 @@ void main() {
 
       for (final step in [2, 3, 4]) {
         screenTest(device, 'setup_step$step', fixtures, (tester) async {
+          await ScreenHarness.authenticateVenue();
           await ScreenHarness.open(
             tester,
             device,

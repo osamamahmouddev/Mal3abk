@@ -4,6 +4,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/app/app_spaces.dart';
+import '../../../../core/routes/routes.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/app_back_button_widget.dart';
@@ -20,7 +21,10 @@ class LoginScreen extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final phoneController = useTextEditingController();
-    final isOwner = useState(false);
+    final routeArguments = ModalRoute.of(context)?.settings.arguments;
+    final isOwner = useState(
+      routeArguments is LoginRouteArguments && routeArguments.isVenueLogin,
+    );
 
     return Scaffold(
       backgroundColor: AppColors.white,

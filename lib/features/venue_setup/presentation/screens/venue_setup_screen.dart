@@ -8,6 +8,7 @@ import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/alert_banner_widget.dart';
 import '../../../../core/widgets/custom_app_bar_widget.dart';
+import '../../../../core/widgets/login_required_bottom_sheet.dart';
 import '../cubit/venue_setup_cubit.dart';
 import '../cubit/venue_setup_state.dart';
 import '../widgets/venue_setup_hours_step_widget.dart';
@@ -37,7 +38,15 @@ class VenueSetupScreen extends StatelessWidget {
           title: 'venue.setup.title'.tr(context: context),
           onBackTap: close,
         ),
-        body: BlocBuilder<VenueSetupCubit, VenueSetupState>(
+        body: BlocConsumer<VenueSetupCubit, VenueSetupState>(
+          listener: (context, state) async {
+            if (state.error != 'errors.unauthorized') return;
+            await LoginRequiredBottomSheet.requestSignIn(
+              context,
+              descriptionKey: 'auth.login_required.venue_description',
+              isVenueLogin: true,
+            );
+          },
           builder: (context, state) {
             final note = state.lastAdminNote;
             return ListView(
@@ -68,7 +77,8 @@ class VenueSetupScreen extends StatelessWidget {
                   3 => const VenueSetupHoursStepWidget(),
                   _ => VenueSetupReviewStepWidget(onOpenDashboard: close),
                 },
-                if (state.error case final error?) ...[
+                if (state.error case final error?
+                    when error != 'errors.unauthorized') ...[
                   hSpace(12),
                   AlertBannerWidget(
                     type: AlertBannerType.error,

@@ -83,12 +83,21 @@ class DepositWalletCardWidget extends StatelessWidget {
           hSpace(10),
           Row(
             children: [
-              Text(
-                'booking.deposit.recipient'.tr(context: context),
-                style: AppTextStyles.font14Regular,
+              Expanded(
+                child: Text(
+                  'booking.deposit.recipient'.tr(context: context),
+                  style: AppTextStyles.font14Regular,
+                ),
               ),
-              const Spacer(),
-              Text(recipient, style: AppTextStyles.font14SemiBold),
+              Flexible(
+                child: Text(
+                  recipient,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.end,
+                  style: AppTextStyles.font14SemiBold,
+                ),
+              ),
             ],
           ),
           if (instructions != null && instructions!.isNotEmpty) ...[

@@ -1,6 +1,9 @@
 class AppAssets {
   const AppAssets._();
 
+  static const String homeSoccerBallLottie =
+      'assets/animations/soccer_ball.json';
+
   // App Icons
   static const String iconApp1024 = 'assets/images/pngs/icon-app-1024.png';
   static const String iconApp512 = 'assets/images/pngs/icon-app-512.png';

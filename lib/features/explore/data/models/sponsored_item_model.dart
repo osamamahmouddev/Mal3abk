@@ -14,6 +14,7 @@ class SponsoredItemModel {
     required this.title,
     this.venue,
     this.imageUrl,
+    this.destinationType,
   });
 
   /// Always `sponsored` today; kept so the server can name other kinds later.
@@ -24,6 +25,7 @@ class SponsoredItemModel {
   final String title;
   final ExploreVenueCardModel? venue;
   final String? imageUrl;
+  final String? destinationType;
 
   factory SponsoredItemModel.fromJson(Map<String, dynamic> json) =>
       _$SponsoredItemModelFromJson(json);

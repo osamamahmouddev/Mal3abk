@@ -7,7 +7,8 @@ import 'package:flutter/widgets.dart';
 ///   [base].
 /// - Things that arrive (a screen, a list, a loaded result) take their time and
 ///   decelerate into place: [slow], [page].
-/// - Nothing bounces except a confirmation ([spring]).
+/// - Gravity-driven ball loading may bounce while active; spring overshoot is
+///   reserved for confirmations ([spring]).
 ///
 /// Every widget that animates asks [AppAnimations.duration] for its duration,
 /// which is zero when the system's "remove animations" / reduce-motion setting

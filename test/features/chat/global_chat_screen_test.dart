@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mal3abk/core/services/realtime_service.dart';
+import 'package:mal3abk/core/styles/app_icons.dart';
 import 'package:mal3abk/core/utils/cairo_time.dart';
 import 'package:mal3abk/features/chat/data/apis/chat_api_service.dart';
 import 'package:mal3abk/features/chat/data/models/chat_message_page_model.dart';
@@ -110,17 +111,17 @@ void main() {
 
     answerWith(() async => throw Exception('offline'));
     await load();
-    expect(find.byIcon(Icons.wifi_off_rounded), findsOneWidget);
+    expect(find.byIcon(AppIcons.cloudOffRounded), findsOneWidget);
 
     answerWith(() async => _page(20));
     await load();
-    expect(find.byIcon(Icons.wifi_off_rounded), findsNothing);
+    expect(find.byIcon(AppIcons.cloudOffRounded), findsNothing);
     expect(find.text('message 20').hitTestable(), findsOneWidget);
     expect(find.text('message 1').hitTestable(), findsNothing);
 
     when(() => api.sendGlobalMessage(any())).thenThrow(Exception('offline'));
     await tester.enterText(find.byType(TextField), 'see you at 8');
-    await tester.tap(find.byIcon(Icons.arrow_upward_rounded));
+    await tester.tap(find.byIcon(AppIcons.arrowUpwardRounded));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('see you at 8'), findsOneWidget);

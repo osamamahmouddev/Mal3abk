@@ -84,6 +84,12 @@ class ScreenHarness {
 
   static final List<String> problems = [];
 
+  static Future<void> authenticateVenue() => sl<AuthTokenStorage>().saveTokens(
+    accessToken: 'venue-test-access',
+    refreshToken: 'venue-test-refresh',
+    isVenueSession: true,
+  );
+
   /// Set `--dart-define=SCREENSHOT_DIR=<folder>` to also save each screen.
   static const String _screenshotDir = String.fromEnvironment('SCREENSHOT_DIR');
 

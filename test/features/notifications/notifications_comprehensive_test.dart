@@ -1,10 +1,10 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:mal3abk/core/network/api_result.dart';
 import 'package:mal3abk/core/network/app_api_failure.dart';
 import 'package:mal3abk/core/styles/app_colors.dart';
+import 'package:mal3abk/core/styles/app_icons.dart';
 import 'package:mal3abk/features/notifications/data/apis/notifications_api_service.dart';
 import 'package:mal3abk/features/notifications/data/models/notification_model.dart';
 import 'package:mal3abk/features/notifications/data/models/notification_page_model.dart';
@@ -18,15 +18,19 @@ import 'package:mal3abk/features/notifications/presentation/cubit/notifications_
 import 'package:mal3abk/features/notifications/presentation/cubit/unread_notifications_cubit.dart';
 import 'package:mal3abk/features/notifications/presentation/widgets/notification_category_icon.dart';
 
-class MockNotificationsApiService extends Mock implements NotificationsApiService {}
+class MockNotificationsApiService extends Mock
+    implements NotificationsApiService {}
+
 class MockNotificationsRepo extends Mock implements NotificationsRepo {}
 
 void main() {
   setUpAll(() {
-    registerFallbackValue(const UpdateNotificationPreferenceRequestBody(
-      inAppEnabled: true,
-      pushEnabled: true,
-    ));
+    registerFallbackValue(
+      const UpdateNotificationPreferenceRequestBody(
+        inAppEnabled: true,
+        pushEnabled: true,
+      ),
+    );
   });
 
   group('NotificationModel Tests', () {
@@ -69,27 +73,30 @@ void main() {
       expect(json['isRead'], isTrue);
     });
 
-    test('3. markedRead returns new instance with isRead true and preserves other fields', () {
-      final model = NotificationModel(
-        id: 'notif-3',
-        type: 'MatchResult',
-        category: 'Teams',
-        title: 'نتيجة المباراة',
-        body: 'سجل النتيجة الآن',
-        deepLink: 'mal3abk://matches/456',
-        isRead: false,
-        createdAtUtc: DateTime.utc(2026, 5, 3),
-      );
-      final read = model.markedRead();
-      expect(read.isRead, isTrue);
-      expect(read.id, model.id);
-      expect(read.type, model.type);
-      expect(read.category, model.category);
-      expect(read.title, model.title);
-      expect(read.body, model.body);
-      expect(read.deepLink, model.deepLink);
-      expect(read.createdAtUtc, model.createdAtUtc);
-    });
+    test(
+      '3. markedRead returns new instance with isRead true and preserves other fields',
+      () {
+        final model = NotificationModel(
+          id: 'notif-3',
+          type: 'MatchResult',
+          category: 'Teams',
+          title: 'نتيجة المباراة',
+          body: 'سجل النتيجة الآن',
+          deepLink: 'mal3abk://matches/456',
+          isRead: false,
+          createdAtUtc: DateTime.utc(2026, 5, 3),
+        );
+        final read = model.markedRead();
+        expect(read.isRead, isTrue);
+        expect(read.id, model.id);
+        expect(read.type, model.type);
+        expect(read.category, model.category);
+        expect(read.title, model.title);
+        expect(read.body, model.body);
+        expect(read.deepLink, model.deepLink);
+        expect(read.createdAtUtc, model.createdAtUtc);
+      },
+    );
 
     test('4. markedRead on already read notification remains read', () {
       final model = NotificationModel(
@@ -131,7 +138,7 @@ void main() {
             'body': 'Body',
             'isRead': false,
             'createdAtUtc': '2026-05-01T00:00:00Z',
-          }
+          },
         ],
         'page': 1,
         'pageSize': 10,
@@ -258,39 +265,42 @@ void main() {
   group('NotificationCategoryIcon Mapping Tests', () {
     test('17. Bookings category returns event icon and green color', () {
       final (icon, color) = NotificationCategoryIcon.of('Bookings');
-      expect(icon, Icons.event_available_rounded);
+      expect(icon, AppIcons.eventAvailableRounded);
       expect(color, AppColors.successGreen);
     });
 
     test('18. Payments category returns receipt icon and gold color', () {
       final (icon, color) = NotificationCategoryIcon.of('Payments');
-      expect(icon, Icons.receipt_long_rounded);
+      expect(icon, AppIcons.receiptLongRounded);
       expect(color, AppColors.goldDark);
     });
 
     test('19. Teams category returns soccer icon and navy color', () {
       final (icon, color) = NotificationCategoryIcon.of('Teams');
-      expect(icon, Icons.sports_soccer_rounded);
+      expect(icon, AppIcons.sportsSoccerRounded);
       expect(color, AppColors.brandNavy);
     });
 
     test('20. Security category returns shield icon and red color', () {
       final (icon, color) = NotificationCategoryIcon.of('Security');
-      expect(icon, Icons.shield_rounded);
+      expect(icon, AppIcons.shieldRounded);
       expect(color, AppColors.brandRed);
     });
 
     test('21. Venues category returns stadium icon and navy color', () {
       final (icon, color) = NotificationCategoryIcon.of('Venues');
-      expect(icon, Icons.stadium_rounded);
+      expect(icon, AppIcons.stadiumRounded);
       expect(color, AppColors.brandNavy);
     });
 
-    test('22. Unknown category falls back to bell icon and offlineBanner color', () {
-      final (icon, color) = NotificationCategoryIcon.of('AnyOtherUnknown');
-      expect(icon, Icons.notifications_rounded);
-      expect(color, AppColors.offlineBanner);
-    });
+    test(
+      '22. Unknown category falls back to bell icon and offlineBanner color',
+      () {
+        final (icon, color) = NotificationCategoryIcon.of('AnyOtherUnknown');
+        expect(icon, AppIcons.notificationsRounded);
+        expect(color, AppColors.offlineBanner);
+      },
+    );
   });
 
   group('NotificationsRepoImpl Comprehensive Tests', () {
@@ -310,7 +320,9 @@ void main() {
         totalCount: 0,
         unreadCount: 0,
       );
-      when(() => mockApi.getNotifications(page: 1)).thenAnswer((_) async => pageModel);
+      when(
+        () => mockApi.getNotifications(page: 1),
+      ).thenAnswer((_) async => pageModel);
 
       final res = await repo.getNotifications(page: 1);
       expect(res, isA<Success<NotificationPageModel>>());
@@ -333,14 +345,19 @@ void main() {
       expect(res, isA<ApiFailure>());
     });
 
-    test('25. getUnreadCount extracts unreadCount integer successfully', () async {
-      when(() => mockApi.getUnreadCount()).thenAnswer((_) async => const UnreadCountModel(unreadCount: 8));
+    test(
+      '25. getUnreadCount extracts unreadCount integer successfully',
+      () async {
+        when(
+          () => mockApi.getUnreadCount(),
+        ).thenAnswer((_) async => const UnreadCountModel(unreadCount: 8));
 
-      final res = await repo.getUnreadCount();
-      expect(res, isA<Success<int>>());
-      expect((res as Success<int>).data, 8);
-      verify(() => mockApi.getUnreadCount()).called(1);
-    });
+        final res = await repo.getUnreadCount();
+        expect(res, isA<Success<int>>());
+        expect((res as Success<int>).data, 8);
+        verify(() => mockApi.getUnreadCount()).called(1);
+      },
+    );
 
     test('26. getUnreadCount handles server error', () async {
       when(() => mockApi.getUnreadCount()).thenThrow(Exception('Server error'));
@@ -386,7 +403,7 @@ void main() {
           inAppEnabled: true,
           pushEnabled: true,
           canDisable: true,
-        )
+        ),
       ];
       when(() => mockApi.getPreferences()).thenAnswer((_) async => prefs);
 
@@ -403,17 +420,28 @@ void main() {
           inAppEnabled: false,
           pushEnabled: false,
           canDisable: true,
-        )
+        ),
       ];
-      when(() => mockApi.updatePreference(any(), any())).thenAnswer((_) async => updatedList);
+      when(
+        () => mockApi.updatePreference(any(), any()),
+      ).thenAnswer((_) async => updatedList);
 
-      final res = await repo.updatePreference('Bookings', inAppEnabled: false, pushEnabled: false);
+      final res = await repo.updatePreference(
+        'Bookings',
+        inAppEnabled: false,
+        pushEnabled: false,
+      );
       expect(res, isA<Success<List<NotificationPreferenceModel>>>());
-      expect((res as Success<List<NotificationPreferenceModel>>).data, updatedList);
-      verify(() => mockApi.updatePreference(
-            'Bookings',
-            any(that: isA<UpdateNotificationPreferenceRequestBody>()),
-          )).called(1);
+      expect(
+        (res as Success<List<NotificationPreferenceModel>>).data,
+        updatedList,
+      );
+      verify(
+        () => mockApi.updatePreference(
+          'Bookings',
+          any(that: isA<UpdateNotificationPreferenceRequestBody>()),
+        ),
+      ).called(1);
     });
   });
 
@@ -459,7 +487,9 @@ void main() {
         totalCount: 1,
         unreadCount: 1,
       );
-      when(() => mockRepo.getNotifications(page: 1)).thenAnswer((_) async => ApiResult.success(pageModel));
+      when(
+        () => mockRepo.getNotifications(page: 1),
+      ).thenAnswer((_) async => ApiResult.success(pageModel));
 
       expectLater(
         cubit.stream,
@@ -480,8 +510,10 @@ void main() {
 
     test('35. load emits [loading, error] on failure', () async {
       final cubit = NotificationsCubit(notificationsRepo: mockRepo);
-      when(() => mockRepo.getNotifications(page: 1))
-          .thenAnswer((_) async => const ApiResult.failure(AppApiFailure(message: 'errors.server')));
+      when(() => mockRepo.getNotifications(page: 1)).thenAnswer(
+        (_) async =>
+            const ApiResult.failure(AppApiFailure(message: 'errors.server')),
+      );
 
       expectLater(
         cubit.stream,
@@ -495,28 +527,33 @@ void main() {
       cubit.close();
     });
 
-    test('36. refresh does not emit loading if state is already success', () async {
-      final cubit = NotificationsCubit(notificationsRepo: mockRepo);
-      final pageModel = NotificationPageModel(
-        items: [n1],
-        page: 1,
-        pageSize: 10,
-        totalCount: 1,
-        unreadCount: 1,
-      );
-      when(() => mockRepo.getNotifications(page: 1)).thenAnswer((_) async => ApiResult.success(pageModel));
+    test(
+      '36. refresh does not emit loading if state is already success',
+      () async {
+        final cubit = NotificationsCubit(notificationsRepo: mockRepo);
+        final pageModel = NotificationPageModel(
+          items: [n1],
+          page: 1,
+          pageSize: 10,
+          totalCount: 1,
+          unreadCount: 1,
+        );
+        when(
+          () => mockRepo.getNotifications(page: 1),
+        ).thenAnswer((_) async => ApiResult.success(pageModel));
 
-      await cubit.load();
-      expect(cubit.state, isA<NotificationsSuccess>());
+        await cubit.load();
+        expect(cubit.state, isA<NotificationsSuccess>());
 
-      final states = <NotificationsState>[];
-      final sub = cubit.stream.listen(states.add);
+        final states = <NotificationsState>[];
+        final sub = cubit.stream.listen(states.add);
 
-      await cubit.load();
-      expect(states.whereType<NotificationsLoading>(), isEmpty);
-      await sub.cancel();
-      cubit.close();
-    });
+        await cubit.load();
+        expect(states.whereType<NotificationsLoading>(), isEmpty);
+        await sub.cancel();
+        cubit.close();
+      },
+    );
 
     test('37. loadMore returns early if state is not success', () async {
       final cubit = NotificationsCubit(notificationsRepo: mockRepo);
@@ -535,7 +572,9 @@ void main() {
         totalCount: 1,
         unreadCount: 1,
       );
-      when(() => mockRepo.getNotifications(page: 1)).thenAnswer((_) async => ApiResult.success(pageModel));
+      when(
+        () => mockRepo.getNotifications(page: 1),
+      ).thenAnswer((_) async => ApiResult.success(pageModel));
 
       await cubit.load();
       await cubit.loadMore();
@@ -562,8 +601,12 @@ void main() {
         unreadCount: 2,
       );
 
-      when(() => mockRepo.getNotifications(page: 1)).thenAnswer((_) async => ApiResult.success(page1));
-      when(() => mockRepo.getNotifications(page: 2)).thenAnswer((_) async => ApiResult.success(page2));
+      when(
+        () => mockRepo.getNotifications(page: 1),
+      ).thenAnswer((_) async => ApiResult.success(page1));
+      when(
+        () => mockRepo.getNotifications(page: 2),
+      ).thenAnswer((_) async => ApiResult.success(page2));
 
       await cubit.load();
       await cubit.loadMore();
@@ -576,52 +619,66 @@ void main() {
       cubit.close();
     });
 
-    test('40. loadMore handles failure gracefully and resets isLoadingMore', () async {
-      final cubit = NotificationsCubit(notificationsRepo: mockRepo);
-      final page1 = NotificationPageModel(
-        items: [n1],
-        page: 1,
-        pageSize: 1,
-        totalCount: 2,
-        unreadCount: 1,
-      );
+    test(
+      '40. loadMore handles failure gracefully and resets isLoadingMore',
+      () async {
+        final cubit = NotificationsCubit(notificationsRepo: mockRepo);
+        final page1 = NotificationPageModel(
+          items: [n1],
+          page: 1,
+          pageSize: 1,
+          totalCount: 2,
+          unreadCount: 1,
+        );
 
-      when(() => mockRepo.getNotifications(page: 1)).thenAnswer((_) async => ApiResult.success(page1));
-      when(() => mockRepo.getNotifications(page: 2))
-          .thenAnswer((_) async => const ApiResult.failure(AppApiFailure(message: 'errors.timeout')));
+        when(
+          () => mockRepo.getNotifications(page: 1),
+        ).thenAnswer((_) async => ApiResult.success(page1));
+        when(() => mockRepo.getNotifications(page: 2)).thenAnswer(
+          (_) async =>
+              const ApiResult.failure(AppApiFailure(message: 'errors.timeout')),
+        );
 
-      await cubit.load();
-      await cubit.loadMore();
+        await cubit.load();
+        await cubit.loadMore();
 
-      final state = cubit.state as NotificationsSuccess;
-      expect(state.items.length, 1);
-      expect(state.isLoadingMore, isFalse);
-      cubit.close();
-    });
+        final state = cubit.state as NotificationsSuccess;
+        expect(state.items.length, 1);
+        expect(state.isLoadingMore, isFalse);
+        cubit.close();
+      },
+    );
 
-    test('41. markRead marks target notification read and decrements unreadCount', () async {
-      final cubit = NotificationsCubit(notificationsRepo: mockRepo);
-      final page1 = NotificationPageModel(
-        items: [n1, n2],
-        page: 1,
-        pageSize: 10,
-        totalCount: 2,
-        unreadCount: 2,
-      );
+    test(
+      '41. markRead marks target notification read and decrements unreadCount',
+      () async {
+        final cubit = NotificationsCubit(notificationsRepo: mockRepo);
+        final page1 = NotificationPageModel(
+          items: [n1, n2],
+          page: 1,
+          pageSize: 10,
+          totalCount: 2,
+          unreadCount: 2,
+        );
 
-      when(() => mockRepo.getNotifications(page: 1)).thenAnswer((_) async => ApiResult.success(page1));
-      when(() => mockRepo.markRead('n-1')).thenAnswer((_) async => const ApiResult.success(null));
+        when(
+          () => mockRepo.getNotifications(page: 1),
+        ).thenAnswer((_) async => ApiResult.success(page1));
+        when(
+          () => mockRepo.markRead('n-1'),
+        ).thenAnswer((_) async => const ApiResult.success(null));
 
-      await cubit.load();
-      await cubit.markRead('n-1');
+        await cubit.load();
+        await cubit.markRead('n-1');
 
-      final state = cubit.state as NotificationsSuccess;
-      expect(state.items.first.isRead, isTrue);
-      expect(state.items.last.isRead, isFalse);
-      expect(state.unreadCount, 1);
-      verify(() => mockRepo.markRead('n-1')).called(1);
-      cubit.close();
-    });
+        final state = cubit.state as NotificationsSuccess;
+        expect(state.items.first.isRead, isTrue);
+        expect(state.items.last.isRead, isFalse);
+        expect(state.unreadCount, 1);
+        verify(() => mockRepo.markRead('n-1')).called(1);
+        cubit.close();
+      },
+    );
 
     test('42. markRead does nothing if notificationId not found', () async {
       final cubit = NotificationsCubit(notificationsRepo: mockRepo);
@@ -633,7 +690,9 @@ void main() {
         unreadCount: 1,
       );
 
-      when(() => mockRepo.getNotifications(page: 1)).thenAnswer((_) async => ApiResult.success(page1));
+      when(
+        () => mockRepo.getNotifications(page: 1),
+      ).thenAnswer((_) async => ApiResult.success(page1));
 
       await cubit.load();
       await cubit.markRead('non-existent');
@@ -655,7 +714,9 @@ void main() {
         unreadCount: 0,
       );
 
-      when(() => mockRepo.getNotifications(page: 1)).thenAnswer((_) async => ApiResult.success(page1));
+      when(
+        () => mockRepo.getNotifications(page: 1),
+      ).thenAnswer((_) async => ApiResult.success(page1));
 
       await cubit.load();
       await cubit.markRead('n-1');
@@ -675,8 +736,12 @@ void main() {
         unreadCount: 0,
       );
 
-      when(() => mockRepo.getNotifications(page: 1)).thenAnswer((_) async => ApiResult.success(page1));
-      when(() => mockRepo.markRead('n-1')).thenAnswer((_) async => const ApiResult.success(null));
+      when(
+        () => mockRepo.getNotifications(page: 1),
+      ).thenAnswer((_) async => ApiResult.success(page1));
+      when(
+        () => mockRepo.markRead('n-1'),
+      ).thenAnswer((_) async => const ApiResult.success(null));
 
       await cubit.load();
       await cubit.markRead('n-1');
@@ -686,28 +751,35 @@ void main() {
       cubit.close();
     });
 
-    test('45. markAllRead sets all items to isRead true and unreadCount to 0', () async {
-      final cubit = NotificationsCubit(notificationsRepo: mockRepo);
-      final page1 = NotificationPageModel(
-        items: [n1, n2],
-        page: 1,
-        pageSize: 10,
-        totalCount: 2,
-        unreadCount: 2,
-      );
+    test(
+      '45. markAllRead sets all items to isRead true and unreadCount to 0',
+      () async {
+        final cubit = NotificationsCubit(notificationsRepo: mockRepo);
+        final page1 = NotificationPageModel(
+          items: [n1, n2],
+          page: 1,
+          pageSize: 10,
+          totalCount: 2,
+          unreadCount: 2,
+        );
 
-      when(() => mockRepo.getNotifications(page: 1)).thenAnswer((_) async => ApiResult.success(page1));
-      when(() => mockRepo.markAllRead()).thenAnswer((_) async => const ApiResult.success(null));
+        when(
+          () => mockRepo.getNotifications(page: 1),
+        ).thenAnswer((_) async => ApiResult.success(page1));
+        when(
+          () => mockRepo.markAllRead(),
+        ).thenAnswer((_) async => const ApiResult.success(null));
 
-      await cubit.load();
-      await cubit.markAllRead();
+        await cubit.load();
+        await cubit.markAllRead();
 
-      final state = cubit.state as NotificationsSuccess;
-      expect(state.items.every((n) => n.isRead), isTrue);
-      expect(state.unreadCount, 0);
-      verify(() => mockRepo.markAllRead()).called(1);
-      cubit.close();
-    });
+        final state = cubit.state as NotificationsSuccess;
+        expect(state.items.every((n) => n.isRead), isTrue);
+        expect(state.unreadCount, 0);
+        verify(() => mockRepo.markAllRead()).called(1);
+        cubit.close();
+      },
+    );
 
     test('46. markAllRead does nothing if unreadCount is already 0', () async {
       final cubit = NotificationsCubit(notificationsRepo: mockRepo);
@@ -719,7 +791,9 @@ void main() {
         unreadCount: 0,
       );
 
-      when(() => mockRepo.getNotifications(page: 1)).thenAnswer((_) async => ApiResult.success(page1));
+      when(
+        () => mockRepo.getNotifications(page: 1),
+      ).thenAnswer((_) async => ApiResult.success(page1));
 
       await cubit.load();
       await cubit.markAllRead();
@@ -738,9 +812,13 @@ void main() {
         unreadCount: 1,
       );
 
-      when(() => mockRepo.getNotifications(page: 1)).thenAnswer((_) async => ApiResult.success(page1));
-      when(() => mockRepo.markAllRead())
-          .thenAnswer((_) async => const ApiResult.failure(AppApiFailure(message: 'errors.server')));
+      when(
+        () => mockRepo.getNotifications(page: 1),
+      ).thenAnswer((_) async => ApiResult.success(page1));
+      when(() => mockRepo.markAllRead()).thenAnswer(
+        (_) async =>
+            const ApiResult.failure(AppApiFailure(message: 'errors.server')),
+      );
 
       await cubit.load();
       await cubit.markAllRead();
@@ -766,7 +844,9 @@ void main() {
 
     test('49. refresh updates state on success', () async {
       final cubit = UnreadNotificationsCubit(notificationsRepo: mockRepo);
-      when(() => mockRepo.getUnreadCount()).thenAnswer((_) async => const ApiResult.success(5));
+      when(
+        () => mockRepo.getUnreadCount(),
+      ).thenAnswer((_) async => const ApiResult.success(5));
 
       await cubit.refresh();
       expect(cubit.state, 5);
@@ -775,12 +855,15 @@ void main() {
 
     test('50. refresh preserves current count on failure', () async {
       final cubit = UnreadNotificationsCubit(notificationsRepo: mockRepo);
-      when(() => mockRepo.getUnreadCount()).thenAnswer((_) async => const ApiResult.success(3));
+      when(
+        () => mockRepo.getUnreadCount(),
+      ).thenAnswer((_) async => const ApiResult.success(3));
       await cubit.refresh();
       expect(cubit.state, 3);
 
-      when(() => mockRepo.getUnreadCount())
-          .thenAnswer((_) async => const ApiResult.failure(AppApiFailure(message: 'err')));
+      when(() => mockRepo.getUnreadCount()).thenAnswer(
+        (_) async => const ApiResult.failure(AppApiFailure(message: 'err')),
+      );
       await cubit.refresh();
       expect(cubit.state, 3);
       cubit.close();
@@ -788,11 +871,15 @@ void main() {
 
     test('51. multiple sequential refreshes reflect updated counts', () async {
       final cubit = UnreadNotificationsCubit(notificationsRepo: mockRepo);
-      when(() => mockRepo.getUnreadCount()).thenAnswer((_) async => const ApiResult.success(10));
+      when(
+        () => mockRepo.getUnreadCount(),
+      ).thenAnswer((_) async => const ApiResult.success(10));
       await cubit.refresh();
       expect(cubit.state, 10);
 
-      when(() => mockRepo.getUnreadCount()).thenAnswer((_) async => const ApiResult.success(0));
+      when(
+        () => mockRepo.getUnreadCount(),
+      ).thenAnswer((_) async => const ApiResult.success(0));
       await cubit.refresh();
       expect(cubit.state, 0);
       cubit.close();
@@ -869,16 +956,19 @@ void main() {
       expect(err.message, 'common.network_error');
     });
 
-    test('58. NotificationPageModel hasMore when totalCount exceeds page * pageSize by 1', () {
-      const page = NotificationPageModel(
-        items: [],
-        page: 1,
-        pageSize: 10,
-        totalCount: 11,
-        unreadCount: 0,
-      );
-      expect(page.hasMore, isTrue);
-    });
+    test(
+      '58. NotificationPageModel hasMore when totalCount exceeds page * pageSize by 1',
+      () {
+        const page = NotificationPageModel(
+          items: [],
+          page: 1,
+          pageSize: 10,
+          totalCount: 11,
+          unreadCount: 0,
+        );
+        expect(page.hasMore, isTrue);
+      },
+    );
 
     test('59. NotificationPageModel hasMore when page is 0', () {
       const page = NotificationPageModel(
@@ -908,91 +998,118 @@ void main() {
       expect(model.createdAtUtc.day, 25);
     });
 
-    test('61. NotificationModel multiple markedRead chains preserve immutability', () {
-      final orig = NotificationModel(
-        id: 'c1',
-        type: 'T',
-        category: 'C',
-        title: 'T',
-        body: 'B',
-        isRead: false,
-        createdAtUtc: DateTime.utc(2026, 1, 1),
-      );
-      final r1 = orig.markedRead();
-      final r2 = r1.markedRead();
-      expect(orig.isRead, isFalse);
-      expect(r1.isRead, isTrue);
-      expect(r2.isRead, isTrue);
-    });
+    test(
+      '61. NotificationModel multiple markedRead chains preserve immutability',
+      () {
+        final orig = NotificationModel(
+          id: 'c1',
+          type: 'T',
+          category: 'C',
+          title: 'T',
+          body: 'B',
+          isRead: false,
+          createdAtUtc: DateTime.utc(2026, 1, 1),
+        );
+        final r1 = orig.markedRead();
+        final r2 = r1.markedRead();
+        expect(orig.isRead, isFalse);
+        expect(r1.isRead, isTrue);
+        expect(r2.isRead, isTrue);
+      },
+    );
 
     test('62. UpdateNotificationPreferenceRequestBody both true', () {
-      const b = UpdateNotificationPreferenceRequestBody(inAppEnabled: true, pushEnabled: true);
+      const b = UpdateNotificationPreferenceRequestBody(
+        inAppEnabled: true,
+        pushEnabled: true,
+      );
       expect(b.inAppEnabled, isTrue);
       expect(b.pushEnabled, isTrue);
     });
 
     test('63. UpdateNotificationPreferenceRequestBody both false', () {
-      const b = UpdateNotificationPreferenceRequestBody(inAppEnabled: false, pushEnabled: false);
+      const b = UpdateNotificationPreferenceRequestBody(
+        inAppEnabled: false,
+        pushEnabled: false,
+      );
       expect(b.inAppEnabled, isFalse);
       expect(b.pushEnabled, isFalse);
     });
 
-    test('64. NotificationsCubit loadMore does nothing if already loading more', () async {
-      final cubit = NotificationsCubit(notificationsRepo: mockRepo);
-      final page1 = NotificationPageModel(
-        items: [
-          NotificationModel(
-            id: '1',
-            type: 'T',
-            category: 'C',
-            title: 'T',
-            body: 'B',
-            isRead: false,
-            createdAtUtc: DateTime.utc(2026, 1, 1),
-          )
-        ],
-        page: 1,
-        pageSize: 1,
-        totalCount: 5,
-        unreadCount: 1,
-      );
-      when(() => mockRepo.getNotifications(page: 1)).thenAnswer((_) async => ApiResult.success(page1));
+    test(
+      '64. NotificationsCubit loadMore does nothing if already loading more',
+      () async {
+        final cubit = NotificationsCubit(notificationsRepo: mockRepo);
+        final page1 = NotificationPageModel(
+          items: [
+            NotificationModel(
+              id: '1',
+              type: 'T',
+              category: 'C',
+              title: 'T',
+              body: 'B',
+              isRead: false,
+              createdAtUtc: DateTime.utc(2026, 1, 1),
+            ),
+          ],
+          page: 1,
+          pageSize: 1,
+          totalCount: 5,
+          unreadCount: 1,
+        );
+        when(
+          () => mockRepo.getNotifications(page: 1),
+        ).thenAnswer((_) async => ApiResult.success(page1));
 
-      await cubit.load();
-      // Emulate loading more already underway by emitting isLoadingMore: true
-      cubit.emitIfOpen((cubit.state as NotificationsSuccess).copyWith(isLoadingMore: true));
+        await cubit.load();
+        // Emulate loading more already underway by emitting isLoadingMore: true
+        cubit.emitIfOpen(
+          (cubit.state as NotificationsSuccess).copyWith(isLoadingMore: true),
+        );
 
-      await cubit.loadMore();
-      // Should not call page 2 because isLoadingMore is true
-      verifyNever(() => mockRepo.getNotifications(page: 2));
-      cubit.close();
-    });
+        await cubit.loadMore();
+        // Should not call page 2 because isLoadingMore is true
+        verifyNever(() => mockRepo.getNotifications(page: 2));
+        cubit.close();
+      },
+    );
 
-    test('65. NotificationsCubit markRead returns early when state is not success', () async {
-      final cubit = NotificationsCubit(notificationsRepo: mockRepo);
-      await cubit.markRead('1');
-      expect(cubit.state, const NotificationsState.initial());
-      verifyNever(() => mockRepo.markRead(any()));
-      cubit.close();
-    });
+    test(
+      '65. NotificationsCubit markRead returns early when state is not success',
+      () async {
+        final cubit = NotificationsCubit(notificationsRepo: mockRepo);
+        await cubit.markRead('1');
+        expect(cubit.state, const NotificationsState.initial());
+        verifyNever(() => mockRepo.markRead(any()));
+        cubit.close();
+      },
+    );
 
-    test('66. NotificationsCubit markAllRead returns early when state is not success', () async {
-      final cubit = NotificationsCubit(notificationsRepo: mockRepo);
-      await cubit.markAllRead();
-      expect(cubit.state, const NotificationsState.initial());
-      verifyNever(() => mockRepo.markAllRead());
-      cubit.close();
-    });
+    test(
+      '66. NotificationsCubit markAllRead returns early when state is not success',
+      () async {
+        final cubit = NotificationsCubit(notificationsRepo: mockRepo);
+        await cubit.markAllRead();
+        expect(cubit.state, const NotificationsState.initial());
+        verifyNever(() => mockRepo.markAllRead());
+        cubit.close();
+      },
+    );
 
-    test('67. NotificationCategoryIcon with null or empty string returns default', () {
-      final (icon, color) = NotificationCategoryIcon.of('');
-      expect(icon, Icons.notifications_rounded);
-      expect(color, AppColors.offlineBanner);
-    });
+    test(
+      '67. NotificationCategoryIcon with null or empty string returns default',
+      () {
+        final (icon, color) = NotificationCategoryIcon.of('');
+        expect(icon, AppIcons.notificationsRounded);
+        expect(color, AppColors.offlineBanner);
+      },
+    );
 
     test('68. NotificationCategoryIcon case sensitivity check', () {
-      final (icon, color) = NotificationCategoryIcon.of('bookings'); // lowercase
-      expect(icon, Icons.notifications_rounded);
+      final (icon, color) = NotificationCategoryIcon.of(
+        'bookings',
+      ); // lowercase
+      expect(icon, AppIcons.notificationsRounded);
       expect(color, AppColors.offlineBanner);
     });
 
@@ -1025,11 +1142,14 @@ void main() {
       expect(parsed.toJson(), json);
     });
 
-    test('72. UpdateNotificationPreferenceRequestBody serialization round trip', () {
-      final json = {'inAppEnabled': true, 'pushEnabled': false};
-      final parsed = UpdateNotificationPreferenceRequestBody.fromJson(json);
-      expect(parsed.toJson(), json);
-    });
+    test(
+      '72. UpdateNotificationPreferenceRequestBody serialization round trip',
+      () {
+        final json = {'inAppEnabled': true, 'pushEnabled': false};
+        final parsed = UpdateNotificationPreferenceRequestBody.fromJson(json);
+        expect(parsed.toJson(), json);
+      },
+    );
 
     test('73. NotificationModel serialization round trip with deepLink', () {
       final json = {
@@ -1054,186 +1174,336 @@ void main() {
     });
 
     test('75. NotificationsSuccess initial isLoadingMore is false', () {
-      const s = NotificationsSuccess(items: [], unreadCount: 0, hasMore: false, page: 1);
+      const s = NotificationsSuccess(
+        items: [],
+        unreadCount: 0,
+        hasMore: false,
+        page: 1,
+      );
       expect(s.isLoadingMore, isFalse);
     });
 
     test('76. UnreadNotificationsCubit handles zero count update', () async {
       final cubit = UnreadNotificationsCubit(notificationsRepo: mockRepo);
-      when(() => mockRepo.getUnreadCount()).thenAnswer((_) async => const ApiResult.success(0));
+      when(
+        () => mockRepo.getUnreadCount(),
+      ).thenAnswer((_) async => const ApiResult.success(0));
       await cubit.refresh();
       expect(cubit.state, 0);
       cubit.close();
     });
 
-    test('77. UnreadNotificationsCubit handles negative or unexpected count gracefully', () async {
-      final cubit = UnreadNotificationsCubit(notificationsRepo: mockRepo);
-      when(() => mockRepo.getUnreadCount()).thenAnswer((_) async => const ApiResult.success(-1));
-      await cubit.refresh();
-      expect(cubit.state, -1);
-      cubit.close();
-    });
+    test(
+      '77. UnreadNotificationsCubit handles negative or unexpected count gracefully',
+      () async {
+        final cubit = UnreadNotificationsCubit(notificationsRepo: mockRepo);
+        when(
+          () => mockRepo.getUnreadCount(),
+        ).thenAnswer((_) async => const ApiResult.success(-1));
+        await cubit.refresh();
+        expect(cubit.state, -1);
+        cubit.close();
+      },
+    );
 
-    test('78. NotificationsCubit loadMore preserves unreadCount across pages', () async {
-      final cubit = NotificationsCubit(notificationsRepo: mockRepo);
-      final notif1 = NotificationModel(
-        id: '1',
-        type: 'T',
-        category: 'C',
-        title: 'T',
-        body: 'B',
-        isRead: false,
-        createdAtUtc: DateTime.utc(2026, 1, 1),
-      );
-      final notif2 = NotificationModel(
-        id: '2',
-        type: 'T',
-        category: 'C',
-        title: 'T',
-        body: 'B',
-        isRead: true,
-        createdAtUtc: DateTime.utc(2026, 1, 2),
-      );
+    test(
+      '78. NotificationsCubit loadMore preserves unreadCount across pages',
+      () async {
+        final cubit = NotificationsCubit(notificationsRepo: mockRepo);
+        final notif1 = NotificationModel(
+          id: '1',
+          type: 'T',
+          category: 'C',
+          title: 'T',
+          body: 'B',
+          isRead: false,
+          createdAtUtc: DateTime.utc(2026, 1, 1),
+        );
+        final notif2 = NotificationModel(
+          id: '2',
+          type: 'T',
+          category: 'C',
+          title: 'T',
+          body: 'B',
+          isRead: true,
+          createdAtUtc: DateTime.utc(2026, 1, 2),
+        );
 
-      final p1 = NotificationPageModel(items: [notif1], page: 1, pageSize: 1, totalCount: 2, unreadCount: 1);
-      final p2 = NotificationPageModel(items: [notif2], page: 2, pageSize: 1, totalCount: 2, unreadCount: 1);
+        final p1 = NotificationPageModel(
+          items: [notif1],
+          page: 1,
+          pageSize: 1,
+          totalCount: 2,
+          unreadCount: 1,
+        );
+        final p2 = NotificationPageModel(
+          items: [notif2],
+          page: 2,
+          pageSize: 1,
+          totalCount: 2,
+          unreadCount: 1,
+        );
 
-      when(() => mockRepo.getNotifications(page: 1)).thenAnswer((_) async => ApiResult.success(p1));
-      when(() => mockRepo.getNotifications(page: 2)).thenAnswer((_) async => ApiResult.success(p2));
+        when(
+          () => mockRepo.getNotifications(page: 1),
+        ).thenAnswer((_) async => ApiResult.success(p1));
+        when(
+          () => mockRepo.getNotifications(page: 2),
+        ).thenAnswer((_) async => ApiResult.success(p2));
 
-      await cubit.load();
-      await cubit.loadMore();
+        await cubit.load();
+        await cubit.loadMore();
 
-      final state = cubit.state as NotificationsSuccess;
-      expect(state.unreadCount, 1);
-      cubit.close();
-    });
+        final state = cubit.state as NotificationsSuccess;
+        expect(state.unreadCount, 1);
+        cubit.close();
+      },
+    );
 
-    test('79. NotificationCategoryIcon returns distinct icons for distinct categories', () {
-      final (bIcon, _) = NotificationCategoryIcon.of('Bookings');
-      final (pIcon, _) = NotificationCategoryIcon.of('Payments');
-      final (tIcon, _) = NotificationCategoryIcon.of('Teams');
-      final (sIcon, _) = NotificationCategoryIcon.of('Security');
-      final (vIcon, _) = NotificationCategoryIcon.of('Venues');
+    test(
+      '79. NotificationCategoryIcon returns distinct icons for distinct categories',
+      () {
+        final (bIcon, _) = NotificationCategoryIcon.of('Bookings');
+        final (pIcon, _) = NotificationCategoryIcon.of('Payments');
+        final (tIcon, _) = NotificationCategoryIcon.of('Teams');
+        final (sIcon, _) = NotificationCategoryIcon.of('Security');
+        final (vIcon, _) = NotificationCategoryIcon.of('Venues');
 
-      expect(bIcon, isNot(equals(pIcon)));
-      expect(pIcon, isNot(equals(tIcon)));
-      expect(tIcon, isNot(equals(sIcon)));
-      expect(sIcon, isNot(equals(vIcon)));
-    });
+        expect(bIcon, isNot(equals(pIcon)));
+        expect(pIcon, isNot(equals(tIcon)));
+        expect(tIcon, isNot(equals(sIcon)));
+        expect(sIcon, isNot(equals(vIcon)));
+      },
+    );
 
-    test('80. NotificationCategoryIcon returns distinct colors for distinct categories', () {
-      final (_, bColor) = NotificationCategoryIcon.of('Bookings');
-      final (_, pColor) = NotificationCategoryIcon.of('Payments');
-      final (_, sColor) = NotificationCategoryIcon.of('Security');
-      final (_, defColor) = NotificationCategoryIcon.of('Other');
+    test(
+      '80. NotificationCategoryIcon returns distinct colors for distinct categories',
+      () {
+        final (_, bColor) = NotificationCategoryIcon.of('Bookings');
+        final (_, pColor) = NotificationCategoryIcon.of('Payments');
+        final (_, sColor) = NotificationCategoryIcon.of('Security');
+        final (_, defColor) = NotificationCategoryIcon.of('Other');
 
-      expect(bColor, AppColors.successGreen);
-      expect(pColor, AppColors.goldDark);
-      expect(sColor, AppColors.brandRed);
-      expect(defColor, AppColors.offlineBanner);
-    });
+        expect(bColor, AppColors.successGreen);
+        expect(pColor, AppColors.goldDark);
+        expect(sColor, AppColors.brandRed);
+        expect(defColor, AppColors.offlineBanner);
+      },
+    );
 
-    test('81. NotificationsRepoImpl getNotifications default page is 1', () async {
-      const pageModel = NotificationPageModel(items: [], page: 1, pageSize: 10, totalCount: 0, unreadCount: 0);
-      when(() => mockApi.getNotifications(page: 1)).thenAnswer((_) async => pageModel);
+    test(
+      '81. NotificationsRepoImpl getNotifications default page is 1',
+      () async {
+        const pageModel = NotificationPageModel(
+          items: [],
+          page: 1,
+          pageSize: 10,
+          totalCount: 0,
+          unreadCount: 0,
+        );
+        when(
+          () => mockApi.getNotifications(page: 1),
+        ).thenAnswer((_) async => pageModel);
 
-      final res = await repo.getNotifications();
-      expect(res, isA<Success<NotificationPageModel>>());
-      verify(() => mockApi.getNotifications(page: 1)).called(1);
-    });
+        final res = await repo.getNotifications();
+        expect(res, isA<Success<NotificationPageModel>>());
+        verify(() => mockApi.getNotifications(page: 1)).called(1);
+      },
+    );
 
-    test('82. NotificationsRepoImpl updatePreference with pushEnabled true inApp false', () async {
-      when(() => mockApi.updatePreference(any(), any())).thenAnswer((_) async => []);
+    test(
+      '82. NotificationsRepoImpl updatePreference with pushEnabled true inApp false',
+      () async {
+        when(
+          () => mockApi.updatePreference(any(), any()),
+        ).thenAnswer((_) async => []);
 
-      final res = await repo.updatePreference('Security', inAppEnabled: false, pushEnabled: true);
-      expect(res, isA<Success<List<NotificationPreferenceModel>>>());
-      verify(() => mockApi.updatePreference(
+        final res = await repo.updatePreference(
+          'Security',
+          inAppEnabled: false,
+          pushEnabled: true,
+        );
+        expect(res, isA<Success<List<NotificationPreferenceModel>>>());
+        verify(
+          () => mockApi.updatePreference(
             'Security',
             any(
               that: isA<UpdateNotificationPreferenceRequestBody>()
                   .having((b) => b.inAppEnabled, 'inAppEnabled', isFalse)
                   .having((b) => b.pushEnabled, 'pushEnabled', isTrue),
             ),
-          )).called(1);
-    });
+          ),
+        ).called(1);
+      },
+    );
 
-    test('83. NotificationsRepoImpl updatePreference handles network error', () async {
-      when(() => mockApi.updatePreference(any(), any())).thenThrow(Exception('Dio error'));
+    test(
+      '83. NotificationsRepoImpl updatePreference handles network error',
+      () async {
+        when(
+          () => mockApi.updatePreference(any(), any()),
+        ).thenThrow(Exception('Dio error'));
 
-      final res = await repo.updatePreference('Security', inAppEnabled: true, pushEnabled: true);
-      expect(res, isA<ApiFailure>());
-    });
+        final res = await repo.updatePreference(
+          'Security',
+          inAppEnabled: true,
+          pushEnabled: true,
+        );
+        expect(res, isA<ApiFailure>());
+      },
+    );
 
-    test('84. NotificationPageModel hasMore is false when totalCount is less than pageSize', () {
-      const page = NotificationPageModel(items: [], page: 1, pageSize: 20, totalCount: 5, unreadCount: 1);
-      expect(page.hasMore, isFalse);
-    });
+    test(
+      '84. NotificationPageModel hasMore is false when totalCount is less than pageSize',
+      () {
+        const page = NotificationPageModel(
+          items: [],
+          page: 1,
+          pageSize: 20,
+          totalCount: 5,
+          unreadCount: 1,
+        );
+        expect(page.hasMore, isFalse);
+      },
+    );
 
-    test('85. NotificationModel markedRead returns same instance values except isRead', () {
-      final date = DateTime.utc(2026, 7, 7, 7, 7);
-      final item = NotificationModel(
-        id: 'id-77',
-        type: 'TypeX',
-        category: 'CatY',
-        title: 'TitleZ',
-        body: 'BodyW',
-        deepLink: 'app://target',
-        isRead: false,
-        createdAtUtc: date,
-      );
-      final marked = item.markedRead();
-      expect(marked.id, item.id);
-      expect(marked.type, item.type);
-      expect(marked.category, item.category);
-      expect(marked.title, item.title);
-      expect(marked.body, item.body);
-      expect(marked.deepLink, item.deepLink);
-      expect(marked.createdAtUtc, item.createdAtUtc);
-      expect(marked.isRead, isTrue);
-    });
+    test(
+      '85. NotificationModel markedRead returns same instance values except isRead',
+      () {
+        final date = DateTime.utc(2026, 7, 7, 7, 7);
+        final item = NotificationModel(
+          id: 'id-77',
+          type: 'TypeX',
+          category: 'CatY',
+          title: 'TitleZ',
+          body: 'BodyW',
+          deepLink: 'app://target',
+          isRead: false,
+          createdAtUtc: date,
+        );
+        final marked = item.markedRead();
+        expect(marked.id, item.id);
+        expect(marked.type, item.type);
+        expect(marked.category, item.category);
+        expect(marked.title, item.title);
+        expect(marked.body, item.body);
+        expect(marked.deepLink, item.deepLink);
+        expect(marked.createdAtUtc, item.createdAtUtc);
+        expect(marked.isRead, isTrue);
+      },
+    );
 
-    test('86. NotificationsCubit markRead with multiple items only modifies target', () async {
-      final cubit = NotificationsCubit(notificationsRepo: mockRepo);
-      final it1 = NotificationModel(id: '1', type: 'T', category: 'C', title: 'T', body: 'B', isRead: false, createdAtUtc: DateTime.utc(2026, 1, 1));
-      final it2 = NotificationModel(id: '2', type: 'T', category: 'C', title: 'T', body: 'B', isRead: false, createdAtUtc: DateTime.utc(2026, 1, 1));
-      final it3 = NotificationModel(id: '3', type: 'T', category: 'C', title: 'T', body: 'B', isRead: false, createdAtUtc: DateTime.utc(2026, 1, 1));
+    test(
+      '86. NotificationsCubit markRead with multiple items only modifies target',
+      () async {
+        final cubit = NotificationsCubit(notificationsRepo: mockRepo);
+        final it1 = NotificationModel(
+          id: '1',
+          type: 'T',
+          category: 'C',
+          title: 'T',
+          body: 'B',
+          isRead: false,
+          createdAtUtc: DateTime.utc(2026, 1, 1),
+        );
+        final it2 = NotificationModel(
+          id: '2',
+          type: 'T',
+          category: 'C',
+          title: 'T',
+          body: 'B',
+          isRead: false,
+          createdAtUtc: DateTime.utc(2026, 1, 1),
+        );
+        final it3 = NotificationModel(
+          id: '3',
+          type: 'T',
+          category: 'C',
+          title: 'T',
+          body: 'B',
+          isRead: false,
+          createdAtUtc: DateTime.utc(2026, 1, 1),
+        );
 
-      final p = NotificationPageModel(items: [it1, it2, it3], page: 1, pageSize: 10, totalCount: 3, unreadCount: 3);
-      when(() => mockRepo.getNotifications(page: 1)).thenAnswer((_) async => ApiResult.success(p));
-      when(() => mockRepo.markRead('2')).thenAnswer((_) async => const ApiResult.success(null));
+        final p = NotificationPageModel(
+          items: [it1, it2, it3],
+          page: 1,
+          pageSize: 10,
+          totalCount: 3,
+          unreadCount: 3,
+        );
+        when(
+          () => mockRepo.getNotifications(page: 1),
+        ).thenAnswer((_) async => ApiResult.success(p));
+        when(
+          () => mockRepo.markRead('2'),
+        ).thenAnswer((_) async => const ApiResult.success(null));
 
-      await cubit.load();
-      await cubit.markRead('2');
+        await cubit.load();
+        await cubit.markRead('2');
 
-      final state = cubit.state as NotificationsSuccess;
-      expect(state.items[0].isRead, isFalse);
-      expect(state.items[1].isRead, isTrue);
-      expect(state.items[2].isRead, isFalse);
-      expect(state.unreadCount, 2);
-      cubit.close();
-    });
+        final state = cubit.state as NotificationsSuccess;
+        expect(state.items[0].isRead, isFalse);
+        expect(state.items[1].isRead, isTrue);
+        expect(state.items[2].isRead, isFalse);
+        expect(state.unreadCount, 2);
+        cubit.close();
+      },
+    );
 
-    test('87. NotificationsCubit load failure preserves previous state if any', () async {
-      final cubit = NotificationsCubit(notificationsRepo: mockRepo);
-      when(() => mockRepo.getNotifications(page: 1))
-          .thenAnswer((_) async => const ApiResult.failure(AppApiFailure(message: 'error_first')));
+    test(
+      '87. NotificationsCubit load failure preserves previous state if any',
+      () async {
+        final cubit = NotificationsCubit(notificationsRepo: mockRepo);
+        when(() => mockRepo.getNotifications(page: 1)).thenAnswer(
+          (_) async =>
+              const ApiResult.failure(AppApiFailure(message: 'error_first')),
+        );
 
-      await cubit.load();
-      expect(cubit.state, const NotificationsState.error('error_first'));
-      cubit.close();
-    });
+        await cubit.load();
+        expect(cubit.state, const NotificationsState.error('error_first'));
+        cubit.close();
+      },
+    );
 
     test('88. NotificationModel deepLink equals check', () {
-      final nWithLink = NotificationModel(id: '1', type: 'T', category: 'C', title: 'T', body: 'B', deepLink: 'link://a', isRead: false, createdAtUtc: DateTime.utc(2026, 1, 1));
-      final nWithoutLink = NotificationModel(id: '2', type: 'T', category: 'C', title: 'T', body: 'B', deepLink: null, isRead: false, createdAtUtc: DateTime.utc(2026, 1, 1));
+      final nWithLink = NotificationModel(
+        id: '1',
+        type: 'T',
+        category: 'C',
+        title: 'T',
+        body: 'B',
+        deepLink: 'link://a',
+        isRead: false,
+        createdAtUtc: DateTime.utc(2026, 1, 1),
+      );
+      final nWithoutLink = NotificationModel(
+        id: '2',
+        type: 'T',
+        category: 'C',
+        title: 'T',
+        body: 'B',
+        deepLink: null,
+        isRead: false,
+        createdAtUtc: DateTime.utc(2026, 1, 1),
+      );
       expect(nWithLink.deepLink, isNotNull);
       expect(nWithoutLink.deepLink, isNull);
     });
 
     test('89. NotificationPreferenceModel canDisable true vs false', () {
-      const pTrue = NotificationPreferenceModel(category: 'A', inAppEnabled: true, pushEnabled: true, canDisable: true);
-      const pFalse = NotificationPreferenceModel(category: 'B', inAppEnabled: true, pushEnabled: true, canDisable: false);
+      const pTrue = NotificationPreferenceModel(
+        category: 'A',
+        inAppEnabled: true,
+        pushEnabled: true,
+        canDisable: true,
+      );
+      const pFalse = NotificationPreferenceModel(
+        category: 'B',
+        inAppEnabled: true,
+        pushEnabled: true,
+        canDisable: false,
+      );
       expect(pTrue.canDisable, isTrue);
       expect(pFalse.canDisable, isFalse);
     });
@@ -1256,7 +1526,15 @@ void main() {
       final cubit = NotificationsCubit(notificationsRepo: mockRepo);
       when(() => mockRepo.getNotifications(page: 1)).thenAnswer((_) async {
         await Future<void>.delayed(const Duration(milliseconds: 10));
-        return const ApiResult.success(NotificationPageModel(items: [], page: 1, pageSize: 10, totalCount: 0, unreadCount: 0));
+        return const ApiResult.success(
+          NotificationPageModel(
+            items: [],
+            page: 1,
+            pageSize: 10,
+            totalCount: 0,
+            unreadCount: 0,
+          ),
+        );
       });
 
       final future = cubit.load();
@@ -1265,38 +1543,65 @@ void main() {
       expect(cubit.isClosed, isTrue);
     });
 
-    test('92. NotificationsCubit safe when closed during markAllRead', () async {
-      final cubit = NotificationsCubit(notificationsRepo: mockRepo);
-      final p = NotificationPageModel(
-        items: [NotificationModel(id: '1', type: 'T', category: 'C', title: 'T', body: 'B', isRead: false, createdAtUtc: DateTime.utc(2026, 1, 1))],
-        page: 1,
-        pageSize: 10,
-        totalCount: 1,
-        unreadCount: 1,
-      );
-      when(() => mockRepo.getNotifications(page: 1)).thenAnswer((_) async => ApiResult.success(p));
-      when(() => mockRepo.markAllRead()).thenAnswer((_) async {
-        await Future<void>.delayed(const Duration(milliseconds: 10));
-        return const ApiResult.failure(AppApiFailure(message: 'fail'));
-      });
+    test(
+      '92. NotificationsCubit safe when closed during markAllRead',
+      () async {
+        final cubit = NotificationsCubit(notificationsRepo: mockRepo);
+        final p = NotificationPageModel(
+          items: [
+            NotificationModel(
+              id: '1',
+              type: 'T',
+              category: 'C',
+              title: 'T',
+              body: 'B',
+              isRead: false,
+              createdAtUtc: DateTime.utc(2026, 1, 1),
+            ),
+          ],
+          page: 1,
+          pageSize: 10,
+          totalCount: 1,
+          unreadCount: 1,
+        );
+        when(
+          () => mockRepo.getNotifications(page: 1),
+        ).thenAnswer((_) async => ApiResult.success(p));
+        when(() => mockRepo.markAllRead()).thenAnswer((_) async {
+          await Future<void>.delayed(const Duration(milliseconds: 10));
+          return const ApiResult.failure(AppApiFailure(message: 'fail'));
+        });
 
-      await cubit.load();
-      final future = cubit.markAllRead();
-      await cubit.close();
-      await future;
-      expect(cubit.isClosed, isTrue);
-    });
+        await cubit.load();
+        final future = cubit.markAllRead();
+        await cubit.close();
+        await future;
+        expect(cubit.isClosed, isTrue);
+      },
+    );
 
     test('93. NotificationsCubit safe when closed during markRead', () async {
       final cubit = NotificationsCubit(notificationsRepo: mockRepo);
       final p = NotificationPageModel(
-        items: [NotificationModel(id: '1', type: 'T', category: 'C', title: 'T', body: 'B', isRead: false, createdAtUtc: DateTime.utc(2026, 1, 1))],
+        items: [
+          NotificationModel(
+            id: '1',
+            type: 'T',
+            category: 'C',
+            title: 'T',
+            body: 'B',
+            isRead: false,
+            createdAtUtc: DateTime.utc(2026, 1, 1),
+          ),
+        ],
         page: 1,
         pageSize: 10,
         totalCount: 1,
         unreadCount: 1,
       );
-      when(() => mockRepo.getNotifications(page: 1)).thenAnswer((_) async => ApiResult.success(p));
+      when(
+        () => mockRepo.getNotifications(page: 1),
+      ).thenAnswer((_) async => ApiResult.success(p));
       when(() => mockRepo.markRead('1')).thenAnswer((_) async {
         await Future<void>.delayed(const Duration(milliseconds: 10));
         return const ApiResult.success(null);
@@ -1312,13 +1617,25 @@ void main() {
     test('94. NotificationsCubit safe when closed during loadMore', () async {
       final cubit = NotificationsCubit(notificationsRepo: mockRepo);
       final p = NotificationPageModel(
-        items: [NotificationModel(id: '1', type: 'T', category: 'C', title: 'T', body: 'B', isRead: false, createdAtUtc: DateTime.utc(2026, 1, 1))],
+        items: [
+          NotificationModel(
+            id: '1',
+            type: 'T',
+            category: 'C',
+            title: 'T',
+            body: 'B',
+            isRead: false,
+            createdAtUtc: DateTime.utc(2026, 1, 1),
+          ),
+        ],
         page: 1,
         pageSize: 1,
         totalCount: 5,
         unreadCount: 1,
       );
-      when(() => mockRepo.getNotifications(page: 1)).thenAnswer((_) async => ApiResult.success(p));
+      when(
+        () => mockRepo.getNotifications(page: 1),
+      ).thenAnswer((_) async => ApiResult.success(p));
       when(() => mockRepo.getNotifications(page: 2)).thenAnswer((_) async {
         await Future<void>.delayed(const Duration(milliseconds: 10));
         return ApiResult.success(p);
@@ -1331,47 +1648,95 @@ void main() {
       expect(cubit.isClosed, isTrue);
     });
 
-    test('95. NotificationModel markedRead retains identical id and deepLink', () {
-      final model = NotificationModel(
-        id: 'custom-id',
-        type: 'CustomType',
-        category: 'CustomCategory',
-        title: 'Title',
-        body: 'Body',
-        deepLink: 'custom://path/to/resource',
-        isRead: false,
-        createdAtUtc: DateTime.utc(2026, 3, 15, 14, 30),
-      );
-      final read = model.markedRead();
-      expect(read.id, 'custom-id');
-      expect(read.deepLink, 'custom://path/to/resource');
-      expect(read.isRead, isTrue);
-    });
+    test(
+      '95. NotificationModel markedRead retains identical id and deepLink',
+      () {
+        final model = NotificationModel(
+          id: 'custom-id',
+          type: 'CustomType',
+          category: 'CustomCategory',
+          title: 'Title',
+          body: 'Body',
+          deepLink: 'custom://path/to/resource',
+          isRead: false,
+          createdAtUtc: DateTime.utc(2026, 3, 15, 14, 30),
+        );
+        final read = model.markedRead();
+        expect(read.id, 'custom-id');
+        expect(read.deepLink, 'custom://path/to/resource');
+        expect(read.isRead, isTrue);
+      },
+    );
 
-    test('96. NotificationPageModel unreadCount matches manual filter count', () {
-      final items = [
-        NotificationModel(id: '1', type: 'T', category: 'C', title: 'T', body: 'B', isRead: false, createdAtUtc: DateTime.utc(2026, 1, 1)),
-        NotificationModel(id: '2', type: 'T', category: 'C', title: 'T', body: 'B', isRead: true, createdAtUtc: DateTime.utc(2026, 1, 1)),
-        NotificationModel(id: '3', type: 'T', category: 'C', title: 'T', body: 'B', isRead: false, createdAtUtc: DateTime.utc(2026, 1, 1)),
-      ];
-      final p = NotificationPageModel(
-        items: items,
-        page: 1,
-        pageSize: 10,
-        totalCount: 3,
-        unreadCount: items.where((i) => !i.isRead).length,
-      );
-      expect(p.unreadCount, 2);
-    });
+    test(
+      '96. NotificationPageModel unreadCount matches manual filter count',
+      () {
+        final items = [
+          NotificationModel(
+            id: '1',
+            type: 'T',
+            category: 'C',
+            title: 'T',
+            body: 'B',
+            isRead: false,
+            createdAtUtc: DateTime.utc(2026, 1, 1),
+          ),
+          NotificationModel(
+            id: '2',
+            type: 'T',
+            category: 'C',
+            title: 'T',
+            body: 'B',
+            isRead: true,
+            createdAtUtc: DateTime.utc(2026, 1, 1),
+          ),
+          NotificationModel(
+            id: '3',
+            type: 'T',
+            category: 'C',
+            title: 'T',
+            body: 'B',
+            isRead: false,
+            createdAtUtc: DateTime.utc(2026, 1, 1),
+          ),
+        ];
+        final p = NotificationPageModel(
+          items: items,
+          page: 1,
+          pageSize: 10,
+          totalCount: 3,
+          unreadCount: items.where((i) => !i.isRead).length,
+        );
+        expect(p.unreadCount, 2);
+      },
+    );
 
-    test('97. NotificationPageModel hasMore when page 2 of 3 with pageSize 10 and totalCount 25', () {
-      const page = NotificationPageModel(items: [], page: 2, pageSize: 10, totalCount: 25, unreadCount: 0);
-      expect(page.hasMore, isTrue); // 2 * 10 = 20 < 25
-    });
+    test(
+      '97. NotificationPageModel hasMore when page 2 of 3 with pageSize 10 and totalCount 25',
+      () {
+        const page = NotificationPageModel(
+          items: [],
+          page: 2,
+          pageSize: 10,
+          totalCount: 25,
+          unreadCount: 0,
+        );
+        expect(page.hasMore, isTrue); // 2 * 10 = 20 < 25
+      },
+    );
 
-    test('98. NotificationPageModel hasMore is false on last page (page 3 of 3 with pageSize 10 and totalCount 25)', () {
-      const page = NotificationPageModel(items: [], page: 3, pageSize: 10, totalCount: 25, unreadCount: 0);
-      expect(page.hasMore, isFalse); // 3 * 10 = 30 >= 25
-    });
+    test(
+      '98. NotificationPageModel hasMore is false on last page (page 3 of 3 with pageSize 10 and totalCount 25)',
+      () {
+        const page = NotificationPageModel(
+          items: [],
+          page: 3,
+          pageSize: 10,
+          totalCount: 25,
+          unreadCount: 0,
+        );
+        expect(page.hasMore, isFalse); // 3 * 10 = 30 >= 25
+      },
+    );
   });
 }

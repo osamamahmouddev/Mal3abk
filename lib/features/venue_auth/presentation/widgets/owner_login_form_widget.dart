@@ -41,7 +41,16 @@ class OwnerLoginFormWidget extends HookWidget {
 
     return BlocConsumer<OwnerLoginCubit, OwnerLoginState>(
       listener: (context, state) {
-        if (state is OwnerLoginSuccess) context.openVenueShell();
+        if (state is OwnerLoginSuccess) {
+          final arguments = ModalRoute.of(context)?.settings.arguments;
+          if (arguments is LoginRouteArguments &&
+              arguments.resumeCurrentRoute &&
+              Navigator.of(context).canPop()) {
+            Navigator.of(context).pop(true);
+          } else {
+            context.openVenueShell();
+          }
+        }
       },
       builder: (context, state) {
         final cubit = context.read<OwnerLoginCubit>();

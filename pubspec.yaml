@@ -62,6 +62,7 @@ dependencies:
   path: ^1.9.1
   geocoding: ^5.0.1
   phosphoricons_flutter: ^1.1.1
+  lottie: ^3.3.3
 
 dev_dependencies:
   flutter_test:
@@ -85,43 +86,33 @@ flutter:
 
   assets:
     - shorebird.yaml
+    - assets/animations/
+    - assets/Fonts/ClashDisplay/FFL.txt
     - assets/images/pngs/
     - assets/images/svgs/
     - assets/translations/
 
   fonts:
-    - family: Fustat
+    - family: ClashDisplay
       fonts:
-        - asset: assets/Fonts/Fustat/Fustat-ExtraLight.ttf
-          weight: 200
-        - asset: assets/Fonts/Fustat/Fustat-Light.ttf
-          weight: 300
-        - asset: assets/Fonts/Fustat/Fustat-Regular.ttf
+        - asset: assets/Fonts/ClashDisplay/ClashDisplay-Regular.otf
           weight: 400
-        - asset: assets/Fonts/Fustat/Fustat-Medium.ttf
+        - asset: assets/Fonts/ClashDisplay/ClashDisplay-Medium.otf
           weight: 500
-        - asset: assets/Fonts/Fustat/Fustat-SemiBold.ttf
-          weight: 600
-        - asset: assets/Fonts/Fustat/Fustat-Bold.ttf
+        - asset: assets/Fonts/ClashDisplay/ClashDisplay-Bold.otf
           weight: 700
-        - asset: assets/Fonts/Fustat/Fustat-ExtraBold.ttf
-          weight: 800
-    - family: IBMPlexSansArabic
+    - family: thmanyah sans
       fonts:
-        - asset: assets/Fonts/IBM_Plex_Sans_Arabic/IBMPlexSansArabic-Thin.ttf
-          weight: 100
-        - asset: assets/Fonts/IBM_Plex_Sans_Arabic/IBMPlexSansArabic-ExtraLight.ttf
-          weight: 200
-        - asset: assets/Fonts/IBM_Plex_Sans_Arabic/IBMPlexSansArabic-Light.ttf
+        - asset: assets/Fonts/ThmanyahSans/ThmanyahSans-Light.otf
           weight: 300
-        - asset: assets/Fonts/IBM_Plex_Sans_Arabic/IBMPlexSansArabic-Regular.ttf
+        - asset: assets/Fonts/ThmanyahSans/ThmanyahSans-Regular.otf
           weight: 400
-        - asset: assets/Fonts/IBM_Plex_Sans_Arabic/IBMPlexSansArabic-Medium.ttf
+        - asset: assets/Fonts/ThmanyahSans/ThmanyahSans-Medium.otf
           weight: 500
-        - asset: assets/Fonts/IBM_Plex_Sans_Arabic/IBMPlexSansArabic-SemiBold.ttf
-          weight: 600
-        - asset: assets/Fonts/IBM_Plex_Sans_Arabic/IBMPlexSansArabic-Bold.ttf
+        - asset: assets/Fonts/ThmanyahSans/ThmanyahSans-Bold.otf
           weight: 700
+        - asset: assets/Fonts/ThmanyahSans/ThmanyahSans-Black.otf
+          weight: 900
 
 # The local cache is encrypted (SQLCipher scheme of SQLite3MultipleCiphers,
 # MIT licensed), see lib/core/offline/encrypted_cache_store.dart.

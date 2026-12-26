@@ -30,7 +30,13 @@ PlayerBookingsPagedListModel page(List<String> ids, {int page = 1}) =>
 void main() {
   late MockBookingRepo repo;
 
-  setUp(() => repo = MockBookingRepo());
+  setUp(() {
+    repo = MockBookingRepo();
+    when(() => repo.getBookingDetail(any())).thenAnswer(
+      (_) async =>
+          const ApiResult.failure(AppApiFailure(message: 'errors.not_found')),
+    );
+  });
 
   group('CancelBookingCubit', () {
     const preview = CancelPreviewModel(

@@ -16,6 +16,7 @@ SponsoredItemModel _$SponsoredItemModelFromJson(Map<String, dynamic> json) =>
               json['venue'] as Map<String, dynamic>,
             ),
       imageUrl: json['imageUrl'] as String?,
+      destinationType: json['destinationType'] as String?,
     );
 
 Map<String, dynamic> _$SponsoredItemModelToJson(SponsoredItemModel instance) =>
@@ -24,6 +25,7 @@ Map<String, dynamic> _$SponsoredItemModelToJson(SponsoredItemModel instance) =>
       'title': instance.title,
       'venue': instance.venue,
       'imageUrl': instance.imageUrl,
+      'destinationType': instance.destinationType,
     };
 
 SponsoredSectionModel _$SponsoredSectionModelFromJson(

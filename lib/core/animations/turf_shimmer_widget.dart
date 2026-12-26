@@ -15,7 +15,7 @@ class TurfShimmerWidget extends StatelessWidget {
 
   final Widget child;
 
-  static const Duration period = Duration(milliseconds: 1700);
+  static final Duration period = AppAnimations.hero * 3;
 
   static const LinearGradient gradient = LinearGradient(
     // A slight slant, as stripes look from the stands.
@@ -38,6 +38,9 @@ class TurfShimmerWidget extends StatelessWidget {
     return Shimmer(
       gradient: gradient,
       period: period,
+      direction: Directionality.of(context) == TextDirection.rtl
+          ? ShimmerDirection.rtl
+          : ShimmerDirection.ltr,
       enabled: !AppAnimations.isReduced(context),
       child: child,
     );

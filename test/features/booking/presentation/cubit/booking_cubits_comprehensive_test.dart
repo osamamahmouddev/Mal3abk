@@ -34,6 +34,10 @@ void main() {
 
   setUp(() {
     mockRepo = MockBookingRepo();
+    when(() => mockRepo.getBookingDetail(any())).thenAnswer(
+      (_) async =>
+          const ApiResult.failure(AppApiFailure(message: 'errors.not_found')),
+    );
     mockDetailUseCase = MockGetBookingDetailUseCase();
     mockMyBookingsUseCase = MockGetMyBookingsUseCase();
   });

@@ -16,7 +16,7 @@ class SplashBodyWidget extends StatelessWidget {
         children: [
           Image.asset(AppAssets.logoHorizontalWhite, width: 240.w),
           SizedBox(height: 28.h),
-          const Mal3abakLoadingWidget(),
+          const Mal3abakLoadingWidget(horizontalMovement: true),
         ],
       ),
     );

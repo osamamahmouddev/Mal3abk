@@ -28,7 +28,7 @@ class SplitFlapTextWidget extends StatefulWidget {
   final EdgeInsetsGeometry padding;
   final double radius;
 
-  static const Duration duration = Duration(milliseconds: 520);
+  static const Duration duration = AppAnimations.slow;
 
   @override
   State<SplitFlapTextWidget> createState() => _SplitFlapTextWidgetState();

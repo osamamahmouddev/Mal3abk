@@ -3,14 +3,12 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/animations/double_tap_heart_widget.dart';
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/config/env_config.dart';
 import '../../../../core/di/service_locator.dart';
 import '../../../../core/routes/routes.dart';
-import '../../../../core/styles/app_assets.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/utils/media_url.dart';
@@ -54,10 +52,7 @@ class VenueHeroWidget extends HookWidget {
       }
     }
 
-    final placeholder = SvgPicture.asset(
-      AppAssets.pitchHero,
-      fit: BoxFit.cover,
-    );
+    const placeholder = ColoredBox(color: AppColors.lightSurface);
 
     return SizedBox(
       height: 230.h,
