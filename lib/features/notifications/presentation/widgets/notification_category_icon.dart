@@ -7,10 +7,10 @@ import '../../../../core/styles/app_icons.dart';
 class NotificationCategoryIcon {
   const NotificationCategoryIcon._();
 
-  static (IconData, Color) of(String category) => switch (category) {
+  static (IconData?, Color) of(String category) => switch (category) {
     'Bookings' => (AppIcons.eventAvailableRounded, AppColors.successGreen),
     'Payments' => (AppIcons.receiptLongRounded, AppColors.goldDark),
-    'Teams' => (AppIcons.sportsSoccerRounded, AppColors.brandNavy),
+    'Teams' => (null, AppColors.brandNavy),
     'Security' => (AppIcons.shieldRounded, AppColors.brandRed),
     'Venues' => (AppIcons.stadiumRounded, AppColors.brandNavy),
     _ => (AppIcons.notificationsRounded, AppColors.offlineBanner),

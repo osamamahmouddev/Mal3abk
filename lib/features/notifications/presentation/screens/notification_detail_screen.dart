@@ -5,6 +5,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/utils/cairo_time.dart';
 import '../../../../core/widgets/custom_app_bar_widget.dart';
+import '../../../../core/widgets/soccer_ball_icon_widget.dart';
 import '../../data/models/notification_model.dart';
 import '../widgets/notification_category_icon.dart';
 import '../widgets/notification_detail_card_widget.dart';
@@ -28,7 +29,9 @@ class NotificationDetailScreen extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
           children: [
             NotificationDetailCardWidget(
-              icon: icon,
+              icon: icon == null
+                  ? const SoccerBallIconWidget(size: 22)
+                  : Icon(icon),
               iconColor: color,
               title: notification.title,
               time: CairoTime.dayAndTime(

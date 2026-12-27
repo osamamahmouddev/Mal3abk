@@ -17,7 +17,7 @@ class NotificationItemCardWidget extends StatelessWidget {
     super.key,
   });
 
-  final IconData icon;
+  final Widget icon;
   final Color iconColor;
   final String title;
   final String time;
@@ -38,7 +38,10 @@ class NotificationItemCardWidget extends StatelessWidget {
             backgroundColor: isUnread
                 ? AppColors.lightSurface
                 : AppColors.white,
-            child: Icon(icon, color: iconColor, size: 22.sp),
+            child: IconTheme(
+              data: IconThemeData(color: iconColor, size: 22.sp),
+              child: icon,
+            ),
           ),
           vSpace(12),
           Expanded(

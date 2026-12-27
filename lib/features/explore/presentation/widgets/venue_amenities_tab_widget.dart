@@ -6,6 +6,7 @@ import '../../../../core/extensions/app_display_extensions.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/empty_note_box_widget.dart';
+import '../../../../core/widgets/soccer_ball_icon_widget.dart';
 import '../../data/models/localized_item_model.dart';
 import '../../../../core/styles/app_icons.dart';
 
@@ -43,11 +44,7 @@ class VenueAmenitiesTabWidget extends StatelessWidget {
                   color: AppColors.successLight,
                   borderRadius: BorderRadius.circular(10.r),
                 ),
-                child: Icon(
-                  AppIcons.sportsSoccerRounded,
-                  size: 20.r,
-                  color: AppColors.pitchGreenDark,
-                ),
+                child: SoccerBallIconWidget(size: 20.r),
               ),
               SizedBox(width: 12.w),
               Expanded(
@@ -133,11 +130,13 @@ class VenueAmenitiesTabWidget extends StatelessWidget {
                       color: visual.backgroundColor,
                       borderRadius: BorderRadius.circular(10.r),
                     ),
-                    child: Icon(
-                      visual.icon,
-                      size: 20.r,
-                      color: visual.iconColor,
-                    ),
+                    child: visual.isSoccerBall
+                        ? SoccerBallIconWidget(size: 20.r)
+                        : Icon(
+                            visual.icon,
+                            size: 20.r,
+                            color: visual.iconColor,
+                          ),
                   ),
                   SizedBox(width: 8.w),
                   Expanded(
@@ -188,11 +187,13 @@ class _FacilityVisual {
     required this.icon,
     required this.iconColor,
     required this.backgroundColor,
+    this.isSoccerBall = false,
   });
 
-  final IconData icon;
+  final IconData? icon;
   final Color iconColor;
   final Color backgroundColor;
+  final bool isSoccerBall;
 }
 
 _FacilityVisual _resolveVisual(String code, String nameAr, String nameEn) {
@@ -300,9 +301,10 @@ _FacilityVisual _resolveVisual(String code, String nameAr, String nameEn) {
   }
   if (c == 'ball_rental' || n.contains('كرة') || n.contains('ball')) {
     return const _FacilityVisual(
-      icon: AppIcons.sportsSoccerRounded,
+      icon: null,
       iconColor: AppColors.pitchGreenDark,
       backgroundColor: AppColors.successLight,
+      isSoccerBall: true,
     );
   }
   if (c == 'bibs' ||
@@ -334,9 +336,10 @@ _FacilityVisual _resolveVisual(String code, String nameAr, String nameEn) {
       n.contains('حَكَم') ||
       n.contains('referee')) {
     return const _FacilityVisual(
-      icon: AppIcons.sportsRounded,
+      icon: null,
       iconColor: AppColors.brandNavy,
       backgroundColor: AppColors.lightSurface,
+      isSoccerBall: true,
     );
   }
 

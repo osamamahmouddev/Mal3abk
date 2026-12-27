@@ -16,6 +16,7 @@ import 'notification_category_icon.dart';
 import 'notification_item_card_widget.dart';
 import '../../../../core/animations/ball_refresh_indicator.dart';
 import '../../../../core/styles/app_icons.dart';
+import '../../../../core/widgets/soccer_ball_icon_widget.dart';
 
 class NotificationsBlocBuilder extends StatelessWidget {
   const NotificationsBlocBuilder({super.key});
@@ -76,7 +77,9 @@ class NotificationsBlocBuilder extends StatelessWidget {
                       notification.category,
                     );
                     return NotificationItemCardWidget(
-                      icon: icon,
+                      icon: icon == null
+                          ? const SoccerBallIconWidget(size: 22)
+                          : Icon(icon),
                       iconColor: color,
                       title: notification.title,
                       time:

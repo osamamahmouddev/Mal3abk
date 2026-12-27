@@ -16,7 +16,7 @@ class NotificationDetailCardWidget extends StatelessWidget {
     super.key,
   });
 
-  final IconData icon;
+  final Widget icon;
   final Color iconColor;
   final String title;
   final String time;
@@ -33,7 +33,10 @@ class NotificationDetailCardWidget extends StatelessWidget {
               CircleAvatar(
                 radius: 20.r,
                 backgroundColor: AppColors.lightSurface,
-                child: Icon(icon, color: iconColor, size: 22.sp),
+                child: IconTheme(
+                  data: IconThemeData(color: iconColor, size: 22.sp),
+                  child: icon,
+                ),
               ),
               vSpace(12),
               Expanded(

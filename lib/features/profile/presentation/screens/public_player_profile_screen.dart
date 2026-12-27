@@ -15,6 +15,7 @@ import '../../../../core/widgets/custom_app_bar_widget.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
 import '../../../../core/widgets/custom_state_widget.dart';
 import '../../../../core/widgets/fade_slide_in_widget.dart';
+import '../../../../core/widgets/soccer_ball_icon_widget.dart';
 import '../../data/models/public_player_profile_model.dart';
 import '../cubit/public_player_profile_cubit.dart';
 import '../cubit/public_player_profile_state.dart';
@@ -63,7 +64,7 @@ class PublicPlayerProfileScreen extends StatelessWidget {
                 FadeSlideInWidget(
                   index: 1,
                   child: _SectionHeader(
-                    icon: AppIcons.sportsSoccerRounded,
+                    icon: SoccerBallIconWidget(size: 17.r),
                     title: 'profile.matches_section_title'.tr(context: context),
                   ),
                 ),
@@ -75,7 +76,7 @@ class PublicPlayerProfileScreen extends StatelessWidget {
                       children: [
                         Expanded(
                           child: _Stat(
-                            icon: AppIcons.sportsSoccerRounded,
+                            icon: SoccerBallIconWidget(size: 19.r),
                             label: 'profile.matches_played'.tr(
                               context: context,
                             ),
@@ -85,7 +86,11 @@ class PublicPlayerProfileScreen extends StatelessWidget {
                         SizedBox(width: 12.w),
                         Expanded(
                           child: _Stat(
-                            icon: AppIcons.groupsRounded,
+                            icon: Icon(
+                              AppIcons.groupsRounded,
+                              color: AppColors.goldDark,
+                              size: 19.r,
+                            ),
                             label: 'profile.teams_count'.tr(context: context),
                             value: '${profile.stats!.teamsCount}',
                           ),
@@ -145,13 +150,17 @@ class _PlayerIdentityCard extends StatelessWidget {
     final attributes = [
       ...profile.positions.map(
         (position) => _ProfileAttribute(
-          icon: AppIcons.sportsSoccerRounded,
+          icon: SoccerBallIconWidget(size: 15.r),
           label: _localizedPosition(context, position),
         ),
       ),
       if (profile.skillLevel case final skillLevel?)
         _ProfileAttribute(
-          icon: AppIcons.autoAwesomeRounded,
+          icon: Icon(
+            AppIcons.autoAwesomeRounded,
+            size: 15.r,
+            color: AppColors.brandNavy,
+          ),
           label: _localizedSkillLevel(context, skillLevel),
         ),
     ];
@@ -306,7 +315,7 @@ class _PlayerIdentityCard extends StatelessWidget {
 class _ProfileAttribute {
   const _ProfileAttribute({required this.icon, required this.label});
 
-  final IconData icon;
+  final Widget icon;
   final String label;
 }
 
@@ -327,7 +336,7 @@ class _AttributeChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(attribute.icon, size: 15.r, color: AppColors.brandNavy),
+          attribute.icon,
           SizedBox(width: 6.w),
           Text(attribute.label, style: AppTextStyles.font12SemiBold),
         ],
@@ -339,7 +348,7 @@ class _AttributeChip extends StatelessWidget {
 class _Stat extends StatelessWidget {
   const _Stat({required this.icon, required this.label, required this.value});
 
-  final IconData icon;
+  final Widget icon;
   final String label;
   final String value;
 
@@ -355,7 +364,7 @@ class _Stat extends StatelessWidget {
             color: AppColors.goldLight,
             borderRadius: BorderRadius.circular(12.r),
           ),
-          child: Icon(icon, color: AppColors.goldDark, size: 19.r),
+          child: icon,
         ),
         SizedBox(width: 10.w),
         Expanded(
@@ -376,7 +385,7 @@ class _Stat extends StatelessWidget {
 class _SectionHeader extends StatelessWidget {
   const _SectionHeader({required this.icon, required this.title});
 
-  final IconData icon;
+  final Widget icon;
   final String title;
 
   @override
@@ -390,7 +399,7 @@ class _SectionHeader extends StatelessWidget {
             color: AppColors.brandNavy,
             borderRadius: BorderRadius.circular(10.r),
           ),
-          child: Icon(icon, color: AppColors.white, size: 17.r),
+          child: icon,
         ),
         SizedBox(width: 10.w),
         Text(title, style: AppTextStyles.font17Bold),

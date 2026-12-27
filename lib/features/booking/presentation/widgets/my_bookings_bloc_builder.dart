@@ -12,6 +12,7 @@ import '../../../../core/widgets/booking_card_widget.dart';
 import '../../../../core/widgets/custom_state_widget.dart';
 import '../../../../core/widgets/fade_slide_in_widget.dart';
 import '../../../../core/widgets/shimmer_list_skeleton_widget.dart';
+import '../../../../core/widgets/soccer_ball_icon_widget.dart';
 import '../../../main_shell/presentation/widgets/main_shell_scope_widget.dart';
 import '../../data/models/booking_status.dart';
 import '../../data/models/player_booking_summary_model.dart';
@@ -111,12 +112,20 @@ class MyBookingsBlocBuilder extends StatelessWidget {
           child: switch (state) {
             MyBookingsSuccess(:final items, :final tab) when items.isEmpty =>
               CustomStateWidget(
-                icon: Icon(switch (tab) {
-                  MyBookingsTab.upcoming => AppIcons.eventAvailableRounded,
-                  MyBookingsTab.pending => AppIcons.hourglassTopRounded,
-                  MyBookingsTab.completed => AppIcons.sportsSoccerRounded,
-                  MyBookingsTab.cancelled => AppIcons.eventBusyRounded,
-                }),
+                icon: switch (tab) {
+                  MyBookingsTab.upcoming => const Icon(
+                    AppIcons.eventAvailableRounded,
+                  ),
+                  MyBookingsTab.pending => const Icon(
+                    AppIcons.hourglassTopRounded,
+                  ),
+                  MyBookingsTab.completed => const SoccerBallIconWidget(
+                    size: 38,
+                  ),
+                  MyBookingsTab.cancelled => const Icon(
+                    AppIcons.eventBusyRounded,
+                  ),
+                },
                 title: 'booking.list.empty_${tab.name}'.tr(context: context),
                 description: 'booking.list.empty_desc_${tab.name}'.tr(
                   context: context,

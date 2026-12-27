@@ -277,7 +277,7 @@ void main() {
 
     test('19. Teams category returns soccer icon and navy color', () {
       final (icon, color) = NotificationCategoryIcon.of('Teams');
-      expect(icon, AppIcons.sportsSoccerRounded);
+      expect(icon, isNull);
       expect(color, AppColors.brandNavy);
     });
 
