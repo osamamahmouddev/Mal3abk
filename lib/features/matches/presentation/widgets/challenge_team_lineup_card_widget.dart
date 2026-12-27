@@ -7,6 +7,7 @@ import '../../../../core/extensions/app_display_extensions.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
+import '../../../../core/widgets/soccer_ball_icon_widget.dart';
 import '../../../teams/data/models/team_profile_model.dart';
 import 'challenge_lineup_pitch_widget.dart';
 import 'challenge_team_join_button_widget.dart';
@@ -107,11 +108,7 @@ class ChallengeTeamLineupCardWidget extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                  Icon(
-                    Icons.sports_soccer_rounded,
-                    size: 30.r,
-                    color: AppColors.textMuted,
-                  ),
+                  SoccerBallIconWidget(size: 30.r),
                   hSpace(6),
                   Text(
                     'matches.matchup_lineup_missing'.tr(context: context),

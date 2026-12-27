@@ -9,6 +9,7 @@ import '../../../../core/styles/app_colors.dart';
 import '../../data/models/team_profile_model.dart';
 import '../../../../core/routes/routes.dart';
 import '../cubit/team_dashboard_cubit.dart';
+import 'team_profile_chat_action_widget.dart';
 import 'team_profile_hero_widget.dart';
 import 'team_stats_grid_widget.dart';
 
@@ -50,6 +51,9 @@ class TeamProfileHeaderSectionWidget extends StatelessWidget {
                 )
               : 'teams.profile.unranked'.tr(context: context),
           rankedBadge: ranked,
+          contactAction: profile.isCallerMember
+              ? null
+              : TeamProfileChatActionWidget(profile: profile),
           onEdit: profile.isLeader
               ? () async {
                   final updated = await Navigator.of(context).pushNamed<bool>(

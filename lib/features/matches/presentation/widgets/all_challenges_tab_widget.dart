@@ -9,11 +9,11 @@ import '../../../../core/app/app_spaces.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/custom_state_widget.dart';
+import '../../../../core/widgets/soccer_ball_icon_widget.dart';
 import '../../../../core/widgets/shimmer_list_skeleton_widget.dart';
 import '../../data/models/team_challenge_model.dart';
 import '../cubit/all_challenges_cubit.dart';
 import '../cubit/all_challenges_state.dart';
-import '../../../../core/styles/app_icons.dart';
 import 'global_challenge_matchup_card_widget.dart';
 
 class AllChallengesTabWidget extends StatefulWidget {
@@ -191,7 +191,7 @@ class _EmptyChallenges extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => CustomStateWidget(
-    icon: const Icon(AppIcons.sportsSoccerOutlined, size: 48),
+    icon: const SoccerBallIconWidget(size: 48),
     title:
         (filtered
                 ? 'teams.list.challenges_empty_filtered'

@@ -19,14 +19,12 @@ class MyTeamCardActionsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = AppTextStyles.font14SemiBold.copyWith(
-      color: AppColors.brandNavy,
-    );
+    final style = AppTextStyles.font14SemiBold.copyWith(color: AppColors.white);
 
     return Container(
       height: 47.h,
       decoration: const BoxDecoration(
-        border: Border(top: BorderSide(color: AppColors.lightSurface)),
+        border: Border(top: BorderSide(color: AppColors.white18)),
       ),
       child: Row(
         children: [

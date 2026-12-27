@@ -27,6 +27,7 @@ class TeamProfileHeroWidget extends StatelessWidget {
     this.rankedBadge = true,
     this.logoUrl,
     this.onEdit,
+    this.contactAction,
   });
 
   final String initials;
@@ -37,6 +38,7 @@ class TeamProfileHeroWidget extends StatelessWidget {
   final String badgeText;
   final String? logoUrl;
   final VoidCallback? onEdit;
+  final Widget? contactAction;
 
   /// Gold rank pill; otherwise a translucent "not ranked yet" pill.
   final bool rankedBadge;
@@ -66,7 +68,9 @@ class TeamProfileHeroWidget extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         const AppOnDarkBackButtonWidget(),
-                        if (onEdit != null)
+                        if (contactAction != null)
+                          contactAction!
+                        else if (onEdit != null)
                           CustomButton(
                             text: 'teams.edit_profile.edit_short'.tr(
                               context: context,

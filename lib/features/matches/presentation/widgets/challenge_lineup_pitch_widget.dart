@@ -3,29 +3,78 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
+import '../../../../core/animations/app_animations.dart';
 import '../../../../core/styles/app_colors.dart';
-import '../../../../core/styles/app_text_styles.dart';
+import '../../../teams/data/models/team_member_model.dart';
 import '../../../teams/data/models/team_profile_model.dart';
-import 'challenge_lineup_player_avatar_widget.dart';
+import 'challenge_lineup_player_position_widget.dart';
 
-class ChallengeLineupPitchWidget extends StatelessWidget {
+class ChallengeLineupPitchWidget extends StatefulWidget {
   const ChallengeLineupPitchWidget({required this.profile, super.key});
 
   final TeamProfileModel profile;
 
   @override
+  State<ChallengeLineupPitchWidget> createState() =>
+      _ChallengeLineupPitchWidgetState();
+}
+
+class _ChallengeLineupPitchWidgetState extends State<ChallengeLineupPitchWidget>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _lineupController;
+  bool? _reduceMotion;
+
+  @override
+  void initState() {
+    super.initState();
+    _lineupController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1680),
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final reduceMotion = AppAnimations.isReduced(context);
+    if (_reduceMotion == reduceMotion) return;
+    _reduceMotion = reduceMotion;
+    _lineupController.duration = AppAnimations.duration(
+      context,
+      const Duration(milliseconds: 1680),
+    );
+    if (reduceMotion) {
+      _lineupController
+        ..stop()
+        ..value = 1;
+      return;
+    }
+    _lineupController.forward(from: 0);
+  }
+
+  @override
+  void dispose() {
+    _lineupController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final tactics = profile.tactics!;
+    final tactics = widget.profile.tactics!;
     final positions = tactics.formation.positions;
-    final membersById = {
-      for (final member in profile.roster) member.playerId: member,
+    final Map<String, TeamMemberModel> membersById = {
+      for (final member in widget.profile.roster) member.playerId: member,
     };
     final slotCount = math.min(positions.length, tactics.slots.length);
+    final slotRevealOrder = List<int>.generate(slotCount, (slot) => slot)
+      ..sort(
+        (first, second) => positions[second].dy.compareTo(positions[first].dy),
+      );
 
     return ClipRRect(
       borderRadius: BorderRadius.circular(16.r),
       child: AspectRatio(
-        aspectRatio: 0.94,
+        aspectRatio: 1.5,
         child: LayoutBuilder(
           builder: (context, constraints) {
             final width = constraints.maxWidth;
@@ -36,88 +85,47 @@ class ChallengeLineupPitchWidget extends StatelessWidget {
                 const Positioned.fill(
                   child: CustomPaint(painter: ChallengePitchMarkingsPainter()),
                 ),
-                for (var slot = 0; slot < slotCount; slot++)
-                  Positioned(
-                    left: positions[slot].dx * width - 31.w,
-                    top: (1 - positions[slot].dy) * height - 25.h,
-                    child: SizedBox(
-                      width: 62.w,
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Container(
-                            width: 34.r,
-                            height: 34.r,
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              color: slot == 0
-                                  ? AppColors.accentGold
-                                  : AppColors.brandRed,
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                color: AppColors.white,
-                                width: 2,
-                              ),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: AppColors.brandNavy.withValues(
-                                    alpha: 0.2,
-                                  ),
-                                  blurRadius: 5.r,
-                                  offset: Offset(0, 2.h),
-                                ),
-                              ],
+                AnimatedBuilder(
+                  animation: _lineupController,
+                  builder: (context, child) => Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      for (var slot = 0; slot < slotCount; slot++)
+                        Positioned(
+                          left: (1 - positions[slot].dy) * width - 31.w,
+                          top: positions[slot].dx * height - 25.h,
+                          child: ChallengeLineupPlayerPositionWidget(
+                            progress: _playerProgress(
+                              slotRevealOrder.indexOf(slot),
+                              slotCount,
                             ),
-                            clipBehavior: Clip.antiAlias,
-                            child: switch (tactics.slots[slot]) {
-                              final playerId?
-                                  when membersById[playerId] != null =>
-                                ChallengeLineupPlayerAvatarWidget(
-                                  name:
-                                      membersById[playerId]!.playerName ?? '؟',
-                                  avatarUrl: membersById[playerId]!.avatarUrl,
-                                  isGoalkeeper: slot == 0,
-                                ),
-                              _ => Text(
-                                '—',
-                                style: AppTextStyles.font13Bold.copyWith(
-                                  color: AppColors.white,
-                                ),
-                              ),
+                            member: switch (tactics.slots[slot]) {
+                              final playerId? => membersById[playerId],
+                              null => null,
                             },
+                            isGoalkeeper: slot == 0,
                           ),
-                          SizedBox(
-                            width: 62.w,
-                            child: Text(
-                              switch (tactics.slots[slot]) {
-                                final playerId? =>
-                                  membersById[playerId]?.playerName ?? '—',
-                                null => '—',
-                              },
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              textAlign: TextAlign.center,
-                              style: AppTextStyles.font11Bold.copyWith(
-                                color: AppColors.white,
-                                shadows: const [
-                                  Shadow(
-                                    color: AppColors.brandNavy,
-                                    blurRadius: 3,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+                        ),
+                    ],
                   ),
+                ),
               ],
             );
           },
         ),
       ),
     );
+  }
+
+  double _playerProgress(int index, int slotCount) {
+    if (_reduceMotion == true || slotCount <= 1) return 1;
+    final start = (0.04 + (index * 0.085)).clamp(0.0, 0.76);
+    final end = (start + 0.24).clamp(0.0, 1.0);
+    return Interval(
+      start,
+      end,
+      curve: Curves.easeOutBack,
+    ).transform(_lineupController.value);
   }
 }
 
@@ -141,33 +149,33 @@ class ChallengePitchMarkingsPainter extends CustomPainter {
       ..color = AppColors.white.withValues(alpha: 0.84)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.5;
-    final inset = size.width * 0.055;
+    final inset = size.shortestSide * 0.055;
     final field = Rect.fromLTRB(
       inset,
       inset,
       size.width - inset,
       size.height - inset,
     );
-    final boxWidth = field.width * 0.54;
-    final boxHeight = field.height * 0.12;
-    final smallWidth = field.width * 0.28;
-    final smallHeight = field.height * 0.045;
+    final boxWidth = field.width * 0.12;
+    final boxHeight = field.height * 0.54;
+    final smallWidth = field.width * 0.045;
+    final smallHeight = field.height * 0.28;
     canvas
       ..drawRect(field, linePaint)
       ..drawLine(
-        Offset(field.left, size.height / 2),
-        Offset(field.right, size.height / 2),
+        Offset(size.width / 2, field.top),
+        Offset(size.width / 2, field.bottom),
         linePaint,
       )
       ..drawCircle(
         Offset(size.width / 2, size.height / 2),
-        size.width * 0.14,
+        size.height * 0.22,
         linePaint,
       )
       ..drawRect(
         Rect.fromLTWH(
-          (size.width - boxWidth) / 2,
-          field.top,
+          field.left,
+          (size.height - boxHeight) / 2,
           boxWidth,
           boxHeight,
         ),
@@ -175,8 +183,8 @@ class ChallengePitchMarkingsPainter extends CustomPainter {
       )
       ..drawRect(
         Rect.fromLTWH(
-          (size.width - boxWidth) / 2,
-          field.bottom - boxHeight,
+          field.right - boxWidth,
+          (size.height - boxHeight) / 2,
           boxWidth,
           boxHeight,
         ),
@@ -184,8 +192,8 @@ class ChallengePitchMarkingsPainter extends CustomPainter {
       )
       ..drawRect(
         Rect.fromLTWH(
-          (size.width - smallWidth) / 2,
-          field.top,
+          field.left,
+          (size.height - smallHeight) / 2,
           smallWidth,
           smallHeight,
         ),
@@ -193,8 +201,8 @@ class ChallengePitchMarkingsPainter extends CustomPainter {
       )
       ..drawRect(
         Rect.fromLTWH(
-          (size.width - smallWidth) / 2,
-          field.bottom - smallHeight,
+          field.right - smallWidth,
+          (size.height - smallHeight) / 2,
           smallWidth,
           smallHeight,
         ),

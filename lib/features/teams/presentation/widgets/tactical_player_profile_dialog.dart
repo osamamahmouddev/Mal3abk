@@ -7,6 +7,7 @@ import '../../../../core/routes/routes.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/custom_button.dart';
+import '../../../../core/widgets/soccer_ball_icon_widget.dart';
 import '../../../../core/utils/media_url.dart';
 import '../../data/models/team_member_model.dart';
 import '../../../../core/styles/app_icons.dart';
@@ -94,7 +95,7 @@ class TacticalPlayerProfileDialog extends StatelessWidget {
             if (member.position?.trim().isNotEmpty == true) ...[
               SizedBox(height: 8.h),
               _InfoPill(
-                icon: AppIcons.sportsSoccerRounded,
+                icon: SoccerBallIconWidget(size: 16.r),
                 text: member.position!,
               ),
             ],
@@ -127,7 +128,7 @@ class TacticalPlayerProfileDialog extends StatelessWidget {
 class _InfoPill extends StatelessWidget {
   const _InfoPill({required this.icon, required this.text});
 
-  final IconData icon;
+  final Widget icon;
   final String text;
 
   @override
@@ -142,7 +143,7 @@ class _InfoPill extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 16.r, color: AppColors.brandNavy),
+            icon,
             SizedBox(width: 6.w),
             Text(text, style: AppTextStyles.font13SemiBold),
           ],

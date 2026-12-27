@@ -20,7 +20,10 @@ class MyTeamCardStatsWidget extends StatelessWidget {
     return Container(
       height: 62.h,
       decoration: const BoxDecoration(
-        border: Border(top: BorderSide(color: AppColors.lightSurface)),
+        border: Border(
+          top: BorderSide(color: AppColors.white18),
+          bottom: BorderSide(color: AppColors.white18),
+        ),
       ),
       child: Row(
         children: [

@@ -50,6 +50,8 @@ class AppColors {
   static const Color successBorder = Color(0xFFC3E8D0);
   static const Color pitchGreen = Color(0xFF287D4C);
   static const Color pitchGreenDark = Color(0xFF1E603A);
+  static const Color pitchCardBase = Color(0xFF12231A);
+  static const Color pitchCardHighlight = Color(0xFF1B3827);
 
   // Achievement / Warning Gold (#F5B62B, #FEF3D6, #7A4D00)
   static const Color accentGold = Color(0xFFF5B62B);

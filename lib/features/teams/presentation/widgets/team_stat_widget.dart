@@ -26,12 +26,17 @@ class TeamStatWidget extends StatelessWidget {
         Text(
           value,
           style: AppTextStyles.font16Bold.copyWith(
-            color: isRank ? AppColors.goldDark : AppColors.textPrimary,
+            color: isRank ? AppColors.accentGold : AppColors.white,
             fontSize: isZero ? 20.sp : 16.sp,
           ),
         ),
         hSpace(4),
-        Text(label, style: AppTextStyles.font11Regular),
+        Text(
+          label,
+          style: AppTextStyles.font11Regular.copyWith(
+            color: AppColors.onNavyMuted,
+          ),
+        ),
       ],
     );
   }

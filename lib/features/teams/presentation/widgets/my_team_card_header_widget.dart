@@ -54,14 +54,21 @@ class MyTeamCardHeaderWidget extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(team.name, style: AppTextStyles.font16Bold),
+                Text(
+                  team.name,
+                  style: AppTextStyles.font16Bold.copyWith(
+                    color: AppColors.white,
+                  ),
+                ),
                 hSpace(4),
                 Text(
                   'teams.common.meta_members'.tr(
                     context: context,
                     args: [team.city, team.memberCount.toLocalizedDigits(lang)],
                   ),
-                  style: AppTextStyles.font12Regular,
+                  style: AppTextStyles.font12Regular.copyWith(
+                    color: AppColors.onNavyMuted,
+                  ),
                 ),
               ],
             ),

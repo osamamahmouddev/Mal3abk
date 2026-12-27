@@ -24,26 +24,70 @@ class MyTeamCardWidget extends StatelessWidget {
     return Container(
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: AppColors.white,
+        gradient: const LinearGradient(
+          begin: AlignmentDirectional.topStart,
+          end: AlignmentDirectional.bottomEnd,
+          colors: [AppColors.pitchCardHighlight, AppColors.pitchCardBase],
+        ),
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: AppColors.borderCard),
+        border: Border.all(color: AppColors.white18),
         boxShadow: AppShadows.card,
       ),
       child: Material(
         color: AppColors.transparent,
         child: InkWell(
           onTap: openTeam,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+          child: Stack(
             children: [
-              MyTeamCardHeaderWidget(team: team),
-              MyTeamCardStatsWidget(team: team),
-              MyTeamCardActionsWidget(
-                showManage: team.isLeader,
-                onTeamPage: openTeam,
-                onManage: () => Navigator.of(
-                  context,
-                ).pushNamed(AppRoutes.manageMembers, arguments: team.id),
+              Positioned.fill(
+                child: Row(
+                  children: List.generate(
+                    6,
+                    (index) => Expanded(
+                      child: ColoredBox(
+                        color: index.isEven
+                            ? AppColors.white8
+                            : AppColors.transparent,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              PositionedDirectional(
+                top: 0,
+                bottom: 0,
+                start: 0,
+                end: 0,
+                child: IgnorePointer(
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      Container(width: 1, color: AppColors.white18),
+                      Container(
+                        width: 88.r,
+                        height: 88.r,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(color: AppColors.white18),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  MyTeamCardHeaderWidget(team: team),
+                  MyTeamCardStatsWidget(team: team),
+                  MyTeamCardActionsWidget(
+                    showManage: team.isLeader,
+                    onTeamPage: openTeam,
+                    onManage: () => Navigator.of(
+                      context,
+                    ).pushNamed(AppRoutes.manageMembers, arguments: team.id),
+                  ),
+                ],
               ),
             ],
           ),

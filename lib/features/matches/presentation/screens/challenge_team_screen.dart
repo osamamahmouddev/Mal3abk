@@ -7,14 +7,12 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/extensions/app_display_extensions.dart';
-import '../../../../core/routes/routes.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/utils/cairo_time.dart';
 import '../../../../core/widgets/custom_app_bar_widget.dart';
 import '../../../../core/widgets/custom_text_form_field.dart';
 import '../../../../core/widgets/mal3abak_loading_widget.dart';
-import '../../../chat/presentation/screens/team_chat_screen.dart';
 import '../../data/models/send_challenge_request_body.dart';
 import '../../domain/challenge_venue_choice.dart';
 import '../models/team_challenge_opponent.dart';
@@ -26,7 +24,6 @@ import '../widgets/challenge_venue_field_widget.dart';
 import '../widgets/send_challenge_bloc_listener.dart';
 import '../widgets/send_challenge_submit_bloc_builder.dart';
 import '../widgets/team_matchup_header_widget.dart';
-import '../../../../core/styles/app_icons.dart';
 
 class ChallengeTeamScreen extends HookWidget {
   const ChallengeTeamScreen({required this.opponent, super.key});
@@ -126,29 +123,6 @@ class ChallengeTeamScreen extends HookWidget {
                 onSelected: (id) => myTeamId.value = id,
               ),
               if (myTeamId.value != null) ...[
-                FilledButton.tonalIcon(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.lightSurface,
-                    foregroundColor: AppColors.brandNavy,
-                    minimumSize: Size.fromHeight(46.h),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14.r),
-                    ),
-                  ),
-                  onPressed: () => Navigator.pushNamed(
-                    context,
-                    AppRoutes.teamDirectChat,
-                    arguments: TeamDirectChatArgs(
-                      teamId: myTeamId.value!,
-                      otherTeamId: opponent.id,
-                    ),
-                  ),
-                  icon: const Icon(AppIcons.forumOutlined),
-                  label: Text(
-                    'matches.challenge.contact_team'.tr(context: context),
-                  ),
-                ),
-                hSpace(10),
                 const _TeamAvailabilityCard(),
                 hSpace(18),
               ],

@@ -1,3 +1,4 @@
+import '../../../internal_games/presentation/widgets/team_internal_games_entry_widget.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -61,6 +62,13 @@ class TeamDashboardBlocBuilder extends StatelessWidget {
                           challenges: dashboard.openChallenges,
                           onReturn: () =>
                               context.read<TeamDashboardCubit>().load(teamId),
+                        ),
+                        hSpace(10),
+                      ],
+                      if (dashboard.profile.isCallerMember) ...[
+                        TeamInternalGamesEntryWidget(
+                          teamId: teamId,
+                          canCreate: dashboard.profile.isLeader,
                         ),
                         hSpace(10),
                       ],

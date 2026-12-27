@@ -17,6 +17,8 @@ class TacticalPlayerDiscWidget extends StatelessWidget {
     this.avatarUrl,
     required this.isSelected,
     required this.isGoalkeeper,
+    this.isEmptySlot = false,
+    this.entranceProgress = 1,
     required this.onTap,
     required this.onSwap,
     super.key,
@@ -28,50 +30,67 @@ class TacticalPlayerDiscWidget extends StatelessWidget {
   final String? avatarUrl;
   final bool isSelected;
   final bool isGoalkeeper;
+  final bool isEmptySlot;
+  final double entranceProgress;
   final VoidCallback onTap;
   final void Function(int from, int to) onSwap;
 
   @override
   Widget build(BuildContext context) {
-    final disc = AnimatedScale(
-      scale: isSelected ? 1.18 : 1,
-      duration: const Duration(milliseconds: 180),
-      curve: Curves.easeOutBack,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: 40.r,
-            height: 40.r,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: isGoalkeeper ? AppColors.accentGold : AppColors.brandRed,
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: isSelected
-                    ? AppColors.white
-                    : AppColors.white.withValues(alpha: 0.6),
-                width: isSelected ? 3 : 2,
-              ),
-            ),
-            child: _PlayerAvatar(
-              avatarUrl: avatarUrl,
-              label: label,
-              isGoalkeeper: isGoalkeeper,
+    final progress = entranceProgress.clamp(0.0, 1.0);
+    final disc = Opacity(
+      opacity: progress,
+      child: Transform.translate(
+        offset: Offset(0, 18.h * (1 - entranceProgress)),
+        child: Transform.scale(
+          scale: 0.56 + (entranceProgress * 0.44),
+          child: AnimatedScale(
+            scale: isSelected ? 1.18 : 1,
+            duration: const Duration(milliseconds: 180),
+            curve: Curves.easeOutBack,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 40.r,
+                  height: 40.r,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: isGoalkeeper
+                        ? AppColors.accentGold
+                        : AppColors.brandRed,
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: isSelected
+                          ? AppColors.white
+                          : AppColors.white.withValues(alpha: 0.6),
+                      width: isSelected ? 3 : 2,
+                    ),
+                  ),
+                  child: _PlayerAvatar(
+                    avatarUrl: avatarUrl,
+                    label: label,
+                    isGoalkeeper: isGoalkeeper,
+                    isEmptySlot: isEmptySlot,
+                  ),
+                ),
+                hSpace(2),
+                SizedBox(
+                  width: 72.w,
+                  child: Text(
+                    name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                    style: AppTextStyles.font11Bold.copyWith(
+                      color: AppColors.white,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
-          hSpace(2),
-          SizedBox(
-            width: 72.w,
-            child: Text(
-              name,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.center,
-              style: AppTextStyles.font11Bold.copyWith(color: AppColors.white),
-            ),
-          ),
-        ],
+        ),
       ),
     );
 
@@ -107,14 +126,24 @@ class _PlayerAvatar extends StatelessWidget {
     required this.avatarUrl,
     required this.label,
     required this.isGoalkeeper,
+    required this.isEmptySlot,
   });
 
   final String? avatarUrl;
   final String label;
   final bool isGoalkeeper;
+  final bool isEmptySlot;
 
   @override
   Widget build(BuildContext context) {
+    if (isEmptySlot) {
+      return Icon(
+        Icons.add_rounded,
+        size: 24.r,
+        color: isGoalkeeper ? AppColors.brandNavy : AppColors.white,
+      );
+    }
+
     final url = MediaUrl.resolve(avatarUrl);
     final fallback = Text(
       label,

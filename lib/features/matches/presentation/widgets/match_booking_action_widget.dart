@@ -9,6 +9,7 @@ import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/utils/cairo_time.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
+import '../../../../core/widgets/soccer_ball_icon_widget.dart';
 import '../../../explore/presentation/screens/pitch_and_time_screen.dart';
 import '../../data/models/match_details_model.dart';
 import '../../data/models/match_model.dart';
@@ -157,11 +158,7 @@ class MatchBookingActionWidget extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(
-                AppIcons.sportsSoccerRounded,
-                color: AppColors.goldDark,
-                size: 24.r,
-              ),
+              SoccerBallIconWidget(size: 24.r),
               hSpace(10),
               Expanded(
                 child: Text(
