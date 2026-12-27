@@ -7,6 +7,7 @@ class AppFontFamily {
 
   static const String clashDisplay = 'ClashDisplay';
   static const String thmanyahSans = 'thmanyah sans';
+  static const String thmanyahSerifDisplay = 'ThmanyahSerifDisplay';
 
   static String get current => getFontFamily(AppLocale.currentLanguage);
 
@@ -25,7 +26,7 @@ class AppFontFamily {
 
   static String getFontFamily(String languageCode) {
     if (languageCode == 'ar') {
-      return thmanyahSans;
+      return thmanyahSerifDisplay;
     }
     return clashDisplay;
   }

@@ -3,6 +3,12 @@ class AppAssets {
 
   static const String homeSoccerBallLottie =
       'assets/animations/soccer_ball.json';
+  static const String onboardingPlayerDribble =
+      'assets/images/illustrations/onboarding-player-dribble.png';
+  static const String onboardingPlayerTeam =
+      'assets/images/illustrations/onboarding-player-team.png';
+  static const String soccerBallIcon =
+      'assets/images/pngs/soccer-ball-icon.png';
 
   // App Icons
   static const String iconApp1024 = 'assets/images/pngs/icon-app-1024.png';

@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../../core/app/app_spaces.dart';
-import '../../../../core/widgets/selectable_tile_widget.dart';
 import '../../../profile/data/models/player_attributes.dart';
+import 'profile_position_option_widget.dart';
 
 class ProfileSetupPositionSelectorWidget extends StatelessWidget {
   const ProfileSetupPositionSelectorWidget({
@@ -25,21 +25,32 @@ class ProfileSetupPositionSelectorWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
+    const positions = PlayerPosition.values;
+    return Column(
       children: [
-        for (final (i, position) in PlayerPosition.values.indexed) ...[
-          if (i > 0) vSpace(8),
-          Expanded(
-            child: SelectableTileWidget(
-              title: labelKey(position).tr(context: context),
-              isSelected: selectedPositions.contains(position),
-              onTap: () {
-                HapticFeedback.selectionClick();
-                onToggle(position);
-              },
-              height: 46,
-              borderRadius: 12,
-            ),
+        for (var rowIndex = 0; rowIndex < 2; rowIndex++) ...[
+          if (rowIndex > 0) hSpace(12),
+          Row(
+            children: [
+              for (var columnIndex = 0; columnIndex < 2; columnIndex++) ...[
+                if (columnIndex > 0) vSpace(12),
+                Expanded(
+                  child: ProfilePositionOptionWidget(
+                    position: positions[rowIndex * 2 + columnIndex],
+                    label: labelKey(
+                      positions[rowIndex * 2 + columnIndex],
+                    ).tr(context: context),
+                    isSelected: selectedPositions.contains(
+                      positions[rowIndex * 2 + columnIndex],
+                    ),
+                    onTap: () {
+                      HapticFeedback.selectionClick();
+                      onToggle(positions[rowIndex * 2 + columnIndex]);
+                    },
+                  ),
+                ),
+              ],
+            ],
           ),
         ],
       ],

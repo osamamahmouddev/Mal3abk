@@ -4,8 +4,11 @@ import 'package:mal3abk/core/styles/app_font_family.dart';
 
 void main() {
   group('AppFontFamily', () {
-    test('uses Thmanyah Sans for Arabic copy', () {
-      expect(AppFontFamily.getFontFamily('ar'), AppFontFamily.thmanyahSans);
+    test('uses Thmanyah Serif Display for Arabic copy', () {
+      expect(
+        AppFontFamily.getFontFamily('ar'),
+        AppFontFamily.thmanyahSerifDisplay,
+      );
     });
 
     test('uses Clash Display for Latin copy', () {
@@ -17,7 +20,7 @@ void main() {
       expect(AppFontFamily.current, AppFontFamily.clashDisplay);
 
       AppLocale.update('ar');
-      expect(AppFontFamily.current, AppFontFamily.thmanyahSans);
+      expect(AppFontFamily.current, AppFontFamily.thmanyahSerifDisplay);
     });
 
     test(

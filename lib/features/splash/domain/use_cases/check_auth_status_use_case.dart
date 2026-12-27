@@ -11,4 +11,10 @@ class CheckAuthStatusUseCase {
 
   /// Whether the saved session is a venue owner/staff one.
   Future<bool> isVenueSession() => splashRepo.isVenueSession();
+
+  Future<bool> hasSeenFirstRunOnboarding() =>
+      splashRepo.hasSeenFirstRunOnboarding();
+
+  Future<void> markFirstRunOnboardingSeen() =>
+      splashRepo.markFirstRunOnboardingSeen();
 }

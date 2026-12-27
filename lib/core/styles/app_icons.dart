@@ -27,17 +27,23 @@ abstract final class AppIcons {
   static const IconData dotsVertical = PhosphorIconsRegular.dotsThreeVertical;
   static const IconData userPlus = PhosphorIconsRegular.userPlus;
 
-  static const IconData accountBalanceWalletOutlined = PhosphorIconsRegular.wallet;
+  static const IconData accountBalanceWalletOutlined =
+      PhosphorIconsRegular.wallet;
   static const IconData addAPhotoOutlined = PhosphorIconsRegular.cameraPlus;
-  static const IconData addBusinessRounded = PhosphorIconsRegular.buildingOffice;
+  static const IconData addBusinessRounded =
+      PhosphorIconsRegular.buildingOffice;
   static const IconData addCircleOutline = PhosphorIconsRegular.plusCircle;
-  static const IconData addCircleOutlineRounded = PhosphorIconsRegular.plusCircle;
-  static const IconData addCommentOutlined = PhosphorIconsRegular.chatTeardropText;
-  static const IconData addLocationAltOutlined = PhosphorIconsRegular.mapPinPlus;
+  static const IconData addCircleOutlineRounded =
+      PhosphorIconsRegular.plusCircle;
+  static const IconData addCommentOutlined =
+      PhosphorIconsRegular.chatTeardropText;
+  static const IconData addLocationAltOutlined =
+      PhosphorIconsRegular.mapPinPlus;
   static const IconData addRounded = PhosphorIconsRegular.plus;
   static const IconData arrowBackIosNewRounded = PhosphorIconsRegular.arrowLeft;
   static const IconData arrowBackRounded = PhosphorIconsRegular.arrowLeft;
-  static const IconData arrowForwardIosRounded = PhosphorIconsRegular.arrowRight;
+  static const IconData arrowForwardIosRounded =
+      PhosphorIconsRegular.arrowRight;
   static const IconData arrowForwardRounded = PhosphorIconsRegular.arrowRight;
   static const IconData arrowUpwardRounded = PhosphorIconsRegular.arrowUp;
   static const IconData autoAwesomeRounded = PhosphorIconsRegular.sparkle;
@@ -46,7 +52,8 @@ abstract final class AppIcons {
   static const IconData blockRounded = PhosphorIconsRegular.prohibit;
   static const IconData brokenImageOutlined = PhosphorIconsRegular.imageBroken;
   static const IconData buildRounded = PhosphorIconsRegular.hammer;
-  static const IconData calendarMonthOutlined = PhosphorIconsRegular.calendarDots;
+  static const IconData calendarMonthOutlined =
+      PhosphorIconsRegular.calendarDots;
   static const IconData calendarTodayOutlined = PhosphorIconsRegular.calendar;
   static const IconData calendarTodayRounded = PhosphorIconsRegular.calendar;
   static const IconData callRounded = PhosphorIconsRegular.phoneCall;
@@ -55,9 +62,11 @@ abstract final class AppIcons {
   static const IconData cancelRounded = PhosphorIconsRegular.xCircle;
   static const IconData celebrationOutlined = PhosphorIconsRegular.confetti;
   static const IconData chatBubbleOutline = PhosphorIconsRegular.chatCircle;
-  static const IconData chatBubbleOutlineRounded = PhosphorIconsRegular.chatCircle;
+  static const IconData chatBubbleOutlineRounded =
+      PhosphorIconsRegular.chatCircle;
   static const IconData checkCircleOutline = PhosphorIconsRegular.checkCircle;
-  static const IconData checkCircleOutlineRounded = PhosphorIconsRegular.checkCircle;
+  static const IconData checkCircleOutlineRounded =
+      PhosphorIconsRegular.checkCircle;
   static const IconData checkCircleRounded = PhosphorIconsRegular.checkCircle;
   static const IconData checkRounded = PhosphorIconsRegular.check;
   static const IconData checklistRounded = PhosphorIconsRegular.listChecks;
@@ -69,7 +78,8 @@ abstract final class AppIcons {
   static const IconData closeRounded = PhosphorIconsRegular.x;
   static const IconData cloudOffRounded = PhosphorIconsRegular.cloudSlash;
   static const IconData constructionRounded = PhosphorIconsRegular.hammer;
-  static const IconData contentPasteRounded = PhosphorIconsRegular.clipboardText;
+  static const IconData contentPasteRounded =
+      PhosphorIconsRegular.clipboardText;
   static const IconData copyRounded = PhosphorIconsRegular.copy;
   static const IconData deleteForeverRounded = PhosphorIconsRegular.trash;
   static const IconData deleteOutlineRounded = PhosphorIconsRegular.trash;
@@ -78,13 +88,16 @@ abstract final class AppIcons {
   static const IconData doneAllRounded = PhosphorIconsRegular.checks;
   static const IconData downloadRounded = PhosphorIconsRegular.downloadSimple;
   static const IconData editCalendarRounded = PhosphorIconsRegular.calendarPlus;
-  static const IconData editLocationAltOutlined = PhosphorIconsRegular.mapPinLine;
+  static const IconData editLocationAltOutlined =
+      PhosphorIconsRegular.mapPinLine;
   static const IconData editNoteRounded = PhosphorIconsRegular.notePencil;
   static const IconData editOutlined = PhosphorIconsRegular.pencilSimple;
   static const IconData emojiEventsOutlined = PhosphorIconsRegular.trophy;
   static const IconData errorOutline = PhosphorIconsRegular.warningCircle;
-  static const IconData errorOutlineRounded = PhosphorIconsRegular.warningCircle;
-  static const IconData eventAvailableRounded = PhosphorIconsRegular.calendarCheck;
+  static const IconData errorOutlineRounded =
+      PhosphorIconsRegular.warningCircle;
+  static const IconData eventAvailableRounded =
+      PhosphorIconsRegular.calendarCheck;
   static const IconData eventBusyOutlined = PhosphorIconsRegular.calendarX;
   static const IconData eventBusyRounded = PhosphorIconsRegular.calendarX;
   static const IconData eventSeatRounded = PhosphorIconsRegular.chair;
@@ -98,13 +111,15 @@ abstract final class AppIcons {
   static const IconData groupsOutlined = PhosphorIconsRegular.users;
   static const IconData groupsRounded = PhosphorIconsRegular.usersThree;
   static const IconData helpOutlineRounded = PhosphorIconsRegular.question;
-  static const IconData historyRounded = PhosphorIconsRegular.clockCounterClockwise;
+  static const IconData historyRounded =
+      PhosphorIconsRegular.clockCounterClockwise;
   static const IconData hourglassTopRounded = PhosphorIconsRegular.hourglass;
   static const IconData imageOutlined = PhosphorIconsRegular.image;
   static const IconData inboxOutlined = PhosphorIconsRegular.tray;
   static const IconData infoOutlineRounded = PhosphorIconsRegular.info;
   static const IconData iosShareRounded = PhosphorIconsRegular.shareNetwork;
-  static const IconData keyboardArrowDownRounded = PhosphorIconsRegular.caretDown;
+  static const IconData keyboardArrowDownRounded =
+      PhosphorIconsRegular.caretDown;
   static const IconData lightbulbRounded = PhosphorIconsRegular.lightbulb;
   static const IconData linkOffRounded = PhosphorIconsRegular.linkSimpleBreak;
   static const IconData localCafeRounded = PhosphorIconsRegular.coffee;
@@ -117,19 +132,23 @@ abstract final class AppIcons {
   static const IconData manageAccountsOutlined = PhosphorIconsRegular.userGear;
   static const IconData mapOutlined = PhosphorIconsRegular.mapTrifold;
   static const IconData mapRounded = PhosphorIconsRegular.mapTrifold;
-  static const IconData markEmailReadOutlined = PhosphorIconsRegular.envelopeSimpleOpen;
+  static const IconData markEmailReadOutlined =
+      PhosphorIconsRegular.envelopeSimpleOpen;
   static const IconData medicalServicesRounded = PhosphorIconsRegular.firstAid;
   static const IconData mosqueRounded = PhosphorIconsRegular.mosque;
   static const IconData myLocation = PhosphorIconsRegular.crosshair;
   static const IconData myLocationRounded = PhosphorIconsRegular.crosshair;
   static const IconData nightlightRound = PhosphorIconsRegular.moon;
-  static const IconData notificationsActiveRounded = PhosphorIconsRegular.bellRinging;
+  static const IconData notificationsActiveRounded =
+      PhosphorIconsRegular.bellRinging;
   static const IconData notificationsNoneOutlined = PhosphorIconsRegular.bell;
   static const IconData notificationsNoneRounded = PhosphorIconsRegular.bell;
-  static const IconData notificationsOffOutlined = PhosphorIconsRegular.bellSlash;
+  static const IconData notificationsOffOutlined =
+      PhosphorIconsRegular.bellSlash;
   static const IconData notificationsRounded = PhosphorIconsRegular.bell;
   static const IconData openInNewRounded = PhosphorIconsRegular.arrowSquareOut;
-  static const IconData pauseCircleOutlineRounded = PhosphorIconsRegular.pauseCircle;
+  static const IconData pauseCircleOutlineRounded =
+      PhosphorIconsRegular.pauseCircle;
   static const IconData paymentsOutlined = PhosphorIconsRegular.wallet;
   static const IconData paymentsRounded = PhosphorIconsRegular.wallet;
   static const IconData percentRounded = PhosphorIconsRegular.percent;
@@ -143,9 +162,11 @@ abstract final class AppIcons {
   static const IconData pieChartOutlineRounded = PhosphorIconsRegular.chartPie;
   static const IconData placeOutlined = PhosphorIconsRegular.mapPin;
   static const IconData placeRounded = PhosphorIconsRegular.mapPin;
-  static const IconData playlistAddCheckCircleRounded = PhosphorIconsRegular.listChecks;
+  static const IconData playlistAddCheckCircleRounded =
+      PhosphorIconsRegular.listChecks;
   static const IconData policyOutlined = PhosphorIconsRegular.scroll;
-  static const IconData publishedWithChangesRounded = PhosphorIconsRegular.arrowsClockwise;
+  static const IconData publishedWithChangesRounded =
+      PhosphorIconsRegular.arrowsClockwise;
   static const IconData receiptLongOutlined = PhosphorIconsRegular.receipt;
   static const IconData receiptLongRounded = PhosphorIconsRegular.receipt;
   static const IconData refresh = PhosphorIconsRegular.arrowClockwise;
@@ -155,7 +176,8 @@ abstract final class AppIcons {
   static const IconData replyRounded = PhosphorIconsRegular.arrowBendUpLeft;
   static const IconData scheduleRounded = PhosphorIconsRegular.clock;
   static const IconData search = PhosphorIconsRegular.magnifyingGlass;
-  static const IconData searchOffRounded = PhosphorIconsRegular.magnifyingGlassMinus;
+  static const IconData searchOffRounded =
+      PhosphorIconsRegular.magnifyingGlassMinus;
   static const IconData searchRounded = PhosphorIconsRegular.magnifyingGlass;
   static const IconData sellOutlined = PhosphorIconsRegular.tag;
   static const IconData settingsOutlined = PhosphorIconsRegular.gear;
@@ -164,9 +186,6 @@ abstract final class AppIcons {
   static const IconData showerRounded = PhosphorIconsRegular.shower;
   static const IconData smartphoneRounded = PhosphorIconsRegular.deviceMobile;
   static const IconData speedRounded = PhosphorIconsRegular.gauge;
-  static const IconData sportsRounded = PhosphorIconsRegular.football;
-  static const IconData sportsSoccerOutlined = PhosphorIconsRegular.soccerBall;
-  static const IconData sportsSoccerRounded = PhosphorIconsRegular.soccerBall;
   static const IconData stadiumOutlined = PhosphorIconsRegular.building;
   static const IconData stadiumRounded = PhosphorIconsRegular.building;
   static const IconData star = PhosphorIconsFill.star;
@@ -184,7 +203,8 @@ abstract final class AppIcons {
   static const IconData verifiedRounded = PhosphorIconsRegular.sealCheck;
   static const IconData visibilityOffOutlined = PhosphorIconsRegular.eyeSlash;
   static const IconData visibilityOutlined = PhosphorIconsRegular.eye;
-  static const IconData volunteerActivismOutlined = PhosphorIconsRegular.handHeart;
+  static const IconData volunteerActivismOutlined =
+      PhosphorIconsRegular.handHeart;
   static const IconData vpnKeyOutlined = PhosphorIconsRegular.key;
   static const IconData warningAmberRounded = PhosphorIconsRegular.warning;
   static const IconData waterDropRounded = PhosphorIconsRegular.drop;

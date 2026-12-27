@@ -6,6 +6,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../styles/app_colors.dart';
+import '../widgets/soccer_ball_icon_widget.dart';
 import 'app_animations.dart';
 
 /// A non-blocking, three-touch football loading indicator.
@@ -127,11 +128,7 @@ class _BallLoaderState extends State<BallLoader>
                       child: Transform.scale(
                         scaleX: 1 / impactScale,
                         scaleY: impactScale,
-                        child: Icon(
-                          Icons.sports_soccer,
-                          size: diameter,
-                          color: AppColors.brandNavy,
-                        ),
+                        child: SoccerBallIconWidget(size: diameter),
                       ),
                     ),
                   ),

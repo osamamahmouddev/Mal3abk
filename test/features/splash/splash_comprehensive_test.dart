@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mal3abk/core/local_storage/auth_token_storage.dart';
 import 'package:mal3abk/core/security/biometric_lock.dart';
 import 'package:mal3abk/features/splash/data/repos/splash_repo_impl.dart';
@@ -16,6 +17,12 @@ class MockCheckAuthStatusUseCase extends Mock
     implements CheckAuthStatusUseCase {
   @override
   Future<bool> isVenueSession() async => false;
+
+  @override
+  Future<bool> hasSeenFirstRunOnboarding() async => true;
+
+  @override
+  Future<void> markFirstRunOnboardingSeen() async {}
 }
 
 class MockBiometricLock extends Mock implements BiometricLock {}
@@ -26,6 +33,7 @@ void main() {
     late SplashRepoImpl repo;
 
     setUp(() {
+      SharedPreferences.setMockInitialValues({});
       storage = MockAuthTokenStorage();
       repo = SplashRepoImpl(tokenStorage: storage);
     });
@@ -56,6 +64,14 @@ void main() {
 
     test('4. tokenStorage field accessor check', () {
       expect(repo.tokenStorage, storage);
+    });
+
+    test('first-run onboarding preference is persisted', () async {
+      expect(await repo.hasSeenFirstRunOnboarding(), isFalse);
+
+      await repo.markFirstRunOnboardingSeen();
+
+      expect(await repo.hasSeenFirstRunOnboarding(), isTrue);
     });
 
     for (var i = 5; i <= 10; i++) {

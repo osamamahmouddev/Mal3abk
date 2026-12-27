@@ -18,6 +18,10 @@ void main() {
   setUp(() {
     checkAuth = MockCheckAuthStatusUseCase();
     when(() => checkAuth.isVenueSession()).thenAnswer((_) async => false);
+    when(
+      () => checkAuth.hasSeenFirstRunOnboarding(),
+    ).thenAnswer((_) async => true);
+    when(() => checkAuth.markFirstRunOnboardingSeen()).thenAnswer((_) async {});
     lock = MockBiometricLock();
     when(() => lock.isEnabled()).thenAnswer((_) async => false);
     when(() => lock.isAvailable()).thenAnswer((_) async => true);
@@ -61,6 +65,26 @@ void main() {
     await cubit.checkAuth();
     await expectation;
     verifyNever(() => lock.isEnabled());
+  });
+
+  test('routes a new installation through first-run onboarding', () async {
+    when(() => checkAuth()).thenAnswer((_) async => false);
+    when(
+      () => checkAuth.hasSeenFirstRunOnboarding(),
+    ).thenAnswer((_) async => false);
+
+    final expectation = expectLater(
+      cubit.stream,
+      emitsInOrder([
+        const SplashState.loading(),
+        const SplashState.unauthenticated(),
+      ]),
+    );
+    await cubit.checkAuth();
+    await expectation;
+
+    expect(cubit.shouldShowFirstRunOnboarding, isTrue);
+    verify(() => checkAuth.markFirstRunOnboardingSeen()).called(1);
   });
 
   test('stays locked until the biometric check passes', () async {

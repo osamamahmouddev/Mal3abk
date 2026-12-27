@@ -18,6 +18,9 @@ class SplashCubit extends Cubit<SplashState>
   final Duration delay;
 
   bool _isVenue = false;
+  bool _shouldShowFirstRunOnboarding = false;
+
+  bool get shouldShowFirstRunOnboarding => _shouldShowFirstRunOnboarding;
 
   Future<void> checkAuth() async {
     emitIfOpen(const SplashState.loading());
@@ -35,6 +38,12 @@ class SplashCubit extends Cubit<SplashState>
             : SplashState.authenticated(isVenue: _isVenue),
       );
     } else {
+      final hasSeenOnboarding = await checkAuthStatusUseCase
+          .hasSeenFirstRunOnboarding();
+      _shouldShowFirstRunOnboarding = !hasSeenOnboarding;
+      if (_shouldShowFirstRunOnboarding) {
+        await checkAuthStatusUseCase.markFirstRunOnboardingSeen();
+      }
       emitIfOpen(const SplashState.unauthenticated());
     }
   }

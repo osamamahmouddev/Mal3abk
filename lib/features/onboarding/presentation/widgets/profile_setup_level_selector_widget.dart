@@ -26,26 +26,25 @@ class ProfileSetupLevelSelectorWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
+    return Column(
       children: [
         for (final (i, level) in SkillLevel.values.indexed) ...[
-          if (i > 0) vSpace(8),
-          Expanded(
-            child: SelectableTileWidget(
-              title: 'onboarding.profile_setup.level_${keyFor(level)}_title'.tr(
-                context: context,
-              ),
-              subtitle: 'onboarding.profile_setup.level_${keyFor(level)}_sub'
-                  .tr(context: context),
-              isSelected: selectedLevel == level,
-              onTap: () {
-                HapticFeedback.selectionClick();
-                onSelect(selectedLevel == level ? null : level);
-              },
-              height: 62,
-              borderRadius: 12,
-              boldTitle: true,
+          if (i > 0) hSpace(10),
+          SelectableTileWidget(
+            title: 'onboarding.profile_setup.level_${keyFor(level)}_title'.tr(
+              context: context,
             ),
+            subtitle: 'onboarding.profile_setup.level_${keyFor(level)}_sub'.tr(
+              context: context,
+            ),
+            isSelected: selectedLevel == level,
+            onTap: () {
+              HapticFeedback.selectionClick();
+              onSelect(selectedLevel == level ? null : level);
+            },
+            height: 66,
+            borderRadius: 14,
+            boldTitle: true,
           ),
         ],
       ],

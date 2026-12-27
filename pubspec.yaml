@@ -89,6 +89,7 @@ flutter:
     - assets/animations/
     - assets/Fonts/ClashDisplay/FFL.txt
     - assets/images/pngs/
+    - assets/images/illustrations/
     - assets/images/svgs/
     - assets/translations/
 
@@ -112,6 +113,18 @@ flutter:
         - asset: assets/Fonts/ThmanyahSans/ThmanyahSans-Bold.otf
           weight: 700
         - asset: assets/Fonts/ThmanyahSans/ThmanyahSans-Black.otf
+          weight: 900
+    - family: ThmanyahSerifDisplay
+      fonts:
+        - asset: assets/Fonts/ThmanyahSerifDisplay/thmanyahserifdisplay-Light.otf
+          weight: 300
+        - asset: assets/Fonts/ThmanyahSerifDisplay/thmanyahserifdisplay-Regular.otf
+          weight: 400
+        - asset: assets/Fonts/ThmanyahSerifDisplay/thmanyahserifdisplay-Medium.otf
+          weight: 500
+        - asset: assets/Fonts/ThmanyahSerifDisplay/thmanyahserifdisplay-Bold.otf
+          weight: 700
+        - asset: assets/Fonts/ThmanyahSerifDisplay/thmanyahserifdisplay-Black.otf
           weight: 900
 
 # The local cache is encrypted (SQLCipher scheme of SQLite3MultipleCiphers,

@@ -67,6 +67,7 @@ class LoginOtpStepWidget extends HookWidget {
         hSpace(26),
         OtpCodeFieldWidget(
           controller: codeController,
+          enableAutofill: verificationId != null,
           onCompleted: (code) => context.read<VerifyOtpCubit>().verifyOtp(
             phoneNumber: phoneNumber,
             code: code,
