@@ -12,6 +12,7 @@ import '../cubit/home_team_activity_state.dart';
 import 'home_no_team_card_widget.dart';
 import 'home_pending_result_card_widget.dart';
 import 'home_team_activity_card_widget.dart';
+import 'home_internal_game_activity_card_widget.dart';
 import 'home_team_activity_skeleton_widget.dart';
 
 class HomeTeamActivityBlocBuilder extends StatelessWidget {
@@ -45,6 +46,7 @@ class HomeTeamActivityBlocBuilder extends StatelessWidget {
         final challenge = activity.challengeAwaitingReply;
         final pending = activity.matchAwaitingResult;
         final next = activity.nextMatch;
+        final internalGame = activity.nextInternalGame;
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -72,8 +74,18 @@ class HomeTeamActivityBlocBuilder extends StatelessWidget {
                 ].join(' · '),
                 onTap: () => open(AppRoutes.matchDetails, next.id),
               ),
-            if (pending != null) ...[
+            if (internalGame != null) ...[
               if (challenge != null || next != null) hSpace(10),
+              HomeInternalGameActivityCardWidget(
+                game: internalGame,
+                playersNeeded: activity.internalGamePlayersNeeded ?? 0,
+                onTap: () =>
+                    open(AppRoutes.internalGameDetails, internalGame.id),
+              ),
+            ],
+            if (pending != null) ...[
+              if (challenge != null || next != null || internalGame != null)
+                hSpace(10),
               HomePendingResultCardWidget(
                 title:
                     (pending.canVerifyResult

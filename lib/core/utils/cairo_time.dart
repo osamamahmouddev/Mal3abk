@@ -39,8 +39,8 @@ class CairoTime {
   }
 
   /// The UTC instant of [hour]:00 Cairo time on the calendar [day].
-  static DateTime toUtc(DateTime day, int hour) =>
-      tz.TZDateTime(_cairo, day.year, day.month, day.day, hour).toUtc();
+  static DateTime toUtc(DateTime day, int hour, {int minute = 0}) =>
+      tz.TZDateTime(_cairo, day.year, day.month, day.day, hour, minute).toUtc();
 
   static String weekday(DateTime day, String languageCode) =>
       DateFormat('EEE', languageCode).format(day);

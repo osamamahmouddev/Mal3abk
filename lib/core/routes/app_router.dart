@@ -1,3 +1,12 @@
+import '../../features/internal_games/data/models/internal_games_route_model.dart';
+import '../../features/internal_games/data/models/internal_game_form_route_model.dart';
+import '../../features/internal_games/presentation/cubit/internal_games_cubit.dart';
+import '../../features/internal_games/presentation/cubit/internal_game_details_cubit.dart';
+import '../../features/internal_games/presentation/cubit/internal_game_form_cubit.dart';
+import '../../features/internal_games/presentation/screens/internal_games_screen.dart';
+import '../../features/internal_games/presentation/screens/internal_game_details_screen.dart';
+import '../../features/internal_games/presentation/screens/internal_game_form_screen.dart';
+import '../animations/app_animations.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/cupertino.dart';
@@ -162,6 +171,7 @@ import '../di/service_locator.dart';
 import 'app_navigator.dart';
 import 'invite_link_observer.dart';
 import 'routes.dart';
+import '../styles/app_colors.dart';
 
 class AppRouter {
   const AppRouter._();
@@ -405,8 +415,15 @@ class AppRouter {
         if (args is! Map<String, String>) {
           return _errorRoute('Missing review details');
         }
-        return MaterialPageRoute(
-          builder: (_) => RepositoryProvider.value(
+        return PageRouteBuilder<bool>(
+          settings: settings,
+          opaque: false,
+          barrierDismissible: true,
+          barrierColor: AppColors.brandNavy.withValues(alpha: 0.48),
+          barrierLabel: 'reviews.submit.dismiss'.tr(),
+          transitionDuration: AppAnimations.slow,
+          reverseTransitionDuration: AppAnimations.base,
+          pageBuilder: (_, _, _) => RepositoryProvider.value(
             value: sl<ReviewsRepo>(),
             child: SubmitVenueReviewScreen(
               venueId: args['venueId']!,
@@ -414,6 +431,27 @@ class AppRouter {
               venueName: args['venueName']!,
             ),
           ),
+          transitionsBuilder: (context, animation, secondaryAnimation, child) {
+            if (AppAnimations.isReduced(context)) return child;
+            final entrance = CurvedAnimation(
+              parent: animation,
+              curve: AppAnimations.emphasizedDecelerate,
+              reverseCurve: AppAnimations.emphasizedAccelerate,
+            );
+            return FadeTransition(
+              opacity: entrance,
+              child: SlideTransition(
+                position: Tween<Offset>(
+                  begin: const Offset(0, 0.045),
+                  end: Offset.zero,
+                ).animate(entrance),
+                child: ScaleTransition(
+                  scale: Tween<double>(begin: 0.93, end: 1).animate(entrance),
+                  child: child,
+                ),
+              ),
+            );
+          },
         );
 
       case AppRoutes.photoGallery:
@@ -568,6 +606,9 @@ class AppRouter {
               ),
               BlocProvider<TeamActionCubit>(
                 create: (_) => sl<TeamActionCubit>(),
+              ),
+              BlocProvider<MyTeamsCubit>(
+                create: (_) => sl<MyTeamsCubit>()..load(),
               ),
             ],
             child: TeamProfileScreen(teamId: teamId),
@@ -847,6 +888,40 @@ class AppRouter {
           ),
         );
 
+      case AppRoutes.internalGames:
+        final args = settings.arguments;
+        if (args is! InternalGamesRouteModel) {
+          return _errorRoute('Missing team');
+        }
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => BlocProvider(
+            create: (_) => sl<InternalGamesCubit>()..load(args.teamId),
+            child: InternalGamesScreen(args: args),
+          ),
+        );
+      case AppRoutes.internalGameDetails:
+        final id = settings.arguments;
+        if (id is! String) return _errorRoute('Missing internal game');
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => BlocProvider(
+            create: (_) => sl<InternalGameDetailsCubit>()..load(id),
+            child: InternalGameDetailsScreen(id: id),
+          ),
+        );
+      case AppRoutes.internalGameForm:
+        final args = settings.arguments;
+        if (args is! InternalGameFormRouteModel) {
+          return _errorRoute('Missing internal game form');
+        }
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => BlocProvider(
+            create: (_) => sl<InternalGameFormCubit>(),
+            child: InternalGameFormScreen(args: args),
+          ),
+        );
       case AppRoutes.matchDetails:
         final matchId = settings.arguments;
         if (matchId is! String) return _errorRoute('Missing match id');

@@ -1,3 +1,15 @@
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../features/internal_games/data/apis/internal_games_api_service.dart';
+import '../../features/internal_games/data/repos/internal_games_repo_impl.dart';
+import '../../features/internal_games/data/repos/shared_preferences_internal_game_preferences_repo_impl.dart';
+import '../../features/internal_games/domain/repos/internal_games_repo.dart';
+import '../../features/internal_games/domain/repos/internal_game_preferences_repo.dart';
+import '../../features/internal_games/domain/use_cases/save_internal_game_use_case.dart';
+import '../../features/internal_games/domain/use_cases/assign_internal_game_player_use_case.dart';
+import '../../features/internal_games/presentation/cubit/internal_games_cubit.dart';
+import '../../features/internal_games/presentation/cubit/internal_game_details_cubit.dart';
+import '../../features/internal_games/presentation/cubit/internal_game_form_cubit.dart';
 import '../../features/explore/presentation/cubit/featured_venues_cubit.dart';
 import '../../features/venue_auth/data/apis/venue_auth_api_service.dart';
 import '../../features/venue_auth/data/repos/venue_auth_repo_impl.dart';
@@ -612,6 +624,41 @@ Future<void> setupServiceLocator(EnvConfig envConfig) async {
 
   // Teams Feature
   sl.registerLazySingleton<TeamsApiService>(() => TeamsApiService(sl<Dio>()));
+  sl.registerLazySingleton<InternalGamesApiService>(
+    () => InternalGamesApiService(sl<Dio>()),
+  );
+  sl.registerLazySingleton<InternalGamesRepo>(
+    () => InternalGamesRepoImpl(api: sl<InternalGamesApiService>()),
+  );
+  sl.registerLazySingleton<InternalGamePreferencesRepo>(
+    () => SharedPreferencesInternalGamePreferencesRepoImpl(
+      preferences: SharedPreferencesAsync(),
+    ),
+  );
+  sl.registerLazySingleton<SaveInternalGameUseCase>(
+    () => SaveInternalGameUseCase(
+      repo: sl<InternalGamesRepo>(),
+      preferencesRepo: sl<InternalGamePreferencesRepo>(),
+    ),
+  );
+  sl.registerLazySingleton<AssignInternalGamePlayerUseCase>(
+    () => AssignInternalGamePlayerUseCase(repo: sl<InternalGamesRepo>()),
+  );
+  sl.registerFactory<InternalGamesCubit>(
+    () => InternalGamesCubit(repo: sl<InternalGamesRepo>()),
+  );
+  sl.registerFactory<InternalGameDetailsCubit>(
+    () => InternalGameDetailsCubit(
+      repo: sl<InternalGamesRepo>(),
+      assign: sl<AssignInternalGamePlayerUseCase>(),
+    ),
+  );
+  sl.registerFactory<InternalGameFormCubit>(
+    () => InternalGameFormCubit(
+      save: sl<SaveInternalGameUseCase>(),
+      preferencesRepo: sl<InternalGamePreferencesRepo>(),
+    ),
+  );
   sl.registerLazySingleton<MatchesApiService>(
     () => MatchesApiService(sl<Dio>()),
   );
@@ -776,6 +823,7 @@ Future<void> setupServiceLocator(EnvConfig envConfig) async {
     () => GetHomeTeamActivityUseCase(
       teamsRepo: sl<TeamsRepo>(),
       matchesRepo: sl<MatchesRepo>(),
+      internalGamesRepo: sl<InternalGamesRepo>(),
     ),
   );
   sl.registerFactory<HomeTeamActivityCubit>(

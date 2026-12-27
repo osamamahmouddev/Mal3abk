@@ -16,6 +16,14 @@ class ApiFailureMapper {
   static final RegExp _codePattern = RegExp(r'^[A-Za-z]+(\.[A-Za-z]+)+$');
 
   static const Map<String, String> _codeKeys = {
+    'InternalGame.NotFound': 'internal_games.not_found',
+    'InternalGame.Forbidden': 'internal_games.forbidden',
+    'InternalGame.InvalidInput': 'internal_games.invalid_form',
+    'InternalGame.Closed': 'internal_games.closed',
+    'InternalGame.Stale': 'internal_games.stale',
+    'InternalGame.InvalidSquads': 'internal_games.invalid_assignment',
+    'InternalGame.IncompleteSquads': 'internal_games.finalize_hint',
+    'InternalGame.ReasonRequired': 'internal_games.reason_required',
     'Platform.Maintenance': 'maintenance.title',
     'validation_failed': 'errors.validation_failed',
     'VALIDATION_FAILED': 'errors.validation_failed',

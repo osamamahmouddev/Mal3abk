@@ -3,6 +3,8 @@ import '../../../matches/data/models/match_details_model.dart';
 import '../../../matches/data/models/match_model.dart';
 import '../../../matches/data/models/team_challenge_model.dart';
 import '../../../matches/domain/repos/matches_repo.dart';
+import '../../../internal_games/data/models/internal_game_model.dart';
+import '../../../internal_games/domain/repos/internal_games_repo.dart';
 import '../../../teams/domain/repos/teams_repo.dart';
 import '../../data/models/home_team_activity_model.dart';
 
@@ -10,6 +12,7 @@ class GetHomeTeamActivityUseCase {
   GetHomeTeamActivityUseCase({
     required this.teamsRepo,
     required this.matchesRepo,
+    required this.internalGamesRepo,
     this.clock = DateTime.now,
   });
 
@@ -17,6 +20,7 @@ class GetHomeTeamActivityUseCase {
 
   final TeamsRepo teamsRepo;
   final MatchesRepo matchesRepo;
+  final InternalGamesRepo internalGamesRepo;
   final DateTime Function() clock;
 
   Future<ApiResult<HomeTeamActivityModel>> call() async {
@@ -30,13 +34,16 @@ class GetHomeTeamActivityUseCase {
         }
         final teams = allTeams.take(maxTeams).toList(growable: false);
         final leaders = teams.where((t) => t.isLeader).toList(growable: false);
-        final (matchPages, challengeLists) = await (
+        final (matchPages, challengeLists, internalGamePages) = await (
           Future.wait([
             for (final team in teams)
               matchesRepo.getUpcomingMatches(teamId: team.id),
           ]),
           Future.wait([
             for (final team in leaders) matchesRepo.getTeamChallenges(team.id),
+          ]),
+          Future.wait([
+            for (final team in teams) internalGamesRepo.list(team.id, 1),
           ]),
         ).wait;
 
@@ -70,6 +77,27 @@ class GetHomeTeamActivityUseCase {
             .firstOrNull
             ?.match;
 
+        final internalGames = [
+          for (final result in internalGamePages)
+            ...result.maybeWhen(
+              success: (page) => page.items,
+              orElse: () => const <InternalGameModel>[],
+            ),
+        ]..sort((a, b) => a.startsAtUtc.compareTo(b.startsAtUtc));
+        final nextInternalGame = internalGames
+            .where(
+              (game) =>
+                  game.startsAtUtc.isAfter(nowUtc) &&
+                  (game.status == 1 || game.status == 2),
+            )
+            .firstOrNull;
+        final internalGamePlayersNeeded = nextInternalGame == null
+            ? null
+            : nextInternalGame.playersPerSide * 2 -
+                  nextInternalGame.participants
+                      .where((player) => player.attendance == 1)
+                      .length;
+
         final challenges =
             [
                 for (final list in challengeLists)
@@ -87,6 +115,12 @@ class GetHomeTeamActivityUseCase {
             challengeAwaitingReply: challenges.firstOrNull,
             matchAwaitingResult: awaitingResult,
             nextMatch: next,
+            nextInternalGame: nextInternalGame,
+            internalGamePlayersNeeded: internalGamePlayersNeeded == null
+                ? null
+                : internalGamePlayersNeeded < 0
+                ? 0
+                : internalGamePlayersNeeded,
           ),
         );
       },

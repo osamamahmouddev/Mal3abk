@@ -38,6 +38,10 @@ class DeepLinkResolver {
         route: AppRoutes.joinTeamByCode,
         arguments: id,
       ),
+      'internal-game' when hasId => DeepLinkTarget(
+        route: AppRoutes.internalGameDetails,
+        arguments: id,
+      ),
       'match' when hasId => DeepLinkTarget(
         route: AppRoutes.matchDetails,
         arguments: id,

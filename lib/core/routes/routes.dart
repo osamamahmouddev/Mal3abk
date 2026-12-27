@@ -46,6 +46,9 @@ class AppRoutes {
   static const String challengeDetails = '/challenge-details';
   static const String challengeMatchup = '/challenge-matchup';
   static const String teamChallenges = '/team-challenges';
+  static const String internalGames = '/internal-games';
+  static const String internalGameDetails = '/internal-game';
+  static const String internalGameForm = '/internal-game/form';
   static const String matchDetails = '/match-details';
   static const String submitResult = '/submit-result';
 
