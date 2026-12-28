@@ -136,7 +136,7 @@ class _GlobalChatScreenState extends State<GlobalChatScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: AppColors.pageBackground,
+    backgroundColor: Theme.of(context).scaffoldBackgroundColor,
     appBar: CustomAppBarWidget(
       title: 'chat.global_tab'.tr(),
       subtitle: 'chat.global_subtitle'.tr(),

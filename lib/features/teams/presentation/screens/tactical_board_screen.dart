@@ -2,7 +2,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/widgets/custom_app_bar_widget.dart';
 import '../../data/models/team_profile_model.dart';
 import '../widgets/tactical_board_bloc_builder.dart';
@@ -29,7 +28,7 @@ class TacticalBoardScreen extends StatelessWidget {
     }
 
     return Scaffold(
-      backgroundColor: AppColors.pageBackground,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: CustomAppBarWidget(
         title: 'teams.tactics.title'.tr(context: context),
         subtitle: profile.name,

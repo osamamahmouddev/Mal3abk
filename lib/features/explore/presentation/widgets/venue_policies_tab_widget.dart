@@ -151,7 +151,7 @@ class VenuePoliciesTabWidget extends StatelessWidget {
               width: double.infinity,
               padding: EdgeInsets.all(12.w),
               decoration: BoxDecoration(
-                color: AppColors.pageBackground,
+                color: Theme.of(context).scaffoldBackgroundColor,
                 borderRadius: BorderRadius.circular(12.r),
                 border: Border.all(color: AppColors.borderCard),
               ),

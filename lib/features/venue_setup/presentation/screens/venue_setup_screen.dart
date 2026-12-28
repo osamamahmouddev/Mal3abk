@@ -4,7 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/app/app_spaces.dart';
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/alert_banner_widget.dart';
 import '../../../../core/widgets/custom_app_bar_widget.dart';
@@ -33,7 +32,7 @@ class VenueSetupScreen extends StatelessWidget {
         if (!didPop) close();
       },
       child: Scaffold(
-        backgroundColor: AppColors.pageBackground,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: CustomAppBarWidget(
           title: 'venue.setup.title'.tr(context: context),
           onBackTap: close,

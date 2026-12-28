@@ -21,7 +21,7 @@ class InternalGameAttendanceStatusWidget extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: EdgeInsets.all(10.r),
     decoration: BoxDecoration(
-      color: AppColors.pageBackground,
+      color: Theme.of(context).scaffoldBackgroundColor,
       borderRadius: BorderRadius.circular(14.r),
     ),
     child: Column(

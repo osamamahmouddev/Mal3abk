@@ -49,7 +49,7 @@ class VenueReportsScreen extends StatelessWidget {
         builder: (context) {
           final cubit = context.read<VenueReportsCubit>();
           return Scaffold(
-            backgroundColor: AppColors.pageBackground,
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             appBar: CustomAppBarWidget(
               title: t('title'),
               actions: [
@@ -329,7 +329,7 @@ class _Body extends StatelessWidget {
                                       .clamp(0, 1)
                                       .toDouble(),
                                   minHeight: 8.h,
-                                  backgroundColor: AppColors.pageBackground,
+                                  backgroundColor: Theme.of(context).scaffoldBackgroundColor,
                                   color: AppColors.pitchGreen,
                                 ),
                               ),

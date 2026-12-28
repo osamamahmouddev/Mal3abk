@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/routes/routes.dart';
-import '../../../../core/styles/app_colors.dart';
 import '../../data/models/explore_venue_card_model.dart';
 import '../widgets/explore_request_listener_widget.dart';
 import '../widgets/explore_list_bloc_builder.dart';
@@ -28,7 +27,7 @@ class ExploreListScreen extends StatelessWidget {
 
     return ExploreRequestListenerWidget(
       child: Scaffold(
-        backgroundColor: AppColors.pageBackground,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         body: SafeArea(
           bottom: false,
           child: Column(

@@ -58,8 +58,8 @@ class InternalGameCreateDialogWidget extends StatelessWidget {
     final maxHeight = MediaQuery.sizeOf(context).height * 0.88;
     return Dialog(
       insetPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 22.h),
-      backgroundColor: AppColors.pageBackground,
-      surfaceTintColor: AppColors.pageBackground,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      surfaceTintColor: Theme.of(context).scaffoldBackgroundColor,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28.r)),
       child: ConstrainedBox(
         constraints: BoxConstraints(maxWidth: 520.w, maxHeight: maxHeight),

@@ -6,7 +6,6 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import '../../../../core/animations/tab_content_switcher_widget.dart';
 import '../../../../core/extensions/app_display_extensions.dart';
 import '../../../../core/routes/routes.dart';
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/widgets/app_top_snack_bar.dart';
 import '../../../../core/widgets/custom_app_bar_widget.dart';
 import '../../../../core/widgets/custom_state_widget.dart';
@@ -81,7 +80,7 @@ class VenueProfileBlocBuilder extends StatelessWidget {
                     ),
                   );
               return Scaffold(
-                backgroundColor: AppColors.pageBackground,
+                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
                 bottomNavigationBar: VenuePriceFooterWidget(
                   price: venue.fromHourlyPrice == null
                       ? ''
@@ -184,7 +183,7 @@ class VenueProfileBlocBuilder extends StatelessWidget {
               );
             }(),
           VenueProfileError(:final message) => Scaffold(
-            backgroundColor: AppColors.pageBackground,
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             appBar: CustomAppBarWidget(
               title: 'explore.venue.title'.tr(context: context),
             ),
@@ -197,7 +196,7 @@ class VenueProfileBlocBuilder extends StatelessWidget {
             ),
           ),
           _ => Scaffold(
-            backgroundColor: AppColors.pageBackground,
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             body: VenueProfileSkeletonWidget(
               venueId: venueId,
               coverPhotoUrl: heroPhotoUrl,

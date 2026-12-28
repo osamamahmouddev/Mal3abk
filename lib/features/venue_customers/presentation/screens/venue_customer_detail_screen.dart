@@ -53,7 +53,7 @@ class VenueCustomerDetailScreen extends HookWidget {
         customerKey: customer.customerKey,
       )..load(),
       child: Scaffold(
-        backgroundColor: AppColors.pageBackground,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: CustomAppBarWidget(
           title: customer.name.isEmpty ? t('customer') : customer.name,
         ),

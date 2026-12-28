@@ -86,7 +86,7 @@ class InternalGameListCardBodyWidget extends StatelessWidget {
                   ],
                 ),
                 color: AppColors.brandNavy,
-                background: AppColors.pageBackground,
+                background: Theme.of(context).scaffoldBackgroundColor,
               ),
             ],
           ),

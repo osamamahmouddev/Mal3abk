@@ -141,7 +141,7 @@ class MainShellScreen extends HookWidget {
               ),
             ),
             child: Scaffold(
-              backgroundColor: AppColors.pageBackground,
+              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
               // The nav bar floats over the page: content scrolls behind its
               // frosted glass, and lists add its height as bottom padding.
               extendBody: true,

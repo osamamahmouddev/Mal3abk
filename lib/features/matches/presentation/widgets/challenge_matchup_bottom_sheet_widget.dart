@@ -55,7 +55,7 @@ class ChallengeMatchupBottomSheetWidget extends StatelessWidget {
         builder: (context, scrollController) => Container(
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
-            color: AppColors.pageBackground,
+            color: Theme.of(context).scaffoldBackgroundColor,
             borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
           ),
           child: Column(

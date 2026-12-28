@@ -1,7 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/widgets/custom_app_bar_widget.dart';
 import '../widgets/recover_phone_bloc_builder.dart';
 
@@ -15,7 +14,7 @@ class RecoverPhoneScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.pageBackground,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: CustomAppBarWidget(
         title: 'phone_change.recover.title'.tr(context: context),
         showBackButton: false,

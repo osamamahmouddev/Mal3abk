@@ -2,7 +2,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/widgets/login_required_bottom_sheet.dart';
 import '../../../../core/widgets/custom_app_bar_widget.dart';
 import '../../../../core/widgets/custom_state_widget.dart';
@@ -50,7 +49,7 @@ class PitchAndTimeBlocBuilder extends StatelessWidget {
           child: PitchAndTimeLoadedWidget(state: state, venueName: venueName),
         ),
         PitchBookingError(:final message) => Scaffold(
-          backgroundColor: AppColors.pageBackground,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           appBar: CustomAppBarWidget(title: title, subtitle: venueName),
           body: CustomStateWidget(
             title: message.tr(context: context),
@@ -69,7 +68,7 @@ class PitchAndTimeBlocBuilder extends StatelessWidget {
           ),
         ),
         _ => Scaffold(
-          backgroundColor: AppColors.pageBackground,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           appBar: CustomAppBarWidget(title: title, subtitle: venueName),
           body: const PitchAndTimeSkeletonWidget(),
         ),

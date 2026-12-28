@@ -31,7 +31,7 @@ class LocationPermissionScreen extends StatelessWidget {
     }
 
     return Scaffold(
-      backgroundColor: AppColors.pageBackground,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.fromLTRB(16.w, 14.h, 16.w, 24.h),

@@ -33,7 +33,7 @@ class _TeamChallengesScreenState extends State<TeamChallengesScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.pageBackground,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: CustomAppBarWidget(
         title: 'matches.challenges_title'.tr(context: context),
       ),

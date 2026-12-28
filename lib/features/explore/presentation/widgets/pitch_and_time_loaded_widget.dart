@@ -67,7 +67,7 @@ class PitchAndTimeLoadedWidget extends StatelessWidget {
     final price = quote?.total;
 
     return Scaffold(
-      backgroundColor: AppColors.pageBackground,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: CustomAppBarWidget(title: t('title'), subtitle: venueName),
       bottomNavigationBar: PriceActionFooterWidget(
         caption: selected == null || pitch == null

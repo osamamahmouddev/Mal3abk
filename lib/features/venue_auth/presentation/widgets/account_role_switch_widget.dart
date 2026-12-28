@@ -26,7 +26,7 @@ class AccountRoleSwitchWidget extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.all(4.r),
         decoration: BoxDecoration(
-          color: AppColors.pageBackground,
+          color: Theme.of(context).scaffoldBackgroundColor,
           borderRadius: BorderRadius.circular(16.r),
           border: Border.all(color: AppColors.chipBorder),
         ),

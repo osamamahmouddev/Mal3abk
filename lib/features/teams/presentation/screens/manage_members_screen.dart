@@ -4,7 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/routes/routes.dart';
 import '../../../../core/styles/app_icons.dart';
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/widgets/app_header_icon_button_widget.dart';
 import '../../../../core/widgets/custom_app_bar_widget.dart';
 import '../cubit/team_action_type.dart';
@@ -26,7 +25,7 @@ class ManageMembersScreen extends StatelessWidget {
           ? Navigator.of(context).popUntil((route) => route.isFirst)
           : context.read<TeamDashboardCubit>().load(teamId),
       child: Scaffold(
-        backgroundColor: AppColors.pageBackground,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: CustomAppBarWidget(
           title: 'teams.manage.title'.tr(context: context),
           actions: [

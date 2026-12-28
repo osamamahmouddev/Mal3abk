@@ -143,7 +143,7 @@ class VenueMoreScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     String t(String key) => 'venue.more.$key'.tr(context: context);
     return Scaffold(
-      backgroundColor: AppColors.pageBackground,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: VenueTopBarWidget(title: 'venue.nav.more'.tr(context: context)),
       body: BlocBuilder<VenueSessionCubit, VenueSessionState>(
         builder: (context, state) {

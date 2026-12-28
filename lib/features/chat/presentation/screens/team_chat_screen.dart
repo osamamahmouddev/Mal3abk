@@ -197,7 +197,7 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: AppColors.pageBackground,
+    backgroundColor: Theme.of(context).scaffoldBackgroundColor,
     appBar: CustomAppBarWidget(
       title: _chatTitle,
       subtitle: widget.isDirect

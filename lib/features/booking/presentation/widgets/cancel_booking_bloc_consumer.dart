@@ -71,7 +71,7 @@ class CancelBookingBlocConsumer extends HookWidget {
         final canCancel =
             (ready?.preview.canCancel ?? false) && !refundWindowPassed;
         return Scaffold(
-          backgroundColor: AppColors.pageBackground,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           appBar: CustomAppBarWidget(
             title: 'booking.cancel_booking_title'.tr(context: context),
           ),

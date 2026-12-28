@@ -31,11 +31,11 @@ class MyBookingsScreen extends HookWidget {
     }
 
     return Scaffold(
-      backgroundColor: AppColors.pageBackground,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: Container(
         margin: EdgeInsets.only(top: 8.r),
         decoration: BoxDecoration(
-          color: AppColors.pageBackground,
+          color: Theme.of(context).scaffoldBackgroundColor,
           borderRadius: BorderRadius.vertical(top: Radius.circular(38.r)),
         ),
         child: ClipRRect(

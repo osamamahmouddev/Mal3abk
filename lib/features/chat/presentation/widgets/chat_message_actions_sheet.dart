@@ -87,7 +87,7 @@ class ChatMessageActionsSheet extends StatelessWidget {
                     child: Ink(
                       width: 52.w,
                       decoration: BoxDecoration(
-                        color: AppColors.pageBackground,
+                        color: Theme.of(context).scaffoldBackgroundColor,
                         borderRadius: BorderRadius.circular(18.r),
                         border: Border.all(color: AppColors.border),
                       ),

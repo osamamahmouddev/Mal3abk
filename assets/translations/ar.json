@@ -1487,6 +1487,8 @@
     }
   },
   "settings": {
+    "dark_mode": "الوضع الداكن",
+    "dark_mode_description": "خلّي واجهة التطبيق مريحة في الإضاءة الضعيفة",
     "more_options": "إعدادات حساب إضافية",
     "title": "الإعدادات",
     "notifications_section": "الإشعارات",

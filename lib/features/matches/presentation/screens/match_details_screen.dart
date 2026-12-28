@@ -2,7 +2,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/widgets/custom_app_bar_widget.dart';
 import '../cubit/match_details_cubit.dart';
 import '../widgets/match_details_bloc_builder.dart';
@@ -19,7 +18,7 @@ class MatchDetailsScreen extends StatelessWidget {
     return MatchResultBlocListener(
       onSuccess: () => context.read<MatchDetailsCubit>().load(matchId),
       child: Scaffold(
-        backgroundColor: AppColors.pageBackground,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: CustomAppBarWidget(
           title: 'matches.match_details_title'.tr(context: context),
         ),

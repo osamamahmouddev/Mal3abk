@@ -45,36 +45,32 @@ class MyTeamsHeaderActionsWidget extends StatelessWidget {
             );
           },
           child: PressScaleWidget(
-            child: Material(
-              color: AppColors.brandNavy,
-              borderRadius: BorderRadius.circular(20.r),
-              elevation: 2,
-              child: InkWell(
-                borderRadius: BorderRadius.circular(20.r),
-                onTap: () {
-                  HapticFeedback.selectionClick();
-                  Navigator.of(context).pushNamed(AppRoutes.rankings);
-                },
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 7.w, vertical: 8.h),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
+            child: Tooltip(
+              message: 'teams.list.rankings'.tr(context: context),
+              child: Material(
+                color: AppColors.goldLight,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(13.r),
+                  side: const BorderSide(color: AppColors.goldBorder),
+                ),
+                child: InkWell(
+                  customBorder: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(13.r),
+                  ),
+                  onTap: () {
+                    HapticFeedback.selectionClick();
+                    Navigator.of(context).pushNamed(AppRoutes.rankings);
+                  },
+                  child: SizedBox(
+                    width: 38.r,
+                    height: 38.r,
+                    child: Center(
+                      child: Icon(
                         AppIcons.emojiEventsOutlined,
-                        size: 14.r,
+                        size: 20.r,
                         color: AppColors.goldDark,
                       ),
-                      Padding(
-                        padding: EdgeInsetsDirectional.only(start: 3.w),
-                        child: Text(
-                          'teams.list.rankings'.tr(context: context),
-                          style: AppTextStyles.font12SemiBold.copyWith(
-                            color: AppColors.white,
-                          ),
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
                 ),
               ),
@@ -82,7 +78,7 @@ class MyTeamsHeaderActionsWidget extends StatelessWidget {
           ),
         ),
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 3.w),
+          padding: EdgeInsetsDirectional.only(start: 8.w, end: 3.w),
           child: PressScaleWidget(
             child: Material(
               color: AppColors.white,

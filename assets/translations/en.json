@@ -1487,6 +1487,8 @@
     }
   },
   "settings": {
+    "dark_mode": "Dark mode",
+    "dark_mode_description": "Use a darker appearance in low light",
     "more_options": "More account settings",
     "title": "Settings",
     "notifications_section": "Notifications",

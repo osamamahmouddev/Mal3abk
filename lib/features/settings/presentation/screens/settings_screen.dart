@@ -3,13 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/app/app_spaces.dart';
-import '../../../../core/styles/app_colors.dart';
+import '../../../../core/theme/app_theme_preference.dart';
 import '../../../../core/widgets/custom_app_bar_widget.dart';
 import '../widgets/account_action_bloc_listener.dart';
 import '../widgets/consents_bloc_builder.dart';
 import '../widgets/notification_preferences_bloc_builder.dart';
 import '../widgets/settings_account_section_widget.dart';
 import '../widgets/settings_language_section_widget.dart';
+import '../widgets/settings_switch_tile_widget.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -18,7 +19,7 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return AccountActionBlocListener(
       child: Scaffold(
-        backgroundColor: AppColors.pageBackground,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: CustomAppBarWidget(
           title: 'settings.title'.tr(context: context),
         ),
@@ -28,6 +29,18 @@ class SettingsScreen extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
             children: [
               const SettingsLanguageSectionWidget(),
+              hSpace(20),
+              ValueListenableBuilder<ThemeMode>(
+                valueListenable: AppThemePreference.mode,
+                builder: (context, mode, _) => SettingsSwitchTileWidget(
+                  title: 'settings.dark_mode'.tr(context: context),
+                  subtitle: 'settings.dark_mode_description'.tr(
+                    context: context,
+                  ),
+                  value: mode == ThemeMode.dark,
+                  onChanged: AppThemePreference.setDark,
+                ),
+              ),
               hSpace(20),
               const NotificationPreferencesBlocBuilder(),
               hSpace(20),

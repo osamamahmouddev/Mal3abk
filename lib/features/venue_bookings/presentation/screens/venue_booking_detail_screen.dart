@@ -38,7 +38,7 @@ class VenueBookingDetailScreen extends StatelessWidget {
         if (!didPop) Navigator.of(context).pop(cubit.changed);
       },
       child: Scaffold(
-        backgroundColor: AppColors.pageBackground,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: CustomAppBarWidget(
           title: t('title'),
           onBackTap: () => Navigator.of(context).pop(cubit.changed),

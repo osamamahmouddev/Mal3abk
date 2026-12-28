@@ -38,7 +38,7 @@ class VenueOccupancyCardWidget extends HookWidget {
       trailing: Container(
         padding: EdgeInsets.all(3.r),
         decoration: BoxDecoration(
-          color: AppColors.pageBackground,
+          color: Theme.of(context).scaffoldBackgroundColor,
           borderRadius: BorderRadius.circular(8.r),
         ),
         child: Row(

@@ -14,7 +14,7 @@ class ExploreMapScreen extends StatelessWidget {
     return Scaffold(
       // The map has rounded bottom corners; this shows behind them, matching
       // the strip the nav bar sits on.
-      backgroundColor: AppColors.pageBackground,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: Stack(
         children: [
           Positioned.fill(

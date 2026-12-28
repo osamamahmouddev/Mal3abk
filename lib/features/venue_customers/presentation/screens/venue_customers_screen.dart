@@ -48,7 +48,7 @@ class VenueCustomersScreen extends StatelessWidget {
         builder: (context) {
           final cubit = context.read<VenueCustomersCubit>();
           return Scaffold(
-            backgroundColor: AppColors.pageBackground,
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             appBar: CustomAppBarWidget(
               title: t('title'),
               actions: [

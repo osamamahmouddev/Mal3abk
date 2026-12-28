@@ -51,7 +51,7 @@ class _SupportNewTicketScreenState extends State<SupportNewTicketScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.pageBackground,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: CustomAppBarWidget(
         title: 'support.new.title'.tr(context: context),
       ),

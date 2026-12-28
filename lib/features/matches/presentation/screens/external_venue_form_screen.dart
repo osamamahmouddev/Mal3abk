@@ -183,7 +183,7 @@ class ExternalVenueFormScreen extends HookWidget {
     }
 
     return Scaffold(
-      backgroundColor: AppColors.pageBackground,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: CustomAppBarWidget(title: t('add_title')),
       bottomNavigationBar: BottomActionBarWidget(
         child: CustomButton(

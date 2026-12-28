@@ -15,6 +15,7 @@ import 'core/security/app_attestation_provider.dart';
 import 'core/services/crash_reporter.dart';
 import 'core/services/push_notification_service.dart';
 import 'core/styles/app_colors.dart';
+import 'core/theme/app_theme_preference.dart';
 import 'core/utils/app_bloc_observer.dart';
 import 'core/utils/app_logger.dart';
 import 'core/utils/cairo_time.dart';
@@ -113,6 +114,8 @@ Future<void> mainCommon(EnvConfig envConfig) async {
   // Push setup asks for permission and talks to the network; it must not
   // hold the first frame back. It reports its own failures.
   unawaited(sl<PushNotificationService>().initialize());
+
+  await AppThemePreference.load();
 
   runApp(
     EasyLocalization(

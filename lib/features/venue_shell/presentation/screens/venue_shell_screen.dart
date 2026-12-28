@@ -4,7 +4,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_icons.dart';
 import '../../../../core/widgets/custom_bottom_nav_bar_widget.dart';
 import '../../../../core/widgets/custom_state_widget.dart';
@@ -46,12 +45,12 @@ class VenueShellScreen extends HookWidget {
                 b is VenueSessionReady &&
                 a.venue.id != b.venue.id),
         builder: (context, state) => switch (state) {
-          VenueSessionLoading() => const Scaffold(
-            backgroundColor: AppColors.pageBackground,
-            body: Center(child: Mal3abakLoadingWidget()),
+          VenueSessionLoading() => Scaffold(
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            body: const Center(child: Mal3abakLoadingWidget()),
           ),
           VenueSessionError(:final message) => Scaffold(
-            backgroundColor: AppColors.pageBackground,
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             body: SafeArea(
               child: CustomStateWidget(
                 title: 'venue.shell.load_error_title'.tr(context: context),
@@ -77,7 +76,7 @@ class VenueShellScreen extends HookWidget {
               }
             },
             child: Scaffold(
-              backgroundColor: AppColors.pageBackground,
+              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
               extendBody: true,
               bottomNavigationBar: CustomBottomNavBarWidget(
                 currentIndex: currentIndex.value,

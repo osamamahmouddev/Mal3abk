@@ -169,7 +169,7 @@ class _SubmitVenueReviewScreenState extends State<SubmitVenueReviewScreen>
                       vertical: 12.h,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.pageBackground,
+                      color: Theme.of(context).scaffoldBackgroundColor,
                       borderRadius: BorderRadius.circular(16.r),
                       border: Border.all(color: AppColors.borderCard),
                     ),
@@ -421,7 +421,7 @@ class _SubmitVenueReviewScreenState extends State<SubmitVenueReviewScreen>
                         onPressed: rating == 0 || sending ? null : _submit,
                         style: FilledButton.styleFrom(
                           backgroundColor: AppColors.brandRed,
-                          disabledBackgroundColor: AppColors.pageBackground,
+                          disabledBackgroundColor: Theme.of(context).scaffoldBackgroundColor,
                           foregroundColor: AppColors.white,
                           disabledForegroundColor: AppColors.textMuted,
                           elevation: rating == 0 ? 0 : 5,

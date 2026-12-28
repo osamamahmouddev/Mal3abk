@@ -40,7 +40,7 @@ class VenueSettingsScreen extends StatelessWidget {
       create: (_) =>
           VenueAccountCubit(venueAccountRepo: sl<VenueAccountRepo>())..load(),
       child: Scaffold(
-        backgroundColor: AppColors.pageBackground,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: CustomAppBarWidget(
           title: 'venue.settings.title'.tr(context: context),
         ),

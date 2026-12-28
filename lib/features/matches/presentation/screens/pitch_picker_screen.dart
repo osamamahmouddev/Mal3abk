@@ -117,7 +117,7 @@ class PitchPickerScreen extends HookWidget {
     }
 
     return Scaffold(
-      backgroundColor: AppColors.pageBackground,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: CustomAppBarWidget(title: t('pick_title')),
       bottomNavigationBar: BottomActionBarWidget(
         child: CustomButton(

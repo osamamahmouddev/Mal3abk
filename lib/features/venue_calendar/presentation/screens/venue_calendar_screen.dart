@@ -31,7 +31,7 @@ class VenueCalendarScreen extends StatelessWidget {
         ),
       child: Builder(
         builder: (context) => Scaffold(
-          backgroundColor: AppColors.pageBackground,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           appBar: VenueTopBarWidget(
             title: 'venue.calendar.title'.tr(context: context),
             actions: [

@@ -89,7 +89,7 @@ class ChallengeTeamScreen extends HookWidget {
     return SendChallengeBlocListener(
       opponentName: opponent.name,
       child: Scaffold(
-        backgroundColor: AppColors.pageBackground,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: CustomAppBarWidget(
           title: 'matches.challenge_team_title'.tr(context: context),
         ),

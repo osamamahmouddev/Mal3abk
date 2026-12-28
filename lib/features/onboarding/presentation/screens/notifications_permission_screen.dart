@@ -28,7 +28,7 @@ class NotificationsPermissionScreen extends StatelessWidget {
     }
 
     return Scaffold(
-      backgroundColor: AppColors.pageBackground,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 26.h),

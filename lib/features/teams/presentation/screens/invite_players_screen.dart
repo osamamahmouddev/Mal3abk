@@ -39,7 +39,7 @@ class _InvitePlayersScreenState extends State<InvitePlayersScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.pageBackground,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: CustomAppBarWidget(
         title: 'teams.invite.title'.tr(context: context),
         subtitle: widget.teamName,

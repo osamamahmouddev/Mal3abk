@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/styles/app_colors.dart';
 import '../widgets/leaderboard_bloc_builder.dart';
 import '../widgets/my_team_rank_bar_bloc_builder.dart';
 
@@ -9,10 +8,10 @@ class RankingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      backgroundColor: AppColors.pageBackground,
-      bottomNavigationBar: MyTeamRankBarBlocBuilder(),
-      body: LeaderboardBlocBuilder(),
+    return Scaffold(
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      bottomNavigationBar: const MyTeamRankBarBlocBuilder(),
+      body: const LeaderboardBlocBuilder(),
     );
   }
 }

@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../../core/di/service_locator.dart';
 import '../../../../core/local_storage/auth_token_storage.dart';
 import '../../../../core/routes/routes.dart';
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/widgets/login_required_bottom_sheet.dart';
 
 /// Prevents guests and player accounts from opening the owner-only venue form.
@@ -74,9 +73,9 @@ class _VenueSetupAuthGateState extends State<VenueSetupAuthGate> {
   @override
   Widget build(BuildContext context) {
     if (_authorized) return widget.builder(context);
-    return const Scaffold(
-      backgroundColor: AppColors.pageBackground,
-      body: Center(child: CircularProgressIndicator()),
+    return Scaffold(
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      body: const Center(child: CircularProgressIndicator()),
     );
   }
 }

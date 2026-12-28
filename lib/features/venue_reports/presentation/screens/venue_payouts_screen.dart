@@ -38,7 +38,7 @@ class VenuePayoutsScreen extends StatelessWidget {
         venueId: session.venue.id,
       )..load(),
       child: Scaffold(
-        backgroundColor: AppColors.pageBackground,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: CustomAppBarWidget(title: t('title')),
         body: BlocBuilder<VenuePayoutsCubit, ApiResult<VenuePayoutStatementModel>?>(
           builder: (context, result) {

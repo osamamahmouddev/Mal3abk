@@ -12,8 +12,8 @@ class CustomCardWidget extends StatelessWidget {
     this.padding,
     this.margin,
     this.borderRadius,
-    this.backgroundColor = AppColors.white,
-    this.borderColor = AppColors.borderCard,
+    this.backgroundColor,
+    this.borderColor,
     this.width,
     this.onTap,
   });
@@ -22,8 +22,8 @@ class CustomCardWidget extends StatelessWidget {
   final EdgeInsetsGeometry? padding;
   final EdgeInsetsGeometry? margin;
   final double? borderRadius;
-  final Color backgroundColor;
-  final Color borderColor;
+  final Color? backgroundColor;
+  final Color? borderColor;
   final double? width;
   final VoidCallback? onTap;
 
@@ -42,7 +42,11 @@ class CustomCardWidget extends StatelessWidget {
           boxShadow: AppShadows.card,
         ),
         child: Material(
-          color: backgroundColor,
+          color:
+              backgroundColor ??
+              (Theme.of(context).brightness == Brightness.dark
+                  ? Theme.of(context).cardColor
+                  : AppColors.white),
           borderRadius: effectiveRadius,
           child: InkWell(
             onTap: onTap,
@@ -51,7 +55,13 @@ class CustomCardWidget extends StatelessWidget {
               padding: padding ?? EdgeInsets.all(16.w),
               decoration: BoxDecoration(
                 borderRadius: effectiveRadius,
-                border: Border.all(color: borderColor),
+                border: Border.all(
+                  color:
+                      borderColor ??
+                      (Theme.of(context).brightness == Brightness.dark
+                          ? Theme.of(context).dividerColor
+                          : AppColors.borderCard),
+                ),
               ),
               child: child,
             ),

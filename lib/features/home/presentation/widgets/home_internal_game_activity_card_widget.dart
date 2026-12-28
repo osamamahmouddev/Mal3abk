@@ -60,8 +60,8 @@ class HomeInternalGameActivityCardWidget extends StatelessWidget {
                         context: context,
                         args: [game.title],
                       ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                      maxLines: 2,
+                      overflow: TextOverflow.clip,
                       style: AppTextStyles.font14Bold.copyWith(
                         color: AppColors.brandNavy,
                       ),

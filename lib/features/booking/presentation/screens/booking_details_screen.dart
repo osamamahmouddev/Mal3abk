@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/routes/routes.dart';
 import '../../../../core/styles/app_icons.dart';
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/widgets/app_header_icon_button_widget.dart';
 import '../../../../core/widgets/custom_app_bar_widget.dart';
 import '../widgets/booking_details_bloc_builder.dart';
@@ -18,7 +17,7 @@ class BookingDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.pageBackground,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: CustomAppBarWidget(
         title: 'booking.details_title'.tr(context: context),
         actions: [

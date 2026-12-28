@@ -128,7 +128,7 @@ class _Kpi extends StatelessWidget {
                   width: 32.r,
                   height: 32.r,
                   decoration: BoxDecoration(
-                    color: AppColors.pageBackground,
+                    color: Theme.of(context).scaffoldBackgroundColor,
                     borderRadius: BorderRadius.circular(10.r),
                   ),
                   child: Icon(icon, size: 18.r, color: AppColors.brandNavy),
@@ -144,7 +144,7 @@ class _Kpi extends StatelessWidget {
                 child: LinearProgressIndicator(
                   value: progress,
                   minHeight: 6.h,
-                  backgroundColor: AppColors.pageBackground,
+                  backgroundColor: Theme.of(context).scaffoldBackgroundColor,
                   color: AppColors.pitchGreen,
                 ),
               )

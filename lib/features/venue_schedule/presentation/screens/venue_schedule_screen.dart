@@ -41,7 +41,7 @@ class _VenueScheduleScreenState extends State<VenueScheduleScreen> {
         venueId: session.venue.id,
       )..load(),
       child: Scaffold(
-        backgroundColor: AppColors.pageBackground,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: CustomAppBarWidget(title: t('title')),
         body: BlocBuilder<VenueScheduleCubit, VenueScheduleState>(
           buildWhen: (a, b) => a.pitchId != b.pitchId,

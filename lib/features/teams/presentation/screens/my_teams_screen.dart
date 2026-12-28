@@ -32,7 +32,7 @@ class MyTeamsScreen extends HookWidget {
         context.read<AllChallengesCubit>().load();
       },
       child: Scaffold(
-        backgroundColor: AppColors.pageBackground,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         body: Column(
           children: [
             PageTitleHeaderWidget(

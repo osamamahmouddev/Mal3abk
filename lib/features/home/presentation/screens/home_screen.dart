@@ -35,6 +35,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   late final ScrollController scrollController;
   late final Stopwatch scrollClock;
+  bool? wasTabActive;
   double previousOffset = 0;
   int previousScrollMicros = 0;
 
@@ -52,6 +53,21 @@ class _HomeScreenState extends State<HomeScreen> {
     scrollController.dispose();
     scrollClock.stop();
     super.dispose();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final isTabActive = TickerMode.of(context);
+    final shouldRefresh = wasTabActive == false && isTabActive;
+    wasTabActive = isTabActive;
+    if (shouldRefresh) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && TickerMode.of(context)) {
+          context.read<HomeTeamActivityCubit>().load();
+        }
+      });
+    }
   }
 
   void handleScroll() {
@@ -92,7 +108,7 @@ class _HomeScreenState extends State<HomeScreen> {
         body: SafeArea(
           bottom: false,
           child: ColoredBox(
-            color: AppColors.pageBackground,
+            color: Theme.of(context).scaffoldBackgroundColor,
             child: Stack(
               fit: StackFit.expand,
               children: [

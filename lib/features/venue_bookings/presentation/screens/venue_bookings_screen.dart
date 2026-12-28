@@ -5,7 +5,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/di/service_locator.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/routes/routes.dart';
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/widgets/app_top_snack_bar.dart';
 import '../../../venue_shell/data/models/my_permissions_model.dart';
 import '../../../venue_shell/presentation/cubit/venue_session_cubit.dart';
@@ -30,7 +29,7 @@ class VenueBookingsScreen extends StatelessWidget {
       create: (_) => sl<VenueBookingsCubit>()..start(session.venue.id),
       child: Builder(
         builder: (context) => Scaffold(
-          backgroundColor: AppColors.pageBackground,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           appBar: VenueTopBarWidget(
             title: 'venue.bookings.title'.tr(context: context),
             actions: [

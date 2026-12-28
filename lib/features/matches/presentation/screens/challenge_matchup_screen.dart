@@ -1,7 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/widgets/custom_app_bar_widget.dart';
 import '../../data/models/global_challenge_model.dart';
 import '../widgets/challenge_matchup_bloc_builder.dart';
@@ -16,7 +15,7 @@ class ChallengeMatchupScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ChallengeMatchupJoinBlocListenerWidget(
       child: Scaffold(
-        backgroundColor: AppColors.pageBackground,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: CustomAppBarWidget(
           title: 'matches.matchup_title'.tr(context: context),
         ),

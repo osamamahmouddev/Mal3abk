@@ -32,7 +32,7 @@ class LeaveTeamScreen extends StatelessWidget {
       onSuccess: (_) =>
           Navigator.of(context).popUntil((route) => route.isFirst),
       child: Scaffold(
-        backgroundColor: AppColors.pageBackground,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: CustomAppBarWidget(title: t('title')),
         bottomNavigationBar: BottomActionBarWidget(
           child: Row(

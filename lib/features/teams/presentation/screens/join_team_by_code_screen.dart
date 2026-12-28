@@ -37,7 +37,7 @@ class JoinTeamByCodeScreen extends HookWidget {
 
     return JoinTeamBlocListener(
       child: Scaffold(
-        backgroundColor: AppColors.pageBackground,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: CustomAppBarWidget(
           title: 'teams.join.title'.tr(context: context),
         ),

@@ -44,7 +44,7 @@ class BookingReviewLoadedWidget extends StatelessWidget {
         !state.selectedSlotTaken;
 
     return Scaffold(
-      backgroundColor: AppColors.pageBackground,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: CustomAppBarWidget(
         title: 'booking.review_title'.tr(context: context),
       ),

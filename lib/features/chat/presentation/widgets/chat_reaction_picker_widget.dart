@@ -52,7 +52,7 @@ class ChatReactionPickerWidget extends StatelessWidget {
                       width: 56.w,
                       height: 56.w,
                       decoration: BoxDecoration(
-                        color: AppColors.pageBackground,
+                        color: Theme.of(context).scaffoldBackgroundColor,
                         borderRadius: BorderRadius.circular(22.r),
                         border: Border.all(color: AppColors.border),
                       ),
@@ -91,7 +91,7 @@ class ChatReactionsRow extends StatelessWidget {
               decoration: BoxDecoration(
                 color: item.reactedByMe
                     ? AppColors.brandNavy.withValues(alpha: .12)
-                    : AppColors.pageBackground,
+                    : Theme.of(context).scaffoldBackgroundColor,
                 borderRadius: BorderRadius.circular(12.r),
                 border: Border.all(color: AppColors.navyShadow12),
               ),

@@ -37,7 +37,7 @@ class SubmitResultScreen extends HookWidget {
       onSuccess: () => Navigator.of(context).pop(true),
       showSuccessMessage: false,
       child: Scaffold(
-        backgroundColor: AppColors.pageBackground,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: CustomAppBarWidget(
           title: 'matches.submit_result_title'.tr(context: context),
         ),

@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/di/service_locator.dart';
-import '../../../../core/styles/app_colors.dart';
 import '../../../venue_shell/presentation/cubit/venue_session_cubit.dart';
 import '../../../venue_shell/presentation/cubit/venue_session_state.dart';
 import '../../../venue_shell/presentation/widgets/venue_top_bar_widget.dart';
@@ -27,7 +26,7 @@ class VenueOverviewScreen extends StatelessWidget {
           sl<VenueOverviewCubit>()
             ..load(session.venue.id, isApproved: session.venue.isApproved),
       child: Scaffold(
-        backgroundColor: AppColors.pageBackground,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: VenueTopBarWidget(
           title: 'venue.overview.title'.tr(context: context),
         ),

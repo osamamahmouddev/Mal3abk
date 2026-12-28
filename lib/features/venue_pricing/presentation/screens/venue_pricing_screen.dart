@@ -44,7 +44,7 @@ class VenuePricingScreen extends StatelessWidget {
         venueId: session.venue.id,
       )..load(),
       child: Scaffold(
-        backgroundColor: AppColors.pageBackground,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: CustomAppBarWidget(
           title: 'venue.pricing.title'.tr(context: context),
         ),

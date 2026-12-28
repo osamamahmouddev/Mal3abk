@@ -10,6 +10,47 @@ import '../styles/app_font_family.dart';
 class AppTheme {
   const AppTheme._();
 
+  static ThemeData get dark => light.copyWith(
+    brightness: Brightness.dark,
+    colorScheme: const ColorScheme.dark(
+      primary: AppColors.accentGold,
+      secondary: AppColors.brandRed,
+      surface: Color(0xFF18243A),
+      onSurface: Color(0xFFF2F5FA),
+    ),
+    scaffoldBackgroundColor: const Color(0xFF0B1425),
+    canvasColor: const Color(0xFF18243A),
+    cardColor: const Color(0xFF18243A),
+    appBarTheme: const AppBarTheme(
+      backgroundColor: Color(0xFF0B1425),
+      foregroundColor: Color(0xFFF2F5FA),
+      iconTheme: IconThemeData(color: Color(0xFFF2F5FA)),
+    ),
+    dialogTheme: const DialogThemeData(backgroundColor: Color(0xFF18243A)),
+    dividerTheme: const DividerThemeData(color: Color(0xFF344159)),
+    chipTheme: ChipThemeData(
+      backgroundColor: const Color(0xFF24324A),
+      selectedColor: AppColors.brandPrimaryLight,
+      labelStyle: TextStyle(
+        color: const Color(0xFFF2F5FA),
+        fontFamily: AppFontFamily.current,
+        fontSize: 13.sp,
+      ),
+      side: const BorderSide(color: Color(0xFF344159)),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        foregroundColor: const Color(0xFFF2F5FA),
+        backgroundColor: const Color(0xFF18243A),
+        side: const BorderSide(color: Color(0xFF344159)),
+      ),
+    ),
+    textTheme: light.textTheme.apply(
+      bodyColor: const Color(0xFFF2F5FA),
+      displayColor: const Color(0xFFF2F5FA),
+    ),
+  );
+
   static ThemeData get light {
     const defaultBorderRadius = BorderRadius.all(Radius.circular(16));
 

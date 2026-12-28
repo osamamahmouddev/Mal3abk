@@ -183,7 +183,7 @@ class InternalGameLineupWidgetState extends State<InternalGameLineupWidget> {
                       decoration: BoxDecoration(
                         color: selectedPlayerId == player.playerId
                             ? AppColors.brandNavy
-                            : AppColors.pageBackground,
+                            : Theme.of(context).scaffoldBackgroundColor,
                         borderRadius: BorderRadius.circular(999.r),
                       ),
                       child: Text(
