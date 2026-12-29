@@ -21,6 +21,10 @@ on:
         description: Required for a new release; must exceed the store build number
         required: false
         type: string
+      release_version:
+        description: Existing Shorebird release to patch, for example 1.1.4+27
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -38,6 +42,7 @@ jobs:
       OPERATION: ${{ inputs.operation }}
       PLATFORM: ${{ inputs.platform }}
       BUILD_NUMBER: ${{ inputs.build_number }}
+      RELEASE_VERSION: ${{ inputs.release_version }}
 
     steps:
       - name: Check out production source
@@ -61,6 +66,10 @@ jobs:
           fi
           if [[ "$OPERATION" == "release" && -z "$BUILD_NUMBER" ]]; then
             echo "::error::Enter a build number higher than the current store build."
+            exit 1
+          fi
+          if [[ "$OPERATION" == "patch" && "$PLATFORM" == "ios" && -z "$RELEASE_VERSION" ]]; then
+            echo "::error::Enter the existing Shorebird release version to patch."
             exit 1
           fi
 
@@ -157,6 +166,7 @@ jobs:
                 --obfuscate --split-debug-info build/symbols
             else
               shorebird patch ios --target lib/main_prod.dart --track stable \
+                --release-version "$RELEASE_VERSION" \
                 --export-options-plist ios/ExportOptions.plist \
                 --allow-asset-diffs \
                 --obfuscate --split-debug-info build/symbols
