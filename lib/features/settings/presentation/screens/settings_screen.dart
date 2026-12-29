@@ -3,13 +3,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/app/app_spaces.dart';
+import '../../../../core/styles/app_icons.dart';
 import '../../../../core/theme/app_theme_preference.dart';
 import '../../../../core/widgets/custom_app_bar_widget.dart';
+import '../../../main_shell/presentation/widgets/whats_new_dialog.dart';
 import '../widgets/account_action_bloc_listener.dart';
 import '../widgets/consents_bloc_builder.dart';
 import '../widgets/notification_preferences_bloc_builder.dart';
 import '../widgets/settings_account_section_widget.dart';
+import '../widgets/settings_action_tile_widget.dart';
 import '../widgets/settings_language_section_widget.dart';
+import '../widgets/settings_section_card_widget.dart';
 import '../widgets/settings_switch_tile_widget.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -40,6 +44,17 @@ class SettingsScreen extends StatelessWidget {
                   value: mode == ThemeMode.dark,
                   onChanged: AppThemePreference.setDark,
                 ),
+              ),
+              hSpace(20),
+              SettingsSectionCardWidget(
+                title: 'settings.general_section'.tr(context: context),
+                children: [
+                  SettingsActionTileWidget(
+                    icon: AppIcons.autoAwesomeRounded,
+                    title: 'settings.whats_new'.tr(context: context),
+                    onTap: () => WhatsNewDialog.show(context),
+                  ),
+                ],
               ),
               hSpace(20),
               const NotificationPreferencesBlocBuilder(),

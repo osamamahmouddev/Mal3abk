@@ -7,7 +7,6 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/di/service_locator.dart';
 import '../../../../core/network/api_result.dart';
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/app_top_snack_bar.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
@@ -103,6 +102,7 @@ class _PlayerInviteSearchWidgetState extends State<PlayerInviteSearchWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final hasQuery = _controller.text.trim().length >= 2;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -121,7 +121,7 @@ class _PlayerInviteSearchWidgetState extends State<PlayerInviteSearchWidget> {
             hintText: 'teams.invite.search_hint'.tr(context: context),
             prefixIcon: Icon(
               AppIcons.searchRounded,
-              color: AppColors.textSecondary,
+              color: colorScheme.onSurfaceVariant,
               size: 22.r,
             ),
             suffixIcon: _controller.text.isEmpty
@@ -139,24 +139,21 @@ class _PlayerInviteSearchWidgetState extends State<PlayerInviteSearchWidget> {
               vertical: 12.h,
             ),
             filled: true,
-            fillColor: AppColors.white,
+            fillColor: colorScheme.surface,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12.r),
-              borderSide: const BorderSide(color: AppColors.borderInput),
+              borderSide: BorderSide(color: colorScheme.outline),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12.r),
-              borderSide: const BorderSide(color: AppColors.borderInput),
+              borderSide: BorderSide(color: colorScheme.outline),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12.r),
-              borderSide: const BorderSide(
-                color: AppColors.brandNavy,
-                width: 1.5,
-              ),
+              borderSide: BorderSide(color: colorScheme.primary, width: 1.5),
             ),
             hintStyle: AppTextStyles.font14Regular.copyWith(
-              color: AppColors.textMuted,
+              color: colorScheme.onSurfaceVariant,
             ),
           ),
         ),

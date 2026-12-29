@@ -13,6 +13,7 @@ class ChatComposer extends StatelessWidget {
     required this.onSend,
     this.isSending = false,
     this.onTextChanged,
+    this.onAction,
     super.key,
   });
 
@@ -20,6 +21,7 @@ class ChatComposer extends StatelessWidget {
   final VoidCallback onSend;
   final bool isSending;
   final ValueChanged<String>? onTextChanged;
+  final VoidCallback? onAction;
 
   @override
   Widget build(BuildContext context) {
@@ -27,6 +29,19 @@ class ChatComposer extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
+        if (onAction != null) ...[
+          IconButton(
+            tooltip: 'chat.send_action'.tr(context: context),
+            style: IconButton.styleFrom(
+              backgroundColor: colorScheme.surfaceContainerHighest,
+              foregroundColor: colorScheme.primary,
+              minimumSize: Size(48.w, 48.h),
+            ),
+            icon: const Icon(AppIcons.addCircleOutline),
+            onPressed: isSending ? null : onAction,
+          ),
+          SizedBox(width: 8.w),
+        ],
         Expanded(
           child: AnimatedSize(
             duration: const Duration(milliseconds: 180),

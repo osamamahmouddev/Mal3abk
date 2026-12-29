@@ -140,7 +140,13 @@ class CustomButton extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          if (icon != null) ...[icon!, vSpace(8)],
+                          if (icon != null) ...[
+                            IconTheme(
+                              data: IconThemeData(color: fg),
+                              child: icon!,
+                            ),
+                            vSpace(8),
+                          ],
                           // Shrinks a long label to fit instead of overflowing.
                           Flexible(
                             child: FittedBox(

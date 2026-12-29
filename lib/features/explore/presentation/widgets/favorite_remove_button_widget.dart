@@ -11,6 +11,7 @@ class FavoriteRemoveButtonWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Container(
       decoration: BoxDecoration(
         shape: BoxShape.circle,
@@ -23,7 +24,7 @@ class FavoriteRemoveButtonWidget extends StatelessWidget {
         ],
       ),
       child: Material(
-        color: AppColors.white,
+        color: colorScheme.surface,
         shape: const CircleBorder(),
         child: InkWell(
           onTap: onTap,
@@ -33,7 +34,7 @@ class FavoriteRemoveButtonWidget extends StatelessWidget {
             child: Icon(
               AppIcons.favorite,
               size: 20.r,
-              color: AppColors.brandRed,
+              color: colorScheme.error,
             ),
           ),
         ),

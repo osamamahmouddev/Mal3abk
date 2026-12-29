@@ -42,8 +42,12 @@ class PickerOptionTileWidget extends StatelessWidget {
                 child: Text(
                   label,
                   style: isSelected
-                      ? AppTextStyles.font15Bold
-                      : AppTextStyles.font15Regular,
+                      ? AppTextStyles.font15Bold.copyWith(
+                          color: AppColors.textPrimary,
+                        )
+                      : AppTextStyles.font15Regular.copyWith(
+                          color: AppColors.textPrimary,
+                        ),
                 ),
               ),
               if (isSelected)

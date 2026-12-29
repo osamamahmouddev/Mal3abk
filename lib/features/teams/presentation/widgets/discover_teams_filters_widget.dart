@@ -6,6 +6,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
+import '../../../../core/widgets/age_range_picker_sheet_widget.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/picker_field_widget.dart';
 import '../../../reference/data/models/governorate_model.dart';
@@ -90,32 +91,27 @@ class DiscoverTeamsFilterSheetState extends State<DiscoverTeamsFilterSheet> {
   }
 
   Future<void> pickAge() async {
-    final ranges = <(int, int)>[
-      (15, 20),
-      (20, 25),
-      (25, 30),
-      (30, 40),
-      (40, 60),
-    ];
-    final selected = await showModalBottomSheet<int>(
-      context: context,
-      showDragHandle: true,
-      builder: (context) => ListView.separated(
-        shrinkWrap: true,
-        padding: EdgeInsets.all(16.r),
-        itemCount: ranges.length,
-        separatorBuilder: (_, _) => hSpace(8),
-        itemBuilder: (context, index) => ListTile(
-          title: Text('${ranges[index].$1} - ${ranges[index].$2}'),
-          onTap: () => Navigator.pop(context, index),
-        ),
-      ),
+    final selected = await AgeRangePickerSheetWidget.show(
+      context,
+      selectedIndex: _selectedAgeIndex,
     );
     if (selected == null) return;
     setState(() {
-      minAge = ranges[selected].$1;
-      maxAge = ranges[selected].$2;
+      minAge = AgeRangePickerSheetWidget.ranges[selected].$1;
+      maxAge = AgeRangePickerSheetWidget.ranges[selected].$2;
     });
+  }
+
+  int? get _selectedAgeIndex {
+    for (
+      var index = 0;
+      index < AgeRangePickerSheetWidget.ranges.length;
+      index++
+    ) {
+      final range = AgeRangePickerSheetWidget.ranges[index];
+      if (range.$1 == minAge && range.$2 == maxAge) return index;
+    }
+    return null;
   }
 
   Future<void> pickRating() async {

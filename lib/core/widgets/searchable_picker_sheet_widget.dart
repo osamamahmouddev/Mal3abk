@@ -88,7 +88,12 @@ class SearchablePickerSheetWidget extends HookWidget {
           const SheetDragHandleWidget(),
           Padding(
             padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, 12.h),
-            child: Text(title, style: AppTextStyles.font18Bold),
+            child: Text(
+              title,
+              style: AppTextStyles.font18Bold.copyWith(
+                color: AppColors.textPrimary,
+              ),
+            ),
           ),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),

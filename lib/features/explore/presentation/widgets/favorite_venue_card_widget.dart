@@ -6,7 +6,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/styles/app_assets.dart';
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_shadows.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/utils/cairo_time.dart';
@@ -29,6 +28,7 @@ class FavoriteVenueCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final lang = context.locale.languageCode;
     final banner = SvgPicture.asset(
       AppAssets.pitchBanner,
@@ -42,9 +42,9 @@ class FavoriteVenueCardWidget extends StatelessWidget {
     return Container(
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: colorScheme.surface,
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: AppColors.borderCard),
+        border: Border.all(color: colorScheme.outlineVariant),
         boxShadow: AppShadows.card,
       ),
       child: Column(
@@ -96,7 +96,7 @@ class FavoriteVenueCardWidget extends StatelessWidget {
                       ],
                     ),
                     style: AppTextStyles.font12Medium.copyWith(
-                      color: AppColors.successGreen,
+                      color: colorScheme.primary,
                     ),
                   ),
                 ],
@@ -106,10 +106,6 @@ class FavoriteVenueCardWidget extends StatelessWidget {
                   type: CustomButtonType.outline,
                   height: 46.h,
                   borderRadius: 10,
-                  borderColor: AppColors.brandNavy,
-                  textStyle: AppTextStyles.font14Bold.copyWith(
-                    color: AppColors.brandNavy,
-                  ),
                   onTap: onView,
                 ),
               ],

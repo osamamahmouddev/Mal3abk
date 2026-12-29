@@ -1,8 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/app/app_spaces.dart';
+import '../../../../core/widgets/age_range_picker_sheet_widget.dart';
 import '../../../../core/widgets/picker_field_widget.dart';
 import '../../../../core/styles/app_icons.dart';
 
@@ -15,14 +15,6 @@ class TeamAgeRangePickerWidget extends StatelessWidget {
 
   final ValueNotifier<int?> minAge;
   final ValueNotifier<int?> maxAge;
-
-  static const ranges = <(int, int)>[
-    (15, 20),
-    (20, 25),
-    (25, 30),
-    (30, 40),
-    (40, 60),
-  ];
 
   @override
   Widget build(BuildContext context) {
@@ -43,33 +35,31 @@ class TeamAgeRangePickerWidget extends StatelessWidget {
               icon: AppIcons.groups2Outlined,
               value: min == null || max == null ? null : '$min - $max',
               onTap: () async {
-                final selected = await showModalBottomSheet<int>(
-                  context: context,
-                  showDragHandle: true,
-                  builder: (context) => SafeArea(
-                    child: ListView.separated(
-                      shrinkWrap: true,
-                      padding: EdgeInsets.all(16.r),
-                      itemCount: ranges.length,
-                      separatorBuilder: (_, _) => hSpace(8),
-                      itemBuilder: (context, index) => ListTile(
-                        title: Text(
-                          '${ranges[index].$1} - ${ranges[index].$2}',
-                        ),
-                        trailing: const Icon(AppIcons.chevronLeftRounded),
-                        onTap: () => Navigator.pop(context, index),
-                      ),
-                    ),
-                  ),
+                final selected = await AgeRangePickerSheetWidget.show(
+                  context,
+                  selectedIndex: _selectedIndex(min, max),
                 );
                 if (selected == null) return;
-                minAge.value = ranges[selected].$1;
-                maxAge.value = ranges[selected].$2;
+                minAge.value = AgeRangePickerSheetWidget.ranges[selected].$1;
+                maxAge.value = AgeRangePickerSheetWidget.ranges[selected].$2;
               },
             ),
           ],
         ),
       ),
     );
+  }
+
+  int? _selectedIndex(int? min, int? max) {
+    if (min == null || max == null) return null;
+    for (
+      var index = 0;
+      index < AgeRangePickerSheetWidget.ranges.length;
+      index++
+    ) {
+      final range = AgeRangePickerSheetWidget.ranges[index];
+      if (range.$1 == min && range.$2 == max) return index;
+    }
+    return null;
   }
 }

@@ -14,6 +14,7 @@ import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/custom_app_bar_widget.dart';
 import '../../../../core/widgets/app_top_snack_bar.dart';
 import '../../data/models/chat_message_model.dart';
+import '../../data/models/chat_action_message.dart';
 import '../cubit/global_chat_cubit.dart';
 import '../widgets/chat_composer.dart';
 import '../widgets/chat_message_actions_sheet.dart';
@@ -23,6 +24,7 @@ import '../widgets/chat_scope_tabs_widget.dart';
 import '../widgets/chat_settings_sheet_widget.dart';
 import 'chat_settings_args.dart';
 import '../../../../core/styles/app_icons.dart';
+import '../widgets/chat_global_action_sheet_widget.dart';
 
 class GlobalChatScreen extends StatefulWidget {
   const GlobalChatScreen({super.key, this.teamId});
@@ -93,6 +95,25 @@ class _GlobalChatScreenState extends State<GlobalChatScreen> {
         selection: TextSelection.collapsed(offset: text.length),
       );
     }
+  }
+
+  Future<void> _showActionPicker() async {
+    final teamId = widget.teamId;
+    if (teamId == null) return;
+    await ChatGlobalActionSheetWidget.show(
+      context: context,
+      onSelected: (type) => _chatCubit.send(
+        ChatActionMessage(type: type, teamId: teamId).encode(),
+      ),
+    );
+  }
+
+  void _openActionMessage(ChatActionMessage action) {
+    Navigator.pushNamed(
+      context,
+      AppRoutes.teamProfile,
+      arguments: action.teamId,
+    );
   }
 
   Future<void> _handleAction(
@@ -210,6 +231,7 @@ class _GlobalChatScreenState extends State<GlobalChatScreen> {
               emptySubtitle: 'chat.global_empty_subtitle'.tr(),
               onRetry: _chatCubit.load,
               onAction: _handleAction,
+              onActionMessageTap: _openActionMessage,
             ),
           ),
         ),
@@ -258,6 +280,7 @@ class _GlobalChatScreenState extends State<GlobalChatScreen> {
                       );
                     },
                     onSend: _sendMessage,
+                    onAction: widget.teamId == null ? null : _showActionPicker,
                   ),
                 ],
               ),

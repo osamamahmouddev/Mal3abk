@@ -9,6 +9,7 @@
     "sending": "جاري الإرسال...",
     "retry": "إعادة المحاولة",
     "ok": "حسناً",
+    "got_it": "تمام، فهمت",
     "cancel": "إلغاء",
     "close": "إغلاق",
     "back": "رجوع",
@@ -978,6 +979,8 @@
       "area": "منطقة الفريق",
       "age_range": "رنج أعمار اللاعبين",
       "age_range_hint": "اختار العمر المناسب للفريق",
+      "age_range_sheet_title": "اختار الفئة العمرية",
+      "age_range_sheet_subtitle": "حدد الأعمار المناسبة لفريقك",
       "visibility": "مين يشوف الفريق؟",
       "public": "عام",
       "public_sub": "يظهر في البحث وأي كابتن يقدر يتحداكم",
@@ -1490,6 +1493,8 @@
   "settings": {
     "dark_mode": "الوضع الداكن",
     "dark_mode_description": "خلّي واجهة التطبيق مريحة في الإضاءة الضعيفة",
+    "general_section": "عام",
+    "whats_new": "اعرف إيه الجديد",
     "more_options": "إعدادات حساب إضافية",
     "title": "الإعدادات",
     "notifications_section": "الإشعارات",
@@ -2740,7 +2745,25 @@
     "report_message": "إبلاغ عن الرسالة",
     "settings_moderation_notice": "الرسائل المخالفة قد تُحذف، وقد يتم إيقاف صاحبها من الشات بواسطة الإدارة.",
     "settings_mute_description": "الرسائل تظل موجودة داخل الشات",
-    "player_fallback": "لاعب"
+    "player_fallback": "لاعب",
+    "request_challenge": "اطلب تحدي الفريق",
+    "request_challenge_hint": "اختار الميعاد وابعت التحدي للفريق",
+    "request_player": "اطلب لاعب ينضم للفريق",
+    "request_player_hint": "شارك كود الفريق أو ابعت دعوة مباشرة",
+    "actions_title": "إجراءات الشات",
+    "actions_subtitle": "اختار الإجراء اللي عاوز تعمله",
+    "send_action": "ابعت دعوة أو تحدي",
+    "action_message_title": "ابعت رسالة تفاعلية",
+    "action_message_subtitle": "الرسالة هتظهر ككارت والناس تقدر تدوس عليها",
+    "action_invite_title": "دعوة لاعبين للفريق",
+    "action_invite_subtitle": "ابعت دعوة للناس عشان تنضم لفريقك",
+    "action_invite_card": "فريق بيدور على لاعبين جدد",
+    "action_challenge_title": "تحدي فريق تاني",
+    "action_challenge_subtitle": "ابعت تحدي للفريق من خلال الشات",
+    "action_challenge_card": "فريق عايز يلعب ماتش جديد",
+    "action_open_team": "افتح الفريق وشوف التفاصيل",
+    "action_legacy_title": "دعوة تفاعلية",
+    "action_legacy_card": "الدعوة دي قديمة. اطلب من المرسل إرسالها مرة تانية عشان تظهر التفاصيل."
   },
   "reviews": {
     "submit": {
@@ -2825,5 +2848,19 @@
     "stale": "التقسيمة اتغيرت. حدّثنا التفاصيل، راجعها وحاول تاني.",
     "reason_required": "اكتب سبب الإلغاء، بحد أقصى ٥٠٠ حرف.",
     "confirmed_count": "المؤكد حضورهم: {}"
+  },
+  "whats_new": {
+    "dismiss": "إغلاق الجديد",
+    "title": "اعرف إيه الجديد",
+    "subtitle": "ملعبك بيتطور عشان تجربتك في اللعب تبقى أحسن.",
+    "details_subtitle": "دي أهم الحاجات اللي وصلت في آخر تحديث.",
+    "show_updates": "وريني التحديثات",
+    "later": "بعد كده",
+    "internal_games_title": "التقسيمات الداخلية",
+    "internal_games_body": "اعمل تقسيمة، وزّع اللاعبين، وتابع مين جاي ومين لسه.",
+    "dark_mode_title": "الوضع الداكن",
+    "dark_mode_body": "اختار الوضع الداكن واستمتع بتصميم مريح للعين.",
+    "performance_title": "أداء أسرع",
+    "performance_body": "تحسينات في التنقل والتحميل عشان التطبيق يبقى أخف وأسرع."
   }
 }

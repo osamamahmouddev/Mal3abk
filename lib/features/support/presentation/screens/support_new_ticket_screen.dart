@@ -77,11 +77,11 @@ class _SupportNewTicketScreenState extends State<SupportNewTicketScreen> {
                     initialValue: _category,
                     decoration: InputDecoration(
                       filled: true,
-                      fillColor: AppColors.white,
+                      fillColor: Theme.of(context).colorScheme.surface,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12.r),
-                        borderSide: const BorderSide(
-                          color: AppColors.borderInput,
+                        borderSide: BorderSide(
+                          color: Theme.of(context).colorScheme.outline,
                         ),
                       ),
                     ),

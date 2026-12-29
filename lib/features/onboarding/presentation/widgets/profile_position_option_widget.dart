@@ -23,8 +23,12 @@ class ProfilePositionOptionWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final radius = BorderRadius.circular(18.r);
-    final textColor = isSelected ? AppColors.white : AppColors.textPrimary;
+    final textColor = isSelected
+        ? (isDark ? colorScheme.onPrimary : AppColors.white)
+        : (isDark ? colorScheme.onSurface : AppColors.textPrimary);
 
     return Semantics(
       button: true,
@@ -34,10 +38,16 @@ class ProfilePositionOptionWidget extends StatelessWidget {
         duration: AppAnimations.duration(context, AppAnimations.base),
         curve: AppAnimations.standard,
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.brandNavy : AppColors.white,
+          color: isSelected
+              ? (isDark ? colorScheme.primary : AppColors.brandNavy)
+              : (isDark
+                    ? colorScheme.surfaceContainerHighest
+                    : AppColors.white),
           borderRadius: radius,
           border: Border.all(
-            color: isSelected ? AppColors.brandRed : AppColors.borderCard,
+            color: isSelected
+                ? (isDark ? colorScheme.secondary : AppColors.brandRed)
+                : (isDark ? colorScheme.outline : AppColors.borderCard),
             width: isSelected ? 1.5 : 1,
           ),
           boxShadow: isSelected
@@ -64,6 +74,7 @@ class ProfilePositionOptionWidget extends StatelessWidget {
                   ProfilePositionPitchIllustrationWidget(
                     position: position,
                     isSelected: isSelected,
+                    isDark: isDark,
                   ),
                   Text(
                     label,

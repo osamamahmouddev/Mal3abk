@@ -26,13 +26,19 @@ class CustomDropdownWidget<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final textStyle = AppTextStyles.font14Medium.copyWith(
+      color: colorScheme.onSurface,
+    );
     return Semantics(
       label: semanticLabel,
       child: Container(
         constraints: BoxConstraints(minHeight: 48.h),
         padding: EdgeInsetsDirectional.only(start: 12.w, end: 6.w),
         decoration: BoxDecoration(
-          color: colorScheme.surfaceContainerHighest,
+          color: isDark
+              ? colorScheme.surfaceContainerHighest
+              : colorScheme.surface,
           borderRadius: BorderRadius.circular(12.r),
           border: Border.all(color: colorScheme.outline),
         ),
@@ -42,10 +48,17 @@ class CustomDropdownWidget<T> extends StatelessWidget {
             value: value,
             hint: hint == null
                 ? null
-                : Text(hint!, maxLines: 1, overflow: TextOverflow.ellipsis),
+                : Text(
+                    hint!,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: textStyle.copyWith(
+                      color: colorScheme.onSurfaceVariant,
+                    ),
+                  ),
             borderRadius: BorderRadius.circular(12.r),
             dropdownColor: colorScheme.surface,
-            style: AppTextStyles.font14Medium,
+            style: textStyle,
             icon: Icon(
               Icons.keyboard_arrow_down_rounded,
               size: 20.r,
@@ -59,6 +72,7 @@ class CustomDropdownWidget<T> extends StatelessWidget {
                     label,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
+                    style: textStyle,
                   ),
                 ),
             ],

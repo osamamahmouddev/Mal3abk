@@ -21,8 +21,11 @@ import '../widgets/chat_message_readers_sheet.dart';
 import '../widgets/chat_message_list.dart';
 import '../widgets/chat_scope_tabs_widget.dart';
 import '../widgets/chat_settings_sheet_widget.dart';
+import '../widgets/chat_quick_actions_widget.dart';
 import 'chat_settings_args.dart';
 import '../../../../core/styles/app_icons.dart';
+import '../../../matches/presentation/models/team_challenge_opponent.dart';
+import '../../../teams/presentation/screens/invite_players_screen.dart';
 
 class TeamDirectChatArgs {
   const TeamDirectChatArgs({required this.teamId, required this.otherTeamId});
@@ -225,6 +228,30 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
               arguments: widget.teamId,
             ),
           ),
+        ChatQuickActionsWidget(
+          isDirect: widget.isDirect,
+          onChallenge: widget.isDirect
+              ? () => Navigator.pushNamed(
+                  context,
+                  AppRoutes.challengeTeam,
+                  arguments: TeamChallengeOpponent(
+                    id: widget.otherTeamId!,
+                    name: _chatTitle,
+                    city: '',
+                  ),
+                )
+              : null,
+          onInvitePlayer: !widget.isDirect
+              ? () => Navigator.pushNamed(
+                  context,
+                  AppRoutes.invitePlayers,
+                  arguments: InvitePlayersArgs(
+                    teamId: widget.teamId,
+                    teamName: _chatTitle,
+                  ),
+                )
+              : null,
+        ),
         Expanded(
           child: BlocBuilder<TeamChatCubit, TeamChatState>(
             builder: (context, state) => ChatMessageList(

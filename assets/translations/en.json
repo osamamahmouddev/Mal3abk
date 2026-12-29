@@ -9,6 +9,7 @@
     "sending": "Sending...",
     "retry": "Retry",
     "ok": "OK",
+    "got_it": "Got it",
     "cancel": "Cancel",
     "close": "Close",
     "back": "Back",
@@ -978,6 +979,8 @@
       "area": "Team area",
       "age_range": "Preferred player age",
       "age_range_hint": "Choose the team's age range",
+      "age_range_sheet_title": "Choose age range",
+      "age_range_sheet_subtitle": "Select the ages that fit your team",
       "visibility": "Who can see the team?",
       "public": "Public",
       "public_sub": "Shows in search and any captain can challenge you",
@@ -1490,6 +1493,8 @@
   "settings": {
     "dark_mode": "Dark mode",
     "dark_mode_description": "Use a darker appearance in low light",
+    "general_section": "General",
+    "whats_new": "What's new",
     "more_options": "More account settings",
     "title": "Settings",
     "notifications_section": "Notifications",
@@ -2740,7 +2745,25 @@
     "report_message": "Report message",
     "settings_moderation_notice": "Messages that break the rules may be removed, and their senders may be restricted by the admins.",
     "settings_mute_description": "Messages will remain in the chat.",
-    "player_fallback": "Player"
+    "player_fallback": "Player",
+    "request_challenge": "Challenge this team",
+    "request_challenge_hint": "Pick a time and send the challenge",
+    "request_player": "Invite a player to join",
+    "request_player_hint": "Share the team code or send a direct invite",
+    "actions_title": "Chat actions",
+    "actions_subtitle": "Choose what you want to do",
+    "send_action": "Send an invite or challenge",
+    "action_message_title": "Send an interactive message",
+    "action_message_subtitle": "People can open the card directly from chat",
+    "action_invite_title": "Invite players to your team",
+    "action_invite_subtitle": "Tell players that your team is recruiting",
+    "action_invite_card": "This team is looking for new players",
+    "action_challenge_title": "Challenge another team",
+    "action_challenge_subtitle": "Send a challenge from the public chat",
+    "action_challenge_card": "This team wants to play a new match",
+    "action_open_team": "Open team details",
+    "action_legacy_title": "Interactive invitation",
+    "action_legacy_card": "This invitation is old. Ask the sender to send it again to show its details."
   },
   "reviews": {
     "submit": {
@@ -2825,5 +2848,19 @@
     "stale": "The game changed. Details were refreshed; review them and try again.",
     "reason_required": "Enter a cancellation reason of up to 500 characters.",
     "confirmed_count": "Confirmed attendees: {}"
+  },
+  "whats_new": {
+    "dismiss": "Close what's new",
+    "title": "What's new",
+    "subtitle": "Mal3abk keeps getting better for your next game.",
+    "details_subtitle": "Here are the highlights from the latest update.",
+    "show_updates": "See the updates",
+    "later": "Maybe later",
+    "internal_games_title": "Internal games",
+    "internal_games_body": "Create a game, split the teams, and track who is coming.",
+    "dark_mode_title": "Dark mode",
+    "dark_mode_body": "Switch to a comfortable dark experience across the app.",
+    "performance_title": "Faster experience",
+    "performance_body": "Smoother navigation and loading across the app."
   }
 }

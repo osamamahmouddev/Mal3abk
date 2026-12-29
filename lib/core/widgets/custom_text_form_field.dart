@@ -86,7 +86,15 @@ class CustomTextFormField extends StatelessWidget {
   Widget build(BuildContext context) {
     final effectiveBorderRadius = BorderRadius.circular((borderRadius ?? 12).r);
     final colorScheme = Theme.of(context).colorScheme;
-    final effectiveFillColor = fillColor ?? colorScheme.surfaceContainerHighest;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final effectiveFillColor =
+        fillColor ??
+        (isDark ? colorScheme.surfaceContainerHighest : colorScheme.surface);
+    final effectiveTextStyle = (style ?? AppTextStyles.font14Medium).copyWith(
+      color: colorScheme.onSurface,
+    );
+    final effectiveHintStyle = (hintStyle ?? AppTextStyles.font14Regular)
+        .copyWith(color: colorScheme.onSurfaceVariant);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -125,14 +133,10 @@ class CustomTextFormField extends StatelessWidget {
             validator: validator,
             autovalidateMode: autovalidateMode,
             inputFormatters: inputFormatters,
-            style: style ?? AppTextStyles.font14Medium,
+            style: effectiveTextStyle,
             decoration: InputDecoration(
               hintText: hintText,
-              hintStyle:
-                  hintStyle ??
-                  AppTextStyles.font14Regular.copyWith(
-                    color: colorScheme.onSurfaceVariant,
-                  ),
+              hintStyle: effectiveHintStyle,
               errorText: errorText,
               prefixIcon: prefixIcon,
               suffixIcon: suffixIcon,

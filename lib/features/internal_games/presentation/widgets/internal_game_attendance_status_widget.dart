@@ -5,6 +5,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../data/models/internal_game_participant_model.dart';
+import 'internal_game_attendance_player_grid_widget.dart';
 
 class InternalGameAttendanceStatusWidget extends StatelessWidget {
   const InternalGameAttendanceStatusWidget({
@@ -53,30 +54,7 @@ class InternalGameAttendanceStatusWidget extends StatelessWidget {
           ),
           if (players.isNotEmpty) ...[
             hSpace(7),
-            Wrap(
-              spacing: 6.w,
-              runSpacing: 6.h,
-              children: [
-                for (final player in players)
-                  Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 9.w,
-                      vertical: 5.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: colorScheme.surface,
-                      borderRadius: BorderRadius.circular(999.r),
-                      border: Border.all(color: colorScheme.outlineVariant),
-                    ),
-                    child: Text(
-                      player.playerName,
-                      style: AppTextStyles.font11Regular.copyWith(
-                        color: colorScheme.onSurface,
-                      ),
-                    ),
-                  ),
-              ],
-            ),
+            InternalGameAttendancePlayerGridWidget(players: players),
           ],
         ],
       ),

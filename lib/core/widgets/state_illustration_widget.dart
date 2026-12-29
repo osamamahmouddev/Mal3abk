@@ -25,6 +25,7 @@ class StateIllustrationWidget extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final size = 128.r;
     final orbit = useAnimationController(
       duration: AppAnimations.duration(context, orbitDuration),
@@ -56,8 +57,8 @@ class StateIllustrationWidget extends HookWidget {
           Container(
             width: size,
             height: size,
-            decoration: const BoxDecoration(
-              color: AppColors.lightSurface,
+            decoration: BoxDecoration(
+              color: colorScheme.surfaceContainerHighest,
               shape: BoxShape.circle,
             ),
           ),
@@ -65,11 +66,11 @@ class StateIllustrationWidget extends HookWidget {
             width: 88.r,
             height: 88.r,
             decoration: BoxDecoration(
-              color: AppColors.white,
+              color: colorScheme.surface,
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
-                  color: AppColors.navyShadow12,
+                  color: colorScheme.shadow.withValues(alpha: 0.12),
                   blurRadius: 24.r,
                   offset: Offset(0, 8.h),
                 ),
@@ -80,7 +81,7 @@ class StateIllustrationWidget extends HookWidget {
                 dimension: 38.r,
                 child: FittedBox(
                   child: IconTheme(
-                    data: const IconThemeData(color: AppColors.brandNavy),
+                    data: IconThemeData(color: colorScheme.onSurface),
                     child: icon,
                   ),
                 ),

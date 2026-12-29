@@ -8,6 +8,7 @@ import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/mal3abak_loading_widget.dart';
 import '../../data/models/chat_message_model.dart';
+import '../../data/models/chat_action_message.dart';
 import 'chat_loading_skeleton_widget.dart';
 import 'chat_message_actions_sheet.dart';
 import 'chat_message_bubble.dart';
@@ -26,6 +27,7 @@ class ChatMessageList extends StatefulWidget {
     required this.emptySubtitle,
     required this.onRetry,
     required this.onAction,
+    this.onActionMessageTap,
     super.key,
   });
 
@@ -40,6 +42,7 @@ class ChatMessageList extends StatefulWidget {
   final VoidCallback onRetry;
   final ValueChanged<({ChatMessageModel message, ChatMessageAction action})>
   onAction;
+  final ValueChanged<ChatActionMessage>? onActionMessageTap;
 
   @override
   ChatMessageListState createState() => ChatMessageListState();
@@ -138,6 +141,7 @@ class ChatMessageListState extends State<ChatMessageList> {
                   : () => handleReplyPreviewTap(replyMessage.id),
               onAction: (action) =>
                   widget.onAction((message: message, action: action)),
+              onActionMessageTap: widget.onActionMessageTap,
             ),
           ),
         );

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
@@ -11,11 +12,13 @@ import '../../../../core/routes/navigation_logger_observer.dart';
 import '../../../../core/routes/tab_root_observer.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/animations/app_animations.dart';
+import '../../../../core/local_storage/secure_storage.dart';
 import '../../../../core/widgets/main_nav_bar_widget.dart';
 import '../../../notifications/presentation/cubit/unread_notifications_cubit.dart';
 import '../../../explore/data/models/explore_filter_model.dart';
 import '../widgets/main_shell_scope_widget.dart';
 import '../widgets/main_tab_navigator_widget.dart';
+import '../widgets/whats_new_dialog.dart';
 
 /// Stateful shell hosting every in-app screen: one nested [Navigator] per tab,
 /// kept alive in an [IndexedStack] so each tab preserves its stack and scroll.
@@ -55,6 +58,27 @@ class MainShellScreen extends HookWidget {
         (_) => AppNavigator.onShellReady(),
       );
       return AppNavigator.onShellClosed;
+    }, const []);
+    useEffect(() {
+      var cancelled = false;
+
+      Future<void> showReleaseHighlights() async {
+        final hasSeen = await SharedPrefHelper.getBool(
+          WhatsNewDialog.storageKey,
+        );
+        if (cancelled || hasSeen || !context.mounted) return;
+
+        await Future<void>.delayed(const Duration(milliseconds: 650));
+        if (cancelled || !context.mounted) return;
+
+        await WhatsNewDialog.show(context);
+        if (!cancelled) {
+          await SharedPrefHelper.setData(WhatsNewDialog.storageKey, true);
+        }
+      }
+
+      unawaited(showReleaseHighlights());
+      return () => cancelled = true;
     }, const []);
     // Figma shows the nav bar only on tab roots; pushed screens go full height.
     final isAtTabRoot = useValueListenable(

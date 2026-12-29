@@ -6,10 +6,87 @@ import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/utils/cairo_time.dart';
 import '../../data/models/chat_message_model.dart';
+import '../../data/models/chat_action_message.dart';
 import 'chat_message_actions_sheet.dart';
 import 'chat_reaction_picker_widget.dart';
 import 'chat_reply_preview_widget.dart';
 import '../../../../core/styles/app_icons.dart';
+
+class ChatActionMessageCardWidget extends StatelessWidget {
+  const ChatActionMessageCardWidget({
+    required this.action,
+    required this.onTap,
+    super.key,
+  });
+
+  final ChatActionMessage action;
+  final ValueChanged<ChatActionMessage>? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final isInvite = action.type == ChatActionMessageType.teamInvite;
+    final isLegacy = action.type == ChatActionMessageType.legacy;
+    return Container(
+      padding: EdgeInsets.all(12.r),
+      decoration: BoxDecoration(
+        color: colorScheme.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(14.r),
+        border: Border.all(color: colorScheme.outlineVariant),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Icon(
+            isInvite ? AppIcons.userPlus : AppIcons.emojiEventsOutlined,
+            color: colorScheme.primary,
+            size: 28.r,
+          ),
+          SizedBox(height: 8.h),
+          Text(
+            isLegacy
+                ? 'chat.action_legacy_title'.tr(context: context)
+                : isInvite
+                ? 'chat.action_invite_title'.tr(context: context)
+                : 'chat.action_challenge_title'.tr(context: context),
+            style: AppTextStyles.font15Bold.copyWith(
+              color: colorScheme.onSurface,
+            ),
+            textAlign: TextAlign.center,
+          ),
+          SizedBox(height: 4.h),
+          Text(
+            isLegacy
+                ? 'chat.action_legacy_card'.tr(context: context)
+                : isInvite
+                ? 'chat.action_invite_card'.tr(context: context)
+                : 'chat.action_challenge_card'.tr(context: context),
+            style: AppTextStyles.font12Regular.copyWith(
+              color: colorScheme.onSurfaceVariant,
+            ),
+            textAlign: TextAlign.center,
+          ),
+          SizedBox(height: 10.h),
+          if (!isLegacy)
+            FilledButton(
+              onPressed: onTap == null ? null : () => onTap!(action),
+              style: FilledButton.styleFrom(
+                minimumSize: Size.fromHeight(42.h),
+                backgroundColor: colorScheme.primary,
+                foregroundColor: colorScheme.onPrimary,
+              ),
+              child: Text(
+                'chat.action_open_team'.tr(context: context),
+                style: AppTextStyles.font13SemiBold.copyWith(
+                  color: colorScheme.onPrimary,
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
 
 class ChatMessageBubble extends StatelessWidget {
   const ChatMessageBubble({
@@ -18,6 +95,7 @@ class ChatMessageBubble extends StatelessWidget {
     required this.onAction,
     this.replyMessage,
     this.onReplyPreviewTap,
+    this.onActionMessageTap,
     this.isHighlighted = false,
     super.key,
   });
@@ -27,6 +105,7 @@ class ChatMessageBubble extends StatelessWidget {
   final String locale;
   final ValueChanged<ChatMessageAction> onAction;
   final VoidCallback? onReplyPreviewTap;
+  final ValueChanged<ChatActionMessage>? onActionMessageTap;
   final bool isHighlighted;
 
   @override
@@ -38,6 +117,7 @@ class ChatMessageBubble extends StatelessWidget {
     final mutedColor = isMine
         ? colorScheme.onPrimary.withValues(alpha: .72)
         : colorScheme.onSurfaceVariant;
+    final actionMessage = ChatActionMessage.tryParse(message.body);
 
     return Align(
       alignment: isMine
@@ -93,21 +173,28 @@ class ChatMessageBubble extends StatelessWidget {
                     ),
                   ),
                 ),
-              if (replyMessage != null)
-                ChatReplyPreviewWidget(
-                  message: replyMessage!,
-                  isMine: isMine,
-                  onTap: onReplyPreviewTap ?? () {},
+              if (actionMessage != null)
+                ChatActionMessageCardWidget(
+                  action: actionMessage,
+                  onTap: onActionMessageTap,
+                )
+              else ...[
+                if (replyMessage != null)
+                  ChatReplyPreviewWidget(
+                    message: replyMessage!,
+                    isMine: isMine,
+                    onTap: onReplyPreviewTap ?? () {},
+                  ),
+                Text.rich(
+                  _messageSpan(
+                    textColor,
+                    mentionColor: isMine
+                        ? colorScheme.onPrimary.withValues(alpha: .9)
+                        : colorScheme.secondary,
+                  ),
+                  textAlign: TextAlign.start,
                 ),
-              Text.rich(
-                _messageSpan(
-                  textColor,
-                  mentionColor: isMine
-                      ? colorScheme.onPrimary.withValues(alpha: .9)
-                      : colorScheme.secondary,
-                ),
-                textAlign: TextAlign.start,
-              ),
+              ],
               SizedBox(height: 4.h),
               Row(
                 mainAxisSize: MainAxisSize.max,

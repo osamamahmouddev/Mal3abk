@@ -45,6 +45,7 @@ class ProfileSetupLevelSelectorWidget extends StatelessWidget {
             height: 66,
             borderRadius: 14,
             boldTitle: true,
+            expandWidth: true,
           ),
         ],
       ],

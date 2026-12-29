@@ -12,6 +12,7 @@ import '../../data/models/internal_game_model.dart';
 import '../../data/models/internal_game_participant_model.dart';
 import '../cubit/internal_game_details_cubit.dart';
 import 'internal_game_pitch_slot_widget.dart';
+import 'internal_game_attendance_player_grid_widget.dart';
 
 class InternalGameLineupWidget extends StatefulWidget {
   const InternalGameLineupWidget({
@@ -161,42 +162,17 @@ class InternalGameLineupWidgetState extends State<InternalGameLineupWidget> {
               style: AppTextStyles.font12SemiBold,
             ),
             hSpace(6),
-            Wrap(
-              spacing: 6.w,
-              runSpacing: 6.h,
-              children: [
-                for (final player in unplaced)
-                  GestureDetector(
-                    onTap: widget.game.canManage && !widget.busy
-                        ? () => setState(
-                            () => selectedPlayerId =
-                                selectedPlayerId == player.playerId
-                                ? null
-                                : player.playerId,
-                          )
-                        : null,
-                    child: Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 10.w,
-                        vertical: 7.h,
-                      ),
-                      decoration: BoxDecoration(
-                        color: selectedPlayerId == player.playerId
-                            ? colorScheme.primaryContainer
-                            : colorScheme.surfaceContainerHighest,
-                        borderRadius: BorderRadius.circular(999.r),
-                      ),
-                      child: Text(
-                        player.playerName,
-                        style: AppTextStyles.font12SemiBold.copyWith(
-                          color: selectedPlayerId == player.playerId
-                              ? colorScheme.onPrimaryContainer
-                              : colorScheme.onSurface,
-                        ),
-                      ),
-                    ),
-                  ),
-              ],
+            InternalGameAttendancePlayerGridWidget(
+              players: unplaced,
+              selectedPlayerId: selectedPlayerId,
+              onPlayerTap: widget.game.canManage && !widget.busy
+                  ? (player) => setState(
+                      () =>
+                          selectedPlayerId = selectedPlayerId == player.playerId
+                          ? null
+                          : player.playerId,
+                    )
+                  : null,
             ),
           ],
         ],

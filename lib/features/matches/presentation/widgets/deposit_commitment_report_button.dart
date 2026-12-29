@@ -68,8 +68,16 @@ class DepositCommitmentReportButton extends StatelessWidget {
                 onChanged: (_) => setDialogState(() {}),
                 decoration: InputDecoration(
                   hintText: 'matches.challenge.report_deposit_hint'.tr(),
+                  filled: true,
+                  fillColor: Theme.of(context).colorScheme.surface,
+                  hintStyle: TextStyle(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12.r),
+                    borderSide: BorderSide(
+                      color: Theme.of(context).colorScheme.outline,
+                    ),
                   ),
                 ),
               ),

@@ -8,11 +8,13 @@ class ProfilePositionPitchIllustrationWidget extends StatelessWidget {
   const ProfilePositionPitchIllustrationWidget({
     required this.position,
     required this.isSelected,
+    required this.isDark,
     super.key,
   });
 
   final PlayerPosition position;
   final bool isSelected;
+  final bool isDark;
 
   @override
   Widget build(BuildContext context) {
@@ -25,6 +27,7 @@ class ProfilePositionPitchIllustrationWidget extends StatelessWidget {
         painter: ProfilePositionPitchPainter(
           position: position,
           isSelected: isSelected,
+          isDark: isDark,
         ),
       ),
     );

@@ -339,7 +339,7 @@ class _SubmitVenueReviewScreenState extends State<SubmitVenueReviewScreen>
                     curve: AppAnimations.standard,
                     padding: EdgeInsets.all(12.r),
                     decoration: BoxDecoration(
-                      color: AppColors.white,
+                      color: Theme.of(context).colorScheme.surface,
                       borderRadius: BorderRadius.circular(18.r),
                       border: Border.all(
                         color: commentFocus.hasFocus
@@ -369,8 +369,10 @@ class _SubmitVenueReviewScreenState extends State<SubmitVenueReviewScreen>
                             ),
                             labelStyle: AppTextStyles.font13Regular.copyWith(
                               color: commentFocus.hasFocus
-                                  ? AppColors.brandNavy
-                                  : AppColors.textMuted,
+                                  ? Theme.of(context).colorScheme.primary
+                                  : Theme.of(
+                                      context,
+                                    ).colorScheme.onSurfaceVariant,
                             ),
                             alignLabelWithHint: true,
                             border: InputBorder.none,
@@ -421,7 +423,9 @@ class _SubmitVenueReviewScreenState extends State<SubmitVenueReviewScreen>
                         onPressed: rating == 0 || sending ? null : _submit,
                         style: FilledButton.styleFrom(
                           backgroundColor: AppColors.brandRed,
-                          disabledBackgroundColor: Theme.of(context).scaffoldBackgroundColor,
+                          disabledBackgroundColor: Theme.of(
+                            context,
+                          ).scaffoldBackgroundColor,
                           foregroundColor: AppColors.white,
                           disabledForegroundColor: AppColors.textMuted,
                           elevation: rating == 0 ? 0 : 5,

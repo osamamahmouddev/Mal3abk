@@ -30,6 +30,7 @@ class PickerFieldWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final hasValue = value != null && value!.isNotEmpty;
+    final colorScheme = Theme.of(context).colorScheme;
     return Semantics(
       button: true,
       label: hasValue ? value : hint,
@@ -41,7 +42,7 @@ class PickerFieldWidget extends StatelessWidget {
             height: 52.h,
             padding: EdgeInsetsDirectional.only(start: 14.w, end: 10.w),
             decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.surface,
+              color: colorScheme.surface,
               borderRadius: BorderRadius.circular(12.r),
               border: Border.all(
                 color: hasValue && emphasized
@@ -65,18 +66,18 @@ class PickerFieldWidget extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: hasValue
-                        ? AppTextStyles.font15SemiBold
+                        ? AppTextStyles.font15SemiBold.copyWith(
+                            color: colorScheme.onSurface,
+                          )
                         : AppTextStyles.font15Regular.copyWith(
-                            color: Theme.of(
-                              context,
-                            ).colorScheme.onSurfaceVariant,
+                            color: colorScheme.onSurfaceVariant,
                           ),
                   ),
                 ),
                 Icon(
                   AppIcons.keyboardArrowDownRounded,
                   size: 22.r,
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  color: colorScheme.onSurfaceVariant,
                 ),
               ],
             ),

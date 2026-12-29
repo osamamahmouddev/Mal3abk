@@ -7,14 +7,18 @@ class ProfilePositionPitchPainter extends CustomPainter {
   const ProfilePositionPitchPainter({
     required this.position,
     required this.isSelected,
+    required this.isDark,
   });
 
   final PlayerPosition position;
   final bool isSelected;
+  final bool isDark;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final lineColor = isSelected ? AppColors.white60 : AppColors.textMuted;
+    final lineColor = isSelected
+        ? (isDark ? AppColors.black.withValues(alpha: 0.55) : AppColors.white60)
+        : (isDark ? AppColors.darkTextSecondary : AppColors.textMuted);
     final linePaint = Paint()
       ..color = lineColor
       ..style = PaintingStyle.stroke

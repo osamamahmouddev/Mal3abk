@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/custom_dialog_widget.dart';
@@ -18,14 +17,15 @@ class TeamInviteNewCodeButtonWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return CustomButton(
       text: 'teams.invite.new_code'.tr(context: context),
       type: CustomButtonType.outline,
       height: 46.h,
       borderRadius: 12,
-      borderColor: AppColors.border,
+      borderColor: colorScheme.outline,
       textStyle: AppTextStyles.font14SemiBold.copyWith(
-        color: AppColors.brandNavy,
+        color: colorScheme.onSurface,
       ),
       onTap: () {
         final cubit = context.read<TeamInviteCubit>();

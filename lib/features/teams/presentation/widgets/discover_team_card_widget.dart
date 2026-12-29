@@ -213,7 +213,10 @@ class DiscoverTeamCardWidget extends StatelessWidget {
                   width: lang == 'en' ? 82.w : 58.w,
                   height: 34.h,
                   borderRadius: 9,
-                  backgroundColor: colorScheme.surfaceContainerHighest,
+                  backgroundColor:
+                      Theme.of(context).brightness == Brightness.dark
+                      ? colorScheme.surfaceContainerHighest
+                      : colorScheme.surface,
                   foregroundColor: team.canBeChallenged
                       ? colorScheme.secondary
                       : colorScheme.onSurfaceVariant,

@@ -23,6 +23,8 @@ class InviteCodeCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final link = InviteLink.share(sl<EnvConfig>().baseUrl, code);
     void copy(String text) {
       Clipboard.setData(ClipboardData(text: text));
@@ -33,13 +35,13 @@ class InviteCodeCardWidget extends StatelessWidget {
     }
 
     final ghostStyle = AppTextStyles.font14SemiBold.copyWith(
-      color: AppColors.white,
+      color: colorScheme.onPrimaryContainer,
     );
 
     return Container(
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: AppColors.brandNavy,
+        color: colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(22.r),
       ),
       child: Stack(
@@ -58,7 +60,7 @@ class InviteCodeCardWidget extends StatelessWidget {
                 Text(
                   'teams.invite.share_code'.tr(context: context),
                   style: AppTextStyles.font14Bold.copyWith(
-                    color: AppColors.white,
+                    color: colorScheme.onPrimaryContainer,
                   ),
                 ),
                 hSpace(4),
@@ -73,7 +75,9 @@ class InviteCodeCardWidget extends StatelessWidget {
                           code,
                           textDirection: TextDirection.ltr,
                           style: AppTextStyles.font26Bold.copyWith(
-                            color: AppColors.accentGold,
+                            color: isDark
+                                ? colorScheme.secondary
+                                : AppColors.accentGold,
                           ),
                         ),
                       ),
@@ -83,10 +87,10 @@ class InviteCodeCardWidget extends StatelessWidget {
                       type: CustomButtonType.outline,
                       height: 40.h,
                       borderRadius: 10,
-                      borderColor: AppColors.white35,
+                      borderColor: colorScheme.outline,
                       padding: EdgeInsets.symmetric(horizontal: 12.w),
                       textStyle: AppTextStyles.font13SemiBold.copyWith(
-                        color: AppColors.white,
+                        color: colorScheme.onPrimaryContainer,
                       ),
                       onTap: () => copy(code),
                     ),
@@ -100,14 +104,14 @@ class InviteCodeCardWidget extends StatelessWidget {
                         text: 'teams.invite.whatsapp'.tr(context: context),
                         height: 44.h,
                         borderRadius: 10,
-                        backgroundColor: AppColors.white,
+                        backgroundColor: colorScheme.surface,
                         icon: Icon(
                           AppIcons.whatsapp,
                           size: 18.r,
-                          color: AppColors.successGreen,
+                          color: colorScheme.primary,
                         ),
                         textStyle: AppTextStyles.font14Bold.copyWith(
-                          color: AppColors.brandNavy,
+                          color: colorScheme.onSurface,
                         ),
                         onTap: () => SharePlus.instance.share(
                           ShareParams(
@@ -126,7 +130,7 @@ class InviteCodeCardWidget extends StatelessWidget {
                         type: CustomButtonType.outline,
                         height: 44.h,
                         borderRadius: 10,
-                        borderColor: AppColors.white35,
+                        borderColor: colorScheme.outline,
                         textStyle: ghostStyle,
                         onTap: () => copy(link),
                       ),
@@ -137,7 +141,9 @@ class InviteCodeCardWidget extends StatelessWidget {
                 Text(
                   'teams.invite.code_note'.tr(context: context),
                   style: AppTextStyles.font12Regular.copyWith(
-                    color: AppColors.onNavySubtle,
+                    color: colorScheme.onPrimaryContainer.withValues(
+                      alpha: 0.72,
+                    ),
                   ),
                 ),
               ],

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 
 class SettingsSwitchTileWidget extends StatelessWidget {
@@ -28,9 +29,9 @@ class SettingsSwitchTileWidget extends StatelessWidget {
         ),
       ),
       value: value,
-      activeThumbColor: colorScheme.onSecondary,
+      activeThumbColor: AppColors.white,
       activeTrackColor: colorScheme.secondary,
-      inactiveThumbColor: colorScheme.onSurfaceVariant,
+      inactiveThumbColor: AppColors.white,
       inactiveTrackColor: colorScheme.surfaceContainerHighest,
       trackOutlineColor: WidgetStatePropertyAll(colorScheme.outlineVariant),
       onChanged: onChanged,

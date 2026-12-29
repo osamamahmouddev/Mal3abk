@@ -23,6 +23,7 @@ class SelectableTileWidget extends StatelessWidget {
     this.borderColor = AppColors.border,
     this.subtitleStyle,
     this.subtitleOpacity = 0.8,
+    this.expandWidth = false,
   });
 
   final String title;
@@ -37,6 +38,7 @@ class SelectableTileWidget extends StatelessWidget {
   final Color borderColor;
   final TextStyle? subtitleStyle;
   final double subtitleOpacity;
+  final bool expandWidth;
 
   @override
   Widget build(BuildContext context) {
@@ -66,10 +68,10 @@ class SelectableTileWidget extends StatelessWidget {
             child: Container(
               height: context.textHeight(height.h),
               padding: EdgeInsets.symmetric(horizontal: horizontalPadding.w),
-              // widthFactor keeps chips hugging their label inside a Wrap
-              // instead of stretching to the full row.
+              // widthFactor keeps chips hugging their label inside a Wrap.
+              // Full-width selectors (such as profile skill level) opt out.
               child: Center(
-                widthFactor: 1,
+                widthFactor: expandWidth ? null : 1,
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
