@@ -51,8 +51,8 @@ jobs:
       - name: Validate Shorebird inputs
         shell: bash
         run: |
-          if [[ "$GITHUB_REF" != "refs/heads/main" ]]; then
-            echo "::error::Production Shorebird jobs must run from main."
+          if [[ "$OPERATION" == "release" && "$GITHUB_REF" != "refs/heads/main" ]]; then
+            echo "::error::Shorebird releases must run from main. Patches may run from dev."
             exit 1
           fi
           if [[ -z "$SHOREBIRD_TOKEN" ]]; then
