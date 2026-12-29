@@ -157,6 +157,7 @@ jobs:
                 --obfuscate --split-debug-info build/symbols
             else
               shorebird patch android --flavor prod --target lib/main_prod.dart --track stable \
+                --release-version latest \
                 --obfuscate --split-debug-info build/symbols
             fi
           else
