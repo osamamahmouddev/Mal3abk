@@ -149,7 +149,10 @@ jobs:
       - name: Create production release or patch
         shell: bash
         run: |
-          FLUTTER_VERSION=3.38.5
+          # Android and iOS patches for release 1.1.4+27 must use the same
+          # Flutter toolchain. The existing production release was built with
+          # Flutter 3.41.2.
+          FLUTTER_VERSION=3.41.2
           if [[ "$PLATFORM" == "android" ]]; then
             if [[ "$OPERATION" == "release" ]]; then
               shorebird release android --flavor prod --target lib/main_prod.dart \
