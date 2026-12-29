@@ -159,7 +159,18 @@ class _HomeScreenState extends State<HomeScreen> {
                           reduceMotion: reduceMotion,
                         ),
                       ),
+                      // Keep the promotional banner close to the venue
+                      // discovery area, before the team activity section.
+                      // The extra breathing room prevents it from touching
+                      // the section heading on compact screens.
                       SliverToBoxAdapter(child: hSpace(20)),
+                      SliverToBoxAdapter(
+                        child: HomeScrollRevealWidget(
+                          controller: scrollController,
+                          child: const HomeAdsBannerBlocBuilder(),
+                        ),
+                      ),
+                      SliverToBoxAdapter(child: hSpace(24)),
                       SliverToBoxAdapter(
                         child: Padding(
                           padding: padding,
@@ -188,12 +199,6 @@ class _HomeScreenState extends State<HomeScreen> {
                         child: HomeScrollRevealWidget(
                           controller: scrollController,
                           child: const HomeRecentlyViewedBlocBuilder(),
-                        ),
-                      ),
-                      SliverToBoxAdapter(
-                        child: HomeScrollRevealWidget(
-                          controller: scrollController,
-                          child: const HomeAdsBannerBlocBuilder(),
                         ),
                       ),
                       SliverToBoxAdapter(
