@@ -16,6 +16,7 @@ class BookingPassTimelineWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final lang = context.locale.languageCode;
+    final colorScheme = Theme.of(context).colorScheme;
     return TimelineCardWidget(
       title: 'booking.details.log'.tr(context: context),
       compact: true,
@@ -30,8 +31,8 @@ class BookingPassTimelineWidget extends StatelessWidget {
             entry.status == BookingStatus.confirmed
                 ? AppColors.successGreen
                 : entry.status.isClosed
-                ? AppColors.redText
-                : AppColors.brandNavy,
+                ? colorScheme.error
+                : colorScheme.primary,
             null,
           ),
       ],

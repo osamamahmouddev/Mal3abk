@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../app/app_spaces.dart';
-import '../styles/app_colors.dart';
 import '../styles/app_text_styles.dart';
 import 'custom_card_widget.dart';
 
@@ -25,6 +24,7 @@ class TimelineCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final dot = (compact ? 8 : 10).r;
     final baseText = compact
         ? AppTextStyles.font13Regular
@@ -56,7 +56,7 @@ class TimelineCardWidget extends StatelessWidget {
                   child: Text(
                     text,
                     style: highlight == null
-                        ? baseText.copyWith(color: AppColors.textPrimary)
+                        ? baseText.copyWith(color: colorScheme.onSurface)
                         : baseText.copyWith(
                             color: highlight,
                             fontWeight: FontWeight.w600,
