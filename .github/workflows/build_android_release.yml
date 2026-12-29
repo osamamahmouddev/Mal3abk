@@ -77,8 +77,8 @@ jobs:
             echo "::error::All Android release signing secrets are required. Refusing to create a debug-signed release artifact."
             exit 1
           fi
-          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/upload-keystore.jks
-          printf "storePassword=%s\nkeyPassword=%s\nkeyAlias=%s\nstoreFile=upload-keystore.jks\n" \
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/malabak-upload-key.jks
+          printf "storePassword=%s\nkeyPassword=%s\nkeyAlias=%s\nstoreFile=malabak-upload-key.jks\n" \
             "$KEYSTORE_PASSWORD" "$KEY_PASSWORD" "$KEY_ALIAS" > android/key.properties
 
       - name: Configure Google Maps API Key
