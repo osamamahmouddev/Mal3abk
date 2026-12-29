@@ -37,6 +37,7 @@ class VenueBookingRowWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     String t(String key) => 'venue.booking_row.$key'.tr(context: context);
     final deposit = depositAmount > 0
         ? VenueFormat.money(context, depositAmount, currency)
@@ -67,7 +68,7 @@ class VenueBookingRowWidget extends StatelessWidget {
               child: Text(
                 timeLabel,
                 style: AppTextStyles.font14Bold.copyWith(
-                  color: AppColors.brandNavy,
+                  color: colorScheme.primary,
                 ),
               ),
             ),

@@ -77,7 +77,7 @@ class ChallengeMatchupBottomSheetWidget extends StatelessWidget {
                       child: Text(
                         'matches.matchup_title'.tr(context: context),
                         style: AppTextStyles.font18Bold.copyWith(
-                          color: AppColors.brandNavy,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                     ),

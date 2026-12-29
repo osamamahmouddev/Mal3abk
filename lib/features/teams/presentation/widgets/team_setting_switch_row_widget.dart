@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/app/app_spaces.dart';
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 
 class TeamSettingSwitchRowWidget extends StatelessWidget {
@@ -22,6 +21,7 @@ class TeamSettingSwitchRowWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
       child: Row(
@@ -38,7 +38,7 @@ class TeamSettingSwitchRowWidget extends StatelessWidget {
           ),
           Switch.adaptive(
             value: value,
-            activeTrackColor: AppColors.brandNavy,
+            activeTrackColor: colorScheme.secondary,
             onChanged: (next) {
               HapticFeedback.lightImpact();
               onChanged(next);

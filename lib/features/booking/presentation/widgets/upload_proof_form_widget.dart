@@ -98,7 +98,7 @@ class UploadProofFormWidget extends StatelessWidget {
                   child: Text(
                     'booking.upload.confirm'.tr(context: context),
                     style: AppTextStyles.font14Regular.copyWith(
-                      color: AppColors.textPrimary,
+                      color: Theme.of(context).colorScheme.onSurface,
                     ),
                   ),
                 ),

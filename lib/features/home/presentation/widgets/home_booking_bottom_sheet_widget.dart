@@ -96,6 +96,7 @@ class _HomeBookingBottomSheetWidgetState
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final reduced = AppAnimations.isReduced(context);
     final dragLimit = 180.h;
     final sheetOffset = dragDistance * 0.62;
@@ -162,7 +163,7 @@ class _HomeBookingBottomSheetWidgetState
                     MediaQuery.paddingOf(context).bottom + 16.h,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.white,
+                    color: colorScheme.surface,
                     borderRadius: BorderRadius.vertical(
                       top: Radius.circular(28.r),
                     ),
@@ -194,7 +195,7 @@ class _HomeBookingBottomSheetWidgetState
                           'home.quick_booking.subtitle'.tr(context: context),
                           textAlign: TextAlign.center,
                           style: AppTextStyles.font13Regular.copyWith(
-                            color: AppColors.textSecondary,
+                            color: colorScheme.onSurfaceVariant,
                           ),
                         ),
                         hSpace(22),
@@ -224,7 +225,7 @@ class _HomeBookingBottomSheetWidgetState
                           borderRadius: 14,
                           borderColor: AppColors.borderInput,
                           textStyle: AppTextStyles.font15Bold.copyWith(
-                            color: AppColors.brandNavy,
+                            color: colorScheme.primary,
                           ),
                           onTap: () => Navigator.of(
                             context,

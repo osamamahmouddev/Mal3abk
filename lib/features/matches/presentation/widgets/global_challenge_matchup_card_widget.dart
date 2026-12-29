@@ -20,6 +20,7 @@ class GlobalChallengeMatchupCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final textDirection = Directionality.of(context);
     final challenger = challenge.challengerTeamName;
     final challenged = challenge.challengedTeamName;
@@ -78,7 +79,7 @@ class GlobalChallengeMatchupCardWidget extends StatelessWidget {
               Container(
                 padding: EdgeInsetsDirectional.fromSTEB(10.w, 9.h, 10.w, 9.h),
                 decoration: BoxDecoration(
-                  color: AppColors.lightSurface,
+                  color: colorScheme.surfaceContainerHighest,
                   borderRadius: BorderRadius.circular(12.r),
                 ),
                 child: Row(
@@ -143,14 +144,14 @@ class GlobalChallengeMatchupCardWidget extends StatelessWidget {
                   Text(
                     'matches.matchup_view_details'.tr(context: context),
                     style: AppTextStyles.font12SemiBold.copyWith(
-                      color: AppColors.brandNavy,
+                      color: colorScheme.secondary,
                     ),
                   ),
                   hSpace(4),
                   Icon(
                     Icons.arrow_forward_rounded,
                     size: 16.r,
-                    color: AppColors.brandNavy,
+                    color: colorScheme.secondary,
                   ),
                 ],
               ),

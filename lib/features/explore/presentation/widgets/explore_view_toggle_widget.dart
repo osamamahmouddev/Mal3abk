@@ -13,10 +13,13 @@ class ExploreViewToggleWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Container(
       padding: EdgeInsets.all(3.r),
       decoration: BoxDecoration(
-        color: isMap ? AppColors.white : AppColors.lightGrayBackground,
+        color: isMap
+            ? colorScheme.surface
+            : colorScheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular((isMap ? 20 : 18).r),
         boxShadow: isMap
             ? [

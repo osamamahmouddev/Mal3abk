@@ -41,6 +41,7 @@ class HomeHeroSearchCardWidget extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final collapse = collapseProgress.clamp(0.0, 1.0);
     final lang = context.locale.languageCode;
     final usualHour = useState<int?>(null);
@@ -139,7 +140,7 @@ class HomeHeroSearchCardWidget extends HookWidget {
                   child: Container(
                     padding: EdgeInsets.all(12.r),
                     decoration: BoxDecoration(
-                      color: AppColors.white,
+                      color: colorScheme.surface,
                       borderRadius: BorderRadius.circular(20.r),
                       boxShadow: AppShadows.card,
                     ),
@@ -186,13 +187,13 @@ class HomeHeroSearchCardWidget extends HookWidget {
                           icon: Icon(
                             AppIcons.search,
                             size: 18.r,
-                            color: AppColors.white,
+                            color: colorScheme.onSecondary,
                           ),
                           height: 44.h,
                           borderRadius: 12,
                           boxShadow: AppShadows.redGlow,
                           textStyle: AppTextStyles.font16Bold.copyWith(
-                            color: AppColors.white,
+                            color: colorScheme.onSecondary,
                           ),
                           onTap: () {
                             final current = choice.onDay(
@@ -230,7 +231,7 @@ class HomeHeroSearchCardWidget extends HookWidget {
               child: Opacity(
                 opacity: collapse,
                 child: Material(
-                  color: AppColors.white,
+                  color: colorScheme.surfaceContainerHighest,
                   borderRadius: BorderRadius.circular(16.r),
                   child: InkWell(
                     onTap: pickTime,
@@ -242,15 +243,15 @@ class HomeHeroSearchCardWidget extends HookWidget {
                       ),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(16.r),
-                        border: const Border.fromBorderSide(
-                          BorderSide(color: AppColors.borderCard),
+                        border: Border.fromBorderSide(
+                          BorderSide(color: colorScheme.outlineVariant),
                         ),
                       ),
                       child: Row(
                         children: [
                           Icon(
                             AppIcons.searchRounded,
-                            color: AppColors.brandNavy,
+                            color: colorScheme.primary,
                             size: 20.r,
                           ),
                           vSpace(10),
@@ -265,7 +266,7 @@ class HomeHeroSearchCardWidget extends HookWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: AppTextStyles.font13SemiBold.copyWith(
-                                color: AppColors.textPrimary,
+                                color: colorScheme.onSurface,
                               ),
                             ),
                           ),

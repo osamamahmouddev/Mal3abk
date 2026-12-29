@@ -19,6 +19,7 @@ class TacticalPlayerProfileDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final name = member.playerName ?? '—';
     final avatarUrl = MediaUrl.resolve(member.avatarUrl);
     final role = switch (member.role) {
@@ -33,7 +34,7 @@ class TacticalPlayerProfileDialog extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.all(20.w),
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: colorScheme.surface,
           borderRadius: BorderRadius.circular(26.r),
           boxShadow: const [
             BoxShadow(
@@ -51,14 +52,14 @@ class TacticalPlayerProfileDialog extends StatelessWidget {
               child: IconButton(
                 tooltip: 'teams.tactics.player_card_close'.tr(context: context),
                 onPressed: () => Navigator.of(context).pop(),
-                icon: const Icon(AppIcons.closeRounded),
+                icon: Icon(AppIcons.closeRounded, color: colorScheme.onSurface),
               ),
             ),
             Container(
               width: 86.r,
               height: 86.r,
-              decoration: const BoxDecoration(
-                color: AppColors.brandNavy,
+              decoration: BoxDecoration(
+                color: colorScheme.primaryContainer,
                 shape: BoxShape.circle,
               ),
               clipBehavior: Clip.antiAlias,
@@ -67,7 +68,7 @@ class TacticalPlayerProfileDialog extends StatelessWidget {
                       child: Text(
                         _initials(name),
                         style: AppTextStyles.font24Bold.copyWith(
-                          color: AppColors.white,
+                          color: colorScheme.onPrimaryContainer,
                         ),
                       ),
                     )
@@ -78,7 +79,7 @@ class TacticalPlayerProfileDialog extends StatelessWidget {
                         child: Text(
                           _initials(name),
                           style: AppTextStyles.font24Bold.copyWith(
-                            color: AppColors.white,
+                            color: colorScheme.onPrimaryContainer,
                           ),
                         ),
                       ),
@@ -135,7 +136,7 @@ class _InfoPill extends StatelessWidget {
   Widget build(BuildContext context) {
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: AppColors.lightSurface,
+        color: Theme.of(context).colorScheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(14.r),
       ),
       child: Padding(

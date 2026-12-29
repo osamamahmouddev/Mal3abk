@@ -23,6 +23,7 @@ class LoginScreen extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final phoneController = useTextEditingController();
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     final routeArguments = ModalRoute.of(context)?.settings.arguments;
     final isOwner = useState(
       routeArguments is LoginRouteArguments && routeArguments.isVenueLogin,
@@ -36,7 +37,9 @@ class LoginScreen extends HookWidget {
           statusBarIconBrightness: Brightness.light,
           statusBarBrightness: Brightness.dark,
           systemNavigationBarColor: Theme.of(context).scaffoldBackgroundColor,
-          systemNavigationBarIconBrightness: Brightness.dark,
+          systemNavigationBarIconBrightness: isDarkMode
+              ? Brightness.light
+              : Brightness.dark,
         ),
         child: SafeArea(
           top: false,

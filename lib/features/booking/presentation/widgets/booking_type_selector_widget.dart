@@ -2,7 +2,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/app/app_spaces.dart';
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import 'booking_type_choice_widget.dart';
 import '../../../../core/styles/app_icons.dart';
@@ -58,7 +57,7 @@ class BookingTypeSelectorWidget extends StatelessWidget {
                   : 'booking.team_booking_unavailable_hint')
               .tr(context: context),
           style: AppTextStyles.font12Regular.copyWith(
-            color: AppColors.textBody,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
           ),
         ),
         hSpace(14),

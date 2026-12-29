@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 
 class SettingsSwitchTileWidget extends StatelessWidget {
@@ -19,20 +18,21 @@ class SettingsSwitchTileWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return SwitchListTile(
       title: Text(title, style: AppTextStyles.font14SemiBold),
       subtitle: Text(
         subtitle,
         style: AppTextStyles.font11Regular.copyWith(
-          color: AppColors.textSecondary,
+          color: colorScheme.onSurfaceVariant,
         ),
       ),
       value: value,
-      activeThumbColor: AppColors.white,
-      activeTrackColor: AppColors.brandNavy,
-      inactiveThumbColor: AppColors.white,
-      inactiveTrackColor: AppColors.borderInput,
-      trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
+      activeThumbColor: colorScheme.onSecondary,
+      activeTrackColor: colorScheme.secondary,
+      inactiveThumbColor: colorScheme.onSurfaceVariant,
+      inactiveTrackColor: colorScheme.surfaceContainerHighest,
+      trackOutlineColor: WidgetStatePropertyAll(colorScheme.outlineVariant),
       onChanged: onChanged,
     );
   }

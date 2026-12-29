@@ -4,7 +4,6 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/extensions/app_display_extensions.dart';
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/custom_app_bar_widget.dart';
 import '../../data/models/explore_filter_model.dart';
@@ -38,7 +37,7 @@ class FiltersAndSortScreen extends HookWidget {
     final current = filter.value;
 
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: CustomAppBarWidget(
         title: t('title'),
         isClose: true,
@@ -48,7 +47,7 @@ class FiltersAndSortScreen extends HookWidget {
             child: Text(
               t('clear'),
               style: AppTextStyles.font14SemiBold.copyWith(
-                color: AppColors.redText,
+                color: Theme.of(context).colorScheme.secondary,
               ),
             ),
           ),

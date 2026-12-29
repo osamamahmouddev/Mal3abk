@@ -30,7 +30,9 @@ class PitchSlotLegendItemWidget extends StatelessWidget {
       button: true,
       selected: isActive,
       child: Material(
-        color: isActive ? AppColors.lightSurface : AppColors.transparent,
+        color: isActive
+            ? Theme.of(context).colorScheme.surfaceContainerHighest
+            : AppColors.transparent,
         borderRadius: radius,
         child: InkWell(
           onTap: onTap,
@@ -56,7 +58,7 @@ class PitchSlotLegendItemWidget extends StatelessWidget {
                   label,
                   style: isActive
                       ? AppTextStyles.font12Bold.copyWith(
-                          color: AppColors.textPrimary,
+                          color: Theme.of(context).colorScheme.onSurface,
                         )
                       : AppTextStyles.font12Regular.copyWith(
                           color: AppColors.offlineBanner,

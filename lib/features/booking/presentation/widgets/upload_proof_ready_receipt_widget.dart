@@ -66,9 +66,9 @@ class UploadProofReadyReceiptWidget extends StatelessWidget {
                 Text(
                   'booking.upload.change'.tr(context: context),
                   style: AppTextStyles.font13SemiBold.copyWith(
-                    color: AppColors.brandNavy,
+                    color: Theme.of(context).colorScheme.primary,
                     decoration: TextDecoration.underline,
-                    decorationColor: AppColors.brandNavy,
+                    decorationColor: Theme.of(context).colorScheme.primary,
                   ),
                 ),
               ],

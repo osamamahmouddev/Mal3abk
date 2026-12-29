@@ -23,12 +23,13 @@ class TeamProfileFooterWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final navigator = Navigator.of(context);
     final outlineStyle = AppTextStyles.font15SemiBold.copyWith(
-      color: AppColors.brandNavy,
+      color: colorScheme.onSurface,
     );
     final primaryStyle = AppTextStyles.font16Bold.copyWith(
-      color: AppColors.white,
+      color: colorScheme.onSecondary,
     );
 
     if (!profile.isCallerMember) {

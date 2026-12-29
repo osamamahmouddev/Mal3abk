@@ -16,6 +16,7 @@ class MyTeamsHeaderActionsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -81,7 +82,7 @@ class MyTeamsHeaderActionsWidget extends StatelessWidget {
           padding: EdgeInsetsDirectional.only(start: 8.w, end: 3.w),
           child: PressScaleWidget(
             child: Material(
-              color: AppColors.white,
+              color: colorScheme.surface,
               borderRadius: BorderRadius.circular(10.r),
               child: InkWell(
                 borderRadius: BorderRadius.circular(10.r),
@@ -99,7 +100,7 @@ class MyTeamsHeaderActionsWidget extends StatelessWidget {
                     'teams.list.join_code'.tr(context: context),
                     maxLines: 1,
                     style: AppTextStyles.font12SemiBold.copyWith(
-                      color: AppColors.brandNavy,
+                      color: colorScheme.onSurface,
                     ),
                   ),
                 ),
@@ -109,7 +110,7 @@ class MyTeamsHeaderActionsWidget extends StatelessWidget {
         ),
         PressScaleWidget(
           child: Material(
-            color: AppColors.brandRed,
+            color: colorScheme.secondary,
             borderRadius: BorderRadius.circular(10.r),
             child: InkWell(
               borderRadius: BorderRadius.circular(10.r),
@@ -125,7 +126,7 @@ class MyTeamsHeaderActionsWidget extends StatelessWidget {
                     Icon(
                       AppIcons.addRounded,
                       size: 15.r,
-                      color: AppColors.white,
+                      color: colorScheme.onSecondary,
                     ),
                     Padding(
                       padding: EdgeInsetsDirectional.only(start: 2.w),
@@ -133,7 +134,7 @@ class MyTeamsHeaderActionsWidget extends StatelessWidget {
                         'teams.list.new_team'.tr(context: context),
                         maxLines: 1,
                         style: AppTextStyles.font11Bold.copyWith(
-                          color: AppColors.white,
+                          color: colorScheme.onSecondary,
                         ),
                       ),
                     ),

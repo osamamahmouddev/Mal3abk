@@ -26,10 +26,11 @@ class FilterSectionWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Container(
       padding: EdgeInsets.only(top: 12.h, bottom: 16.h),
-      decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(color: AppColors.lightSurface)),
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: colorScheme.outlineVariant)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

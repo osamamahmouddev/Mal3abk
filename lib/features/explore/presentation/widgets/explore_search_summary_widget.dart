@@ -35,6 +35,7 @@ class ExploreSearchSummaryWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final radius = BorderRadius.circular(14.r);
     final shadow = floating
         ? [
@@ -46,8 +47,8 @@ class ExploreSearchSummaryWidget extends StatelessWidget {
           ]
         : null;
     final background = floating
-        ? AppColors.white
-        : AppColors.lightGrayBackground;
+        ? colorScheme.surface
+        : colorScheme.surfaceContainerHighest;
 
     return Row(
       children: [
@@ -68,7 +69,7 @@ class ExploreSearchSummaryWidget extends StatelessWidget {
                       Icon(
                         AppIcons.searchRounded,
                         size: 18.r,
-                        color: AppColors.brandNavy,
+                        color: colorScheme.primary,
                       ),
                       vSpace(10),
                       Column(

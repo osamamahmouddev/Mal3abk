@@ -100,6 +100,7 @@ class _PitchTimeSlotTileWidgetState extends State<PitchTimeSlotTileWidget>
 
   /// The tile [t] of the way through the last live change (1 when settled).
   Widget _buildTile(BuildContext context, double t) {
+    final colorScheme = Theme.of(context).colorScheme;
     final booked = widget.isBooked;
     final selected = widget.isSelected && !booked;
     final animating = t < 1;
@@ -127,22 +128,24 @@ class _PitchTimeSlotTileWidgetState extends State<PitchTimeSlotTileWidget>
     )!;
 
     final restingBackground = booked
-        ? AppColors.lightSurface
-        : (selected ? AppColors.brandNavy : AppColors.white);
+        ? colorScheme.surfaceContainerHighest
+        : (selected ? colorScheme.primaryContainer : colorScheme.surface);
     final background = animating && _closing
         ? Color.lerp(
-            _wasSelected ? AppColors.brandNavy : AppColors.white,
-            AppColors.lightSurface,
+            _wasSelected ? colorScheme.primaryContainer : colorScheme.surface,
+            colorScheme.surfaceContainerHighest,
             settle,
           )!
         : restingBackground;
     final timeColor = booked
         ? Color.lerp(
-            _wasSelected ? AppColors.white : AppColors.textPrimary,
-            AppColors.textDisabled,
+            _wasSelected
+                ? colorScheme.onPrimaryContainer
+                : colorScheme.onSurface,
+            colorScheme.onSurfaceVariant,
             animating ? settle : 1,
           )!
-        : (selected ? AppColors.white : AppColors.textPrimary);
+        : (selected ? colorScheme.onPrimaryContainer : colorScheme.onSurface);
 
     // A dip while it closes, a small lift when it opens again.
     final scale = !animating
@@ -178,7 +181,9 @@ class _PitchTimeSlotTileWidgetState extends State<PitchTimeSlotTileWidget>
               ? Text(
                   'explore.slots.next_day'.tr(context: context),
                   style: AppTextStyles.font10Bold.copyWith(
-                    color: selected ? AppColors.white : AppColors.brandRed,
+                    color: selected
+                        ? colorScheme.onPrimaryContainer
+                        : colorScheme.error,
                   ),
                 )
               : null);

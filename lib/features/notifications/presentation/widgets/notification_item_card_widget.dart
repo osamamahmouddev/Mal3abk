@@ -26,8 +26,11 @@ class NotificationItemCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return CustomCardWidget(
-      backgroundColor: isUnread ? AppColors.white : AppColors.lightSurface,
+      backgroundColor: isUnread
+          ? colorScheme.surface
+          : colorScheme.surfaceContainerHighest,
       margin: EdgeInsets.only(bottom: 10.h),
       onTap: onTap,
       child: Row(
@@ -36,8 +39,8 @@ class NotificationItemCardWidget extends StatelessWidget {
           CircleAvatar(
             radius: 20.r,
             backgroundColor: isUnread
-                ? AppColors.lightSurface
-                : AppColors.white,
+                ? colorScheme.surfaceContainerHighest
+                : colorScheme.surface,
             child: IconTheme(
               data: IconThemeData(color: iconColor, size: 22.sp),
               child: icon,

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 
 class BookingDetailRowWidget extends StatelessWidget {
@@ -52,7 +51,7 @@ class BookingDetailRowWidget extends StatelessWidget {
                         (isBold
                             ? AppTextStyles.font15Bold
                             : AppTextStyles.font14Regular.copyWith(
-                                color: AppColors.textPrimary,
+                                color: Theme.of(context).colorScheme.onSurface,
                               )),
                   ),
                 ),

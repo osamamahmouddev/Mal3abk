@@ -4,7 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/extensions/app_display_extensions.dart';
 import '../../../../core/routes/routes.dart';
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/utils/media_url.dart';
 import '../../../../core/utils/cairo_time.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
@@ -23,6 +22,7 @@ class TeamMembersCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final lang = context.locale.languageCode;
 
     return CustomCardWidget(
@@ -57,7 +57,7 @@ class TeamMembersCardWidget extends StatelessWidget {
                   ? null
                   : () => showModalBottomSheet<void>(
                       context: context,
-                      backgroundColor: AppColors.white,
+                      backgroundColor: colorScheme.surface,
                       builder: (_) => BlocProvider.value(
                         value: context.read<TeamActionCubit>(),
                         child: TeamMemberOptionsSheetWidget(

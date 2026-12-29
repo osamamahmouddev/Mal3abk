@@ -5,7 +5,6 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/extensions/app_display_extensions.dart';
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/utils/cairo_time.dart';
 import '../../../../core/widgets/custom_chip_widget.dart';
@@ -46,6 +45,7 @@ class ChallengeSchedulePickerWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final lang = context.locale.languageCode;
+    final colorScheme = Theme.of(context).colorScheme;
     final today = CairoTime.today();
     final nowHour = CairoTime.now().hour;
     final isToday = day == today;
@@ -71,7 +71,9 @@ class ChallengeSchedulePickerWidget extends StatelessWidget {
             itemBuilder: (context, index) {
               final option = today.add(Duration(days: index));
               final selected = option == day;
-              final fg = selected ? AppColors.white : AppColors.textPrimary;
+              final fg = selected
+                  ? colorScheme.onPrimary
+                  : colorScheme.onSurface;
               return GestureDetector(
                 onTap: () => select(() => onDayChanged(option)),
                 child: AnimatedContainer(
@@ -79,12 +81,12 @@ class ChallengeSchedulePickerWidget extends StatelessWidget {
                   width: 58.w,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: selected ? AppColors.brandNavy : AppColors.white,
+                    color: selected ? colorScheme.primary : colorScheme.surface,
                     borderRadius: BorderRadius.circular(12.r),
                     border: Border.all(
                       color: selected
-                          ? AppColors.brandNavy
-                          : AppColors.borderInput,
+                          ? colorScheme.primary
+                          : colorScheme.outline,
                     ),
                   ),
                   child: Column(
@@ -96,8 +98,8 @@ class ChallengeSchedulePickerWidget extends StatelessWidget {
                             : CairoTime.weekday(option, lang),
                         style: AppTextStyles.font11Regular.copyWith(
                           color: selected
-                              ? AppColors.onNavyMuted
-                              : AppColors.textSecondary,
+                              ? colorScheme.onPrimary.withValues(alpha: 0.75)
+                              : colorScheme.onSurfaceVariant,
                         ),
                       ),
                       Text(

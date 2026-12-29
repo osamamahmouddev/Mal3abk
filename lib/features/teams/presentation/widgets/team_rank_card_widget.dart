@@ -32,12 +32,17 @@ class TeamRankCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Container(
       height: 69.h,
       padding: EdgeInsets.symmetric(horizontal: 14.w),
       decoration: BoxDecoration(
-        color: isMyTeam ? AppColors.goldLight : null,
-        border: const Border(top: BorderSide(color: AppColors.lightSurface)),
+        color: isMyTeam
+            ? (Theme.of(context).brightness == Brightness.dark
+                  ? AppColors.goldDark.withValues(alpha: .34)
+                  : AppColors.goldLight)
+            : colorScheme.surface,
+        border: Border(top: BorderSide(color: colorScheme.outlineVariant)),
       ),
       child: Row(
         children: [
@@ -82,7 +87,7 @@ class TeamRankCardWidget extends StatelessWidget {
               record,
               textAlign: TextAlign.center,
               style: AppTextStyles.font12Regular.copyWith(
-                color: AppColors.textBody,
+                color: colorScheme.onSurfaceVariant,
               ),
             ),
           ),
@@ -108,11 +113,12 @@ class _TeamAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final resolvedLogo = MediaUrl.resolve(logoUrl);
     const size = 32.0;
     final placeholder = Text(
       initials,
-      style: AppTextStyles.font11Bold.copyWith(color: AppColors.brandNavy),
+      style: AppTextStyles.font11Bold.copyWith(color: colorScheme.onSurface),
     );
 
     return Container(
@@ -120,8 +126,8 @@ class _TeamAvatar extends StatelessWidget {
       height: size.r,
       alignment: Alignment.center,
       clipBehavior: Clip.antiAlias,
-      decoration: const BoxDecoration(
-        color: AppColors.lightSurface,
+      decoration: BoxDecoration(
+        color: colorScheme.surfaceContainerHighest,
         shape: BoxShape.circle,
       ),
       child: resolvedLogo == null || resolvedLogo.isEmpty

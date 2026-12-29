@@ -18,6 +18,7 @@ class VenueAmenitiesTabWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final lang = context.locale.languageCode;
+    final colorScheme = Theme.of(context).colorScheme;
     if (facilities.isEmpty) {
       return EmptyNoteBoxWidget(
         text: 'explore.venue.no_amenities'.tr(context: context),
@@ -31,9 +32,9 @@ class VenueAmenitiesTabWidget extends StatelessWidget {
         Container(
           padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
           decoration: BoxDecoration(
-            color: AppColors.white,
+            color: colorScheme.surface,
             borderRadius: BorderRadius.circular(16.r),
-            border: Border.all(color: AppColors.borderCard),
+            border: Border.all(color: colorScheme.outlineVariant),
           ),
           child: Row(
             children: [
@@ -62,7 +63,7 @@ class VenueAmenitiesTabWidget extends StatelessWidget {
                         args: [facilities.length.toLocalizedDigits(lang)],
                       ),
                       style: AppTextStyles.font12Medium.copyWith(
-                        color: AppColors.textMuted,
+                        color: colorScheme.onSurfaceVariant,
                       ),
                     ),
                   ],
@@ -117,9 +118,9 @@ class VenueAmenitiesTabWidget extends StatelessWidget {
             return Container(
               padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
               decoration: BoxDecoration(
-                color: AppColors.white,
+                color: colorScheme.surface,
                 borderRadius: BorderRadius.circular(14.r),
-                border: Border.all(color: AppColors.borderCard),
+                border: Border.all(color: colorScheme.outlineVariant),
               ),
               child: Row(
                 children: [

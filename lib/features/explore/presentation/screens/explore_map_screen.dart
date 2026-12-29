@@ -22,9 +22,11 @@ class ExploreMapScreen extends StatelessWidget {
               borderRadius: BorderRadius.vertical(
                 bottom: Radius.circular(28.r),
               ),
-              child: const ColoredBox(
-                color: AppColors.mapBackground,
-                child: ExploreMapViewBlocConsumer(),
+              child: ColoredBox(
+                color: Theme.of(context).brightness == Brightness.dark
+                    ? Theme.of(context).colorScheme.surface
+                    : AppColors.mapBackground,
+                child: const ExploreMapViewBlocConsumer(),
               ),
             ),
           ),

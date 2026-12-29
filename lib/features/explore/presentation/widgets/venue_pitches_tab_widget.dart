@@ -4,7 +4,6 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/extensions/app_display_extensions.dart';
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/empty_note_box_widget.dart';
 import '../../../../core/widgets/info_note_card_widget.dart';
@@ -38,7 +37,7 @@ class VenuePitchesTabWidget extends StatelessWidget {
             child: Text(
               t('pitches_photos_hint'),
               style: AppTextStyles.font12Regular.copyWith(
-                color: AppColors.textSecondary,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
             ),
           ),

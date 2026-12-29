@@ -117,7 +117,7 @@ class VenuePitchOptionCardWidget extends StatelessWidget {
                 Text(
                   subtitle,
                   style: AppTextStyles.font12Regular.copyWith(
-                    color: AppColors.textSecondary,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                 ),
                 if (hasPhotos) ...[

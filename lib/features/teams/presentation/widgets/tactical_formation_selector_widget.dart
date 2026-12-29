@@ -6,7 +6,6 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/extensions/app_display_extensions.dart';
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/custom_chip_widget.dart';
 import '../../../../core/widgets/soccer_ball_icon_widget.dart';
@@ -23,6 +22,7 @@ class TacticalFormationSelectorWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final lang = context.locale.languageCode;
     final cubit = context.read<TacticalBoardCubit>();
+    final colorScheme = Theme.of(context).colorScheme;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -30,9 +30,9 @@ class TacticalFormationSelectorWidget extends StatelessWidget {
         Container(
           padding: EdgeInsets.all(12.w),
           decoration: BoxDecoration(
-            color: AppColors.white,
+            color: colorScheme.surface,
             borderRadius: BorderRadius.circular(16.r),
-            border: Border.all(color: AppColors.borderCard),
+            border: Border.all(color: colorScheme.outlineVariant),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -41,7 +41,7 @@ class TacticalFormationSelectorWidget extends StatelessWidget {
                 icon: Icon(
                   Icons.groups_2_outlined,
                   size: 18.r,
-                  color: AppColors.brandNavy,
+                  color: colorScheme.onSurface,
                 ),
                 title: 'teams.tactics.size_section'.tr(context: context),
               ),
@@ -70,7 +70,7 @@ class TacticalFormationSelectorWidget extends StatelessWidget {
               ),
               Padding(
                 padding: EdgeInsets.symmetric(vertical: 10.h),
-                child: const Divider(height: 1, color: AppColors.borderCard),
+                child: Divider(height: 1, color: colorScheme.outlineVariant),
               ),
               _SelectorHeading(
                 icon: SoccerBallIconWidget(size: 18.r),

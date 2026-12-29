@@ -26,6 +26,7 @@ class ChallengeTeamLineupCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final tactics = profile.tactics;
     final playerCount = profile.roster.length;
 
@@ -73,7 +74,7 @@ class ChallengeTeamLineupCardWidget extends StatelessWidget {
                               args: [playerCount.toString()],
                             ),
                             style: AppTextStyles.font12Regular.copyWith(
-                              color: AppColors.textSecondary,
+                              color: colorScheme.onSurfaceVariant,
                             ),
                           ),
                         ],
@@ -103,7 +104,7 @@ class ChallengeTeamLineupCardWidget extends StatelessWidget {
             Container(
               padding: EdgeInsets.all(16.w),
               decoration: BoxDecoration(
-                color: AppColors.lightSurface,
+                color: colorScheme.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(16.r),
               ),
               child: Column(
@@ -113,7 +114,7 @@ class ChallengeTeamLineupCardWidget extends StatelessWidget {
                   Text(
                     'matches.matchup_lineup_missing'.tr(context: context),
                     style: AppTextStyles.font12Medium.copyWith(
-                      color: AppColors.textSecondary,
+                      color: colorScheme.onSurfaceVariant,
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -141,7 +142,7 @@ class ChallengeTeamLineupCardWidget extends StatelessWidget {
                   child: Text(
                     tactics.formationName,
                     style: AppTextStyles.font12Bold.copyWith(
-                      color: AppColors.brandNavy,
+                      color: colorScheme.secondary,
                     ),
                   ),
                 ),
@@ -165,7 +166,7 @@ class ChallengeTeamLineupCardWidget extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: member.isCaptain
                           ? AppColors.goldLight
-                          : AppColors.lightSurface,
+                          : colorScheme.surfaceContainerHighest,
                       borderRadius: BorderRadius.circular(18.r),
                     ),
                     child: Text(
@@ -173,7 +174,7 @@ class ChallengeTeamLineupCardWidget extends StatelessWidget {
                       style: AppTextStyles.font11Regular.copyWith(
                         color: member.isCaptain
                             ? AppColors.goldDark
-                            : AppColors.textPrimary,
+                            : colorScheme.onSurface,
                       ),
                     ),
                   ),
@@ -191,7 +192,7 @@ class ChallengeTeamLineupCardWidget extends StatelessWidget {
             Text(
               'matches.matchup_join_note'.tr(context: context),
               style: AppTextStyles.font11Regular.copyWith(
-                color: AppColors.textSecondary,
+                color: colorScheme.onSurfaceVariant,
               ),
               textAlign: TextAlign.center,
             ),

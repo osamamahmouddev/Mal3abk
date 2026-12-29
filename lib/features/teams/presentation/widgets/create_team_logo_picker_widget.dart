@@ -73,7 +73,7 @@ class CreateTeamLogoPickerWidget extends StatelessWidget {
               Text(
                 'teams.create.logo_label'.tr(context: context),
                 style: AppTextStyles.font16Bold.copyWith(
-                  color: AppColors.textPrimary,
+                  color: Theme.of(context).colorScheme.onSurface,
                 ),
               ),
               hSpace(8),
@@ -97,8 +97,8 @@ class CreateTeamLogoPickerWidget extends StatelessWidget {
                           shape: BoxShape.circle,
                           border: Border.all(
                             color: index == selectedColorIndex
-                                ? AppColors.brandNavy
-                                : AppColors.borderInput,
+                                ? Theme.of(context).colorScheme.primary
+                                : Theme.of(context).colorScheme.outline,
                             width: index == selectedColorIndex ? 2 : 1,
                           ),
                         ),
@@ -121,8 +121,9 @@ class CreateTeamLogoPickerWidget extends StatelessWidget {
                   child: Text(
                     'teams.create.upload_logo'.tr(context: context),
                     style: AppTextStyles.font12SemiBold.copyWith(
-                      color: AppColors.brandNavy,
+                      color: Theme.of(context).colorScheme.primary,
                       decoration: TextDecoration.underline,
+                      decorationColor: Theme.of(context).colorScheme.primary,
                     ),
                   ),
                 ),

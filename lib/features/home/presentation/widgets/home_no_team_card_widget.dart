@@ -13,10 +13,11 @@ class HomeNoTeamCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: colorScheme.surface,
         borderRadius: BorderRadius.circular(16.r),
         border: Border.all(color: AppColors.borderInput),
       ),
@@ -46,7 +47,7 @@ class HomeNoTeamCardWidget extends StatelessWidget {
             borderRadius: 10,
             padding: EdgeInsets.symmetric(horizontal: 12.w),
             textStyle: AppTextStyles.font13Bold.copyWith(
-              color: AppColors.white,
+              color: colorScheme.onSecondary,
             ),
             onTap: () => Navigator.of(context).pushNamed(AppRoutes.createTeam),
           ),
@@ -59,7 +60,7 @@ class HomeNoTeamCardWidget extends StatelessWidget {
             borderColor: AppColors.borderInput,
             padding: EdgeInsets.symmetric(horizontal: 10.w),
             textStyle: AppTextStyles.font13SemiBold.copyWith(
-              color: AppColors.brandNavy,
+              color: colorScheme.onSurface,
             ),
             onTap: () =>
                 Navigator.of(context).pushNamed(AppRoutes.joinTeamByCode),

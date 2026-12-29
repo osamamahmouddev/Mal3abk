@@ -101,6 +101,7 @@ class _RecentlyViewedVenueCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final radius = BorderRadius.circular(22.r);
 
     return Container(
@@ -110,11 +111,11 @@ class _RecentlyViewedVenueCard extends StatelessWidget {
         boxShadow: AppShadows.card,
       ),
       child: Material(
-        color: AppColors.white,
+        color: colorScheme.surface,
         clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(
           borderRadius: radius,
-          side: const BorderSide(color: AppColors.borderCard),
+          side: BorderSide(color: colorScheme.outlineVariant),
         ),
         child: InkWell(
           onTap: onTap,
@@ -143,7 +144,10 @@ class _RecentlyViewedVenueCard extends StatelessWidget {
                       hSpace(3),
                       if (price.isNotEmpty)
                         Text(
-                          'explore.slots.from'.tr(context: context, args: [price]),
+                          'explore.slots.from'.tr(
+                            context: context,
+                            args: [price],
+                          ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           textAlign: TextAlign.end,

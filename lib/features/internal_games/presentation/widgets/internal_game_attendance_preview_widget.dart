@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
-import '../../../../core/styles/app_colors.dart';
 import '../../data/models/internal_game_participant_model.dart';
 import 'internal_game_attendee_avatar_widget.dart';
 
@@ -12,6 +11,7 @@ class InternalGameAttendancePreviewWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     const maxVisiblePlayers = 5;
     final visiblePlayers = players.take(maxVisiblePlayers).toList();
     final avatarSize = 24.r;
@@ -32,14 +32,17 @@ class InternalGameAttendancePreviewWidget extends StatelessWidget {
               height: avatarSize,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: AppColors.white,
+                color: colorScheme.surface,
                 shape: BoxShape.circle,
-                border: Border.all(color: AppColors.borderCard, width: 1.2),
+                border: Border.all(
+                  color: colorScheme.outlineVariant,
+                  width: 1.2,
+                ),
               ),
               child: Icon(
                 Icons.add_rounded,
                 size: 15.r,
-                color: AppColors.textSecondary,
+                color: colorScheme.onSurfaceVariant,
               ),
             ),
           ),

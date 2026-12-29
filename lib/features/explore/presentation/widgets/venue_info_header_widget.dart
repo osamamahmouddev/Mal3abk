@@ -23,7 +23,7 @@ class VenueInfoHeaderWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: AppColors.white,
+      color: Theme.of(context).colorScheme.surface,
       padding: EdgeInsets.fromLTRB(16.w, 10.h, 16.w, 16.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

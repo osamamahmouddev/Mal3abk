@@ -4,7 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/app/app_spaces.dart';
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
 import '../../../teams/data/models/formation_model.dart';
@@ -75,6 +74,7 @@ class InternalGameLineupWidgetState extends State<InternalGameLineupWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final size = widget.game.playersPerSide;
     final positions = FormationModel.forSize(size).first.positions;
     final unplaced = widget.game.participants
@@ -91,7 +91,7 @@ class InternalGameLineupWidgetState extends State<InternalGameLineupWidget> {
           Text(
             'internal_games.lineup'.tr(context: context),
             style: AppTextStyles.font16Bold.copyWith(
-              color: AppColors.brandNavy,
+              color: colorScheme.secondary,
             ),
           ),
           hSpace(4),
@@ -182,16 +182,16 @@ class InternalGameLineupWidgetState extends State<InternalGameLineupWidget> {
                       ),
                       decoration: BoxDecoration(
                         color: selectedPlayerId == player.playerId
-                            ? AppColors.brandNavy
-                            : Theme.of(context).scaffoldBackgroundColor,
+                            ? colorScheme.primaryContainer
+                            : colorScheme.surfaceContainerHighest,
                         borderRadius: BorderRadius.circular(999.r),
                       ),
                       child: Text(
                         player.playerName,
                         style: AppTextStyles.font12SemiBold.copyWith(
                           color: selectedPlayerId == player.playerId
-                              ? AppColors.white
-                              : AppColors.brandNavy,
+                              ? colorScheme.onPrimaryContainer
+                              : colorScheme.onSurface,
                         ),
                       ),
                     ),

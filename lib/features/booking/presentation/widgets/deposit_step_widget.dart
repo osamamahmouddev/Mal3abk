@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/app/app_spaces.dart';
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 
 class DepositStepWidget extends StatelessWidget {
@@ -23,13 +22,15 @@ class DepositStepWidget extends StatelessWidget {
           width: 26.r,
           height: 26.r,
           alignment: Alignment.center,
-          decoration: const BoxDecoration(
-            color: AppColors.brandNavy,
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.primary,
             shape: BoxShape.circle,
           ),
           child: Text(
             number,
-            style: AppTextStyles.font13Bold.copyWith(color: AppColors.white),
+            style: AppTextStyles.font13Bold.copyWith(
+              color: Theme.of(context).colorScheme.onPrimary,
+            ),
           ),
         ),
         vSpace(10),
@@ -37,7 +38,7 @@ class DepositStepWidget extends StatelessWidget {
           child: Text(
             text,
             style: AppTextStyles.font14Regular.copyWith(
-              color: AppColors.textPrimary,
+              color: Theme.of(context).colorScheme.onSurface,
             ),
           ),
         ),

@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/app/app_spaces.dart';
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_icons.dart';
 import '../../../../core/styles/app_text_styles.dart';
 
@@ -23,14 +22,14 @@ class UploadProofEmptyDropzoneWidget extends StatelessWidget {
             width: 56.r,
             height: 56.r,
             alignment: Alignment.center,
-            decoration: const BoxDecoration(
-              color: AppColors.lightSurface,
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.surfaceContainerHighest,
               shape: BoxShape.circle,
             ),
             child: Icon(
               AppIcons.upload,
               size: 26.r,
-              color: AppColors.brandNavy,
+              color: Theme.of(context).colorScheme.primary,
             ),
           ),
           hSpace(8),
@@ -47,9 +46,9 @@ class UploadProofEmptyDropzoneWidget extends StatelessWidget {
           Text(
             'booking.upload.pick'.tr(context: context),
             style: AppTextStyles.font13SemiBold.copyWith(
-              color: AppColors.brandNavy,
+              color: Theme.of(context).colorScheme.primary,
               decoration: TextDecoration.underline,
-              decorationColor: AppColors.brandNavy,
+              decorationColor: Theme.of(context).colorScheme.primary,
             ),
           ),
         ],

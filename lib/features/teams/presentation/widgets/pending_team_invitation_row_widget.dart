@@ -28,6 +28,7 @@ class PendingTeamInvitationRowWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final name =
         invitation.invitedPlayerName ??
         'teams.invite.pending_player'.tr(context: context);
@@ -53,10 +54,10 @@ class PendingTeamInvitationRowWidget extends StatelessWidget {
             height: 42.h,
             borderRadius: 12,
             isLoading: cancelling,
-            backgroundColor: AppColors.white,
-            borderColor: AppColors.borderInput,
+            backgroundColor: colorScheme.surface,
+            borderColor: colorScheme.outline,
             textStyle: AppTextStyles.font13SemiBold.copyWith(
-              color: AppColors.brandNavy,
+              color: colorScheme.primary,
             ),
             onTap: onCancel,
           ),

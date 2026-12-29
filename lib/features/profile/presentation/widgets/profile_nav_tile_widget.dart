@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/app/app_spaces.dart';
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/styles/app_icons.dart';
 
@@ -22,8 +21,9 @@ class ProfileNavTileWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return ListTile(
-      leading: Icon(icon, color: AppColors.brandNavy, size: 22.sp),
+      leading: Icon(icon, color: colorScheme.onSurfaceVariant, size: 22.sp),
       title: Text(title, style: AppTextStyles.font14Medium),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
@@ -37,7 +37,7 @@ class ProfileNavTileWidget extends StatelessWidget {
                 ? AppIcons.arrowBackIosNewRounded
                 : AppIcons.arrowForwardIosRounded,
             size: 14.sp,
-            color: AppColors.textSecondary,
+            color: colorScheme.onSurfaceVariant,
           ),
         ],
       ),

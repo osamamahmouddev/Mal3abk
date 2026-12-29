@@ -47,6 +47,7 @@ class VenueReasonSheetWidget extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final controller = useTextEditingController();
     final reason = useValueListenable(controller).text.trim();
 
@@ -54,7 +55,7 @@ class VenueReasonSheetWidget extends HookWidget {
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: Container(
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: colorScheme.surface,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
         ),
         padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 20.h),
@@ -81,11 +82,11 @@ class VenueReasonSheetWidget extends HookWidget {
                       label: Text(p),
                       selected: reason == p,
                       onSelected: (_) => controller.text = p,
-                      selectedColor: AppColors.brandNavy,
+                      selectedColor: colorScheme.secondary,
                       labelStyle: AppTextStyles.font13SemiBold.copyWith(
                         color: reason == p
-                            ? AppColors.white
-                            : AppColors.textBody,
+                            ? colorScheme.onSecondary
+                            : colorScheme.onSurface,
                       ),
                       showCheckmark: false,
                     ),
@@ -119,9 +120,9 @@ class VenueReasonSheetWidget extends HookWidget {
                 height: 50.h,
                 borderRadius: 14,
                 enabled: reason.isNotEmpty && reason.length <= 500,
-                backgroundColor: AppColors.brandRed,
+                backgroundColor: colorScheme.secondary,
                 textStyle: AppTextStyles.font15Bold.copyWith(
-                  color: AppColors.white,
+                  color: colorScheme.onSecondary,
                 ),
                 onTap: () => Navigator.of(context).pop(reason),
               ),

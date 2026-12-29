@@ -57,6 +57,7 @@ class HomeNearbyPitchCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final radius = BorderRadius.circular(20.r);
     final placeholder = SvgPicture.asset(
       AppAssets.pitchThumbWide,
@@ -96,11 +97,11 @@ class HomeNearbyPitchCardWidget extends StatelessWidget {
         boxShadow: AppShadows.card,
       ),
       child: Material(
-        color: AppColors.white,
+        color: colorScheme.surface,
         clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(
           borderRadius: radius,
-          side: const BorderSide(color: AppColors.borderCard),
+          side: BorderSide(color: colorScheme.outlineVariant),
         ),
         child: InkWell(
           onTap: onTap,
@@ -204,7 +205,9 @@ class HomeNearbyPitchCardWidget extends StatelessWidget {
                   children: [
                     Text(
                       name,
-                      style: AppTextStyles.font14Bold,
+                      style: AppTextStyles.font14Bold.copyWith(
+                        color: colorScheme.onSurface,
+                      ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -220,7 +223,9 @@ class HomeNearbyPitchCardWidget extends StatelessWidget {
                         Expanded(
                           child: Text(
                             dist,
-                            style: AppTextStyles.font12Regular,
+                            style: AppTextStyles.font12Regular.copyWith(
+                              color: colorScheme.onSurfaceVariant,
+                            ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),

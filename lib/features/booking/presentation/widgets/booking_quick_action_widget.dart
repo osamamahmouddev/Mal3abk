@@ -19,10 +19,11 @@ class BookingQuickActionWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final radius = BorderRadius.circular(12.r);
 
     return Material(
-      color: AppColors.white,
+      color: colorScheme.surface,
       shape: RoundedRectangleBorder(
         borderRadius: radius,
         side: const BorderSide(color: AppColors.border),
@@ -36,12 +37,12 @@ class BookingQuickActionWidget extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 20.r, color: AppColors.brandNavy),
+              Icon(icon, size: 20.r, color: colorScheme.onSurfaceVariant),
               hSpace(4),
               Text(
                 label,
                 style: AppTextStyles.font12SemiBold.copyWith(
-                  color: AppColors.brandNavy,
+                  color: colorScheme.onSurface,
                 ),
               ),
             ],

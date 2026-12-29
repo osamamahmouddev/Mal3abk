@@ -23,6 +23,7 @@ class LeaveTeamScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     String t(String key) => 'teams.leave.$key'.tr(context: context);
+    final colorScheme = Theme.of(context).colorScheme;
     final warnStyle = AppTextStyles.font13Regular.copyWith(
       color: AppColors.goldText,
       height: 21 / 13,
@@ -44,7 +45,7 @@ class LeaveTeamScreen extends StatelessWidget {
                   height: 54.h,
                   borderRadius: 16,
                   textStyle: AppTextStyles.font15SemiBold.copyWith(
-                    color: AppColors.brandNavy,
+                    color: colorScheme.onSurface,
                   ),
                   onTap: () => Navigator.of(context).pop(),
                 ),

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 
 class HomeHeroPillWidget extends StatelessWidget {
@@ -18,9 +17,10 @@ class HomeHeroPillWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final radius = BorderRadius.circular(10.r);
     return Material(
-      color: AppColors.white,
+      color: colorScheme.surface,
       borderRadius: radius,
       child: InkWell(
         onTap: onTap,
@@ -33,7 +33,7 @@ class HomeHeroPillWidget extends StatelessWidget {
               Text(
                 title,
                 style: AppTextStyles.font11Regular.copyWith(
-                  color: AppColors.textMuted,
+                  color: colorScheme.onSurfaceVariant,
                 ),
               ),
               Text(
@@ -41,7 +41,7 @@ class HomeHeroPillWidget extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppTextStyles.font13Bold.copyWith(
-                  color: AppColors.brandNavy,
+                  color: colorScheme.onSurface,
                 ),
               ),
             ],

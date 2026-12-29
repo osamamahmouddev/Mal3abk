@@ -3,7 +3,6 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/animations/turf_shimmer_widget.dart';
 import '../../../../core/app/app_spaces.dart';
-import '../../../../core/styles/app_colors.dart';
 
 /// The filter chip sections while they load, in the real sections' shape: a
 /// title and a row of chip-sized blocks, so nothing jumps once the options
@@ -13,12 +12,13 @@ class FilterReferenceSectionsSkeletonWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final block = BoxDecoration(
-      color: AppColors.lightSurface,
+      color: colorScheme.surfaceContainerHighest,
       borderRadius: BorderRadius.circular(8.r),
     );
     final chip = BoxDecoration(
-      color: AppColors.lightSurface,
+      color: colorScheme.surfaceContainerHighest,
       borderRadius: BorderRadius.circular(10.r),
     );
 
@@ -28,9 +28,9 @@ class FilterReferenceSectionsSkeletonWidget extends StatelessWidget {
           for (var section = 0; section < 3; section++)
             Container(
               padding: EdgeInsets.only(top: 12.h, bottom: 16.h),
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 border: Border(
-                  bottom: BorderSide(color: AppColors.lightSurface),
+                  bottom: BorderSide(color: colorScheme.outlineVariant),
                 ),
               ),
               child: Column(

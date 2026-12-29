@@ -22,6 +22,7 @@ class ExploreFilterButtonWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final radius = BorderRadius.circular(14.r);
 
     return Stack(
@@ -40,7 +41,7 @@ class ExploreFilterButtonWidget extends StatelessWidget {
                 child: Icon(
                   AppIcons.tuneRounded,
                   size: 20.r,
-                  color: AppColors.brandNavy,
+                  color: colorScheme.primary,
                 ),
               ),
             ),

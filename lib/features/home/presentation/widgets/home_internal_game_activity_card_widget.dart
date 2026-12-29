@@ -25,6 +25,7 @@ class HomeInternalGameActivityCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final locale = context.locale.languageCode;
     final me = game.participants.where((player) => player.isMe).firstOrNull;
     final attendanceLabel = me?.attendance == null
@@ -45,7 +46,7 @@ class HomeInternalGameActivityCardWidget extends StatelessWidget {
                 height: 42.r,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: AppColors.brandNavy,
+                  color: colorScheme.primary,
                   borderRadius: BorderRadius.circular(14.r),
                 ),
                 child: SoccerBallIconWidget(size: 27.r),
@@ -63,7 +64,7 @@ class HomeInternalGameActivityCardWidget extends StatelessWidget {
                       maxLines: 2,
                       overflow: TextOverflow.clip,
                       style: AppTextStyles.font14Bold.copyWith(
-                        color: AppColors.brandNavy,
+                        color: colorScheme.onSurface,
                       ),
                     ),
                     hSpace(3),
@@ -138,7 +139,7 @@ class HomeInternalGameActivityCardWidget extends StatelessWidget {
                     ? attendanceLabel
                     : 'home.activity.view_internal_game'.tr(context: context),
                 style: AppTextStyles.font12Bold.copyWith(
-                  color: AppColors.brandNavy,
+                  color: colorScheme.secondary,
                 ),
               ),
             ],

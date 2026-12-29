@@ -20,6 +20,7 @@ class HomeChatUnreadButtonWidget extends StatelessWidget {
     builder: (context, activityState) =>
         BlocBuilder<ChatUnreadCubit, ChatUnreadState>(
           builder: (context, unreadState) {
+            final colorScheme = Theme.of(context).colorScheme;
             final summary = unreadState.summary;
             final primaryTeamId = activityState is HomeTeamActivitySuccess
                 ? activityState.activity.firstTeamId
@@ -36,7 +37,7 @@ class HomeChatUnreadButtonWidget extends StatelessWidget {
             return Padding(
               padding: EdgeInsetsDirectional.only(end: 8.w),
               child: Material(
-                color: AppColors.lightGrayBackground,
+                color: colorScheme.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(12.r),
                 child: InkWell(
                   borderRadius: BorderRadius.circular(12.r),
@@ -82,7 +83,7 @@ class HomeChatUnreadButtonWidget extends StatelessWidget {
                         Icon(
                           AppIcons.chatBubbleOutline,
                           size: 26.r,
-                          color: AppColors.brandNavy,
+                          color: colorScheme.onSurface,
                         ),
                         if (unreadCount > 0)
                           PositionedDirectional(
@@ -102,7 +103,7 @@ class HomeChatUnreadButtonWidget extends StatelessWidget {
                               child: Text(
                                 unreadCount > 99 ? '99+' : '$unreadCount',
                                 style: TextStyle(
-                                  color: AppColors.white,
+                                  color: colorScheme.onSecondary,
                                   fontSize: 9.sp,
                                 ),
                               ),

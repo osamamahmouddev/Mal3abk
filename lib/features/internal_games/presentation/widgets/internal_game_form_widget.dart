@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import '../../../../core/app/app_spaces.dart';
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/custom_text_form_field.dart';
 import '../../data/models/internal_game_form_route_model.dart';
@@ -114,7 +113,7 @@ class InternalGameFormWidgetState extends State<InternalGameFormWidget> {
           'internal_games.pin_start_time'.tr(context: context),
           style: AppTextStyles.font13SemiBold,
         ),
-        activeColor: AppColors.brandNavy,
+        activeColor: Theme.of(context).colorScheme.secondary,
         controlAffinity: ListTileControlAffinity.leading,
         onChanged: (value) => setState(() => pinStartTime = value ?? false),
       ),

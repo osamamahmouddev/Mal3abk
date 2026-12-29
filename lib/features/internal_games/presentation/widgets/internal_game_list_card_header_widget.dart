@@ -15,13 +15,18 @@ class InternalGameListCardHeaderWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final headerForeground = isDark
+        ? colorScheme.onPrimaryContainer
+        : AppColors.white;
     final time = CairoTime.fromUtc(game.startsAtUtc);
     final timeLabel = TimeOfDay.fromDateTime(time).format(context);
 
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 9.h),
       decoration: BoxDecoration(
-        color: AppColors.brandNavy,
+        color: isDark ? colorScheme.primaryContainer : AppColors.brandNavy,
         borderRadius: BorderRadius.vertical(top: Radius.circular(22.r)),
       ),
       child: Row(
@@ -33,13 +38,13 @@ class InternalGameListCardHeaderWidget extends StatelessWidget {
                 Text(
                   'internal_games.kickoff'.tr(context: context),
                   style: AppTextStyles.font11Regular.copyWith(
-                    color: AppColors.onNavyMuted,
+                    color: headerForeground.withValues(alpha: 0.75),
                   ),
                 ),
                 Text(
                   timeLabel,
                   style: AppTextStyles.font24Bold.copyWith(
-                    color: AppColors.white,
+                    color: headerForeground,
                   ),
                 ),
               ],
@@ -52,8 +57,8 @@ class InternalGameListCardHeaderWidget extends StatelessWidget {
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   color: game.status == 4
-                      ? AppColors.redSoft
-                      : AppColors.white10,
+                      ? colorScheme.error
+                      : headerForeground.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(999.r),
                 ),
                 child: Padding(
@@ -64,7 +69,7 @@ class InternalGameListCardHeaderWidget extends StatelessWidget {
                   child: Text(
                     'internal_games.status_${game.status}'.tr(context: context),
                     style: AppTextStyles.font12SemiBold.copyWith(
-                      color: AppColors.white,
+                      color: headerForeground,
                     ),
                   ),
                 ),

@@ -30,7 +30,11 @@ class UploadProofDropzoneWidget extends StatelessWidget {
       duration: AppAnimations.duration(context, AppAnimations.base),
       curve: AppAnimations.standard,
       decoration: BoxDecoration(
-        color: hasFile ? AppColors.successLight : AppColors.white,
+        color: hasFile
+            ? (Theme.of(context).brightness == Brightness.dark
+                  ? AppColors.successGreen.withValues(alpha: 0.22)
+                  : AppColors.successLight)
+            : Theme.of(context).colorScheme.surface,
         borderRadius: radius,
         border: hasFile
             ? Border.all(color: AppColors.successGreen, width: 2)
@@ -40,7 +44,7 @@ class UploadProofDropzoneWidget extends StatelessWidget {
         foregroundPainter: hasFile
             ? null
             : _DashedRoundedBorderPainter(
-                color: AppColors.checkboxBorder,
+                color: Theme.of(context).colorScheme.outline,
                 radius: radius,
               ),
         child: Material(

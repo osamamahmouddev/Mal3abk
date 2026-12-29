@@ -21,6 +21,7 @@ class ExploreViewToggleSegmentWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final height = large ? 34.0 : 30.0;
     final style = large
         ? (isActive ? AppTextStyles.font13Bold : AppTextStyles.font13SemiBold)
@@ -35,13 +36,15 @@ class ExploreViewToggleSegmentWidget extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: 12.w),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: isActive ? AppColors.brandNavy : AppColors.transparent,
+          color: isActive ? colorScheme.primary : AppColors.transparent,
           borderRadius: BorderRadius.circular((height / 2).r),
         ),
         child: Text(
           labelKey.tr(context: context),
           style: style.copyWith(
-            color: isActive ? AppColors.white : AppColors.offlineBanner,
+            color: isActive
+                ? colorScheme.onPrimary
+                : colorScheme.onSurfaceVariant,
           ),
         ),
       ),

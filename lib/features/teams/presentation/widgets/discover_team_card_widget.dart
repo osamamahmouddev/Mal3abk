@@ -29,6 +29,7 @@ class DiscoverTeamCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final lang = context.locale.languageCode;
     final avatarColor = team.teamColor == null
         ? AppColors.teamAvatarPalette[team.id.runes.fold<int>(
@@ -65,9 +66,9 @@ class DiscoverTeamCardWidget extends StatelessWidget {
         child: Container(
           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 11.h),
           decoration: BoxDecoration(
-            color: AppColors.white,
+            color: colorScheme.surface,
             borderRadius: BorderRadius.circular(18.r),
-            border: Border.all(color: AppColors.borderCard),
+            border: Border.all(color: colorScheme.outlineVariant),
             boxShadow: AppShadows.card,
           ),
           child: Row(
@@ -212,15 +213,19 @@ class DiscoverTeamCardWidget extends StatelessWidget {
                   width: lang == 'en' ? 82.w : 58.w,
                   height: 34.h,
                   borderRadius: 9,
-                  backgroundColor: AppColors.white,
+                  backgroundColor: colorScheme.surfaceContainerHighest,
                   foregroundColor: team.canBeChallenged
-                      ? AppColors.brandNavy
-                      : AppColors.textMuted,
+                      ? colorScheme.secondary
+                      : colorScheme.onSurfaceVariant,
                   borderColor: team.canBeChallenged
-                      ? AppColors.brandNavy
-                      : AppColors.borderInput,
+                      ? colorScheme.secondary
+                      : colorScheme.outlineVariant,
                   padding: EdgeInsets.zero,
-                  textStyle: AppTextStyles.font11Bold,
+                  textStyle: AppTextStyles.font11Bold.copyWith(
+                    color: team.canBeChallenged
+                        ? colorScheme.secondary
+                        : colorScheme.onSurfaceVariant,
+                  ),
                   enabled: team.canBeChallenged,
                   animateIn: false,
                   onTap: () => Navigator.of(context).pushNamed(

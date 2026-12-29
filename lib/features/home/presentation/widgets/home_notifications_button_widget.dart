@@ -66,9 +66,10 @@ class _HomeNotificationsButtonWidgetState
   @override
   Widget build(BuildContext context) {
     final radius = BorderRadius.circular(12.r);
+    final colorScheme = Theme.of(context).colorScheme;
 
     return Material(
-      color: AppColors.lightGrayBackground,
+      color: colorScheme.surfaceContainerHighest,
       borderRadius: radius,
       child: InkWell(
         onTap: widget.onTap,
@@ -92,7 +93,7 @@ class _HomeNotificationsButtonWidgetState
                 Icon(
                   AppIcons.notificationsRounded,
                   size: 22.r,
-                  color: AppColors.brandNavy,
+                  color: colorScheme.onSurface,
                 ),
                 if (_hasUnread)
                   PositionedDirectional(
@@ -118,7 +119,7 @@ class _HomeNotificationsButtonWidgetState
                             ? '99+'
                             : '${widget.unreadCount}',
                         style: TextStyle(
-                          color: AppColors.white,
+                          color: colorScheme.onSecondary,
                           fontSize: 8.sp,
                           fontWeight: FontWeight.w700,
                         ),

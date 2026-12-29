@@ -14,6 +14,7 @@ class SettingsLanguageSectionWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final current = context.locale.languageCode;
 
     Future<void> select(String code) async {
@@ -44,15 +45,15 @@ class SettingsLanguageSectionWidget extends StatelessWidget {
                   child: OutlinedButton(
                     style: OutlinedButton.styleFrom(
                       backgroundColor: current == code
-                          ? AppColors.brandNavy
-                          : AppColors.white,
+                          ? colorScheme.secondary
+                          : colorScheme.surface,
                       foregroundColor: current == code
-                          ? AppColors.white
-                          : AppColors.brandNavy,
+                          ? colorScheme.onSecondary
+                          : colorScheme.onSurface,
                       side: BorderSide(
                         color: current == code
-                            ? AppColors.brandNavy
-                            : AppColors.border,
+                            ? colorScheme.secondary
+                            : colorScheme.outlineVariant,
                       ),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12.r),

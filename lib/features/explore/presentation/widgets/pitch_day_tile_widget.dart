@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/animations/app_animations.dart';
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 
 class PitchDayTileWidget extends StatelessWidget {
@@ -21,8 +20,9 @@ class PitchDayTileWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final radius = BorderRadius.circular(12.r);
-    final fg = isSelected ? AppColors.white : AppColors.textPrimary;
+    final fg = isSelected ? colorScheme.onPrimary : colorScheme.onSurface;
 
     final duration = AppAnimations.duration(context, AppAnimations.base);
     return AnimatedScale(
@@ -33,10 +33,10 @@ class PitchDayTileWidget extends StatelessWidget {
         duration: duration,
         curve: AppAnimations.standard,
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.brandNavy : AppColors.white,
+          color: isSelected ? colorScheme.primary : colorScheme.surface,
           borderRadius: radius,
           border: Border.all(
-            color: isSelected ? AppColors.brandNavy : AppColors.border,
+            color: isSelected ? colorScheme.primary : colorScheme.outline,
           ),
         ),
         child: Material(

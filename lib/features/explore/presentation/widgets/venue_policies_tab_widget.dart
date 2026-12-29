@@ -136,7 +136,7 @@ class VenuePoliciesTabWidget extends StatelessWidget {
                   child: Text(
                     items[i].text,
                     style: AppTextStyles.font14Medium.copyWith(
-                      color: AppColors.textPrimary,
+                      color: Theme.of(context).colorScheme.onSurface,
                       height: 1.35,
                     ),
                   ),
@@ -168,7 +168,7 @@ class VenuePoliciesTabWidget extends StatelessWidget {
                     child: Text(
                       terms,
                       style: AppTextStyles.font12Regular.copyWith(
-                        color: AppColors.textSecondary,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                         height: 1.4,
                       ),
                     ),

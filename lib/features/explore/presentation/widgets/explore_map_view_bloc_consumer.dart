@@ -21,6 +21,24 @@ class ExploreMapViewBlocConsumer extends HookWidget {
   /// Where the pin's tip sits in its image, so the tip marks the venue.
   static const Offset pinAnchor = Offset(0.5, 0.856);
 
+  static const String _darkMapStyle = '''[
+    {"elementType":"geometry","stylers":[{"color":"#18243A"}]},
+    {"elementType":"labels.text.fill","stylers":[{"color":"#B7C4D8"}]},
+    {"elementType":"labels.text.stroke","stylers":[{"color":"#18243A"}]},
+    {"featureType":"administrative","elementType":"geometry.stroke","stylers":[{"color":"#344159"}]},
+    {"featureType":"administrative.land_parcel","stylers":[{"visibility":"off"}]},
+    {"featureType":"poi","elementType":"geometry","stylers":[{"color":"#24324A"}]},
+    {"featureType":"poi","elementType":"labels.text.fill","stylers":[{"color":"#B7C4D8"}]},
+    {"featureType":"road","elementType":"geometry","stylers":[{"color":"#344159"}]},
+    {"featureType":"road","elementType":"geometry.stroke","stylers":[{"color":"#18243A"}]},
+    {"featureType":"road","elementType":"labels.text.fill","stylers":[{"color":"#D7E0EE"}]},
+    {"featureType":"road.highway","elementType":"geometry","stylers":[{"color":"#42536F"}]},
+    {"featureType":"road.highway","elementType":"geometry.stroke","stylers":[{"color":"#24324A"}]},
+    {"featureType":"transit","elementType":"geometry","stylers":[{"color":"#24324A"}]},
+    {"featureType":"water","elementType":"geometry","stylers":[{"color":"#102C4A"}]},
+    {"featureType":"water","elementType":"labels.text.fill","stylers":[{"color":"#8EB6D8"}]}
+  ]''';
+
   @override
   Widget build(BuildContext context) {
     final controller = useRef<GoogleMapController?>(null);
@@ -87,6 +105,7 @@ class ExploreMapViewBlocConsumer extends HookWidget {
           previous.selected != current.selected,
       builder: (context, state) {
         if (state is! ExploreMapReady) return const SizedBox.expand();
+        final isDark = Theme.of(context).brightness == Brightness.dark;
         return GoogleMap(
           initialCameraPosition: CameraPosition(
             target: toLatLng(state.center),
@@ -99,6 +118,7 @@ class ExploreMapViewBlocConsumer extends HookWidget {
           myLocationButtonEnabled: false,
           zoomControlsEnabled: false,
           mapToolbarEnabled: false,
+          style: isDark ? _darkMapStyle : null,
           onMapCreated: (map) {
             controller.value = map;
             searchVisible();

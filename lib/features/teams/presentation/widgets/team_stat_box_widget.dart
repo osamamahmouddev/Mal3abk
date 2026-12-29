@@ -20,14 +20,15 @@ class TeamStatBoxWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final isZero = value == '٠' || value == '0';
     return Container(
       height: context.textHeight(69.h),
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: colorScheme.surface,
         borderRadius: BorderRadius.circular(14.r),
-        border: Border.all(color: AppColors.borderCard),
+        border: Border.all(color: colorScheme.outlineVariant),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -35,7 +36,9 @@ class TeamStatBoxWidget extends StatelessWidget {
           Text(
             value,
             style: AppTextStyles.font20Bold.copyWith(
-              color: valueColor,
+              color: valueColor == AppColors.textPrimary
+                  ? colorScheme.onSurface
+                  : valueColor,
               fontSize: isZero ? 24.sp : 20.sp,
             ),
           ),

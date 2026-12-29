@@ -18,6 +18,7 @@ class InternalGameListCardBodyWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final locale = context.locale.languageCode;
     final goingPlayers = game.participants
         .where((player) => player.attendance == 1)
@@ -33,7 +34,7 @@ class InternalGameListCardBodyWidget extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: AppTextStyles.font15Bold.copyWith(
-              color: AppColors.brandNavy,
+              color: colorScheme.onSurface,
             ),
           ),
           hSpace(5),
@@ -85,8 +86,8 @@ class InternalGameListCardBodyWidget extends StatelessWidget {
                     ).format(game.playersPerSide),
                   ],
                 ),
-                color: AppColors.brandNavy,
-                background: Theme.of(context).scaffoldBackgroundColor,
+                color: colorScheme.onSurfaceVariant,
+                background: colorScheme.surfaceContainerHighest,
               ),
             ],
           ),

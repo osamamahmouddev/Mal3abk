@@ -2,7 +2,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/app/app_spaces.dart';
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
 
@@ -30,8 +29,8 @@ class BookingPolicyCardWidget extends StatelessWidget {
                 : value,
             style: AppTextStyles.font13Regular.copyWith(
               color: value == null || value.isEmpty
-                  ? AppColors.textSecondary
-                  : AppColors.textPrimary,
+                  ? Theme.of(context).colorScheme.onSurfaceVariant
+                  : Theme.of(context).colorScheme.onSurface,
               height: 1.55,
             ),
           ),

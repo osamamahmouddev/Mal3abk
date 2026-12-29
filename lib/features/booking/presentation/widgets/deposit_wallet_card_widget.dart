@@ -4,7 +4,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/app/app_spaces.dart';
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_icons.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/app_top_snack_bar.dart';
@@ -29,6 +28,7 @@ class DepositWalletCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final wallet = accountNumber;
     final bookingReference = bookingNo;
     final recipient = recipientName;
@@ -63,11 +63,11 @@ class DepositWalletCardWidget extends StatelessWidget {
                 type: CustomButtonType.outline,
                 height: 40.h,
                 borderRadius: 10,
-                backgroundColor: AppColors.white,
+                backgroundColor: colorScheme.surface,
                 padding: EdgeInsets.symmetric(horizontal: 12.w),
                 icon: Icon(AppIcons.copyRounded, size: 16.r),
                 textStyle: AppTextStyles.font13SemiBold.copyWith(
-                  color: AppColors.brandNavy,
+                  color: colorScheme.primary,
                 ),
                 onTap: () {
                   HapticFeedback.lightImpact();
@@ -105,7 +105,7 @@ class DepositWalletCardWidget extends StatelessWidget {
             Text(
               instructions!,
               style: AppTextStyles.font12Regular.copyWith(
-                color: AppColors.brandNavy,
+                color: colorScheme.onSurface,
               ),
             ),
           ],
@@ -113,7 +113,7 @@ class DepositWalletCardWidget extends StatelessWidget {
           Container(
             padding: EdgeInsets.symmetric(horizontal: 13.w, vertical: 13.h),
             decoration: BoxDecoration(
-              color: AppColors.lightGrayBackground,
+              color: colorScheme.surfaceContainerHighest,
               borderRadius: BorderRadius.circular(10.r),
             ),
             child: Text(
@@ -122,7 +122,7 @@ class DepositWalletCardWidget extends StatelessWidget {
                 args: [bookingReference],
               ),
               style: AppTextStyles.font13Regular.copyWith(
-                color: AppColors.textBody,
+                color: colorScheme.onSurfaceVariant,
                 height: 21 / 13,
               ),
             ),

@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/app/app_spaces.dart';
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/bottom_action_bar_widget.dart';
 import '../../../../core/widgets/custom_button.dart';
@@ -21,6 +20,7 @@ class FiltersFooterWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return BottomActionBarWidget(
       child: Row(
         children: [
@@ -30,9 +30,9 @@ class FiltersFooterWidget extends StatelessWidget {
             width: 110.w,
             height: 52.h,
             borderRadius: 16,
-            backgroundColor: AppColors.white,
+            backgroundColor: colorScheme.surface,
             textStyle: AppTextStyles.font15SemiBold.copyWith(
-              color: AppColors.brandNavy,
+              color: colorScheme.onSurface,
             ),
             onTap: onClear,
           ),

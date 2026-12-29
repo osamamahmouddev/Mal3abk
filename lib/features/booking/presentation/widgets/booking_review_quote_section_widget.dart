@@ -5,7 +5,6 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/animations/turf_shimmer_widget.dart';
 import '../../../../core/app/app_spaces.dart';
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
 import '../../data/models/booking_quote_response_model.dart';
@@ -29,6 +28,7 @@ class BookingReviewQuoteSectionWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     if (quote == null && !isQuoting && quoteError != null) {
       return CustomCardWidget(
         padding: EdgeInsets.all(16.r),
@@ -58,9 +58,9 @@ class BookingReviewQuoteSectionWidget extends StatelessWidget {
         child: Container(
           height: 180.h,
           decoration: BoxDecoration(
-            color: AppColors.white,
+            color: colorScheme.surface,
             borderRadius: BorderRadius.circular(20.r),
-            border: Border.all(color: AppColors.borderCard),
+            border: Border.all(color: colorScheme.outlineVariant),
           ),
         ),
       );

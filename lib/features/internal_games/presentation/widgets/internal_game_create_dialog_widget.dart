@@ -73,7 +73,7 @@ class InternalGameCreateDialogWidget extends StatelessWidget {
                     child: Text(
                       'internal_games.create'.tr(context: context),
                       style: AppTextStyles.font18Bold.copyWith(
-                        color: AppColors.brandNavy,
+                        color: Theme.of(context).colorScheme.secondary,
                       ),
                     ),
                   ),
