@@ -38,6 +38,11 @@ class AppColors {
 
   // Accent Red (CTA buttons / Cancel / Urgent badges: #D63B2F)
   static const Color brandRed = Color(0xFFD63B2F);
+
+  /// Warm accent used by the dark theme so primary actions stay visible on
+  /// charcoal surfaces without changing the existing light theme branding.
+  static const Color darkAccent = Color(0xFFFF8A4C);
+  static const Color darkAccentStrong = Color(0xFFFF6B3D);
   static const Color secondary = brandRed;
   static const Color redLight = Color(0xFFFDECEA);
   static const Color redBorder = Color(0xFFF3C4BF);
@@ -115,6 +120,16 @@ class AppColors {
   static const Color cardBackground = Color(0xFFFFFFFF);
   static const Color lightGrayBackground = Color(0xFFF4F5F7);
   static const Color lightSurface = Color(0xFFEEF0F5);
+
+  // Dark-mode surfaces use the original navy family instead of flat black.
+  static const Color darkPageBackground = Color(0xFF0B1425);
+  static const Color darkCardBackground = Color(0xFF18243A);
+  static const Color darkSurface = Color(0xFF18243A);
+  static const Color darkInputBackground = Color(0xFF24324A);
+  static const Color darkBorder = Color(0xFF344159);
+  static const Color darkTextPrimary = Color(0xFFF2F5FA);
+  static const Color darkTextSecondary = Color(0xFFB7C4D8);
+  static const Color darkTextMuted = Color(0xFF7F8DA6);
 
   // Text Colors
   static const Color textPrimary = Color(0xFF0F172A); // Main dark text

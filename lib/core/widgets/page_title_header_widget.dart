@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
-import '../styles/app_colors.dart';
 import '../styles/app_text_styles.dart';
 
 /// White tab-root header with a large start-aligned title and optional bottom.
@@ -19,8 +18,9 @@ class PageTitleHeaderWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Container(
-      color: AppColors.white,
+      color: colorScheme.surface,
       child: SafeArea(
         bottom: false,
         child: Column(

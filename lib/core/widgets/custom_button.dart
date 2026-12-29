@@ -58,6 +58,8 @@ class CustomButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final effectiveRadius = BorderRadius.circular((borderRadius ?? 14).r);
+    final colorScheme = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     Color bg;
     Color fg;
@@ -65,26 +67,32 @@ class CustomButton extends StatelessWidget {
 
     switch (type) {
       case CustomButtonType.primary:
-        bg = backgroundColor ?? AppColors.brandRed;
-        fg = foregroundColor ?? AppColors.white;
+        bg =
+            backgroundColor ??
+            (isDark ? colorScheme.secondary : AppColors.brandRed);
+        fg =
+            foregroundColor ??
+            (isDark ? colorScheme.onSecondary : AppColors.white);
         break;
       case CustomButtonType.secondary:
-        bg = backgroundColor ?? AppColors.brandNavy;
+        bg =
+            backgroundColor ??
+            (isDark ? colorScheme.primaryContainer : AppColors.brandNavy);
         fg = foregroundColor ?? AppColors.white;
         break;
       case CustomButtonType.outline:
         bg = backgroundColor ?? Colors.transparent;
-        fg = foregroundColor ?? AppColors.brandNavy;
+        fg = foregroundColor ?? colorScheme.primary;
         if (!dashedBorder) {
           border = Border.all(
-            color: borderColor ?? AppColors.borderInput,
+            color: borderColor ?? colorScheme.outline,
             width: 1.2,
           );
         }
         break;
       case CustomButtonType.ghost:
         bg = backgroundColor ?? Colors.transparent;
-        fg = foregroundColor ?? AppColors.textSecondary;
+        fg = foregroundColor ?? colorScheme.onSurfaceVariant;
         break;
     }
 
@@ -103,7 +111,7 @@ class CustomButton extends StatelessWidget {
           child: CustomPaint(
             painter: dashedBorder
                 ? _DashedButtonBorderPainter(
-                    color: borderColor ?? AppColors.borderInput,
+                    color: borderColor ?? colorScheme.outline,
                     borderRadius: effectiveRadius,
                   )
                 : null,

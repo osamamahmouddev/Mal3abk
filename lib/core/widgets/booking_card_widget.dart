@@ -56,9 +56,10 @@ class BookingCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     AppBadgeType badgeType;
-    Color noteBg = AppColors.lightGrayBackground;
-    Color noteFg = AppColors.textPrimary;
+    Color noteBg = colorScheme.surfaceContainerHighest;
+    Color noteFg = colorScheme.onSurface;
 
     switch (status) {
       case BookingCardTone.confirmed:
@@ -129,7 +130,7 @@ class BookingCardWidget extends StatelessWidget {
               height: 39.h,
               padding: EdgeInsets.symmetric(horizontal: 12.w),
               decoration: BoxDecoration(
-                color: AppColors.lightGrayBackground,
+                color: colorScheme.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(10.r),
               ),
               child: Row(
@@ -185,7 +186,7 @@ class BookingCardWidget extends StatelessWidget {
                       height: 46.h,
                       borderRadius: 10,
                       textStyle: AppTextStyles.font14SemiBold.copyWith(
-                        color: AppColors.brandNavy,
+                        color: colorScheme.primary,
                       ),
                     ),
                   ),

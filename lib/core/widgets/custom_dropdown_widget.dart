@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
-import '../styles/app_colors.dart';
 import '../styles/app_text_styles.dart';
 
 /// A short list of choices in the same box as the text fields. Long lists
@@ -26,15 +25,16 @@ class CustomDropdownWidget<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Semantics(
       label: semanticLabel,
       child: Container(
         constraints: BoxConstraints(minHeight: 48.h),
         padding: EdgeInsetsDirectional.only(start: 12.w, end: 6.w),
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: colorScheme.surfaceContainerHighest,
           borderRadius: BorderRadius.circular(12.r),
-          border: Border.all(color: AppColors.borderInput),
+          border: Border.all(color: colorScheme.outline),
         ),
         child: DropdownButtonHideUnderline(
           child: DropdownButton<T>(
@@ -44,12 +44,12 @@ class CustomDropdownWidget<T> extends StatelessWidget {
                 ? null
                 : Text(hint!, maxLines: 1, overflow: TextOverflow.ellipsis),
             borderRadius: BorderRadius.circular(12.r),
-            dropdownColor: AppColors.white,
+            dropdownColor: colorScheme.surface,
             style: AppTextStyles.font14Medium,
             icon: Icon(
               Icons.keyboard_arrow_down_rounded,
               size: 20.r,
-              color: AppColors.textSecondary,
+              color: colorScheme.onSurfaceVariant,
             ),
             items: [
               for (final (itemValue, label) in items)

@@ -43,13 +43,13 @@ class CustomBottomNavBarItemWidget extends HookWidget {
                   height: 28.h,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: AppColors.brandRed,
+                    color: Theme.of(context).colorScheme.secondary,
                     borderRadius: BorderRadius.circular(11.r),
                   ),
                   child: Icon(
                     item.selectedIcon ?? item.icon,
                     size: 18.r,
-                    color: AppColors.white,
+                    color: Theme.of(context).colorScheme.onSecondary,
                   ),
                 ),
                 hSpace(2),
@@ -58,7 +58,7 @@ class CustomBottomNavBarItemWidget extends HookWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.font10Bold.copyWith(
-                    color: AppColors.brandRed,
+                    color: Theme.of(context).colorScheme.secondary,
                   ),
                 ),
               ],
@@ -67,7 +67,10 @@ class CustomBottomNavBarItemWidget extends HookWidget {
         ),
       );
     }
-    final color = isSelected ? AppColors.white : AppColors.textSecondary;
+    final colorScheme = Theme.of(context).colorScheme;
+    final color = isSelected
+        ? colorScheme.onPrimary
+        : colorScheme.onSurfaceVariant;
     final duration = AppAnimations.duration(context, AppAnimations.base);
     // A short hop of the icon each time this tab becomes the selected one.
     final hop = useAnimationController(

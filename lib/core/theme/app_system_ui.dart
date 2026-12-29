@@ -12,6 +12,8 @@ class AppSystemUi {
     statusBarColor: AppColors.transparent,
     statusBarIconBrightness: Brightness.dark,
     statusBarBrightness: Brightness.light,
+    systemNavigationBarColor: AppColors.pageBackground,
+    systemNavigationBarIconBrightness: Brightness.dark,
   );
 
   /// White icons for navy heroes drawn under the status bar.
@@ -19,5 +21,7 @@ class AppSystemUi {
     statusBarColor: AppColors.transparent,
     statusBarIconBrightness: Brightness.light,
     statusBarBrightness: Brightness.dark,
+    systemNavigationBarColor: AppColors.darkPageBackground,
+    systemNavigationBarIconBrightness: Brightness.light,
   );
 }

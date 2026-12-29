@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
-import '../styles/app_colors.dart';
 import '../styles/app_text_styles.dart';
 import 'app_back_button_widget.dart';
 
@@ -35,9 +34,11 @@ class CustomAppBarWidget extends StatelessWidget
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return AppBar(
-      backgroundColor: backgroundColor ?? AppColors.pageBackground,
-      surfaceTintColor: AppColors.transparent,
+      backgroundColor:
+          backgroundColor ?? Theme.of(context).scaffoldBackgroundColor,
+      surfaceTintColor: Colors.transparent,
       elevation: 0,
       scrolledUnderElevation: 0,
       automaticallyImplyLeading: false,
@@ -57,7 +58,9 @@ class CustomAppBarWidget extends StatelessWidget
                 children: [
                   Text(
                     title,
-                    style: AppTextStyles.font18Bold,
+                    style: AppTextStyles.font18Bold.copyWith(
+                      color: colorScheme.onSurface,
+                    ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.center,

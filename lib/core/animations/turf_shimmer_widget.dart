@@ -1,7 +1,6 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 
-import '../styles/app_colors.dart';
 import 'app_animations.dart';
 
 /// The loading shimmer, drawn like a freshly mown pitch: instead of one
@@ -17,24 +16,24 @@ class TurfShimmerWidget extends StatelessWidget {
 
   static final Duration period = AppAnimations.hero * 3;
 
-  static const LinearGradient gradient = LinearGradient(
-    // A slight slant, as stripes look from the stands.
-    begin: Alignment(-1, -0.35),
-    end: Alignment(1, 0.35),
-    colors: [
-      AppColors.lightSurface,
-      AppColors.lightSurface,
-      AppColors.white,
-      AppColors.lightSurface,
-      Color(0xFFFAFBFD),
-      AppColors.lightSurface,
-      AppColors.lightSurface,
-    ],
-    stops: [0, 0.32, 0.42, 0.52, 0.6, 0.66, 1],
-  );
-
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final gradient = LinearGradient(
+      // A slight slant, as stripes look from the stands.
+      begin: const Alignment(-1, -0.35),
+      end: const Alignment(1, 0.35),
+      colors: [
+        colorScheme.surfaceContainerHighest,
+        colorScheme.surfaceContainerHighest,
+        colorScheme.surface,
+        colorScheme.surfaceContainerHighest,
+        colorScheme.surface,
+        colorScheme.surfaceContainerHighest,
+        colorScheme.surfaceContainerHighest,
+      ],
+      stops: const [0, 0.32, 0.42, 0.52, 0.6, 0.66, 1],
+    );
     return Shimmer(
       gradient: gradient,
       period: period,

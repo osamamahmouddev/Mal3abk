@@ -52,7 +52,7 @@ class ImageSourceSheetWidget extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.pageBackground,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
       ),
       child: SafeArea(
@@ -79,7 +79,7 @@ class ImageSourceSheetWidget extends StatelessWidget {
               Text(
                 subtitle,
                 style: AppTextStyles.font13Regular.copyWith(
-                  color: AppColors.textSecondary,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
               ),
               hSpace(20),
@@ -92,8 +92,10 @@ class ImageSourceSheetWidget extends StatelessWidget {
                       hint: 'common.image_source.gallery_hint'.tr(
                         context: context,
                       ),
-                      iconColor: AppColors.brandNavy,
-                      iconBackground: AppColors.lightSurface,
+                      iconColor: Theme.of(context).colorScheme.primary,
+                      iconBackground: Theme.of(
+                        context,
+                      ).colorScheme.surfaceContainerHighest,
                       onTap: () => choose(ImageSourceChoice.gallery),
                     ),
                   ),

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../app/app_spaces.dart';
-import '../styles/app_colors.dart';
 import '../styles/app_text_styles.dart';
 
 class CustomChipWidget extends StatelessWidget {
@@ -23,6 +22,7 @@ class CustomChipWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final effectiveRadius = BorderRadius.circular(10.r);
 
     return Material(
@@ -33,10 +33,12 @@ class CustomChipWidget extends StatelessWidget {
         child: Container(
           padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
           decoration: BoxDecoration(
-            color: isSelected ? AppColors.brandNavy : AppColors.white,
+            color: isSelected
+                ? colorScheme.primaryContainer
+                : colorScheme.surface,
             borderRadius: effectiveRadius,
             border: Border.all(
-              color: isSelected ? AppColors.brandNavy : AppColors.borderInput,
+              color: isSelected ? colorScheme.primary : colorScheme.outline,
               width: 1.2,
             ),
           ),
@@ -48,10 +50,10 @@ class CustomChipWidget extends StatelessWidget {
                 label,
                 style: isSelected
                     ? AppTextStyles.font13SemiBold.copyWith(
-                        color: AppColors.white,
+                        color: colorScheme.onPrimaryContainer,
                       )
                     : AppTextStyles.font13Regular.copyWith(
-                        color: AppColors.textPrimary,
+                        color: colorScheme.onSurface,
                       ),
               ),
               if (count != null) ...[
@@ -60,16 +62,16 @@ class CustomChipWidget extends StatelessWidget {
                   padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
                   decoration: BoxDecoration(
                     color: isSelected
-                        ? AppColors.white.withValues(alpha: 0.2)
-                        : AppColors.lightSurface,
+                        ? colorScheme.onPrimaryContainer.withValues(alpha: 0.2)
+                        : colorScheme.surfaceContainerHighest,
                     borderRadius: BorderRadius.circular(8.r),
                   ),
                   child: Text(
                     count.toString(),
                     style: AppTextStyles.font11Bold.copyWith(
                       color: isSelected
-                          ? AppColors.white
-                          : AppColors.textPrimary,
+                          ? colorScheme.onPrimaryContainer
+                          : colorScheme.onSurface,
                     ),
                   ),
                 ),

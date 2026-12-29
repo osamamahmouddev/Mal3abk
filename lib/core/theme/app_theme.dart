@@ -13,41 +13,111 @@ class AppTheme {
   static ThemeData get dark => light.copyWith(
     brightness: Brightness.dark,
     colorScheme: const ColorScheme.dark(
-      primary: AppColors.accentGold,
-      secondary: AppColors.brandRed,
-      surface: Color(0xFF18243A),
-      onSurface: Color(0xFFF2F5FA),
+      primary: AppColors.darkAccent,
+      onPrimary: AppColors.black,
+      primaryContainer: AppColors.darkSurface,
+      onPrimaryContainer: AppColors.darkTextPrimary,
+      secondary: AppColors.darkAccentStrong,
+      onSecondary: AppColors.black,
+      surface: AppColors.darkSurface,
+      onSurface: AppColors.darkTextPrimary,
+      surfaceContainerHighest: AppColors.darkInputBackground,
+      outline: AppColors.darkBorder,
+      outlineVariant: AppColors.darkBorder,
+      error: AppColors.brandRed,
+      onError: AppColors.white,
     ),
-    scaffoldBackgroundColor: const Color(0xFF0B1425),
-    canvasColor: const Color(0xFF18243A),
-    cardColor: const Color(0xFF18243A),
+    scaffoldBackgroundColor: AppColors.darkPageBackground,
+    canvasColor: AppColors.darkPageBackground,
+    cardColor: AppColors.darkCardBackground,
     appBarTheme: const AppBarTheme(
-      backgroundColor: Color(0xFF0B1425),
-      foregroundColor: Color(0xFFF2F5FA),
-      iconTheme: IconThemeData(color: Color(0xFFF2F5FA)),
+      backgroundColor: AppColors.darkPageBackground,
+      foregroundColor: AppColors.darkTextPrimary,
+      iconTheme: IconThemeData(color: AppColors.darkTextPrimary),
+      actionsIconTheme: IconThemeData(color: AppColors.darkTextPrimary),
+      surfaceTintColor: Colors.transparent,
     ),
-    dialogTheme: const DialogThemeData(backgroundColor: Color(0xFF18243A)),
-    dividerTheme: const DividerThemeData(color: Color(0xFF344159)),
+    bottomSheetTheme: const BottomSheetThemeData(
+      backgroundColor: AppColors.darkSurface,
+      modalBackgroundColor: AppColors.darkSurface,
+      surfaceTintColor: Colors.transparent,
+    ),
+    dialogTheme: const DialogThemeData(
+      backgroundColor: AppColors.darkSurface,
+      surfaceTintColor: Colors.transparent,
+    ),
+    dividerTheme: const DividerThemeData(color: AppColors.darkBorder),
+    inputDecorationTheme: const InputDecorationTheme(
+      filled: true,
+      fillColor: AppColors.darkInputBackground,
+      hintStyle: TextStyle(color: AppColors.darkTextMuted),
+      labelStyle: TextStyle(color: AppColors.darkTextSecondary),
+      enabledBorder: OutlineInputBorder(
+        borderSide: BorderSide(color: AppColors.darkBorder),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderSide: BorderSide(color: AppColors.darkAccent, width: 1.5),
+      ),
+      errorBorder: OutlineInputBorder(
+        borderSide: BorderSide(color: AppColors.brandRed),
+      ),
+      focusedErrorBorder: OutlineInputBorder(
+        borderSide: BorderSide(color: AppColors.brandRed, width: 1.5),
+      ),
+    ),
+    listTileTheme: const ListTileThemeData(
+      tileColor: AppColors.darkCardBackground,
+      textColor: AppColors.darkTextPrimary,
+      iconColor: AppColors.darkTextSecondary,
+    ),
+    popupMenuTheme: const PopupMenuThemeData(
+      color: AppColors.darkSurface,
+      textStyle: TextStyle(color: AppColors.darkTextPrimary),
+    ),
+    snackBarTheme: const SnackBarThemeData(
+      backgroundColor: AppColors.darkSurface,
+      contentTextStyle: TextStyle(color: AppColors.darkTextPrimary),
+    ),
     chipTheme: ChipThemeData(
-      backgroundColor: const Color(0xFF24324A),
+      backgroundColor: AppColors.darkInputBackground,
       selectedColor: AppColors.brandPrimaryLight,
       labelStyle: TextStyle(
-        color: const Color(0xFFF2F5FA),
+        color: AppColors.darkTextPrimary,
         fontFamily: AppFontFamily.current,
         fontSize: 13.sp,
       ),
-      side: const BorderSide(color: Color(0xFF344159)),
+      side: const BorderSide(color: AppColors.darkBorder),
+    ),
+    switchTheme: SwitchThemeData(
+      thumbColor: const WidgetStatePropertyAll(AppColors.darkTextPrimary),
+      trackColor: WidgetStateProperty.resolveWith((states) {
+        return states.contains(WidgetState.selected)
+            ? AppColors.darkAccent
+            : AppColors.darkBorder;
+      }),
+      trackOutlineColor: const WidgetStatePropertyAll(AppColors.darkBorder),
+    ),
+    segmentedButtonTheme: SegmentedButtonThemeData(
+      style: SegmentedButton.styleFrom(
+        foregroundColor: AppColors.darkTextPrimary,
+        backgroundColor: AppColors.darkSurface,
+        selectedBackgroundColor: AppColors.darkAccent,
+        selectedForegroundColor: AppColors.black,
+        side: const BorderSide(color: AppColors.darkBorder),
+        shape: const RoundedRectangleBorder(borderRadius: _buttonRadius),
+        textStyle: _buttonText,
+      ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-        foregroundColor: const Color(0xFFF2F5FA),
-        backgroundColor: const Color(0xFF18243A),
-        side: const BorderSide(color: Color(0xFF344159)),
+        foregroundColor: AppColors.darkTextPrimary,
+        backgroundColor: AppColors.darkSurface,
+        side: const BorderSide(color: AppColors.darkBorder),
       ),
     ),
     textTheme: light.textTheme.apply(
-      bodyColor: const Color(0xFFF2F5FA),
-      displayColor: const Color(0xFFF2F5FA),
+      bodyColor: AppColors.darkTextPrimary,
+      displayColor: AppColors.darkTextPrimary,
     ),
   );
 
@@ -69,6 +139,16 @@ class AppTheme {
         elevation: 0,
         centerTitle: true,
         iconTheme: IconThemeData(color: AppColors.textPrimary),
+      ),
+      inputDecorationTheme: const InputDecorationTheme(
+        filled: true,
+        fillColor: AppColors.white,
+        enabledBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: AppColors.borderInput),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: AppColors.focusedBorder, width: 1.5),
+        ),
       ),
       chipTheme: _chip,
       switchTheme: _switch,

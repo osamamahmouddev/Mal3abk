@@ -31,6 +31,7 @@ class TeamCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return CustomCardWidget(
       onTap: onTap,
       padding: EdgeInsets.all(16.w),
@@ -39,10 +40,12 @@ class TeamCardWidget extends StatelessWidget {
         children: [
           CircleAvatar(
             radius: 26.r,
-            backgroundColor: AppColors.brandNavy,
+            backgroundColor: colorScheme.primaryContainer,
             child: Text(
               initials,
-              style: AppTextStyles.font16Bold.copyWith(color: AppColors.white),
+              style: AppTextStyles.font16Bold.copyWith(
+                color: colorScheme.onPrimaryContainer,
+              ),
             ),
           ),
           vSpace(14),

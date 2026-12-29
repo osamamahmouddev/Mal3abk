@@ -3,7 +3,6 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../animations/turf_shimmer_widget.dart';
 import '../app/app_spaces.dart';
-import '../styles/app_colors.dart';
 import 'custom_card_widget.dart';
 
 /// A pitch card while it loads, in [PitchCardWidget]'s real shape: the
@@ -14,8 +13,9 @@ class PitchCardSkeletonWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final block = BoxDecoration(
-      color: AppColors.lightSurface,
+      color: colorScheme.surfaceContainerHighest,
       borderRadius: BorderRadius.circular(8.r),
     );
 
@@ -29,7 +29,7 @@ class PitchCardSkeletonWidget extends StatelessWidget {
               width: 88.r,
               height: 88.r,
               decoration: BoxDecoration(
-                color: AppColors.lightSurface,
+                color: colorScheme.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(16.r),
               ),
             ),

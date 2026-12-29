@@ -40,8 +40,9 @@ class SelectableTileWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final radius = BorderRadius.circular(borderRadius.r);
-    final fg = isSelected ? AppColors.white : AppColors.textPrimary;
+    final fg = isSelected ? colorScheme.onPrimary : colorScheme.onSurface;
     final baseStyle =
         titleStyle ??
         (boldTitle ? AppTextStyles.font14Bold : AppTextStyles.font14SemiBold);
@@ -51,10 +52,10 @@ class SelectableTileWidget extends StatelessWidget {
         duration: AppMotion.medium,
         curve: AppMotion.standard,
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.brandNavy : AppColors.white,
+          color: isSelected ? colorScheme.primary : colorScheme.surface,
           borderRadius: radius,
           border: Border.all(
-            color: isSelected ? AppColors.brandNavy : borderColor,
+            color: isSelected ? colorScheme.primary : colorScheme.outline,
           ),
         ),
         child: Material(

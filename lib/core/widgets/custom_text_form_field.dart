@@ -26,7 +26,7 @@ class CustomTextFormField extends StatelessWidget {
     this.autofocus = false,
     this.validator,
     this.autovalidateMode,
-    this.fillColor = AppColors.white,
+    this.fillColor,
     this.enabled = true,
     this.readOnly = false,
     this.minLines,
@@ -86,6 +86,8 @@ class CustomTextFormField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final effectiveBorderRadius = BorderRadius.circular((borderRadius ?? 12).r);
+    final colorScheme = Theme.of(context).colorScheme;
+    final effectiveFillColor = fillColor ?? colorScheme.surfaceContainerHighest;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -95,7 +97,7 @@ class CustomTextFormField extends StatelessWidget {
           Text(
             labelText!,
             style: AppTextStyles.font14SemiBold.copyWith(
-              color: AppColors.textPrimary,
+              color: colorScheme.onSurface,
             ),
           ),
           vSpace(8),
@@ -136,7 +138,7 @@ class CustomTextFormField extends StatelessWidget {
               prefixIcon: prefixIcon,
               suffixIcon: suffixIcon,
               filled: true,
-              fillColor: fillColor,
+              fillColor: effectiveFillColor,
               isDense: isDense,
               contentPadding:
                   contentPadding ??
@@ -144,34 +146,31 @@ class CustomTextFormField extends StatelessWidget {
               border: OutlineInputBorder(
                 borderRadius: effectiveBorderRadius,
                 borderSide: BorderSide(
-                  color: borderColor ?? AppColors.borderInput,
+                  color: borderColor ?? colorScheme.outline,
                   width: 1,
                 ),
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: effectiveBorderRadius,
                 borderSide: BorderSide(
-                  color: borderColor ?? AppColors.borderInput,
+                  color: borderColor ?? colorScheme.outline,
                   width: 1,
                 ),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: effectiveBorderRadius,
                 borderSide: BorderSide(
-                  color: focusedBorderColor ?? AppColors.focusedBorder,
+                  color: focusedBorderColor ?? colorScheme.primary,
                   width: 1.5,
                 ),
               ),
               errorBorder: OutlineInputBorder(
                 borderRadius: effectiveBorderRadius,
-                borderSide: const BorderSide(color: AppColors.error, width: 1),
+                borderSide: BorderSide(color: colorScheme.error, width: 1),
               ),
               focusedErrorBorder: OutlineInputBorder(
                 borderRadius: effectiveBorderRadius,
-                borderSide: const BorderSide(
-                  color: AppColors.error,
-                  width: 1.5,
-                ),
+                borderSide: BorderSide(color: colorScheme.error, width: 1.5),
               ),
             ),
           ),

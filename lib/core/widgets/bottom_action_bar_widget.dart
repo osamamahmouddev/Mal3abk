@@ -17,7 +17,7 @@ class BottomActionBarWidget extends StatelessWidget {
       curve: AppAnimations.standard,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: Theme.of(context).colorScheme.surface,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
           boxShadow: [
             BoxShadow(

@@ -39,6 +39,7 @@ class MatchCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final hasScore = scoreTeam1 != null && scoreTeam2 != null;
 
     return CustomCardWidget(
@@ -65,11 +66,11 @@ class MatchCardWidget extends StatelessWidget {
                   children: [
                     CircleAvatar(
                       radius: 24.r,
-                      backgroundColor: AppColors.brandNavy,
+                      backgroundColor: colorScheme.primaryContainer,
                       child: Text(
                         team1Initials,
                         style: AppTextStyles.font14Bold.copyWith(
-                          color: AppColors.white,
+                          color: colorScheme.onPrimaryContainer,
                         ),
                       ),
                     ),
@@ -88,7 +89,7 @@ class MatchCardWidget extends StatelessWidget {
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
                 decoration: BoxDecoration(
-                  color: AppColors.lightSurface,
+                  color: colorScheme.surfaceContainerHighest,
                   borderRadius: BorderRadius.circular(12.r),
                 ),
                 child: Text(
@@ -97,10 +98,10 @@ class MatchCardWidget extends StatelessWidget {
                       : 'common.vs'.tr(context: context),
                   style: hasScore
                       ? AppTextStyles.font18Bold.copyWith(
-                          color: AppColors.brandNavy,
+                          color: colorScheme.onSurface,
                         )
                       : AppTextStyles.font14SemiBold.copyWith(
-                          color: AppColors.textSecondary,
+                          color: colorScheme.onSurfaceVariant,
                         ),
                 ),
               ),
@@ -138,7 +139,7 @@ class MatchCardWidget extends StatelessWidget {
               Icon(
                 AppIcons.locationOnOutlined,
                 size: 14.sp,
-                color: AppColors.textSecondary,
+                color: colorScheme.onSurfaceVariant,
               ),
               vSpace(4),
               Text(pitchName, style: AppTextStyles.font12Regular),

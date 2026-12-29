@@ -20,10 +20,11 @@ class IconNoteWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Container(
       padding: EdgeInsetsDirectional.fromSTEB(14.w, 12.h, 14.w, 12.h),
       decoration: BoxDecoration(
-        color: AppColors.lightSurface,
+        color: colorScheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(12.r),
       ),
       child: Row(
@@ -38,7 +39,7 @@ class IconNoteWidget extends StatelessWidget {
             child: Text(
               text,
               style: AppTextStyles.font13Regular.copyWith(
-                color: AppColors.textBody,
+                color: colorScheme.onSurfaceVariant,
                 height: 20 / 13,
               ),
             ),

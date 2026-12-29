@@ -31,6 +31,8 @@ class AppBadgeWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     Color bg;
     Color fg;
 
@@ -48,12 +50,14 @@ class AppBadgeWidget extends StatelessWidget {
         fg = AppColors.redText;
         break;
       case AppBadgeType.accent:
-        bg = AppColors.accentGold;
-        fg = AppColors.textPrimary;
+        bg = isDark ? AppColors.darkAccent : AppColors.accentGold;
+        fg = isDark ? AppColors.black : AppColors.textPrimary;
         break;
       case AppBadgeType.neutral:
-        bg = AppColors.lightSurface;
-        fg = AppColors.textSecondary;
+        bg = isDark
+            ? colorScheme.surfaceContainerHighest
+            : AppColors.lightSurface;
+        fg = isDark ? colorScheme.onSurfaceVariant : AppColors.textSecondary;
         break;
     }
 

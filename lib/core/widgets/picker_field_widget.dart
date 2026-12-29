@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../app/app_spaces.dart';
-import '../styles/app_colors.dart';
 import '../styles/app_text_styles.dart';
 import 'press_scale_widget.dart';
 import '../styles/app_icons.dart';
@@ -42,18 +41,22 @@ class PickerFieldWidget extends StatelessWidget {
             height: 52.h,
             padding: EdgeInsetsDirectional.only(start: 14.w, end: 10.w),
             decoration: BoxDecoration(
-              color: AppColors.white,
+              color: Theme.of(context).colorScheme.surface,
               borderRadius: BorderRadius.circular(12.r),
               border: Border.all(
                 color: hasValue && emphasized
-                    ? AppColors.brandNavy
-                    : AppColors.borderInput,
+                    ? Theme.of(context).colorScheme.primary
+                    : Theme.of(context).colorScheme.outline,
               ),
             ),
             child: Row(
               children: [
                 if (icon != null) ...[
-                  Icon(icon, size: 18.r, color: AppColors.textSecondary),
+                  Icon(
+                    icon,
+                    size: 18.r,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
                   vSpace(8),
                 ],
                 Expanded(
@@ -64,14 +67,16 @@ class PickerFieldWidget extends StatelessWidget {
                     style: hasValue
                         ? AppTextStyles.font15SemiBold
                         : AppTextStyles.font15Regular.copyWith(
-                            color: AppColors.hintText,
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.onSurfaceVariant,
                           ),
                   ),
                 ),
                 Icon(
                   AppIcons.keyboardArrowDownRounded,
                   size: 22.r,
-                  color: AppColors.textSecondary,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
               ],
             ),

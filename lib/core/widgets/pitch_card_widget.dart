@@ -53,6 +53,7 @@ class PitchCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final cleanedPrice = pricePerHour
         .replaceAll('/ساعة', '')
         .replaceAll('/ ساعة', '')
@@ -100,7 +101,7 @@ class PitchCardWidget extends StatelessWidget {
                     Text(
                       name,
                       style: AppTextStyles.font16Bold.copyWith(
-                        color: AppColors.textPrimary,
+                        color: colorScheme.onSurface,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -109,7 +110,7 @@ class PitchCardWidget extends StatelessWidget {
                     Text(
                       specs,
                       style: AppTextStyles.font12Regular.copyWith(
-                        color: AppColors.textSecondary,
+                        color: colorScheme.onSurfaceVariant,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -121,7 +122,7 @@ class PitchCardWidget extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: AppTextStyles.font12Regular.copyWith(
-                          color: AppColors.textSecondary,
+                          color: colorScheme.onSurfaceVariant,
                         ),
                       )
                     else
@@ -129,14 +130,14 @@ class PitchCardWidget extends StatelessWidget {
                         TextSpan(
                           text: cleanedPrice,
                           style: AppTextStyles.font16Bold.copyWith(
-                            color: AppColors.textPrimary,
+                            color: colorScheme.onSurface,
                           ),
                           children: [
                             TextSpan(
                               text:
                                   ' ${'common.per_hour'.tr(context: context)}',
                               style: AppTextStyles.font13Regular.copyWith(
-                                color: AppColors.textSecondary,
+                                color: colorScheme.onSurfaceVariant,
                               ),
                             ),
                             if (oldPricePerHour case final old?
@@ -148,7 +149,7 @@ class PitchCardWidget extends StatelessWidget {
                                   TextSpan(
                                     text: old,
                                     style: AppTextStyles.font12Regular.copyWith(
-                                      color: AppColors.textSecondary,
+                                      color: colorScheme.onSurfaceVariant,
                                       decoration: TextDecoration.lineThrough,
                                     ),
                                   ),

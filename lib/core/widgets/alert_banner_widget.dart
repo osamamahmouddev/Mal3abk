@@ -26,6 +26,8 @@ class AlertBannerWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     Color bg;
     Color fg;
     Border? border;
@@ -33,8 +35,10 @@ class AlertBannerWidget extends StatelessWidget {
 
     switch (type) {
       case AlertBannerType.info:
-        bg = AppColors.lightSurface;
-        fg = AppColors.brandNavy;
+        bg = isDark
+            ? colorScheme.surfaceContainerHighest
+            : AppColors.lightSurface;
+        fg = isDark ? colorScheme.onSurface : AppColors.brandNavy;
         defaultIcon = AppIcons.infoOutlineRounded;
         break;
       case AlertBannerType.warning:
@@ -50,9 +54,11 @@ class AlertBannerWidget extends StatelessWidget {
         defaultIcon = AppIcons.errorOutlineRounded;
         break;
       case AlertBannerType.offline:
-        bg = AppColors.lightSurface;
-        fg = AppColors.textPrimary;
-        border = Border.all(color: AppColors.border, width: 1);
+        bg = isDark
+            ? colorScheme.surfaceContainerHighest
+            : AppColors.lightSurface;
+        fg = isDark ? colorScheme.onSurface : AppColors.textPrimary;
+        border = Border.all(color: colorScheme.outline, width: 1);
         defaultIcon = AppIcons.wifiOffRounded;
         break;
     }

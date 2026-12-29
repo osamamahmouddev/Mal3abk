@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../animations/stretchy_pill_widget.dart';
-import '../styles/app_colors.dart';
 import '../styles/app_shadows.dart';
 import 'custom_bottom_nav_bar_item_widget.dart';
 
@@ -42,6 +41,7 @@ class CustomBottomNavBarWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return SafeArea(
       top: false,
       minimum: EdgeInsets.only(bottom: 12.h),
@@ -59,9 +59,9 @@ class CustomBottomNavBarWidget extends StatelessWidget {
             child: Container(
               padding: EdgeInsets.all(6.r),
               decoration: BoxDecoration(
-                color: AppColors.white.withValues(alpha: 0.9),
+                color: colorScheme.surface.withValues(alpha: 0.94),
                 borderRadius: BorderRadius.circular(26.r),
-                border: Border.all(color: AppColors.borderCard),
+                border: Border.all(color: colorScheme.outlineVariant),
               ),
               child: LayoutBuilder(
                 builder: (context, constraints) {
@@ -83,17 +83,17 @@ class CustomBottomNavBarWidget extends StatelessWidget {
                                 end: Alignment.bottomCenter,
                                 colors: [
                                   Color.lerp(
-                                    AppColors.brandNavy,
-                                    AppColors.white,
+                                    colorScheme.secondary,
+                                    colorScheme.surface,
                                     0.12,
                                   )!,
-                                  AppColors.brandNavy,
+                                  colorScheme.secondary,
                                 ],
                               ),
                               borderRadius: BorderRadius.circular(20.r),
                               boxShadow: [
                                 BoxShadow(
-                                  color: AppColors.brandNavy.withValues(
+                                  color: colorScheme.secondary.withValues(
                                     alpha: 0.35,
                                   ),
                                   blurRadius: 12.r,

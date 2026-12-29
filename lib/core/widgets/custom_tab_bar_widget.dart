@@ -33,16 +33,24 @@ class CustomTabBarWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final effectiveIndicatorColor =
+        isDark && indicatorColor == AppColors.brandRed
+        ? colorScheme.secondary
+        : indicatorColor;
     final duration = AppAnimations.duration(context, AppAnimations.base);
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: colorScheme.surface,
         border: Border(
           top: showTopBorder
-              ? const BorderSide(color: AppColors.lightSurface)
+              ? BorderSide(color: colorScheme.outlineVariant)
               : BorderSide.none,
           bottom: BorderSide(
-            color: showTopBorder ? AppColors.lightSurface : AppColors.border,
+            color: showTopBorder
+                ? colorScheme.outlineVariant
+                : colorScheme.outlineVariant,
           ),
         ),
       ),
@@ -83,8 +91,9 @@ class CustomTabBarWidget extends StatelessWidget {
                                             .copyWith(
                                               fontSize: (large ? 15 : 14).sp,
                                               color: isSelected
-                                                  ? AppColors.brandNavy
-                                                  : AppColors.textSecondary,
+                                                  ? colorScheme.onSurface
+                                                  : colorScheme
+                                                        .onSurfaceVariant,
                                             ),
                                     child: AnimatedScale(
                                       duration: duration,
@@ -106,8 +115,10 @@ class CustomTabBarWidget extends StatelessWidget {
                                     alignment: Alignment.center,
                                     decoration: BoxDecoration(
                                       color: isSelected
-                                          ? AppColors.brandNavy
-                                          : AppColors.border,
+                                          ? (isDark
+                                                ? colorScheme.secondary
+                                                : AppColors.brandNavy)
+                                          : colorScheme.outlineVariant,
                                       shape: BoxShape.circle,
                                     ),
                                     child: Text(
@@ -116,8 +127,10 @@ class CustomTabBarWidget extends StatelessWidget {
                                       ),
                                       style: AppTextStyles.font11Bold.copyWith(
                                         color: isSelected
-                                            ? AppColors.white
-                                            : AppColors.offlineBanner,
+                                            ? (isDark
+                                                  ? colorScheme.onSecondary
+                                                  : AppColors.white)
+                                            : colorScheme.onSurfaceVariant,
                                       ),
                                     ),
                                   ),
@@ -142,7 +155,7 @@ class CustomTabBarWidget extends StatelessWidget {
                   height: 3.h,
                   child: DecoratedBox(
                     decoration: BoxDecoration(
-                      color: indicatorColor,
+                      color: effectiveIndicatorColor,
                       borderRadius: BorderRadius.vertical(
                         top: Radius.circular(3.r),
                       ),

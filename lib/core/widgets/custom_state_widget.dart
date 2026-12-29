@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../app/app_spaces.dart';
-import '../styles/app_colors.dart';
 import '../styles/app_text_styles.dart';
 import 'custom_button.dart';
 import 'fade_slide_in_widget.dart';
@@ -37,6 +36,7 @@ class CustomStateWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final isMaintenance = title == 'maintenance.title'.tr(context: context);
     final stateIcon =
         icon ??
@@ -71,7 +71,7 @@ class CustomStateWidget extends StatelessWidget {
                   Text(
                     title,
                     style: AppTextStyles.font18Bold.copyWith(
-                      color: AppColors.textPrimary,
+                      color: colorScheme.onSurface,
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -79,7 +79,7 @@ class CustomStateWidget extends StatelessWidget {
                   Text(
                     stateDescription,
                     style: AppTextStyles.font14Regular.copyWith(
-                      color: AppColors.textSecondary,
+                      color: colorScheme.onSurfaceVariant,
                       height: 1.6,
                     ),
                     textAlign: TextAlign.center,

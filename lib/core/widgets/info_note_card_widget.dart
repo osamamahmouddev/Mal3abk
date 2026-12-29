@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../app/app_spaces.dart';
-import '../styles/app_colors.dart';
 import '../styles/app_text_styles.dart';
 import 'custom_card_widget.dart';
 
@@ -30,7 +29,7 @@ class InfoNoteCardWidget extends StatelessWidget {
           Text(
             body,
             style: AppTextStyles.font13Regular.copyWith(
-              color: AppColors.textBody,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
               height: 21 / 13,
             ),
           ),

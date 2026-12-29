@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../app/app_spaces.dart';
-import '../styles/app_colors.dart';
 import '../styles/app_motion.dart';
 import '../styles/app_text_styles.dart';
 
@@ -25,16 +24,17 @@ class RadioOptionCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final radius = BorderRadius.circular(14.r);
 
     return AnimatedContainer(
       duration: AppMotion.medium,
       curve: AppMotion.standard,
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: colorScheme.surface,
         borderRadius: radius,
         border: Border.all(
-          color: isSelected ? AppColors.brandNavy : AppColors.border,
+          color: isSelected ? colorScheme.primary : colorScheme.outline,
           width: isSelected ? 2 : 1,
         ),
       ),
@@ -56,8 +56,8 @@ class RadioOptionCardWidget extends StatelessWidget {
                     shape: BoxShape.circle,
                     border: Border.all(
                       color: isSelected
-                          ? AppColors.brandNavy
-                          : AppColors.checkboxBorder,
+                          ? colorScheme.primary
+                          : colorScheme.outline,
                       width: 2,
                     ),
                   ),
@@ -68,8 +68,8 @@ class RadioOptionCardWidget extends StatelessWidget {
                     child: Container(
                       width: 10.r,
                       height: 10.r,
-                      decoration: const BoxDecoration(
-                        color: AppColors.brandNavy,
+                      decoration: BoxDecoration(
+                        color: colorScheme.primary,
                         shape: BoxShape.circle,
                       ),
                     ),

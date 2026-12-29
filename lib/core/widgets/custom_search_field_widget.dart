@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
-import '../styles/app_colors.dart';
 import '../styles/app_icons.dart';
 import '../styles/app_text_styles.dart';
 
@@ -25,13 +24,14 @@ class CustomSearchFieldWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Container(
       height: 50.h,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: colorScheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: AppColors.borderInput),
+        border: Border.all(color: colorScheme.outline),
       ),
       child: TextField(
         controller: controller,
@@ -44,14 +44,14 @@ class CustomSearchFieldWidget extends StatelessWidget {
           isDense: true,
           hintText: hintText,
           hintStyle: AppTextStyles.font15Regular.copyWith(
-            color: AppColors.hintText,
+            color: colorScheme.onSurfaceVariant,
           ),
           prefixIcon: Padding(
             padding: EdgeInsetsDirectional.only(start: 14.w, end: 9.w),
             child: Icon(
               AppIcons.searchRounded,
               size: 18.r,
-              color: AppColors.brandNavy,
+              color: colorScheme.primary,
             ),
           ),
           prefixIconConstraints: const BoxConstraints(),

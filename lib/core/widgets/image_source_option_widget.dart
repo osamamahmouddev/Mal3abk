@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../app/app_spaces.dart';
-import '../styles/app_colors.dart';
 import '../styles/app_text_styles.dart';
 import 'press_scale_widget.dart';
 
@@ -30,10 +29,10 @@ class ImageSourceOptionWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return PressScaleWidget(
       child: Material(
-        color: AppColors.white,
+        color: Theme.of(context).colorScheme.surfaceContainerHighest,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(18.r),
-          side: const BorderSide(color: AppColors.borderCard),
+          side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
         ),
         child: InkWell(
           borderRadius: BorderRadius.circular(18.r),
@@ -61,7 +60,7 @@ class ImageSourceOptionWidget extends StatelessWidget {
                   hint,
                   textAlign: TextAlign.center,
                   style: AppTextStyles.font12Regular.copyWith(
-                    color: AppColors.textSecondary,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                 ),
               ],
