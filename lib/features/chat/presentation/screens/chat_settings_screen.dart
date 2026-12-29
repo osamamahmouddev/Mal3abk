@@ -130,7 +130,7 @@ class _SettingsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     decoration: BoxDecoration(
-      color: AppColors.white,
+      color: Theme.of(context).colorScheme.surface,
       borderRadius: BorderRadius.circular(20.r),
       boxShadow: const [
         BoxShadow(
@@ -167,7 +167,7 @@ class _MuteTile extends StatelessWidget {
       isMuted
           ? AppIcons.notificationsOffOutlined
           : AppIcons.notificationsNoneOutlined,
-      color: AppColors.brandNavy,
+      color: Theme.of(context).colorScheme.secondary,
     ),
   );
 }

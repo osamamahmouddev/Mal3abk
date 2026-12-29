@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../data/models/chat_message_model.dart';
 
@@ -19,6 +18,8 @@ class ChatReplyPreviewWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return Semantics(
       button: true,
       label: message.body,
@@ -35,11 +36,13 @@ class ChatReplyPreviewWidget extends StatelessWidget {
             bottom: 5.h,
           ),
           decoration: BoxDecoration(
-            color: isMine ? AppColors.white10 : AppColors.lightSurface,
+            color: isMine
+                ? colorScheme.onPrimary.withValues(alpha: .10)
+                : colorScheme.surfaceContainerHighest,
             borderRadius: BorderRadius.circular(9.r),
             border: BorderDirectional(
               start: BorderSide(
-                color: isMine ? AppColors.accentGold : AppColors.brandRed,
+                color: isMine ? colorScheme.secondary : colorScheme.error,
                 width: 3.w,
               ),
             ),
@@ -49,7 +52,9 @@ class ChatReplyPreviewWidget extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: AppTextStyles.font11Regular.copyWith(
-              color: isMine ? AppColors.onNavySoft : AppColors.textSecondary,
+              color: isMine
+                  ? colorScheme.onPrimary.withValues(alpha: .78)
+                  : colorScheme.onSurfaceVariant,
             ),
           ),
         ),

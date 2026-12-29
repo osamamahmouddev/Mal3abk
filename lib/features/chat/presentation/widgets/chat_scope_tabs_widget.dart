@@ -19,11 +19,12 @@ class ChatScopeTabsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: AppColors.lightSurface,
+          color: colorScheme.surfaceContainerHighest,
           borderRadius: BorderRadius.circular(14.r),
         ),
         child: Row(
@@ -37,7 +38,7 @@ class ChatScopeTabsWidget extends StatelessWidget {
                   padding: EdgeInsets.symmetric(vertical: 8.h),
                   decoration: BoxDecoration(
                     color: isTeamSelected
-                        ? AppColors.white
+                        ? colorScheme.surface
                         : AppColors.transparent,
                     borderRadius: BorderRadius.circular(11.r),
                     boxShadow: isTeamSelected
@@ -69,7 +70,7 @@ class ChatScopeTabsWidget extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: isTeamSelected
                         ? AppColors.transparent
-                        : AppColors.white,
+                        : colorScheme.surface,
                     borderRadius: BorderRadius.circular(11.r),
                     boxShadow: isTeamSelected
                         ? null

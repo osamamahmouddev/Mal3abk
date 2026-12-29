@@ -44,113 +44,115 @@ class ChatMessageActionsSheet extends StatelessWidget {
   );
 
   @override
-  Widget build(BuildContext context) => SafeArea(
-    child: Material(
-      color: AppColors.white,
-      borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
-      child: Padding(
-        padding: EdgeInsets.fromLTRB(16.w, 4.h, 16.w, 14.h),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: Text(
-                message.senderName ?? 'chat.message_fallback'.tr(),
-                style: AppTextStyles.font15SemiBold,
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return SafeArea(
+      child: Material(
+        color: colorScheme.surface,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(16.w, 4.h, 16.w, 14.h),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  message.senderName ?? 'chat.message_fallback'.tr(),
+                  style: AppTextStyles.font15SemiBold,
+                ),
               ),
-            ),
-            SizedBox(height: 5.h),
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: Text(
-                message.body,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.font13Regular,
+              SizedBox(height: 5.h),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  message.body,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.font13Regular,
+                ),
               ),
-            ),
-            SizedBox(height: 13.h),
-            SizedBox(
-              height: 52.h,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                itemCount: ChatReactionPickerWidget.reactions.length,
-                separatorBuilder: (_, index) => SizedBox(width: 7.w),
-                itemBuilder: (_, index) {
-                  final reaction = ChatReactionPickerWidget.reactions[index];
-                  return InkWell(
-                    borderRadius: BorderRadius.circular(18.r),
-                    onTap: () => Navigator.of(
-                      context,
-                    ).pop(ChatMessageAction.reaction(reaction)),
-                    child: Ink(
-                      width: 52.w,
-                      decoration: BoxDecoration(
-                        color: Theme.of(context).scaffoldBackgroundColor,
-                        borderRadius: BorderRadius.circular(18.r),
-                        border: Border.all(color: AppColors.border),
-                      ),
-                      child: Center(
-                        child: Text(
-                          reaction,
-                          style: TextStyle(fontSize: 26.sp),
+              SizedBox(height: 13.h),
+              SizedBox(
+                height: 52.h,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: ChatReactionPickerWidget.reactions.length,
+                  separatorBuilder: (_, index) => SizedBox(width: 7.w),
+                  itemBuilder: (_, index) {
+                    final reaction = ChatReactionPickerWidget.reactions[index];
+                    return InkWell(
+                      borderRadius: BorderRadius.circular(18.r),
+                      onTap: () => Navigator.of(
+                        context,
+                      ).pop(ChatMessageAction.reaction(reaction)),
+                      child: Ink(
+                        width: 52.w,
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).scaffoldBackgroundColor,
+                          borderRadius: BorderRadius.circular(18.r),
+                          border: Border.all(color: AppColors.border),
+                        ),
+                        child: Center(
+                          child: Text(
+                            reaction,
+                            style: TextStyle(fontSize: 26.sp),
+                          ),
                         ),
                       ),
-                    ),
-                  );
-                },
+                    );
+                  },
+                ),
               ),
-            ),
-            SizedBox(height: 8.h),
-            const Divider(height: 1),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(
-                AppIcons.replyRounded,
-                color: AppColors.brandNavy,
-              ),
-              title: Text(
-                'chat.reply'.tr(),
-                style: AppTextStyles.font14SemiBold,
-              ),
-              onTap: () =>
-                  Navigator.of(context).pop(const ChatMessageAction.reply()),
-            ),
-            if (message.isMine)
+              SizedBox(height: 8.h),
+              const Divider(height: 1),
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                leading: const Icon(
-                  AppIcons.doneAllRounded,
-                  color: Color(0xFF0284C7),
+                leading: Icon(
+                  AppIcons.replyRounded,
+                  color: colorScheme.primary,
                 ),
                 title: Text(
-                  message.seenCount > 0
-                      ? 'chat.seen_by_count'.tr(
-                          namedArgs: {'count': '${message.seenCount}'},
-                        )
-                      : 'chat.seen_by'.tr(),
+                  'chat.reply'.tr(),
                   style: AppTextStyles.font14SemiBold,
                 ),
                 onTap: () =>
-                    Navigator.of(context).pop(const ChatMessageAction.seenBy()),
+                    Navigator.of(context).pop(const ChatMessageAction.reply()),
               ),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(
-                AppIcons.flagOutlined,
-                color: AppColors.brandRed,
+              if (message.isMine)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(
+                    AppIcons.doneAllRounded,
+                    color: Color(0xFF0284C7),
+                  ),
+                  title: Text(
+                    message.seenCount > 0
+                        ? 'chat.seen_by_count'.tr(
+                            namedArgs: {'count': '${message.seenCount}'},
+                          )
+                        : 'chat.seen_by'.tr(),
+                    style: AppTextStyles.font14SemiBold,
+                  ),
+                  onTap: () => Navigator.of(
+                    context,
+                  ).pop(const ChatMessageAction.seenBy()),
+                ),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: Icon(AppIcons.flagOutlined, color: colorScheme.error),
+                title: Text(
+                  'chat.report_message'.tr(),
+                  style: AppTextStyles.font14SemiBold,
+                ),
+                onTap: () =>
+                    Navigator.of(context).pop(const ChatMessageAction.report()),
               ),
-              title: Text(
-                'chat.report_message'.tr(),
-                style: AppTextStyles.font14SemiBold,
-              ),
-              onTap: () =>
-                  Navigator.of(context).pop(const ChatMessageAction.report()),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }

@@ -148,8 +148,8 @@ class _GlobalChatScreenState extends State<GlobalChatScreen> {
           ),
           tooltip: 'chat.settings_title'.tr(),
           style: IconButton.styleFrom(
-            backgroundColor: AppColors.white,
-            foregroundColor: AppColors.brandNavy,
+            backgroundColor: Theme.of(context).colorScheme.surface,
+            foregroundColor: Theme.of(context).colorScheme.secondary,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(14.r),
             ),
@@ -238,7 +238,9 @@ class _GlobalChatScreenState extends State<GlobalChatScreen> {
                             namedArgs: {'name': state.typingUserName!},
                           ),
                           style: AppTextStyles.font12Regular.copyWith(
-                            color: AppColors.brandNavy,
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.onSurfaceVariant,
                           ),
                         ),
                       ),
@@ -283,7 +285,7 @@ class _ReplyComposerBanner extends StatelessWidget {
       bottom: 6.h,
     ),
     decoration: BoxDecoration(
-      color: AppColors.white,
+      color: Theme.of(context).colorScheme.surface,
       borderRadius: BorderRadius.circular(13.r),
       border: BorderDirectional(
         start: BorderSide(color: AppColors.brandRed, width: 3.w),
@@ -291,7 +293,11 @@ class _ReplyComposerBanner extends StatelessWidget {
     ),
     child: Row(
       children: [
-        const Icon(AppIcons.replyRounded, color: AppColors.brandNavy, size: 18),
+        Icon(
+          AppIcons.replyRounded,
+          color: Theme.of(context).colorScheme.secondary,
+          size: 18,
+        ),
         SizedBox(width: 7.w),
         Expanded(
           child: Text(

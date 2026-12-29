@@ -313,8 +313,8 @@ class _ChatSettingsButton extends StatelessWidget {
     onPressed: onPressed,
     tooltip: 'chat.settings_title'.tr(),
     style: IconButton.styleFrom(
-      backgroundColor: AppColors.white,
-      foregroundColor: AppColors.brandNavy,
+      backgroundColor: Theme.of(context).colorScheme.surface,
+      foregroundColor: Theme.of(context).colorScheme.secondary,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14.r)),
     ),
     icon: const Icon(AppIcons.settingsOutlined),
@@ -337,7 +337,7 @@ class _ReplyComposerBanner extends StatelessWidget {
       bottom: 6.h,
     ),
     decoration: BoxDecoration(
-      color: AppColors.white,
+      color: Theme.of(context).colorScheme.surface,
       borderRadius: BorderRadius.circular(13.r),
       border: BorderDirectional(
         start: BorderSide(color: AppColors.brandRed, width: 3.w),
@@ -345,7 +345,11 @@ class _ReplyComposerBanner extends StatelessWidget {
     ),
     child: Row(
       children: [
-        const Icon(AppIcons.replyRounded, color: AppColors.brandNavy, size: 18),
+        Icon(
+          AppIcons.replyRounded,
+          color: Theme.of(context).colorScheme.secondary,
+          size: 18,
+        ),
         SizedBox(width: 7.w),
         Expanded(
           child: Text(
@@ -380,7 +384,9 @@ class _TypingLine extends StatelessWidget {
       padding: EdgeInsetsDirectional.only(bottom: 5.h, end: 8.w),
       child: Text(
         'chat.typing'.tr(namedArgs: {'name': name}),
-        style: AppTextStyles.font12Regular.copyWith(color: AppColors.brandNavy),
+        style: AppTextStyles.font12Regular.copyWith(
+          color: Theme.of(context).colorScheme.secondary,
+        ),
       ),
     ),
   );

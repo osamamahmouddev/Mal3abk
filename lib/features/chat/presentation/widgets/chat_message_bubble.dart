@@ -32,9 +32,12 @@ class ChatMessageBubble extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isMine = message.isMine;
-    final bubbleColor = isMine ? AppColors.brandNavy : AppColors.white;
-    final textColor = isMine ? AppColors.textWhite : AppColors.textPrimary;
-    final mutedColor = isMine ? AppColors.onNavyMuted : AppColors.textSecondary;
+    final colorScheme = Theme.of(context).colorScheme;
+    final bubbleColor = isMine ? colorScheme.primary : colorScheme.surface;
+    final textColor = isMine ? colorScheme.onPrimary : colorScheme.onSurface;
+    final mutedColor = isMine
+        ? colorScheme.onPrimary.withValues(alpha: .72)
+        : colorScheme.onSurfaceVariant;
 
     return Align(
       alignment: isMine
@@ -86,7 +89,7 @@ class ChatMessageBubble extends StatelessWidget {
                   child: Text(
                     message.senderName ?? 'chat.player_fallback'.tr(),
                     style: AppTextStyles.font12SemiBold.copyWith(
-                      color: AppColors.brandNavy,
+                      color: colorScheme.secondary,
                     ),
                   ),
                 ),
@@ -96,7 +99,15 @@ class ChatMessageBubble extends StatelessWidget {
                   isMine: isMine,
                   onTap: onReplyPreviewTap ?? () {},
                 ),
-              Text.rich(_messageSpan(textColor), textAlign: TextAlign.start),
+              Text.rich(
+                _messageSpan(
+                  textColor,
+                  mentionColor: isMine
+                      ? colorScheme.onPrimary.withValues(alpha: .9)
+                      : colorScheme.secondary,
+                ),
+                textAlign: TextAlign.start,
+              ),
               SizedBox(height: 4.h),
               Row(
                 mainAxisSize: MainAxisSize.max,
@@ -169,7 +180,7 @@ class ChatMessageBubble extends StatelessWidget {
     );
   }
 
-  TextSpan _messageSpan(Color textColor) {
+  TextSpan _messageSpan(Color textColor, {required Color mentionColor}) {
     final parts = RegExp(r'(@[^\s@]+)').allMatches(message.body);
     if (parts.isEmpty) {
       return TextSpan(
@@ -192,9 +203,7 @@ class ChatMessageBubble extends StatelessWidget {
       children.add(
         TextSpan(
           text: part.group(0),
-          style: AppTextStyles.font15SemiBold.copyWith(
-            color: message.isMine ? AppColors.accentGold : AppColors.brandRed,
-          ),
+          style: AppTextStyles.font15SemiBold.copyWith(color: mentionColor),
         ),
       );
       cursor = part.end;

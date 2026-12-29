@@ -38,71 +38,75 @@ class ChatSettingsSheetWidget extends StatelessWidget {
   );
 
   @override
-  Widget build(BuildContext context) => SafeArea(
-    top: false,
-    child: Material(
-      color: AppColors.white,
-      clipBehavior: Clip.antiAlias,
-      borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
-      child: ConstrainedBox(
-        constraints: BoxConstraints(
-          maxHeight: MediaQuery.sizeOf(context).height * 0.78,
-        ),
-        child: SingleChildScrollView(
-          padding: EdgeInsets.fromLTRB(
-            16.w,
-            10.h,
-            16.w,
-            MediaQuery.viewInsetsOf(context).bottom + 16.h,
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return SafeArea(
+      top: false,
+      child: Material(
+        color: colorScheme.surface,
+        clipBehavior: Clip.antiAlias,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.sizeOf(context).height * 0.78,
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Center(
-                child: Container(
-                  width: 38.w,
-                  height: 4.h,
-                  decoration: BoxDecoration(
-                    color: AppColors.lightSurfaceDeep,
-                    borderRadius: BorderRadius.circular(4.r),
+          child: SingleChildScrollView(
+            padding: EdgeInsets.fromLTRB(
+              16.w,
+              10.h,
+              16.w,
+              MediaQuery.viewInsetsOf(context).bottom + 16.h,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Center(
+                  child: Container(
+                    width: 38.w,
+                    height: 4.h,
+                    decoration: BoxDecoration(
+                      color: colorScheme.outlineVariant,
+                      borderRadius: BorderRadius.circular(4.r),
+                    ),
                   ),
                 ),
-              ),
-              hSpace(16),
-              Text(
-                'chat.settings_title'.tr(context: context),
-                style: AppTextStyles.font18Bold,
-                textAlign: TextAlign.start,
-              ),
-              hSpace(14),
-              Text(
-                'chat.settings_notifications_title'.tr(context: context),
-                style: AppTextStyles.font14SemiBold,
-                textAlign: TextAlign.start,
-              ),
-              hSpace(8),
-              ChatSettingsNotificationsWidget(args: args),
-              hSpace(10),
-              Text(
-                'chat.settings_policies_title'.tr(context: context),
-                style: AppTextStyles.font13SemiBold,
-                textAlign: TextAlign.start,
-              ),
-              hSpace(6),
-              const ChatSettingsPolicyCardWidget(),
-              hSpace(12),
-              CustomButton(
-                text: 'chat.settings_done'.tr(context: context),
-                onTap: () => Navigator.of(context).pop(),
-                type: CustomButtonType.secondary,
-                width: double.infinity,
-                height: 48.h,
-                borderRadius: 14,
-              ),
-            ],
+                hSpace(16),
+                Text(
+                  'chat.settings_title'.tr(context: context),
+                  style: AppTextStyles.font18Bold,
+                  textAlign: TextAlign.start,
+                ),
+                hSpace(14),
+                Text(
+                  'chat.settings_notifications_title'.tr(context: context),
+                  style: AppTextStyles.font14SemiBold,
+                  textAlign: TextAlign.start,
+                ),
+                hSpace(8),
+                ChatSettingsNotificationsWidget(args: args),
+                hSpace(10),
+                Text(
+                  'chat.settings_policies_title'.tr(context: context),
+                  style: AppTextStyles.font13SemiBold,
+                  textAlign: TextAlign.start,
+                ),
+                hSpace(6),
+                const ChatSettingsPolicyCardWidget(),
+                hSpace(12),
+                CustomButton(
+                  text: 'chat.settings_done'.tr(context: context),
+                  onTap: () => Navigator.of(context).pop(),
+                  type: CustomButtonType.secondary,
+                  width: double.infinity,
+                  height: 48.h,
+                  borderRadius: 14,
+                ),
+              ],
+            ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }

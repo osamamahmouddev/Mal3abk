@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_icons.dart';
 
 class ChatMessageSwipeReplyWidget extends StatefulWidget {
@@ -90,12 +89,14 @@ class ChatMessageSwipeReplyWidgetState
                       width: 36.r,
                       height: 36.r,
                       decoration: BoxDecoration(
-                        color: AppColors.brandNavy.withValues(alpha: .1),
+                        color: Theme.of(
+                          context,
+                        ).colorScheme.primary.withValues(alpha: .14),
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
                         AppIcons.replyRounded,
-                        color: AppColors.brandNavy,
+                        color: Theme.of(context).colorScheme.primary,
                         size: 20.r,
                       ),
                     ),

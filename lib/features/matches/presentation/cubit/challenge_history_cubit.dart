@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/network/api_result.dart';
+import '../../../../core/utils/safe_emit_cubit_mixin.dart';
 import '../../data/models/challenge_event_model.dart';
 import '../../domain/repos/matches_repo.dart';
 
@@ -28,19 +29,19 @@ class ChallengeHistoryError extends ChallengeHistoryState {
   final String message;
 }
 
-class ChallengeHistoryCubit extends Cubit<ChallengeHistoryState> {
+class ChallengeHistoryCubit extends Cubit<ChallengeHistoryState>
+    with SafeEmitCubitMixin<ChallengeHistoryState> {
   ChallengeHistoryCubit({required this.matchesRepo})
     : super(const ChallengeHistoryInitial());
 
   final MatchesRepo matchesRepo;
 
   Future<void> load(String challengeId) async {
-    emit(const ChallengeHistoryLoading());
+    emitIfOpen(const ChallengeHistoryLoading());
     final result = await matchesRepo.getChallengeHistory(challengeId);
-    if (isClosed) return;
     result.when(
-      success: (items) => emit(ChallengeHistorySuccess(items)),
-      failure: (failure) => emit(ChallengeHistoryError(failure.message)),
+      success: (items) => emitIfOpen(ChallengeHistorySuccess(items)),
+      failure: (failure) => emitIfOpen(ChallengeHistoryError(failure.message)),
     );
   }
 }

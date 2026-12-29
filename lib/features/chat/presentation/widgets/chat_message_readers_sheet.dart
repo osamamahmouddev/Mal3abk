@@ -120,7 +120,7 @@ class ChatMessageReadersSheet extends StatelessWidget {
                                     ? reader.displayName.characters.first
                                     : 'chat.reader_initial'.tr(),
                                 style: AppTextStyles.font13SemiBold.copyWith(
-                                  color: AppColors.brandNavy,
+                                  color: Theme.of(context).colorScheme.primary,
                                 ),
                               ),
                             ),

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/network/api_result.dart';
+import '../../../../core/utils/safe_emit_cubit_mixin.dart';
 import '../../data/models/team_name_availability_model.dart';
 import '../../domain/repos/teams_repo.dart';
 
@@ -28,7 +29,8 @@ class TeamNameAvailabilityError extends TeamNameAvailabilityState {
   const TeamNameAvailabilityError();
 }
 
-class TeamNameAvailabilityCubit extends Cubit<TeamNameAvailabilityState> {
+class TeamNameAvailabilityCubit extends Cubit<TeamNameAvailabilityState>
+    with SafeEmitCubitMixin<TeamNameAvailabilityState> {
   TeamNameAvailabilityCubit({required this.teamsRepo})
     : super(const TeamNameAvailabilityInitial());
 
@@ -38,19 +40,18 @@ class TeamNameAvailabilityCubit extends Cubit<TeamNameAvailabilityState> {
   void check({required String name, required String city}) {
     _debounce?.cancel();
     if (name.trim().length < 2 || city.trim().isEmpty) {
-      emit(const TeamNameAvailabilityInitial());
+      emitIfOpen(const TeamNameAvailabilityInitial());
       return;
     }
-    emit(const TeamNameAvailabilityChecking());
+    emitIfOpen(const TeamNameAvailabilityChecking());
     _debounce = Timer(const Duration(milliseconds: 450), () async {
       final result = await teamsRepo.checkTeamNameAvailability(
         name: name,
         city: city,
       );
-      if (isClosed) return;
       result.when(
-        success: (value) => emit(TeamNameAvailabilitySuccess(value)),
-        failure: (_) => emit(const TeamNameAvailabilityError()),
+        success: (value) => emitIfOpen(TeamNameAvailabilitySuccess(value)),
+        failure: (_) => emitIfOpen(const TeamNameAvailabilityError()),
       );
     });
   }

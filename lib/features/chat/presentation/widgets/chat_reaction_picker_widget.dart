@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 
 class ChatReactionPickerWidget extends StatelessWidget {
@@ -25,52 +24,56 @@ class ChatReactionPickerWidget extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => SafeArea(
-    child: Material(
-      color: AppColors.white,
-      borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
-      child: Padding(
-        padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 18.h),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              'chat.choose_reaction'.tr(),
-              style: AppTextStyles.font16SemiBold,
-            ),
-            SizedBox(height: 14.h),
-            Wrap(
-              alignment: WrapAlignment.center,
-              spacing: 12.w,
-              runSpacing: 10.h,
-              children: [
-                for (final reaction in reactions)
-                  InkWell(
-                    borderRadius: BorderRadius.circular(22.r),
-                    onTap: () => Navigator.of(context).pop(reaction),
-                    child: Ink(
-                      width: 56.w,
-                      height: 56.w,
-                      decoration: BoxDecoration(
-                        color: Theme.of(context).scaffoldBackgroundColor,
-                        borderRadius: BorderRadius.circular(22.r),
-                        border: Border.all(color: AppColors.border),
-                      ),
-                      child: Center(
-                        child: Text(
-                          reaction,
-                          style: TextStyle(fontSize: 28.sp),
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return SafeArea(
+      child: Material(
+        color: colorScheme.surface,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 18.h),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'chat.choose_reaction'.tr(),
+                style: AppTextStyles.font16SemiBold,
+              ),
+              SizedBox(height: 14.h),
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 12.w,
+                runSpacing: 10.h,
+                children: [
+                  for (final reaction in reactions)
+                    InkWell(
+                      borderRadius: BorderRadius.circular(22.r),
+                      onTap: () => Navigator.of(context).pop(reaction),
+                      child: Ink(
+                        width: 56.w,
+                        height: 56.w,
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).scaffoldBackgroundColor,
+                          borderRadius: BorderRadius.circular(22.r),
+                          border: Border.all(color: colorScheme.outlineVariant),
+                        ),
+                        child: Center(
+                          child: Text(
+                            reaction,
+                            style: TextStyle(fontSize: 28.sp),
+                          ),
                         ),
                       ),
                     ),
-                  ),
-              ],
-            ),
-          ],
+                ],
+              ),
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class ChatReactionsRow extends StatelessWidget {
@@ -81,6 +84,8 @@ class ChatReactionsRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (reactions.isEmpty) return const SizedBox.shrink();
+    final colorScheme = Theme.of(context).colorScheme;
+
     return Padding(
       padding: EdgeInsets.only(top: 5.h),
       child: Wrap(
@@ -90,10 +95,10 @@ class ChatReactionsRow extends StatelessWidget {
             DecoratedBox(
               decoration: BoxDecoration(
                 color: item.reactedByMe
-                    ? AppColors.brandNavy.withValues(alpha: .12)
-                    : Theme.of(context).scaffoldBackgroundColor,
+                    ? colorScheme.primary.withValues(alpha: .14)
+                    : colorScheme.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(12.r),
-                border: Border.all(color: AppColors.navyShadow12),
+                border: Border.all(color: colorScheme.outlineVariant),
               ),
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 7.w, vertical: 2.h),

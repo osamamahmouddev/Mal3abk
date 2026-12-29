@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/utils/safe_emit_cubit_mixin.dart';
 import '../../data/apis/team_availability_api_service.dart';
 import '../../data/models/team_availability_model.dart';
 
@@ -25,7 +26,8 @@ class TeamAvailabilityError extends TeamAvailabilityState {
   final String message;
 }
 
-class TeamAvailabilityCubit extends Cubit<TeamAvailabilityState> {
+class TeamAvailabilityCubit extends Cubit<TeamAvailabilityState>
+    with SafeEmitCubitMixin<TeamAvailabilityState> {
   TeamAvailabilityCubit({required this.api})
     : super(const TeamAvailabilityInitial());
 
@@ -38,7 +40,7 @@ class TeamAvailabilityCubit extends Cubit<TeamAvailabilityState> {
     required DateTime toUtc,
     required int durationMinutes,
   }) async {
-    emit(const TeamAvailabilityLoading());
+    emitIfOpen(const TeamAvailabilityLoading());
     try {
       final value = await api.getAvailability(
         teamId: teamId,
@@ -47,11 +49,11 @@ class TeamAvailabilityCubit extends Cubit<TeamAvailabilityState> {
         toUtc: toUtc,
         durationMinutes: durationMinutes,
       );
-      if (!isClosed) emit(TeamAvailabilitySuccess(value));
+      emitIfOpen(TeamAvailabilitySuccess(value));
     } catch (_) {
-      if (!isClosed) {
-        emit(const TeamAvailabilityError('matches.availability.load_failed'));
-      }
+      emitIfOpen(
+        const TeamAvailabilityError('matches.availability.load_failed'),
+      );
     }
   }
 }

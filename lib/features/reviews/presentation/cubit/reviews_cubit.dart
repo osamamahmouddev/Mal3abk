@@ -1,23 +1,27 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/network/api_result.dart';
+import '../../../../core/utils/safe_emit_cubit_mixin.dart';
 import '../../data/models/review_models.dart';
 import '../../data/repos/reviews_repo.dart';
 
-class VenueReviewsCubit extends Cubit<VenueReviewsState> {
+class VenueReviewsCubit extends Cubit<VenueReviewsState>
+    with SafeEmitCubitMixin<VenueReviewsState> {
   VenueReviewsCubit(this._repo) : super(const VenueReviewsState.initial());
   final ReviewsRepo _repo;
   Future<void> load(String venueId) async {
-    emit(const VenueReviewsState.loading());
+    emitIfOpen(const VenueReviewsState.loading());
     final result = await _repo.getVenueReviews(venueId);
     switch (result) {
       case Success(data: final data):
-        emit(VenueReviewsState.success(data));
+        emitIfOpen(VenueReviewsState.success(data));
       // A venue the screen already loaded has no review page only where the
       // reviews feature isn't served yet, so that reads as "no reviews yet".
       case ApiFailure(failure: final failure) when failure.statusCode == 404:
-        emit(const VenueReviewsState.success(VenueReviewsPageModel.empty));
+        emitIfOpen(
+          const VenueReviewsState.success(VenueReviewsPageModel.empty),
+        );
       case ApiFailure(failure: final failure):
-        emit(VenueReviewsState.error(failure.message));
+        emitIfOpen(VenueReviewsState.error(failure.message));
     }
   }
 }

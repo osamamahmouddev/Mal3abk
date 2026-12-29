@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/network/api_result.dart';
+import '../../../../core/utils/safe_emit_cubit_mixin.dart';
 import '../../data/models/match_attendance_model.dart';
 import '../../data/models/update_match_attendance_request_body.dart';
 import '../../domain/repos/matches_repo.dart';
@@ -30,7 +31,8 @@ class MatchAttendanceError extends MatchAttendanceState {
   final String message;
 }
 
-class MatchAttendanceCubit extends Cubit<MatchAttendanceState> {
+class MatchAttendanceCubit extends Cubit<MatchAttendanceState>
+    with SafeEmitCubitMixin<MatchAttendanceState> {
   MatchAttendanceCubit({required this.matchesRepo})
     : super(const MatchAttendanceInitial());
 
@@ -39,12 +41,11 @@ class MatchAttendanceCubit extends Cubit<MatchAttendanceState> {
 
   Future<void> load(String matchId) async {
     _matchId = matchId;
-    emit(const MatchAttendanceLoading());
+    emitIfOpen(const MatchAttendanceLoading());
     final result = await matchesRepo.getMatchAttendance(matchId);
-    if (isClosed) return;
     result.when(
-      success: (summary) => emit(MatchAttendanceSuccess(summary)),
-      failure: (failure) => emit(MatchAttendanceError(failure.message)),
+      success: (summary) => emitIfOpen(MatchAttendanceSuccess(summary)),
+      failure: (failure) => emitIfOpen(MatchAttendanceError(failure.message)),
     );
   }
 
@@ -52,15 +53,14 @@ class MatchAttendanceCubit extends Cubit<MatchAttendanceState> {
     final matchId = _matchId;
     if (matchId == null || state is! MatchAttendanceSuccess) return;
     final current = (state as MatchAttendanceSuccess).summary;
-    emit(MatchAttendanceSuccess(current, isSaving: true));
+    emitIfOpen(MatchAttendanceSuccess(current, isSaving: true));
     final result = await matchesRepo.updateMatchAttendance(
       matchId,
       UpdateMatchAttendanceRequestBody(status),
     );
-    if (isClosed) return;
     result.when(
-      success: (summary) => emit(MatchAttendanceSuccess(summary)),
-      failure: (failure) => emit(MatchAttendanceSuccess(current)),
+      success: (summary) => emitIfOpen(MatchAttendanceSuccess(summary)),
+      failure: (failure) => emitIfOpen(MatchAttendanceSuccess(current)),
     );
   }
 }

@@ -169,41 +169,45 @@ class _ChatEmptyState extends StatelessWidget {
   final String subtitle;
 
   @override
-  Widget build(BuildContext context) => Center(
-    child: Padding(
-      padding: EdgeInsets.all(32.w),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: 72.w,
-            height: 72.w,
-            decoration: BoxDecoration(
-              color: AppColors.brandNavy.withValues(alpha: .08),
-              shape: BoxShape.circle,
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return Center(
+      child: Padding(
+        padding: EdgeInsets.all(32.w),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 72.w,
+              height: 72.w,
+              decoration: BoxDecoration(
+                color: colorScheme.surfaceContainerHighest,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                AppIcons.forumOutlined,
+                color: colorScheme.primary,
+                size: 32.w,
+              ),
             ),
-            child: Icon(
-              AppIcons.forumOutlined,
-              color: AppColors.brandNavy,
-              size: 32.w,
+            SizedBox(height: 16.h),
+            Text(
+              title,
+              style: AppTextStyles.font17Bold,
+              textAlign: TextAlign.center,
             ),
-          ),
-          SizedBox(height: 16.h),
-          Text(
-            title,
-            style: AppTextStyles.font17Bold,
-            textAlign: TextAlign.center,
-          ),
-          SizedBox(height: 6.h),
-          Text(
-            subtitle,
-            style: AppTextStyles.font14Regular,
-            textAlign: TextAlign.center,
-          ),
-        ],
+            SizedBox(height: 6.h),
+            Text(
+              subtitle,
+              style: AppTextStyles.font14Regular,
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class _ChatErrorState extends StatelessWidget {
