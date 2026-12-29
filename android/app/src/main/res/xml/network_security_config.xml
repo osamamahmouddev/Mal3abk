@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <network-security-config>
-    <!-- Cleartext HTTP permitted for the staging server and local dev targets -->
+    <!-- Temporary compatibility for the current HTTP-only API deployment. -->
     <domain-config cleartextTrafficPermitted="true">
         <domain includeSubdomains="true">runasp.net</domain>
         <domain includeSubdomains="true">siteasp.net</domain>

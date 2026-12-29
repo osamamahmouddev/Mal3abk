@@ -21,7 +21,14 @@ val keyProperties = Properties().apply {
     val file = rootProject.file("key.properties")
     if (file.exists()) file.inputStream().use { load(it) }
 }
-val hasReleaseKey = keyProperties.getProperty("storeFile") != null
+val hasReleaseKey = listOf("storeFile", "storePassword", "keyAlias", "keyPassword")
+    .all { keyProperties.getProperty(it).orEmpty().isNotBlank() }
+val releaseTaskRequested = gradle.startParameter.taskNames.any {
+    it.contains("release", ignoreCase = true)
+}
+check(!releaseTaskRequested || hasReleaseKey) {
+    "Release builds require android/key.properties and the production upload keystore."
+}
 
 android {
     namespace = "com.malabak.app"

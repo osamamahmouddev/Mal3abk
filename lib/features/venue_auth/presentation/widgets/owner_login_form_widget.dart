@@ -115,7 +115,7 @@ class OwnerLoginFormWidget extends HookWidget {
                   child: Text(
                     t('forgot_password'),
                     style: AppTextStyles.font13SemiBold.copyWith(
-                      color: AppColors.brandNavy,
+                      color: Theme.of(context).colorScheme.primary,
                     ),
                   ),
                 ),

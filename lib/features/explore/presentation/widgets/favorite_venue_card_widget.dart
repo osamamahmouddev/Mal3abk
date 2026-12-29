@@ -61,7 +61,10 @@ class FavoriteVenueCardWidget extends StatelessWidget {
                         height: 120.h,
                         width: double.infinity,
                         fit: BoxFit.cover,
-                        memCacheWidth: 900,
+                        // The card image is only rendered at roughly 120 logical
+                        // pixels. Decoding a 900px bitmap here wastes memory and
+                        // increases raster work while scrolling.
+                        memCacheWidth: 360,
                         errorWidget: (_, _, _) => banner,
                       ),
               ),

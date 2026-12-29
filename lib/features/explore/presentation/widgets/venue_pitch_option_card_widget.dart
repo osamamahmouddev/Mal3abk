@@ -72,7 +72,9 @@ class VenuePitchOptionCardWidget extends StatelessWidget {
                       CachedNetworkImage(
                         imageUrl: resolvedPhotos.first,
                         fit: BoxFit.cover,
-                        memCacheWidth: 900,
+                        // This thumbnail is 60 logical pixels wide; keep a
+                        // device-pixel-ratio-sized decode instead of 900px.
+                        memCacheWidth: 240,
                         errorWidget: (_, _, _) => Image.asset(
                           AppAssets.pitchPhoto,
                           fit: BoxFit.cover,

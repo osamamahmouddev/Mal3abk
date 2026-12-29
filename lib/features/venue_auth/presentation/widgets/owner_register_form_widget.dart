@@ -93,7 +93,7 @@ class OwnerRegisterFormWidget extends HookWidget {
               Text(
                 t('password_hint'),
                 style: AppTextStyles.font12Regular.copyWith(
-                  color: AppColors.textMuted,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
               ),
               hSpace(18),
@@ -120,7 +120,7 @@ class OwnerRegisterFormWidget extends HookWidget {
                 child: Text(
                   t('have_account'),
                   style: AppTextStyles.font14Bold.copyWith(
-                    color: AppColors.brandNavy,
+                    color: Theme.of(context).colorScheme.primary,
                   ),
                 ),
               ),

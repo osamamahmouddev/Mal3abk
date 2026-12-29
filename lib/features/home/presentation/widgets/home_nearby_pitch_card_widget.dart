@@ -73,189 +73,146 @@ class HomeNearbyPitchCardWidget extends StatelessWidget {
             placeholder: (_, _) => placeholder,
             errorWidget: (_, _, _) => placeholder,
           );
-    final parallaxImage = scrollController == null
-        ? image
-        : AnimatedBuilder(
-            animation: scrollController!,
-            child: image,
-            builder: (context, child) {
-              final controller = scrollController!;
-              final drift = !reduceMotion && controller.hasClients
-                  ? (-controller.offset * 0.6).clamp(-24.h, 0.0).toDouble()
-                  : 0.0;
-              return Transform.translate(
-                offset: Offset(0, drift),
-                child: child,
-              );
-            },
-          );
+    // Do not attach one animation listener per card to the page scroll
+    // controller. The nearby list can contain many cards and all of them
+    // rebuilding on every scroll tick was a measurable jank source. The
+    // image remains clipped and cached; motion is handled by page-level
+    // transitions instead.
+    final parallaxImage = image;
 
-    return Container(
-      width: fillWidth ? double.infinity : cardWidth.w,
-      decoration: BoxDecoration(
-        borderRadius: radius,
-        boxShadow: AppShadows.card,
-      ),
-      child: Material(
-        color: colorScheme.surface,
-        clipBehavior: Clip.antiAlias,
-        shape: RoundedRectangleBorder(
+    return RepaintBoundary(
+      child: Container(
+        width: fillWidth ? double.infinity : cardWidth.w,
+        decoration: BoxDecoration(
           borderRadius: radius,
-          side: BorderSide(color: colorScheme.outlineVariant),
+          boxShadow: AppShadows.card,
         ),
-        child: InkWell(
-          onTap: onTap,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              SizedBox(
-                height: 88.h,
-                child: ClipRect(
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      PositionedDirectional(
-                        top: -24.h,
-                        bottom: -24.h,
-                        start: 0,
-                        end: 0,
-                        child: Hero(
-                          tag: 'venue-$venueId',
-                          child: parallaxImage,
-                        ),
-                      ),
-                      if (scrollController != null)
-                        HomePitchLinesOverlayWidget(
-                          scrollController: scrollController!,
-                          reduceMotion: reduceMotion,
-                        ),
-                      if (isAvailableNow)
-                        PositionedDirectional(
-                          top: 8.h,
-                          start: 8.w,
-                          child: Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 8.w,
-                              vertical: 4.h,
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColors.successGreen,
-                              borderRadius: BorderRadius.circular(8.r),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Container(
-                                  width: 6.r,
-                                  height: 6.r,
-                                  decoration: const BoxDecoration(
-                                    color: AppColors.white,
-                                    shape: BoxShape.circle,
-                                  ),
-                                ),
-                                vSpace(5),
-                                Text(
-                                  'home.available_now'.tr(context: context),
-                                  style: AppTextStyles.font11Regular.copyWith(
-                                    color: AppColors.white,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      if (price.isNotEmpty)
-                        PositionedDirectional(
-                          bottom: 8.h,
-                          end: 8.w,
-                          child: Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 9.w,
-                              vertical: 5.h,
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColors.goldLight,
-                              borderRadius: BorderRadius.circular(8.r),
-                            ),
-                            child: Text(
-                              price,
-                              style: AppTextStyles.font12Bold.copyWith(
-                                color: AppColors.goldDark,
-                              ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                        ),
-                      if (sponsoredLabel != null)
-                        PositionedDirectional(
-                          top: 8.h,
-                          end: 8.w,
-                          child: SponsoredBadgeWidget(label: sponsoredLabel!),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-              Padding(
-                padding: EdgeInsets.fromLTRB(12.w, 8.h, 12.w, 10.h),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      name,
-                      style: AppTextStyles.font14Bold.copyWith(
-                        color: colorScheme.onSurface,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    hSpace(4),
-                    Row(
+        child: Material(
+          color: colorScheme.surface,
+          clipBehavior: Clip.antiAlias,
+          shape: RoundedRectangleBorder(
+            borderRadius: radius,
+            side: BorderSide(color: colorScheme.outlineVariant),
+          ),
+          child: InkWell(
+            onTap: onTap,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(
+                  height: 88.h,
+                  child: ClipRect(
+                    child: Stack(
+                      fit: StackFit.expand,
                       children: [
-                        Icon(
-                          AppIcons.locationOnOutlined,
-                          size: 13.r,
-                          color: AppColors.textMuted,
-                        ),
-                        vSpace(4),
-                        Expanded(
-                          child: Text(
-                            dist,
-                            style: AppTextStyles.font12Regular.copyWith(
-                              color: colorScheme.onSurfaceVariant,
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                        PositionedDirectional(
+                          top: -24.h,
+                          bottom: -24.h,
+                          start: 0,
+                          end: 0,
+                          child: Hero(
+                            tag: 'venue-$venueId',
+                            child: parallaxImage,
                           ),
                         ),
+                        if (scrollController != null)
+                          const HomePitchLinesOverlayWidget(),
+                        if (isAvailableNow)
+                          PositionedDirectional(
+                            top: 8.h,
+                            start: 8.w,
+                            child: Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 8.w,
+                                vertical: 4.h,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppColors.successGreen,
+                                borderRadius: BorderRadius.circular(8.r),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Container(
+                                    width: 6.r,
+                                    height: 6.r,
+                                    decoration: const BoxDecoration(
+                                      color: AppColors.white,
+                                      shape: BoxShape.circle,
+                                    ),
+                                  ),
+                                  vSpace(5),
+                                  Text(
+                                    'home.available_now'.tr(context: context),
+                                    style: AppTextStyles.font11Regular.copyWith(
+                                      color: AppColors.white,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        if (price.isNotEmpty)
+                          PositionedDirectional(
+                            bottom: 8.h,
+                            end: 8.w,
+                            child: Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 9.w,
+                                vertical: 5.h,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppColors.goldLight,
+                                borderRadius: BorderRadius.circular(8.r),
+                              ),
+                              child: Text(
+                                price,
+                                style: AppTextStyles.font12Bold.copyWith(
+                                  color: AppColors.goldDark,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ),
+                        if (sponsoredLabel != null)
+                          PositionedDirectional(
+                            top: 8.h,
+                            end: 8.w,
+                            child: SponsoredBadgeWidget(label: sponsoredLabel!),
+                          ),
                       ],
                     ),
-                    hSpace(6),
-                    Container(
-                      width: double.infinity,
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 8.w,
-                        vertical: 5.h,
+                  ),
+                ),
+                Padding(
+                  padding: EdgeInsets.fromLTRB(12.w, 8.h, 12.w, 10.h),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        name,
+                        style: AppTextStyles.font14Bold.copyWith(
+                          color: colorScheme.onSurface,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
-                      decoration: BoxDecoration(
-                        color: AppColors.successLight,
-                        borderRadius: BorderRadius.circular(8.r),
-                      ),
-                      child: Row(
+                      hSpace(4),
+                      Row(
                         children: [
                           Icon(
-                            AppIcons.scheduleRounded,
-                            size: 12.r,
-                            color: AppColors.successGreen,
+                            AppIcons.locationOnOutlined,
+                            size: 13.r,
+                            color: AppColors.textMuted,
                           ),
-                          vSpace(5),
+                          vSpace(4),
                           Expanded(
                             child: Text(
-                              slot,
-                              style: AppTextStyles.font11Bold.copyWith(
-                                color: AppColors.successGreen,
+                              dist,
+                              style: AppTextStyles.font12Regular.copyWith(
+                                color: colorScheme.onSurfaceVariant,
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -263,11 +220,43 @@ class HomeNearbyPitchCardWidget extends StatelessWidget {
                           ),
                         ],
                       ),
-                    ),
-                  ],
+                      hSpace(6),
+                      Container(
+                        width: double.infinity,
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 8.w,
+                          vertical: 5.h,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.successLight,
+                          borderRadius: BorderRadius.circular(8.r),
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(
+                              AppIcons.scheduleRounded,
+                              size: 12.r,
+                              color: AppColors.successGreen,
+                            ),
+                            vSpace(5),
+                            Expanded(
+                              child: Text(
+                                slot,
+                                style: AppTextStyles.font11Bold.copyWith(
+                                  color: AppColors.successGreen,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

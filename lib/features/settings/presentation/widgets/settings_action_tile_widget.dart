@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/mal3abak_loading_widget.dart';
 import '../../../../core/styles/app_icons.dart';
@@ -24,7 +23,8 @@ class SettingsActionTileWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = isDestructive ? AppColors.error : AppColors.brandNavy;
+    final colorScheme = Theme.of(context).colorScheme;
+    final color = isDestructive ? colorScheme.error : colorScheme.onSurface;
 
     return ListTile(
       leading: Icon(icon, color: color, size: 22.sp),
@@ -39,7 +39,7 @@ class SettingsActionTileWidget extends StatelessWidget {
                   ? AppIcons.arrowBackIosNewRounded
                   : AppIcons.arrowForwardIosRounded,
               size: 14.sp,
-              color: AppColors.textSecondary,
+              color: colorScheme.onSurfaceVariant,
             ),
       onTap: onTap,
     );

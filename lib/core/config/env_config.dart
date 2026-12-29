@@ -22,9 +22,8 @@ class DevEnvConfig implements EnvConfig {
 
   static const String _baseUrlOverride = String.fromEnvironment('BASE_URL');
 
-  /// Defaults to the staging API on MonsterASP (mal3abk-staging.runasp.net) so physical
-  /// device builds and TestFlight reach the staging backend immediately.
-  /// Can be overridden with `--dart-define=BASE_URL=http://10.0.2.2:5000` for local emulator.
+  /// The current staging server is HTTP-only. Migrate it to HTTPS before the
+  /// next production release.
   @override
   String get baseUrl {
     if (_baseUrlOverride.isNotEmpty) return _baseUrlOverride;
@@ -84,8 +83,8 @@ class ProdEnvConfig implements EnvConfig {
 
   static const String _baseUrlOverride = String.fromEnvironment('BASE_URL');
 
-  /// MonsterASP live API server. Can be overridden with
-  /// `--dart-define=BASE_URL=...`.
+  /// The current live server is HTTP-only. Migrate it to HTTPS before
+  /// shipping a production release.
   @override
   String get baseUrl {
     if (_baseUrlOverride.isNotEmpty) return _baseUrlOverride;
@@ -99,10 +98,14 @@ class ProdEnvConfig implements EnvConfig {
   bool get isDebug => false;
 
   @override
-  String get turnstileToken => const String.fromEnvironment(
-    'TURNSTILE_TOKEN',
-    defaultValue: 'dev-mobile-turnstile',
-  );
+  String get turnstileToken =>
+      // The live API currently accepts the shared mobile token used by the
+      // existing OTP flow. Keep it overridable for the real Turnstile
+      // challenge when the backend is migrated to per-request tokens.
+      const String.fromEnvironment(
+        'TURNSTILE_TOKEN',
+        defaultValue: 'dev-mobile-turnstile',
+      );
 
   /// Off: the API sends the sign-in code (WhatsApp through CodeFiye on the
   /// live server), the same channel as phone change and step-up codes.

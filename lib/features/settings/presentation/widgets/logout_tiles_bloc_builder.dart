@@ -2,7 +2,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/widgets/custom_dialog_widget.dart';
 import '../../../auth/presentation/cubit/logout_cubit.dart';
 import '../../../auth/presentation/cubit/logout_state.dart';
@@ -25,7 +24,7 @@ class LogoutTilesBlocBuilder extends StatelessWidget {
               isLoading: isLoading,
               onTap: () => context.read<LogoutCubit>().logout(),
             ),
-            const Divider(height: 1, color: AppColors.border),
+            const Divider(height: 1),
             SettingsActionTileWidget(
               icon: AppIcons.devicesOtherRounded,
               title: 'settings.logout_all'.tr(context: context),

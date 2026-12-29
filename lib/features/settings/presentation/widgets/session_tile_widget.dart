@@ -25,6 +25,7 @@ class SessionTileWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final lang = context.locale.languageCode;
     final title =
         session.deviceLabel ??
@@ -50,7 +51,7 @@ class SessionTileWidget extends StatelessWidget {
             decoration: BoxDecoration(
               color: session.isCurrent
                   ? AppColors.successLight
-                  : AppColors.lightSurface,
+                  : colorScheme.surfaceContainerHighest,
               borderRadius: BorderRadius.circular(12.r),
             ),
             child: Icon(
@@ -59,7 +60,7 @@ class SessionTileWidget extends StatelessWidget {
                   : AppIcons.phoneAndroidRounded,
               color: session.isCurrent
                   ? AppColors.successGreen
-                  : AppColors.brandNavy,
+                  : colorScheme.primary,
               size: 22.r,
             ),
           ),
@@ -80,7 +81,7 @@ class SessionTileWidget extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.font12Regular.copyWith(
-                    color: AppColors.textSecondary,
+                    color: colorScheme.onSurfaceVariant,
                   ),
                 ),
               ],

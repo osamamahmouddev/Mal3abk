@@ -27,11 +27,12 @@ class AppAttestationProvider {
 
   bool _activated = false;
 
-  /// Starts App Check for the prod flavor. The dev flavor keeps [devToken].
-  /// Debug builds use the debug providers: their token must be added in the
-  /// Firebase console to pass.
+  /// Starts App Check for production release builds. Local/debug runs do not
+  /// activate Firebase's debug provider: an unregistered debug token adds
+  /// noisy warnings and cannot be trusted by the API anyway. The dev flavor
+  /// keeps [devToken].
   Future<void> activate() async {
-    if (envConfig.isDebug || Firebase.apps.isEmpty) return;
+    if (envConfig.isDebug || kDebugMode || Firebase.apps.isEmpty) return;
     try {
       await FirebaseAppCheck.instance.activate(
         providerAndroid: kDebugMode

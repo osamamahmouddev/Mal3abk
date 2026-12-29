@@ -51,8 +51,7 @@ class SessionsBlocBuilder extends StatelessWidget {
                   child: Column(
                     children: [
                       for (final (i, session) in sessions.indexed) ...[
-                        if (i > 0)
-                          const Divider(height: 1, color: AppColors.border),
+                        if (i > 0) const Divider(height: 1),
                         SessionTileWidget(
                           session: session,
                           enabled: !busy,

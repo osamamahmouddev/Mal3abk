@@ -2,7 +2,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_icons.dart';
 
 class PasswordVisibilityButtonWidget extends StatelessWidget {
@@ -25,7 +24,7 @@ class PasswordVisibilityButtonWidget extends StatelessWidget {
       icon: Icon(
         obscured ? AppIcons.visibilityOutlined : AppIcons.visibilityOffOutlined,
         size: 20.r,
-        color: AppColors.textMuted,
+        color: Theme.of(context).colorScheme.onSurfaceVariant,
       ),
     );
   }

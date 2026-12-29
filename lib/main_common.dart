@@ -26,13 +26,15 @@ Future<void> mainCommon(EnvConfig envConfig) async {
   WidgetsFlutterBinding.ensureInitialized();
   CairoTime.initialize();
 
-  // A release build must never send tokens, phone numbers or OTP codes in
-  // clear text unless targeting the verified staging host (runasp.net / siteasp.net).
-  if (!envConfig.isDebug &&
-      !envConfig.baseUrl.startsWith('https://') &&
-      !envConfig.baseUrl.contains('runasp.net') &&
-      !envConfig.baseUrl.contains('siteasp.net')) {
-    throw StateError('Release builds need an HTTPS API address.');
+  // Keep unknown release hosts HTTPS-only. The current MonsterASP deployment
+  // is a known HTTP-only legacy host and must be migrated before store release.
+  if (!envConfig.isDebug && !envConfig.baseUrl.startsWith('https://')) {
+    final isKnownLegacyHost =
+        envConfig.baseUrl.contains('runasp.net') ||
+        envConfig.baseUrl.contains('siteasp.net');
+    if (!isKnownLegacyHost) {
+      throw StateError('Release builds need an HTTPS API address.');
+    }
   }
 
   // Global uncaught error hooks: printed in debug, sent to Crashlytics in
@@ -94,7 +96,12 @@ Future<void> mainCommon(EnvConfig envConfig) async {
   } on Exception catch (e) {
     AppLogger.w('Firebase is not available: ${e.runtimeType}');
   }
-  await CrashReporter.initialize(enabled: !envConfig.isDebug && !kDebugMode);
+  // Crash reporting is observability only; it must never delay the first
+  // frame. Firebase is already initialized above, so start it in the
+  // background while the app renders its splash/initial route.
+  unawaited(
+    CrashReporter.initialize(enabled: !envConfig.isDebug && !kDebugMode),
+  );
 
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,

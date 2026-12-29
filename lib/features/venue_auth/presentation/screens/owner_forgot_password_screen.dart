@@ -28,7 +28,7 @@ class OwnerForgotPasswordScreen extends HookWidget {
     String t(String key) => 'venue_auth.forgot.$key'.tr(context: context);
 
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.fromLTRB(24.w, 16.h, 24.w, 24.h),

@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../app/app_spaces.dart';
-import '../styles/app_colors.dart';
 import '../styles/app_text_styles.dart';
 
 class CustomTextFormField extends StatelessWidget {
@@ -132,7 +131,7 @@ class CustomTextFormField extends StatelessWidget {
               hintStyle:
                   hintStyle ??
                   AppTextStyles.font14Regular.copyWith(
-                    color: AppColors.textMuted,
+                    color: colorScheme.onSurfaceVariant,
                   ),
               errorText: errorText,
               prefixIcon: prefixIcon,

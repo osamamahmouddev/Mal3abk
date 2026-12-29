@@ -20,6 +20,7 @@ class AccountRoleSwitchWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Semantics(
       container: true,
       label: 'venue_auth.role.label'.tr(context: context),
@@ -28,7 +29,7 @@ class AccountRoleSwitchWidget extends StatelessWidget {
         decoration: BoxDecoration(
           color: Theme.of(context).scaffoldBackgroundColor,
           borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: AppColors.chipBorder),
+          border: Border.all(color: colorScheme.outlineVariant),
         ),
         child: Stack(
           children: [
@@ -45,11 +46,13 @@ class AccountRoleSwitchWidget extends StatelessWidget {
                     heightFactor: 1,
                     child: Container(
                       decoration: BoxDecoration(
-                        color: AppColors.brandNavy,
+                        color: Theme.of(context).brightness == Brightness.dark
+                            ? AppColors.brandPrimaryLight
+                            : AppColors.brandNavy,
                         borderRadius: BorderRadius.circular(12.r),
                         boxShadow: [
                           BoxShadow(
-                            color: AppColors.brandNavy.withValues(alpha: 0.16),
+                            color: colorScheme.primary.withValues(alpha: 0.16),
                             blurRadius: 8.r,
                             offset: Offset(0, 3.h),
                           ),
