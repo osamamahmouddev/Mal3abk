@@ -149,7 +149,7 @@ jobs:
       - name: Create production release or patch
         shell: bash
         run: |
-          # Android and iOS patches for release 1.1.4+27 must use the same
+          # Android and iOS patches for release 1.1.5+28 must use the same
           # Flutter toolchain. The existing production release was built with
           # Flutter 3.41.2.
           FLUTTER_VERSION=3.41.2
