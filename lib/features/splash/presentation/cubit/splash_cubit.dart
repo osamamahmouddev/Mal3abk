@@ -10,7 +10,7 @@ class SplashCubit extends Cubit<SplashState>
   SplashCubit({
     required this.checkAuthStatusUseCase,
     required this.biometricLock,
-    this.delay = const Duration(seconds: 2),
+    this.delay = const Duration(milliseconds: 4200),
   }) : super(const SplashState.initial());
 
   final CheckAuthStatusUseCase checkAuthStatusUseCase;

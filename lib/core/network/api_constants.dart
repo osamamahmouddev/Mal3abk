@@ -157,6 +157,7 @@ class ApiConstants {
   static const String reviewPrompts = '/api/v1/me/review-prompts';
   static const String venueReviews = '/api/v1/venues/{venueId}/reviews';
   static const String submitAppFeedback = '/api/v1/me/app-feedback';
+  static const String venueRecommendations = '/api/v1/venue-recommendations';
 
   /// Bookings
   static const String bookingQuote = '/api/v1/bookings/quote';

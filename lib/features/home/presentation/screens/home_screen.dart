@@ -24,6 +24,7 @@ import '../widgets/home_recently_viewed_bloc_builder.dart';
 import '../widgets/home_scroll_reveal_widget.dart';
 import '../widgets/home_team_activity_bloc_builder.dart';
 import '../widgets/home_upcoming_booking_bloc_builder.dart';
+import '../../../venue_recommendation/presentation/widgets/venue_recommendation_home_card.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -163,6 +164,10 @@ class _HomeScreenState extends State<HomeScreen> {
                       // discovery area, before the team activity section.
                       // The extra breathing room prevents it from touching
                       // the section heading on compact screens.
+                      SliverToBoxAdapter(child: hSpace(20)),
+                      const SliverToBoxAdapter(
+                        child: VenueRecommendationHomeCard(),
+                      ),
                       SliverToBoxAdapter(child: hSpace(20)),
                       SliverToBoxAdapter(
                         child: HomeScrollRevealWidget(

@@ -22,6 +22,15 @@ class DeepLinkResolver {
     final id = uri.pathSegments.isEmpty ? '' : uri.pathSegments.first;
     final hasId = uri.pathSegments.length == 1 && id.isNotEmpty;
     return switch (uri.host) {
+      'home' when uri.pathSegments.isEmpty => const DeepLinkTarget(
+        route: AppRoutes.main,
+      ),
+      'explore' when uri.pathSegments.isEmpty => const DeepLinkTarget(
+        route: AppRoutes.exploreList,
+      ),
+      'teams' when uri.pathSegments.isEmpty => const DeepLinkTarget(
+        route: AppRoutes.myTeams,
+      ),
       'booking' when hasId && id != 'create' => DeepLinkTarget(
         route: AppRoutes.bookingDetails,
         arguments: id,

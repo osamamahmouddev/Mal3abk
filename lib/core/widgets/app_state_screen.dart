@@ -3,12 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../app/app_spaces.dart';
-import '../styles/app_assets.dart';
 import '../styles/app_colors.dart';
 import '../styles/app_shadows.dart';
 import '../styles/app_text_styles.dart';
+import 'animated_splash_content.dart';
 import 'custom_button.dart';
-import 'mal3abak_loading_widget.dart';
 import '../styles/app_icons.dart';
 
 enum AppStateScreenMode { splash, forceUpdate, maintenance }
@@ -61,7 +60,7 @@ class AppStateContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (mode == AppStateScreenMode.splash) {
-      return const _SplashContent();
+      return const AnimatedSplashContent();
     }
 
     final isMaintenance = mode == AppStateScreenMode.maintenance;
@@ -133,48 +132,6 @@ class AppStateContent extends StatelessWidget {
       ),
     );
   }
-}
-
-class _SplashContent extends StatelessWidget {
-  const _SplashContent();
-
-  @override
-  Widget build(BuildContext context) => Center(
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Image.asset(AppAssets.wordmarkWhite, width: 190.w),
-        hSpace(9),
-        Text.rich(
-          TextSpan(
-            children: [
-              const TextSpan(text: 'MAL'),
-              TextSpan(
-                text: '3',
-                style: TextStyle(
-                  color: AppColors.redAccentText,
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const TextSpan(text: 'ABK'),
-            ],
-          ),
-          textDirection: TextDirection.ltr,
-          style: AppTextStyles.font12Regular.copyWith(
-            color: AppColors.onNavyMuted,
-            letterSpacing: 0.3,
-          ),
-        ),
-        hSpace(28),
-        SizedBox(
-          width: 40.r,
-          height: 24.r,
-          child: const Mal3abakLoadingWidget(horizontalMovement: true),
-        ),
-      ],
-    ),
-  );
 }
 
 class _StateIcon extends StatelessWidget {

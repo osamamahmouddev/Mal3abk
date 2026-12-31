@@ -1,4 +1,4 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 /// The app-wide icon vocabulary, backed by the Phosphor family.
@@ -199,7 +199,10 @@ abstract final class AppIcons {
   static const IconData swapVertRounded = PhosphorIconsRegular.arrowsDownUp;
   static const IconData timelineRounded = PhosphorIconsRegular.chartLineUp;
   static const IconData timerOutlined = PhosphorIconsRegular.timer;
-  static const IconData tuneRounded = PhosphorIconsRegular.slidersHorizontal;
+  // Keep the filter action on Flutter's built-in icon font. The Phosphor
+  // sliders glyph is not bundled on every target and can render as an empty
+  // rounded button in RTL layouts.
+  static const IconData tuneRounded = Icons.tune_rounded;
   static const IconData verifiedRounded = PhosphorIconsRegular.sealCheck;
   static const IconData visibilityOffOutlined = PhosphorIconsRegular.eyeSlash;
   static const IconData visibilityOutlined = PhosphorIconsRegular.eye;
