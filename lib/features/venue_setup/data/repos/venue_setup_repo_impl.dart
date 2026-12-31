@@ -91,6 +91,8 @@ class VenueSetupRepoImpl implements VenueSetupRepo {
       'lengthMeters': lengthMeters,
       'widthMeters': widthMeters,
       'photos': photos ?? pitch.photos,
+      // The API clears the flag when it is left out.
+      'isCovered': pitch.isCovered,
     }),
   );
 

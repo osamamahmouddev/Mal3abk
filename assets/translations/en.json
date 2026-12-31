@@ -76,6 +76,33 @@
     "description": "We're improving the service right now. We'll be back soon. Please try again later."
   },
   "errors": {
+    "venue": {
+      "block_in_past": "This time has already ended, so it can't be blocked.",
+      "block_overlap": "Part of this time is already blocked on this pitch.",
+      "customer_note": "Write a note of up to 1000 characters.",
+      "customer_note_delete": "Only the note's author or a venue manager can delete it.",
+      "gallery_full": "The gallery is full (20 photos), or this photo is already in it.",
+      "payment_details": "These account details don't match this payment method. Please check them.",
+      "payment_recipient": "Enter the recipient's name (up to 200 characters).",
+      "payment_instructions": "Instructions can be up to 1000 characters.",
+      "price_overlap": "Another active price of the same type already covers some of these days and times. Edit it or turn it off first.",
+      "price_too_many": "You've reached 200 prices. Delete the ones you don't need first.",
+      "price_dates": "Choose a valid start and end date, within one year.",
+      "price_times": "Choose different start and end times, or leave both empty.",
+      "report_range": "Choose a valid period of up to 366 days.",
+      "schedule_closed": "The pitch isn't open for the whole time you chose.",
+      "schedule_too_soon": "This time is too soon. The venue needs more notice before a booking.",
+      "schedule_too_far": "This time is further ahead than the venue accepts bookings.",
+      "schedule_duration": "This duration or start time doesn't match the pitch's booking rules.",
+      "schedule_dates": "The end date must be on or after the start date, within one year.",
+      "schedule_times": "Special hours and breaks need a start and end time.",
+      "staff_pending": "This person already has a pending invitation.",
+      "staff_contact": "Enter a valid email or Egyptian mobile number.",
+      "staff_quota": "This venue has reached its staff limit.",
+      "subscription_inactive": "Your subscription has ended or is on hold. Renew it to add pitches or staff. Your current bookings keep working.",
+      "subscription_quota": "You've reached your plan's limit. Upgrade it to add more.",
+      "approval_no_pitches": "Add at least one pitch before sending the venue for review."
+    },
     "network": "Unable to connect to the server. Please check your internet connection.",
     "timeout": "Request timed out. Please try again.",
     "unauthorized": "Unauthorized access. Please login again.",
@@ -486,7 +513,8 @@
       "pitches_photos_hint": "Turf surface photos and pitch specs are shown separately for booking.",
       "pitch_photos_count": "{} pitch photos",
       "payment_title": "Payment & deposit",
-      "payment_body": "Vodafone Cash or InstaPay. Deposit is 50 EGP per hour and is deducted from the booking. The rest is paid at the venue.",
+      "meters": "{} × {} m",
+      "payment_body": "Vodafone Cash or InstaPay. The deposit is deducted from the booking, and you see the amount before you transfer. The rest is paid at the venue.",
       "starts_from": "Starts from",
       "book": "Book pitch",
       "title": "Venue",
@@ -653,7 +681,7 @@
       "recipient": "Recipient name",
       "tip": "Write booking no. {} in the transfer note so the venue can match the amount quickly.",
       "steps": "Steps",
-      "step1": "Transfer exactly 50 EGP to the number or account",
+      "step1": "Transfer exactly {} to the number or account",
       "step2": "Take a clear photo of the transfer receipt",
       "step3": "Upload the receipt — the venue reviews within 2 hours",
       "cta": "I've transferred — upload receipt",
@@ -1075,7 +1103,7 @@
       "confirm": "Leave"
     },
     "common": {
-      "meta_members": "{} · {} members",
+      "meta_members": "⁨{}⁩ · {} members",
       "rating": "Rating"
     },
     "requests": {
@@ -2443,7 +2471,8 @@
         "free_cancel": "before the match",
         "refund": "of the deposit",
         "late": "After that the venue may give the slot away",
-        "reschedule": "before the match"
+        "reschedule": "before the match",
+        "no_show": "If the team books and doesn't show up"
       },
       "option": {
         "minutes_10": "10 min",

@@ -562,6 +562,7 @@ void main() {
       capacity: 5,
       format: 'FiveASide',
       isActive: true,
+      isCovered: true,
     );
     await repo.updatePitch(
       pitch,
@@ -572,6 +573,7 @@ void main() {
     );
     expectRequest('PUT', '/api/v1/venue-manager/pitches/p1');
     expect(body()['lengthMeters'], 40.0);
+    expect(body()['isCovered'], isTrue);
     expect(
       await repo.setPitchActive('p1', false),
       isA<Success<int>>().having((s) => s.data, 'upcoming', 2),

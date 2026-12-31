@@ -18,6 +18,7 @@ class VenuePitchModel {
     this.lengthMeters,
     this.widthMeters,
     this.photos = const [],
+    this.isCovered = false,
   });
 
   final String id;
@@ -34,6 +35,7 @@ class VenuePitchModel {
   final double? widthMeters;
   final bool isActive;
   final List<String> photos;
+  final bool isCovered;
 
   factory VenuePitchModel.fromJson(Map<String, dynamic> json) =>
       _$VenuePitchModelFromJson(json);

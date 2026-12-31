@@ -23,4 +23,5 @@ VenuePitchModel _$VenuePitchModelFromJson(
   photos:
       (json['photos'] as List<dynamic>?)?.map((e) => e as String).toList() ??
       const [],
+  isCovered: json['isCovered'] as bool? ?? false,
 );

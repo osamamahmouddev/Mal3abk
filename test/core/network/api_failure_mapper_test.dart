@@ -51,6 +51,14 @@ void main() {
       expect(failure.message, 'errors.identity.session_expired');
     });
 
+    test('tells a venue owner why a change was refused', () {
+      final failure = ApiFailureMapper.map(
+        badResponse(409, {'title': 'PriceRule.Overlap'}),
+      );
+
+      expect(failure.message, 'errors.venue.price_overlap');
+    });
+
     test('falls back to a status key for an unknown code', () {
       final failure = ApiFailureMapper.map(
         badResponse(409, {'title': 'Booking.Unknown'}),
