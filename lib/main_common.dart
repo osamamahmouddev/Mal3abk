@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:easy_localization/easy_localization.dart';
+
+import 'core/localization/generated/codegen_loader.g.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -128,6 +130,7 @@ Future<void> mainCommon(EnvConfig envConfig) async {
     EasyLocalization(
       supportedLocales: const [Locale('ar'), Locale('en')],
       path: 'assets/translations',
+      assetLoader: const CodegenLoader(),
       fallbackLocale: const Locale('ar'),
       startLocale: const Locale('ar'),
       child: const Mal3abkApp(),

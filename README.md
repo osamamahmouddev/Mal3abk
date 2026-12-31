@@ -211,3 +211,15 @@ flutter test
 ## 📜 Development Guidelines
 
 For in-depth coding standards, architectural constraints, and repository conventions, please consult [`rules.md`](file:///home/osama/Desktop/Mal3abk/rules.md) in the project root.
+
+### Translation updates in OTA patches
+
+The translation JSON files remain the source of truth. Production uses Easy Localization's generated Dart loader so updated Arabic/English copy reaches releases that cannot patch Flutter assets. After editing translations, regenerate and commit the loader:
+
+```bash
+dart run easy_localization:generate -S assets/translations -O lib/core/localization/generated -o codegen_loader.g.dart
+dart format lib/core/localization/generated/codegen_loader.g.dart
+flutter test test/core/localization/codegen_loader_test.dart
+```
+
+Do not allow arbitrary native/asset differences when patching. New plugins, native resources, or fonts still require a store release.
