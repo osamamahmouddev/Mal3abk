@@ -165,11 +165,8 @@ class _HomeScreenState extends State<HomeScreen> {
                       // The extra breathing room prevents it from touching
                       // the section heading on compact screens.
                       SliverToBoxAdapter(child: hSpace(20)),
-                      SliverToBoxAdapter(
-                        child: HomeScrollRevealWidget(
-                          controller: scrollController,
-                          child: const VenueRecommendationHomeCard(),
-                        ),
+                      const SliverToBoxAdapter(
+                        child: VenueRecommendationHomeCard(),
                       ),
                       SliverToBoxAdapter(child: hSpace(20)),
                       SliverToBoxAdapter(

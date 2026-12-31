@@ -76,7 +76,7 @@ class _VenueRecommendationHomeCardState
         child: AnimatedBuilder(
           animation: _controller,
           builder: (context, child) => CustomPaint(
-            painter: _GlowBorderPainter(
+            foregroundPainter: _GlowBorderPainter(
               progress: _controller.value,
               reduced: _reduceMotion,
             ),
@@ -86,7 +86,11 @@ class _VenueRecommendationHomeCardState
             margin: EdgeInsets.symmetric(horizontal: 16.w),
             padding: EdgeInsets.all(18.w),
             decoration: BoxDecoration(
-              color: AppColors.brandNavy,
+              gradient: const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [AppColors.brandNavy, Color(0xFF102B52)],
+              ),
               borderRadius: BorderRadius.circular(30.r),
               boxShadow: const [
                 BoxShadow(
@@ -194,11 +198,7 @@ class _GlowBorderPainter extends CustomPainter {
           .position;
       final glow = Paint()
         ..shader = const RadialGradient(
-          colors: [
-            AppColors.white,
-            AppColors.accentGold,
-            Colors.transparent,
-          ],
+          colors: [AppColors.white, AppColors.accentGold, Colors.transparent],
         ).createShader(Rect.fromCircle(center: point, radius: 13.r))
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, 4.r);
       canvas.drawCircle(point, 9.r, glow);
