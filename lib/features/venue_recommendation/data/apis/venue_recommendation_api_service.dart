@@ -1,28 +1,16 @@
 import 'package:dio/dio.dart';
+import 'package:retrofit/retrofit.dart';
 
 import '../../../../core/network/api_constants.dart';
+import '../models/venue_recommendation_request_body.dart';
 
-class VenueRecommendationApiService {
-  VenueRecommendationApiService(this._dio);
+part 'venue_recommendation_api_service.g.dart';
 
-  final Dio _dio;
+@RestApi()
+abstract class VenueRecommendationApiService {
+  factory VenueRecommendationApiService(Dio dio, {String? baseUrl}) =
+      _VenueRecommendationApiService;
 
-  Future<void> submit({
-    required String venueName,
-    String? ownerName,
-    required String phoneNumber,
-    String? locationDescription,
-    String? locationUrl,
-  }) async {
-    await _dio.post<void>(
-      ApiConstants.venueRecommendations,
-      data: {
-        'venueName': venueName,
-        'ownerName': ownerName,
-        'phoneNumber': phoneNumber,
-        'locationDescription': locationDescription,
-        'locationUrl': locationUrl,
-      },
-    );
-  }
+  @POST(ApiConstants.venueRecommendations)
+  Future<void> submit(@Body() VenueRecommendationRequestBody body);
 }

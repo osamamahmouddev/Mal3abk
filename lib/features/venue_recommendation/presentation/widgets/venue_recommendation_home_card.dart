@@ -3,10 +3,10 @@ import 'dart:math' as math;
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/animations/app_animations.dart';
 import '../../../../core/app/app_spaces.dart';
-import '../../../../core/routes/routes.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 
@@ -17,6 +17,9 @@ class VenueRecommendationHomeCard extends StatefulWidget {
   State<VenueRecommendationHomeCard> createState() =>
       _VenueRecommendationHomeCardState();
 }
+
+const _recommendedVenueUrl =
+    'https://mal3abk-venue.vercel.app/register?mode=recommend';
 
 class _VenueRecommendationHomeCardState
     extends State<VenueRecommendationHomeCard>
@@ -59,8 +62,17 @@ class _VenueRecommendationHomeCardState
       button: true,
       label: 'home.recommend_venue_title'.tr(),
       child: GestureDetector(
-        onTap: () =>
-            Navigator.of(context).pushNamed(AppRoutes.venueRecommendation),
+        onTap: () async {
+          final opened = await launchUrl(
+            Uri.parse(_recommendedVenueUrl),
+            mode: LaunchMode.externalApplication,
+          );
+          if (!opened && context.mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text('common.link_open_failed'.tr())),
+            );
+          }
+        },
         child: AnimatedBuilder(
           animation: _controller,
           builder: (context, child) => CustomPaint(
@@ -75,7 +87,7 @@ class _VenueRecommendationHomeCardState
             padding: EdgeInsets.all(18.w),
             decoration: BoxDecoration(
               color: AppColors.brandNavy,
-              borderRadius: BorderRadius.circular(22.r),
+              borderRadius: BorderRadius.circular(30.r),
               boxShadow: const [
                 BoxShadow(
                   color: AppColors.navyShadow30,
@@ -144,7 +156,7 @@ class _GlowBorderPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final rect = Offset.zero & size;
-    final radius = 22.r;
+    final radius = 30.r;
     final shader = SweepGradient(
       transform: GradientRotation(reduced ? 0 : progress * math.pi * 2),
       colors: const [

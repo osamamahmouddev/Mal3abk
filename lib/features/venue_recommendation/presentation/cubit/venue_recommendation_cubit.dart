@@ -3,36 +3,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/network/api_result.dart';
 import '../../../../core/utils/safe_emit_cubit_mixin.dart';
 import '../../domain/use_cases/submit_venue_recommendation_use_case.dart';
-
-class VenueRecommendationState {
-  const VenueRecommendationState({
-    this.isSubmitting = false,
-    this.isSubmitted = false,
-    this.error,
-  });
-
-  final bool isSubmitting;
-  final bool isSubmitted;
-  final String? error;
-
-  VenueRecommendationState copyWith({
-    bool? isSubmitting,
-    bool? isSubmitted,
-    String? error,
-    bool clearError = false,
-  }) => VenueRecommendationState(
-    isSubmitting: isSubmitting ?? this.isSubmitting,
-    isSubmitted: isSubmitted ?? this.isSubmitted,
-    error: clearError ? null : error ?? this.error,
-  );
-}
+import 'venue_recommendation_state.dart';
 
 class VenueRecommendationCubit extends Cubit<VenueRecommendationState>
     with SafeEmitCubitMixin<VenueRecommendationState> {
-  VenueRecommendationCubit(this._submit)
-    : super(const VenueRecommendationState());
+  VenueRecommendationCubit({required this.submitUseCase})
+    : super(const VenueRecommendationState.initial());
 
-  final SubmitVenueRecommendationUseCase _submit;
+  final SubmitVenueRecommendationUseCase submitUseCase;
 
   Future<bool> submit({
     required String venueName,
@@ -41,23 +19,20 @@ class VenueRecommendationCubit extends Cubit<VenueRecommendationState>
     String? locationDescription,
     String? locationUrl,
   }) async {
-    emitIfOpen(state.copyWith(isSubmitting: true, clearError: true));
-    final result = await _submit(
+    emitIfOpen(const VenueRecommendationState.submitting());
+    final result = await submitUseCase(
       venueName: venueName,
       ownerName: ownerName,
       phoneNumber: phoneNumber,
       locationDescription: locationDescription,
       locationUrl: locationUrl,
     );
-    return result.when(
-      success: (_) {
-        emitIfOpen(state.copyWith(isSubmitting: false, isSubmitted: true));
-        return true;
-      },
-      failure: (failure) {
-        emitIfOpen(state.copyWith(isSubmitting: false, error: failure.message));
-        return false;
-      },
-    );
+    if (result is Success<void>) {
+      emitIfOpen(const VenueRecommendationState.success());
+      return true;
+    }
+    final failure = (result as ApiFailure<void>).failure;
+    emitIfOpen(VenueRecommendationState.error(failure.message));
+    return false;
   }
 }

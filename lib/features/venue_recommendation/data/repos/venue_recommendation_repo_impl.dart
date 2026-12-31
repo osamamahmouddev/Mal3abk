@@ -2,11 +2,12 @@ import '../../../../core/network/api_failure_mapper.dart';
 import '../../../../core/network/api_result.dart';
 import '../../domain/repos/venue_recommendation_repo.dart';
 import '../apis/venue_recommendation_api_service.dart';
+import '../models/venue_recommendation_request_body.dart';
 
 class VenueRecommendationRepoImpl implements VenueRecommendationRepo {
-  VenueRecommendationRepoImpl(this._api);
+  VenueRecommendationRepoImpl({required this.api});
 
-  final VenueRecommendationApiService _api;
+  final VenueRecommendationApiService api;
 
   @override
   Future<ApiResult<void>> submit({
@@ -17,12 +18,14 @@ class VenueRecommendationRepoImpl implements VenueRecommendationRepo {
     String? locationUrl,
   }) async {
     try {
-      await _api.submit(
-        venueName: venueName,
-        ownerName: ownerName,
-        phoneNumber: phoneNumber,
-        locationDescription: locationDescription,
-        locationUrl: locationUrl,
+      await api.submit(
+        VenueRecommendationRequestBody(
+          venueName: venueName,
+          ownerName: ownerName,
+          phoneNumber: phoneNumber,
+          locationDescription: locationDescription,
+          locationUrl: locationUrl,
+        ),
       );
       return const ApiResult.success(null);
     } catch (error, stackTrace) {

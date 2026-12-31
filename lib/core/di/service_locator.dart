@@ -325,13 +325,15 @@ Future<void> setupServiceLocator(EnvConfig envConfig) async {
     () => VenueRecommendationApiService(sl<Dio>()),
   );
   sl.registerLazySingleton<VenueRecommendationRepo>(
-    () => VenueRecommendationRepoImpl(sl<VenueRecommendationApiService>()),
+    () => VenueRecommendationRepoImpl(api: sl<VenueRecommendationApiService>()),
   );
   sl.registerLazySingleton<SubmitVenueRecommendationUseCase>(
-    () => SubmitVenueRecommendationUseCase(sl<VenueRecommendationRepo>()),
+    () => SubmitVenueRecommendationUseCase(repo: sl<VenueRecommendationRepo>()),
   );
   sl.registerFactory<VenueRecommendationCubit>(
-    () => VenueRecommendationCubit(sl<SubmitVenueRecommendationUseCase>()),
+    () => VenueRecommendationCubit(
+      submitUseCase: sl<SubmitVenueRecommendationUseCase>(),
+    ),
   );
 
   // Splash Feature

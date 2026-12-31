@@ -9,7 +9,7 @@ void main() {
   test('submits a recommendation and exposes success state', () async {
     final repo = _FakeVenueRecommendationRepo();
     final cubit = VenueRecommendationCubit(
-      SubmitVenueRecommendationUseCase(repo),
+      submitUseCase: SubmitVenueRecommendationUseCase(repo: repo),
     );
     addTearDown(cubit.close);
 

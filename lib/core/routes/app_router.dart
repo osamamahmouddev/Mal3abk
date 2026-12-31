@@ -88,7 +88,6 @@ import '../../features/matches/presentation/screens/match_details_screen.dart';
 import '../../features/matches/presentation/screens/submit_result_screen.dart';
 import '../../features/matches/presentation/screens/team_challenges_screen.dart';
 import '../../features/notifications/presentation/screens/notification_detail_screen.dart';
-import '../../features/venue_recommendation/presentation/screens/venue_recommendation_screen.dart';
 import '../../features/notifications/presentation/screens/notifications_screen.dart';
 import '../../features/onboarding/presentation/cubit/profile_setup_cubit.dart';
 import '../../features/onboarding/presentation/screens/location_permission_screen.dart';
@@ -328,12 +327,6 @@ class AppRouter {
             ],
             child: const HomeScreen(),
           ),
-        );
-
-      case AppRoutes.venueRecommendation:
-        return MaterialPageRoute(
-          settings: const RouteSettings(name: AppRoutes.venueRecommendation),
-          builder: (_) => const VenueRecommendationScreen(),
         );
 
       case AppRoutes.exploreList:

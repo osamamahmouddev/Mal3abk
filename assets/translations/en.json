@@ -10,6 +10,7 @@
     "retry": "Retry",
     "ok": "OK",
     "got_it": "Got it",
+    "link_open_failed": "We couldn't open the link.",
     "cancel": "Cancel",
     "close": "Close",
     "back": "Back",
