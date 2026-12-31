@@ -427,6 +427,8 @@ class CodegenLoader extends AssetLoader {
       "greeting_prompt": "أهلاً يا {}! إمتى عايز تلعب؟",
       "no_bookings":
           "مفيش حجوزات جاية — اختار يوم وساعة من فوق ودوّر على ملعب قريب.",
+      "recommend_venue_title": "رشّح ملعباً لصحابك",
+      "recommend_venue_subtitle": "مش لاقي ملعبك؟ ساعدنا نضيفه على ملعبك.",
       "no_team_title": "لسه مش في فريق",
       "no_team_sub": "اعمل فريق أو انضم بكود من صاحبك",
       "create_team": "اعمل فريق",
@@ -3074,6 +3076,23 @@ class CodegenLoader extends AssetLoader {
       "reason_required": "اكتب سبب الإلغاء، بحد أقصى ٥٠٠ حرف.",
       "confirmed_count": "المؤكد حضورهم: {}",
     },
+    "venue_recommendation": {
+      "title": "رشّح ملعب",
+      "subtitle":
+          "ساعدنا نوصّل لاعبين أكتر للملاعب اللي بيحبوها. اكتب البيانات المتاحة عندك، وممكن تسيب وصف المكان أو رابط الخريطة.",
+      "venue_name": "اسم الملعب",
+      "owner_name": "اسم صاحب الملعب (اختياري)",
+      "phone": "رقم تليفون الملعب",
+      "location_hint": "المكان — اكتب واحدة على الأقل",
+      "location_description": "وصف المكان أو العنوان",
+      "location_url": "رابط موقع الملعب على الخريطة",
+      "required": "البيان ده مطلوب",
+      "location_required": "اكتب وصف المكان أو أضف رابط الخريطة",
+      "submit": "إرسال الترشيح",
+      "success_title": "وصلنا ترشيحك",
+      "success_body":
+          "شكراً لمساعدتك! هنراجع البيانات ونتواصل مع الملعب قريباً.",
+    },
     "whats_new": {
       "dismiss": "إغلاق الجديد",
       "title": "اعرف إيه الجديد",
@@ -3543,6 +3562,9 @@ class CodegenLoader extends AssetLoader {
       "greeting_prompt": "Hi {}! When do you want to play?",
       "no_bookings":
           "No upcoming bookings — pick a day and time above and find a nearby pitch.",
+      "recommend_venue_title": "Recommend a venue",
+      "recommend_venue_subtitle":
+          "Know a great pitch? Help us add it to Mal3abk.",
       "no_team_title": "Not on a team yet",
       "no_team_sub": "Create a team or join with a friend's code",
       "create_team": "Create team",
@@ -6245,6 +6267,23 @@ class CodegenLoader extends AssetLoader {
           "The game changed. Details were refreshed; review them and try again.",
       "reason_required": "Enter a cancellation reason of up to 500 characters.",
       "confirmed_count": "Confirmed attendees: {}",
+    },
+    "venue_recommendation": {
+      "title": "Recommend a venue",
+      "subtitle":
+          "Help more players find the pitches they love. Add what you know, with either a location description or a map link.",
+      "venue_name": "Venue name",
+      "owner_name": "Owner name (optional)",
+      "phone": "Venue phone number",
+      "location_hint": "Location — add at least one",
+      "location_description": "Location description or address",
+      "location_url": "Venue map link",
+      "required": "This field is required",
+      "location_required": "Add a location description or a map link",
+      "submit": "Send recommendation",
+      "success_title": "Recommendation received",
+      "success_body":
+          "Thanks for helping! We’ll review the details and contact the venue soon.",
     },
     "whats_new": {
       "dismiss": "Close what's new",

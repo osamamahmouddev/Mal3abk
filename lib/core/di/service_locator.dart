@@ -58,6 +58,11 @@ import '../../features/venue_shell/data/apis/venue_shell_api_service.dart';
 import '../../features/venue_shell/data/repos/venue_shell_repo_impl.dart';
 import '../../features/venue_shell/domain/repos/venue_shell_repo.dart';
 import '../../features/venue_shell/presentation/cubit/venue_session_cubit.dart';
+import '../../features/venue_recommendation/data/apis/venue_recommendation_api_service.dart';
+import '../../features/venue_recommendation/data/repos/venue_recommendation_repo_impl.dart';
+import '../../features/venue_recommendation/domain/repos/venue_recommendation_repo.dart';
+import '../../features/venue_recommendation/domain/use_cases/submit_venue_recommendation_use_case.dart';
+import '../../features/venue_recommendation/presentation/cubit/venue_recommendation_cubit.dart';
 import 'dart:async';
 
 import 'package:dio/dio.dart';
@@ -315,6 +320,18 @@ Future<void> setupServiceLocator(EnvConfig envConfig) async {
   );
   sl.registerLazySingleton<SupportRepo>(
     () => SupportRepoImpl(api: sl<SupportApiService>()),
+  );
+  sl.registerLazySingleton<VenueRecommendationApiService>(
+    () => VenueRecommendationApiService(sl<Dio>()),
+  );
+  sl.registerLazySingleton<VenueRecommendationRepo>(
+    () => VenueRecommendationRepoImpl(sl<VenueRecommendationApiService>()),
+  );
+  sl.registerLazySingleton<SubmitVenueRecommendationUseCase>(
+    () => SubmitVenueRecommendationUseCase(sl<VenueRecommendationRepo>()),
+  );
+  sl.registerFactory<VenueRecommendationCubit>(
+    () => VenueRecommendationCubit(sl<SubmitVenueRecommendationUseCase>()),
   );
 
   // Splash Feature

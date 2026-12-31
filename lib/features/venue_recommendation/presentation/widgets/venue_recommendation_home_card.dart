@@ -1,0 +1,172 @@
+import 'dart:math' as math;
+
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+
+import '../../../../core/animations/app_animations.dart';
+import '../../../../core/app/app_spaces.dart';
+import '../../../../core/routes/routes.dart';
+import '../../../../core/styles/app_colors.dart';
+import '../../../../core/styles/app_text_styles.dart';
+
+class VenueRecommendationHomeCard extends StatefulWidget {
+  const VenueRecommendationHomeCard({super.key});
+
+  @override
+  State<VenueRecommendationHomeCard> createState() =>
+      _VenueRecommendationHomeCardState();
+}
+
+class _VenueRecommendationHomeCardState
+    extends State<VenueRecommendationHomeCard>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+  bool _reduceMotion = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 4),
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final reduced = AppAnimations.isReduced(context);
+    if (reduced == _reduceMotion) return;
+    _reduceMotion = reduced;
+    if (reduced) {
+      _controller.stop();
+      _controller.value = 0;
+    } else {
+      _controller.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: 'home.recommend_venue_title'.tr(),
+      child: GestureDetector(
+        onTap: () =>
+            Navigator.of(context).pushNamed(AppRoutes.venueRecommendation),
+        child: AnimatedBuilder(
+          animation: _controller,
+          builder: (context, child) => CustomPaint(
+            painter: _GlowBorderPainter(
+              progress: _controller.value,
+              reduced: _reduceMotion,
+            ),
+            child: child,
+          ),
+          child: Container(
+            margin: EdgeInsets.symmetric(horizontal: 16.w),
+            padding: EdgeInsets.all(18.w),
+            decoration: BoxDecoration(
+              color: AppColors.brandNavy,
+              borderRadius: BorderRadius.circular(22.r),
+              boxShadow: const [
+                BoxShadow(
+                  color: AppColors.navyShadow30,
+                  blurRadius: 18,
+                  offset: Offset(0, 9),
+                ),
+              ],
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 48.w,
+                  height: 48.w,
+                  decoration: BoxDecoration(
+                    color: AppColors.accentGold,
+                    borderRadius: BorderRadius.circular(16.r),
+                  ),
+                  child: const Icon(
+                    Icons.add_location_alt_rounded,
+                    color: AppColors.brandNavy,
+                    size: 26,
+                  ),
+                ),
+                vSpace(14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'home.recommend_venue_title'.tr(),
+                        style: AppTextStyles.font17Bold.copyWith(
+                          color: AppColors.white,
+                        ),
+                      ),
+                      hSpace(4),
+                      Text(
+                        'home.recommend_venue_subtitle'.tr(),
+                        style: AppTextStyles.font13Regular.copyWith(
+                          color: AppColors.onNavyMuted,
+                          height: 1.35,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Icon(
+                  Icons.arrow_forward_ios_rounded,
+                  color: AppColors.white,
+                  size: 17,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _GlowBorderPainter extends CustomPainter {
+  const _GlowBorderPainter({required this.progress, required this.reduced});
+
+  final double progress;
+  final bool reduced;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    final radius = 22.r;
+    final shader = SweepGradient(
+      transform: GradientRotation(reduced ? 0 : progress * math.pi * 2),
+      colors: const [
+        Colors.transparent,
+        AppColors.accentGold,
+        AppColors.brandRed,
+        Colors.transparent,
+      ],
+      stops: const [0, .32, .55, 1],
+    ).createShader(rect);
+    final paint = Paint()
+      ..shader = shader
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.4.w
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(rect.deflate(1.2.w), Radius.circular(radius)),
+      paint,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _GlowBorderPainter oldDelegate) =>
+      oldDelegate.progress != progress || oldDelegate.reduced != reduced;
+}

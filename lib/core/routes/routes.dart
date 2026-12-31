@@ -19,6 +19,7 @@ class AppRoutes {
   static const String pitchAndTime = '/pitch-and-time';
   static const String photoGallery = '/photo-gallery';
   static const String favorites = '/favorites';
+  static const String venueRecommendation = '/venue-recommendation';
 
   static const String bookingReview = '/booking-review';
   static const String depositInstructions = '/deposit-instructions';
