@@ -30,7 +30,7 @@ class TeamPlayerRowWidget extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: 14.w),
         decoration: BoxDecoration(
           border: showDivider
-              ? const Border(bottom: BorderSide(color: AppColors.lightSurface))
+              ? Border(bottom: BorderSide(color: AppColors.lightSurface))
               : null,
         ),
         child: Row(
@@ -39,14 +39,14 @@ class TeamPlayerRowWidget extends StatelessWidget {
               width: 34.r,
               height: 34.r,
               alignment: Alignment.center,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: AppColors.lightSurface,
                 shape: BoxShape.circle,
               ),
               child: Text(
                 initials,
                 style: AppTextStyles.font12Bold.copyWith(
-                  color: AppColors.brandNavy,
+                  color: AppColors.navyText,
                 ),
               ),
             ),

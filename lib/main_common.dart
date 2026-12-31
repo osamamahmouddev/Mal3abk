@@ -65,9 +65,9 @@ Future<void> mainCommon(EnvConfig envConfig) async {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(
+                Icon(
                   AppIcons.errorOutline,
-                  color: AppColors.brandRed,
+                  color: AppColors.redAccentText,
                   size: 36,
                 ),
                 Padding(
@@ -77,7 +77,7 @@ Future<void> mainCommon(EnvConfig envConfig) async {
                     textAlign: TextAlign.center,
                     // No ScreenUtil here: this must render even when the
                     // failure happened before it was set up.
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppColors.textPrimary,
                       fontSize: 14,
                     ),

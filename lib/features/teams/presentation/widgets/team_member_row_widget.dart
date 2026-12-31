@@ -34,7 +34,7 @@ class TeamMemberRowWidget extends StatelessWidget {
     return Container(
       height: 85.h,
       padding: EdgeInsets.symmetric(horizontal: 14.w),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         border: Border(bottom: BorderSide(color: AppColors.lightSurface)),
       ),
       child: Row(
@@ -107,7 +107,7 @@ class _AvatarFallback extends StatelessWidget {
     color: AppColors.lightSurface,
     child: Text(
       initials,
-      style: AppTextStyles.font14Bold.copyWith(color: AppColors.brandNavy),
+      style: AppTextStyles.font14Bold.copyWith(color: AppColors.navyText),
     ),
   );
 }

@@ -30,7 +30,7 @@ class CancelBookingVenueCardWidget extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.cardBackground,
         borderRadius: BorderRadius.circular(20.r),
         boxShadow: AppShadows.card,
       ),

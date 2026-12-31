@@ -74,7 +74,7 @@ class VenuePhotoGridWidget extends StatelessWidget {
                     imageUrl: MediaUrl.resolve(photo) ?? '',
                     fit: BoxFit.cover,
                     errorWidget: (_, _, _) =>
-                        const ColoredBox(color: AppColors.lightSurfaceDeep),
+                        ColoredBox(color: AppColors.lightSurfaceDeep),
                   ),
                 ),
                 PositionedDirectional(

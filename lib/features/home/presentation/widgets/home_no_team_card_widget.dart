@@ -47,7 +47,7 @@ class HomeNoTeamCardWidget extends StatelessWidget {
             borderRadius: 10,
             padding: EdgeInsets.symmetric(horizontal: 12.w),
             textStyle: AppTextStyles.font13Bold.copyWith(
-              color: colorScheme.onSecondary,
+              color: AppColors.white,
             ),
             onTap: () => Navigator.of(context).pushNamed(AppRoutes.createTeam),
           ),

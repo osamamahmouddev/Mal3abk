@@ -75,9 +75,7 @@ class CustomButton extends StatelessWidget {
             (isDark ? colorScheme.onSecondary : AppColors.white);
         break;
       case CustomButtonType.secondary:
-        bg =
-            backgroundColor ??
-            (isDark ? colorScheme.primaryContainer : AppColors.brandNavy);
+        bg = backgroundColor ?? AppColors.navyFill;
         fg = foregroundColor ?? AppColors.white;
         break;
       case CustomButtonType.outline:

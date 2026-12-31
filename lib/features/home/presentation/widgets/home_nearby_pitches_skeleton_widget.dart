@@ -38,7 +38,7 @@ class HomeNearbyPitchesSkeletonWidget extends StatelessWidget {
           itemBuilder: (context, index) => Container(
             width: 260.w,
             decoration: BoxDecoration(
-              color: AppColors.white,
+              color: AppColors.cardBackground,
               borderRadius: BorderRadius.circular(20.r),
               border: Border.all(color: AppColors.borderCard),
             ),

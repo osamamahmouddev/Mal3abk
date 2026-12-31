@@ -126,7 +126,7 @@ class ChallengeResponseActionsBlocBuilder extends StatelessWidget {
               height: 44.h,
               enabled: !busy,
               textStyle: AppTextStyles.font14SemiBold.copyWith(
-                color: AppColors.brandNavy,
+                color: AppColors.navyText,
               ),
               onTap: () => showModalBottomSheet<void>(
                 context: context,

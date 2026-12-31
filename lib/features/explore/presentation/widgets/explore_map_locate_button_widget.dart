@@ -23,7 +23,7 @@ class ExploreMapLocateButtonWidget extends StatelessWidget {
         ],
       ),
       child: Material(
-        color: AppColors.white,
+        color: AppColors.cardBackground,
         shape: const CircleBorder(),
         child: InkWell(
           onTap: onTap,
@@ -33,7 +33,7 @@ class ExploreMapLocateButtonWidget extends StatelessWidget {
             child: Icon(
               AppIcons.myLocationRounded,
               size: 22.r,
-              color: AppColors.brandNavy,
+              color: AppColors.navyText,
             ),
           ),
         ),

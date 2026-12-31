@@ -92,6 +92,38 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
     }
   }
 
+  Future<void> _sendMessage() async {
+    final text = _controller.text;
+    if (text.trim().isEmpty) return;
+
+    // The mentions belong to this message only.
+    final userIds = _mentionedUserIds.toList();
+    final mentionTeam = _mentionTeam;
+    _mentionedUserIds.clear();
+    _mentionTeam = false;
+    _controller.clear();
+    _typingTimer?.cancel();
+    _chatCubit.setTyping(false);
+    await _chatCubit.send(
+      text,
+      mentionedUserIds: widget.isDirect ? const [] : userIds,
+      mentionedTeamIds: !widget.isDirect && mentionTeam
+          ? [widget.teamId]
+          : const [],
+    );
+
+    if (!mounted || _chatCubit.state.error != 'chat.errors.send') return;
+    AppTopSnackBar.showError(context, 'chat.errors.send'.tr(context: context));
+    if (_controller.text.isEmpty) {
+      _mentionedUserIds.addAll(userIds);
+      _mentionTeam = mentionTeam;
+      _controller.value = TextEditingValue(
+        text: text,
+        selection: TextSelection.collapsed(offset: text.length),
+      );
+    }
+  }
+
   Future<void> _showMentionPicker() async {
     _mentionSheetOpen = true;
     final selected = await showModalBottomSheet<Set<String>>(
@@ -301,21 +333,7 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
                             : null,
                       );
                     },
-                    onSend: () {
-                      final text = _controller.text;
-                      _controller.clear();
-                      _typingTimer?.cancel();
-                      _chatCubit.setTyping(false);
-                      _chatCubit.send(
-                        text,
-                        mentionedUserIds: widget.isDirect
-                            ? const []
-                            : _mentionedUserIds.toList(),
-                        mentionedTeamIds: !widget.isDirect && _mentionTeam
-                            ? [widget.teamId]
-                            : const [],
-                      );
-                    },
+                    onSend: _sendMessage,
                   ),
                 ],
               ),

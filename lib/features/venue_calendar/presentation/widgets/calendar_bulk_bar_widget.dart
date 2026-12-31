@@ -80,10 +80,12 @@ class CalendarBulkBarWidget extends StatelessWidget {
       top: false,
       child: Container(
         padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 12.h),
-        decoration: const BoxDecoration(
-          color: AppColors.white,
+        decoration: BoxDecoration(
+          color: AppColors.cardBackground,
           border: Border(top: BorderSide(color: AppColors.border)),
-          boxShadow: [BoxShadow(color: AppColors.navyShadow, blurRadius: 12)],
+          boxShadow: const [
+            BoxShadow(color: AppColors.navyShadow, blurRadius: 12),
+          ],
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -201,7 +203,7 @@ class _BulkBookSheet extends HookWidget {
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: Container(
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: AppColors.cardBackground,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
         ),
         padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 20.h),

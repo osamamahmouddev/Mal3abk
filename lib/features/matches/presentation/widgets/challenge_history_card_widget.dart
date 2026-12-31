@@ -25,7 +25,7 @@ class ChallengeHistoryCardWidget extends StatelessWidget {
         ChallengeHistoryError() => CustomCardWidget(
           child: Row(
             children: [
-              const Icon(AppIcons.historyRounded, color: AppColors.textMuted),
+              Icon(AppIcons.historyRounded, color: AppColors.textMuted),
               vSpace(8),
               Expanded(
                 child: Text(

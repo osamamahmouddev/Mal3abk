@@ -26,7 +26,7 @@ class PitchPickerSkeletonWidget extends StatelessWidget {
       margin: EdgeInsets.only(bottom: 8.h),
       padding: EdgeInsets.all(14.r),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.cardBackground,
         borderRadius: BorderRadius.circular(14.r),
         border: Border.all(color: AppColors.borderCard),
       ),
@@ -35,7 +35,7 @@ class PitchPickerSkeletonWidget extends StatelessWidget {
           Container(
             width: 24.r,
             height: 24.r,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: AppColors.lightSurface,
               shape: BoxShape.circle,
             ),

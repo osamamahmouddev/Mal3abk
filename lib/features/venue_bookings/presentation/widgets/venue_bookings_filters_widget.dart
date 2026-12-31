@@ -127,10 +127,10 @@ class _DropdownChip extends StatelessWidget {
     return Padding(
       padding: EdgeInsetsDirectional.only(end: 8.w),
       child: Material(
-        color: active ? AppColors.brandNavy : AppColors.white,
+        color: active ? AppColors.navyFill : AppColors.cardBackground,
         shape: StadiumBorder(
           side: BorderSide(
-            color: active ? AppColors.brandNavy : AppColors.chipBorder,
+            color: active ? AppColors.navyFill : AppColors.chipBorder,
           ),
         ),
         child: InkWell(

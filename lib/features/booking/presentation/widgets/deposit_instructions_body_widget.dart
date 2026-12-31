@@ -73,7 +73,18 @@ class DepositInstructionsBodyWidget extends StatelessWidget {
             index: 4 + index,
             child: DepositStepWidget(
               number: (index + 1).toLocalizedDigits(lang),
-              text: 'booking.deposit.$key'.tr(context: context),
+              text: 'booking.deposit.$key'.tr(
+                context: context,
+                args: [
+                  if (key == 'step1')
+                    'common.price_egp'.tr(
+                      context: context,
+                      args: [
+                        booking.depositAmount.round().toLocalizedDigits(lang),
+                      ],
+                    ),
+                ],
+              ),
             ),
           ),
           hSpace(10),

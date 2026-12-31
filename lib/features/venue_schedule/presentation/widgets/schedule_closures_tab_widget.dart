@@ -108,9 +108,9 @@ class ScheduleClosuresTabWidget extends HookWidget {
                                   retry: () => cubit.removeOverride(x.id),
                                 );
                               },
-                        icon: const Icon(
+                        icon: Icon(
                           AppIcons.closeRounded,
-                          color: AppColors.brandRed,
+                          color: AppColors.redAccentText,
                         ),
                       ),
                     ),

@@ -27,7 +27,7 @@ class TeamMemberOptionButtonWidget extends StatelessWidget {
       borderRadius: 12,
       borderColor: isDestructive ? AppColors.redBorder : null,
       textStyle: AppTextStyles.font15SemiBold.copyWith(
-        color: isDestructive ? AppColors.redText : AppColors.brandNavy,
+        color: isDestructive ? AppColors.redText : AppColors.navyText,
       ),
       onTap: onTap,
     );

@@ -145,14 +145,14 @@ class _FilterBar extends StatelessWidget {
                 ),
                 selected: selected == filter,
                 onSelected: (_) => onChanged(filter),
-                selectedColor: AppColors.brandNavy,
+                selectedColor: AppColors.navyFill,
                 labelStyle: AppTextStyles.font12SemiBold.copyWith(
                   color: selected == filter
                       ? AppColors.white
                       : AppColors.textPrimary,
                 ),
-                backgroundColor: AppColors.white,
-                side: const BorderSide(color: AppColors.border),
+                backgroundColor: AppColors.cardBackground,
+                side: BorderSide(color: AppColors.border),
               ),
             ),
         ],
@@ -183,7 +183,7 @@ class _ChallengeRow extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h),
         decoration: BoxDecoration(
           border: showDivider
-              ? const Border(bottom: BorderSide(color: AppColors.lightSurface))
+              ? Border(bottom: BorderSide(color: AppColors.lightSurface))
               : null,
         ),
         child: Row(

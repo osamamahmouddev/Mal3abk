@@ -108,8 +108,8 @@ class _SubmitVenueReviewScreenState extends State<SubmitVenueReviewScreen>
 
     return Dialog(
       insetPadding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 24.h),
-      backgroundColor: AppColors.white,
-      surfaceTintColor: AppColors.white,
+      backgroundColor: AppColors.cardBackground,
+      surfaceTintColor: AppColors.cardBackground,
       elevation: 20,
       shadowColor: AppColors.navyShadow30,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28.r)),
@@ -146,7 +146,7 @@ class _SubmitVenueReviewScreenState extends State<SubmitVenueReviewScreen>
                           'reviews.submit.title'.tr(context: context),
                           textAlign: TextAlign.center,
                           style: AppTextStyles.font18Bold.copyWith(
-                            color: AppColors.brandNavy,
+                            color: AppColors.navyText,
                           ),
                         ),
                       ),
@@ -179,7 +179,7 @@ class _SubmitVenueReviewScreenState extends State<SubmitVenueReviewScreen>
                           width: 38.r,
                           height: 38.r,
                           decoration: BoxDecoration(
-                            color: AppColors.white,
+                            color: AppColors.cardBackground,
                             borderRadius: BorderRadius.circular(12.r),
                           ),
                           child: SoccerBallIconWidget(size: 20.r),
@@ -189,7 +189,7 @@ class _SubmitVenueReviewScreenState extends State<SubmitVenueReviewScreen>
                           child: Text(
                             widget.venueName,
                             style: AppTextStyles.font15SemiBold.copyWith(
-                              color: AppColors.brandNavy,
+                              color: AppColors.navyText,
                             ),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
@@ -343,7 +343,7 @@ class _SubmitVenueReviewScreenState extends State<SubmitVenueReviewScreen>
                       borderRadius: BorderRadius.circular(18.r),
                       border: Border.all(
                         color: commentFocus.hasFocus
-                            ? AppColors.brandNavy
+                            ? AppColors.navyText
                             : AppColors.borderCard,
                         width: commentFocus.hasFocus ? 1.6 : 1,
                       ),

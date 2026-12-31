@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../extensions/context_extensions.dart';
-import '../styles/app_colors.dart';
 import '../styles/app_motion.dart';
 import '../styles/app_text_styles.dart';
 import 'press_scale_widget.dart';
@@ -20,7 +19,7 @@ class SelectableTileWidget extends StatelessWidget {
     this.horizontalPadding = 0,
     this.boldTitle = false,
     this.titleStyle,
-    this.borderColor = AppColors.border,
+    this.borderColor,
     this.subtitleStyle,
     this.subtitleOpacity = 0.8,
     this.expandWidth = false,
@@ -35,7 +34,7 @@ class SelectableTileWidget extends StatelessWidget {
   final double horizontalPadding;
   final bool boldTitle;
   final TextStyle? titleStyle;
-  final Color borderColor;
+  final Color? borderColor;
   final TextStyle? subtitleStyle;
   final double subtitleOpacity;
   final bool expandWidth;

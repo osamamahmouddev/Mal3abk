@@ -51,7 +51,7 @@ class ResendCountdownWidget extends HookWidget {
       onPressed: enabled ? onResend : null,
       child: Text(
         'common.resend_code'.tr(context: context),
-        style: AppTextStyles.font14Bold.copyWith(color: AppColors.brandNavy),
+        style: AppTextStyles.font14Bold.copyWith(color: AppColors.navyText),
       ),
     );
   }

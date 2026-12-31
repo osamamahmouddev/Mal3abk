@@ -48,7 +48,7 @@ class CalendarToolbarWidget extends StatelessWidget {
         .firstOrNull;
 
     return Container(
-      color: AppColors.white,
+      color: AppColors.cardBackground,
       padding: EdgeInsets.fromLTRB(16.w, 10.h, 16.w, 10.h),
       child: Column(
         children: [

@@ -14,7 +14,7 @@ class BookingReviewSkeletonWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final card = BoxDecoration(
-      color: AppColors.white,
+      color: AppColors.cardBackground,
       borderRadius: BorderRadius.circular(20.r),
       border: Border.all(color: AppColors.borderCard),
     );

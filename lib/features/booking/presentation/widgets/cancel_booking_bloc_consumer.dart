@@ -164,7 +164,7 @@ class _CancelReasonChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Material(
-    color: isSelected ? AppColors.brandNavy : AppColors.white,
+    color: isSelected ? AppColors.navyFill : AppColors.cardBackground,
     borderRadius: BorderRadius.circular(12.r),
     child: InkWell(
       onTap: onTap,
@@ -175,13 +175,13 @@ class _CancelReasonChip extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12.r),
           border: Border.all(
-            color: isSelected ? AppColors.brandNavy : AppColors.border,
+            color: isSelected ? AppColors.navyFill : AppColors.border,
           ),
         ),
         child: Text(
           title,
           style: AppTextStyles.font14SemiBold.copyWith(
-            color: isSelected ? AppColors.white : AppColors.brandNavy,
+            color: isSelected ? AppColors.white : AppColors.navyText,
           ),
         ),
       ),

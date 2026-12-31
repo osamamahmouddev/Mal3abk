@@ -21,13 +21,9 @@ class AccountRoleSwitchTabWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     final foreground = selected
-        // The animated selection pill is navy in light mode and the orange
-        // accent in dark mode. Keep the label explicitly contrasted with the
-        // pill instead of relying on onPrimaryContainer, whose generated
-        // value can be nearly identical to the pill color.
-        ? (isDark ? AppColors.brandNavy : AppColors.white)
+        // The selection pill is AppColors.navyFill in both themes.
+        ? AppColors.white
         : colorScheme.onSurfaceVariant;
     return Semantics(
       button: true,

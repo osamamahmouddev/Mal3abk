@@ -46,9 +46,7 @@ class AccountRoleSwitchWidget extends StatelessWidget {
                     heightFactor: 1,
                     child: Container(
                       decoration: BoxDecoration(
-                        color: Theme.of(context).brightness == Brightness.dark
-                            ? AppColors.brandPrimaryLight
-                            : AppColors.brandNavy,
+                        color: AppColors.navyFill,
                         borderRadius: BorderRadius.circular(12.r),
                         boxShadow: [
                           BoxShadow(

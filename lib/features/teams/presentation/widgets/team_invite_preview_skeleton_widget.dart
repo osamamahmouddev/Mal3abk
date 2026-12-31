@@ -26,7 +26,7 @@ class TeamInvitePreviewSkeletonWidget extends StatelessWidget {
             Container(
               width: 48.r,
               height: 48.r,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: AppColors.lightSurface,
                 shape: BoxShape.circle,
               ),

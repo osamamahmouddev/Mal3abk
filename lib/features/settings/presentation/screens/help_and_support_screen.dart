@@ -44,7 +44,7 @@ class HelpAndSupportScreen extends StatelessWidget {
                         context: context,
                       ),
                     ),
-                    const Divider(height: 1, color: AppColors.border),
+                    Divider(height: 1, color: AppColors.border),
                     FaqItemWidget(
                       question: 'settings.help_and_support.faq2_q'.tr(
                         context: context,
@@ -53,7 +53,7 @@ class HelpAndSupportScreen extends StatelessWidget {
                         context: context,
                       ),
                     ),
-                    const Divider(height: 1, color: AppColors.border),
+                    Divider(height: 1, color: AppColors.border),
                     FaqItemWidget(
                       question: 'settings.help_and_support.faq3_q'.tr(
                         context: context,

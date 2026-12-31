@@ -131,7 +131,7 @@ class _Kpi extends StatelessWidget {
                     color: Theme.of(context).scaffoldBackgroundColor,
                     borderRadius: BorderRadius.circular(10.r),
                   ),
-                  child: Icon(icon, size: 18.r, color: AppColors.brandNavy),
+                  child: Icon(icon, size: 18.r, color: AppColors.navyText),
                 ),
               ],
             ),

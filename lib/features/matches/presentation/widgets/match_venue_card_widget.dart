@@ -62,7 +62,7 @@ class MatchVenueCardWidget extends StatelessWidget {
             children: [
               Icon(
                 AppIcons.placeRounded,
-                color: AppColors.brandRed,
+                color: AppColors.redAccentText,
                 size: 22.r,
               ),
               vSpace(8),

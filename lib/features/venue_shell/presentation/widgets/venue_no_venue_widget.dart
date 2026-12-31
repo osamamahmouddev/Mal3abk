@@ -24,7 +24,7 @@ class VenueNoVenueWidget extends StatelessWidget {
           icon: Icon(
             AppIcons.stadiumRounded,
             size: 64.r,
-            color: AppColors.brandNavy,
+            color: AppColors.navyText,
           ),
           title: 'venue.shell.no_venue_title'.tr(context: context),
           description: 'venue.shell.no_venue_body'.tr(context: context),

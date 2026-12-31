@@ -16,6 +16,7 @@ import 'core/theme/app_theme.dart';
 import 'core/theme/app_theme_preference.dart';
 import 'core/widgets/offline_banner_widget.dart';
 import 'core/widgets/maintenance_gate.dart';
+import 'core/widgets/theme_refresh_widget.dart';
 import 'features/reference/presentation/cubit/governorates_cubit.dart';
 
 class Mal3abkApp extends StatelessWidget {
@@ -67,7 +68,7 @@ class Mal3abkApp extends StatelessWidget {
                   child: MaintenanceGate(
                     child: OfflineBannerWidget(
                       status: sl<NetworkStatus>().state,
-                      child: child!,
+                      child: ThemeRefreshWidget(mode: mode, child: child!),
                     ),
                   ),
                 ),

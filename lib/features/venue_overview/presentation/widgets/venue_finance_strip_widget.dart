@@ -33,7 +33,7 @@ class VenueFinanceStripWidget extends StatelessWidget {
       (
         t('deposits_collected'),
         m(today.depositsCollected, today.currency),
-        AppColors.successBorder,
+        AppColors.onNavySuccess,
       ),
       (t('due_at_venue'), m(today.dueAtVenue, today.currency), AppColors.white),
       (

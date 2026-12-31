@@ -127,7 +127,7 @@ class HomeNearbyPitchCardWidget extends StatelessWidget {
                                 vertical: 4.h,
                               ),
                               decoration: BoxDecoration(
-                                color: AppColors.successGreen,
+                                color: AppColors.successFill,
                                 borderRadius: BorderRadius.circular(8.r),
                               ),
                               child: Row(
@@ -136,8 +136,8 @@ class HomeNearbyPitchCardWidget extends StatelessWidget {
                                   Container(
                                     width: 6.r,
                                     height: 6.r,
-                                    decoration: const BoxDecoration(
-                                      color: AppColors.white,
+                                    decoration: BoxDecoration(
+                                      color: AppColors.cardBackground,
                                       shape: BoxShape.circle,
                                     ),
                                   ),

@@ -183,7 +183,7 @@ class ManualBookingTimePickerWidget extends StatelessWidget {
               Icon(
                 AppIcons.scheduleRounded,
                 size: 18.r,
-                color: AppColors.brandNavy,
+                color: AppColors.navyText,
               ),
               SizedBox(width: 8.w),
               Expanded(

@@ -21,7 +21,7 @@ class HomeTeamActivitySkeletonWidget extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: AppColors.cardBackground,
           borderRadius: BorderRadius.circular(14.r),
           border: Border.all(color: AppColors.borderCard),
         ),
@@ -30,7 +30,7 @@ class HomeTeamActivitySkeletonWidget extends StatelessWidget {
             Container(
               width: 36.r,
               height: 36.r,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: AppColors.lightSurface,
                 shape: BoxShape.circle,
               ),

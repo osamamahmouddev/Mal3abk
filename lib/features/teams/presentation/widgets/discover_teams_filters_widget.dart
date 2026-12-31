@@ -34,9 +34,9 @@ class DiscoverTeamsFiltersWidget extends StatelessWidget {
       style: IconButton.styleFrom(
         minimumSize: Size(48.w, 44.h),
         padding: EdgeInsets.zero,
-        backgroundColor: AppColors.white,
-        foregroundColor: AppColors.brandNavy,
-        side: const BorderSide(color: AppColors.borderInput),
+        backgroundColor: AppColors.cardBackground,
+        foregroundColor: AppColors.navyText,
+        side: BorderSide(color: AppColors.borderInput),
         shape: const StadiumBorder(),
       ),
       onPressed: () async {
@@ -141,7 +141,7 @@ class DiscoverTeamsFilterSheetState extends State<DiscoverTeamsFilterSheet> {
   Widget build(BuildContext context) {
     final city = governorate.value?.nameAr ?? widget.initialFilters.city;
     return Material(
-      color: AppColors.white,
+      color: AppColors.cardBackground,
       clipBehavior: Clip.antiAlias,
       borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
       child: SafeArea(
@@ -197,10 +197,10 @@ class DiscoverTeamsFilterSheetState extends State<DiscoverTeamsFilterSheet> {
               hSpace(10),
               SwitchListTile.adaptive(
                 shape: RoundedRectangleBorder(
-                  side: const BorderSide(color: AppColors.lightSurfaceDeep),
+                  side: BorderSide(color: AppColors.lightSurfaceDeep),
                   borderRadius: BorderRadius.circular(14.r),
                 ),
-                activeTrackColor: AppColors.brandNavy,
+                activeTrackColor: AppColors.navyFill,
                 contentPadding: EdgeInsets.symmetric(horizontal: 12.w),
                 title: Text('teams.list.nearest'.tr(context: context)),
                 value: sortBy == 'nearest',
@@ -242,16 +242,14 @@ class DiscoverTeamsFilterSheetState extends State<DiscoverTeamsFilterSheet> {
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(14.r),
                         ),
-                        side: const BorderSide(
-                          color: AppColors.lightSurfaceDeep,
-                        ),
+                        side: BorderSide(color: AppColors.lightSurfaceDeep),
                       ),
                       onPressed: () =>
                           Navigator.pop(context, const TeamDiscoveryFilters()),
                       child: Text(
                         'teams.list.clear_filters'.tr(context: context),
                         style: AppTextStyles.font14SemiBold.copyWith(
-                          color: AppColors.brandNavy,
+                          color: AppColors.navyText,
                         ),
                       ),
                     ),

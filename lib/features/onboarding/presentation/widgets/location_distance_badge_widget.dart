@@ -16,7 +16,7 @@ class LocationDistanceBadgeWidget extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 7.r),
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.cardBackground,
         borderRadius: BorderRadius.circular(8.r),
         border: Border.all(color: AppColors.border),
       ),

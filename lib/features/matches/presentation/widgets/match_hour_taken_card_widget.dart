@@ -173,7 +173,7 @@ class _FreeHoursSheet extends HookWidget {
         maxHeight: MediaQuery.sizeOf(context).height * 0.75,
       ),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.cardBackground,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
       ),
       child: SafeArea(

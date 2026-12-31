@@ -62,7 +62,7 @@ class FlyingHeartWidget extends HookWidget {
         child: Icon(
           AppIcons.favorite,
           size: size,
-          color: AppColors.brandRed,
+          color: AppColors.redAccentText,
           shadows: [
             Shadow(
               color: AppColors.black.withValues(alpha: 0.25),

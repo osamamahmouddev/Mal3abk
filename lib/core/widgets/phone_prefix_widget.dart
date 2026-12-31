@@ -19,9 +19,7 @@ class PhonePrefixWidget extends StatelessWidget {
         Text(
           '+20',
           textDirection: TextDirection.ltr,
-          style: AppTextStyles.font16Medium.copyWith(
-            color: AppColors.brandNavy,
-          ),
+          style: AppTextStyles.font16Medium.copyWith(color: AppColors.navyText),
         ),
         hSpace(10),
         Container(

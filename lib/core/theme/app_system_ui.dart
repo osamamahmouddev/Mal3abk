@@ -8,7 +8,7 @@ class AppSystemUi {
   const AppSystemUi._();
 
   /// Dark icons for light pages (app-wide default).
-  static const SystemUiOverlayStyle onLight = SystemUiOverlayStyle(
+  static SystemUiOverlayStyle get onLight => SystemUiOverlayStyle(
     statusBarColor: AppColors.transparent,
     statusBarIconBrightness: Brightness.dark,
     statusBarBrightness: Brightness.light,

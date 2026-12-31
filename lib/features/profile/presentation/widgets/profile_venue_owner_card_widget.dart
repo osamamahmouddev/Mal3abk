@@ -30,10 +30,10 @@ class ProfileVenueOwnerCardWidget extends StatelessWidget {
         padding: EdgeInsets.all(16.w),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(20.r),
-          gradient: const LinearGradient(
+          gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [AppColors.goldLight, AppColors.white],
+            colors: [AppColors.goldLight, AppColors.cardBackground],
           ),
         ),
         child: Row(
@@ -48,7 +48,7 @@ class ProfileVenueOwnerCardWidget extends StatelessWidget {
               child: Icon(
                 AppIcons.stadiumRounded,
                 size: 26.sp,
-                color: AppColors.white,
+                color: AppColors.brandNavy,
               ),
             ),
             hSpace(12),
@@ -78,7 +78,7 @@ class ProfileVenueOwnerCardWidget extends StatelessWidget {
               width: 28.w,
               height: 28.w,
               decoration: BoxDecoration(
-                color: AppColors.white,
+                color: AppColors.cardBackground,
                 shape: BoxShape.circle,
                 border: Border.all(color: AppColors.goldBorder),
               ),

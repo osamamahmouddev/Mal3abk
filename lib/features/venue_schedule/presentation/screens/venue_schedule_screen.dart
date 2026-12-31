@@ -63,7 +63,7 @@ class _VenueScheduleScreenState extends State<VenueScheduleScreen> {
                   ),
                 ),
                 Container(
-                  color: AppColors.white,
+                  color: AppColors.cardBackground,
                   child: CustomTabBarWidget(
                     tabs: [t('tab_week'), t('tab_closures'), t('tab_rules')],
                     selectedIndex: _tab,

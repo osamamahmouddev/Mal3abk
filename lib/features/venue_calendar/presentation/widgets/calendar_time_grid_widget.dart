@@ -185,8 +185,8 @@ class _Header extends StatelessWidget {
     return Container(
       height: heightOf(context, picking: picking),
       alignment: Alignment.center,
-      decoration: const BoxDecoration(
-        color: AppColors.white,
+      decoration: BoxDecoration(
+        color: AppColors.cardBackground,
         border: Border(
           bottom: BorderSide(color: AppColors.border),
           left: BorderSide(color: AppColors.borderCard),
@@ -212,7 +212,7 @@ class _Header extends StatelessWidget {
               child: Text(
                 'venue.calendar.whole_day'.tr(context: context),
                 style: AppTextStyles.font11Bold.copyWith(
-                  color: AppColors.brandRed,
+                  color: AppColors.redAccentText,
                 ),
               ),
             ),
@@ -379,10 +379,10 @@ class _EmptyCell extends StatelessWidget {
         onTap: onTap,
         child: Container(
           decoration: BoxDecoration(
-            color: picked ? AppColors.redLight : AppColors.white,
+            color: picked ? AppColors.redLight : AppColors.cardBackground,
             border: Border(
-              top: const BorderSide(color: AppColors.lightSurface),
-              left: const BorderSide(color: AppColors.borderCard),
+              top: BorderSide(color: AppColors.lightSurface),
+              left: BorderSide(color: AppColors.borderCard),
               bottom: picked
                   ? const BorderSide(color: AppColors.brandRed)
                   : BorderSide.none,
@@ -393,7 +393,7 @@ class _EmptyCell extends StatelessWidget {
               ? Text(
                   'venue.calendar.picked'.tr(context: context),
                   style: AppTextStyles.font11Bold.copyWith(
-                    color: AppColors.brandRed,
+                    color: AppColors.redAccentText,
                   ),
                 )
               : null,

@@ -29,7 +29,7 @@ class NotificationPreviewCardWidget extends StatelessWidget {
       width: width.w,
       padding: EdgeInsetsDirectional.fromSTEB(16.w, 12.h, 16.w, 12.h),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.cardBackground,
         borderRadius: BorderRadius.circular(18.r),
         border: Border.all(color: AppColors.borderCard),
         boxShadow: [

@@ -159,7 +159,7 @@ class _PlayerIdentityCard extends StatelessWidget {
           icon: Icon(
             AppIcons.autoAwesomeRounded,
             size: 15.r,
-            color: AppColors.brandNavy,
+            color: AppColors.navyText,
           ),
           label: _localizedSkillLevel(context, skillLevel),
         ),
@@ -168,7 +168,7 @@ class _PlayerIdentityCard extends StatelessWidget {
     return Container(
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.cardBackground,
         borderRadius: BorderRadius.circular(24.r),
         border: Border.all(color: AppColors.borderCard),
         boxShadow: AppShadows.card,
@@ -239,13 +239,13 @@ class _PlayerIdentityCard extends StatelessWidget {
                   child: Center(
                     child: Container(
                       padding: EdgeInsets.all(4.r),
-                      decoration: const BoxDecoration(
-                        color: AppColors.white,
+                      decoration: BoxDecoration(
+                        color: AppColors.cardBackground,
                         shape: BoxShape.circle,
                       ),
                       child: CircleAvatar(
                         radius: 42.r,
-                        backgroundColor: AppColors.brandNavy,
+                        backgroundColor: AppColors.navyFill,
                         foregroundImage: avatarUrl == null
                             ? null
                             : CachedNetworkImageProvider(avatarUrl!),
@@ -279,7 +279,7 @@ class _PlayerIdentityCard extends StatelessWidget {
                       Icon(
                         AppIcons.locationOnRounded,
                         size: 16.r,
-                        color: AppColors.brandRed,
+                        color: AppColors.redAccentText,
                       ),
                       SizedBox(width: 4.w),
                       Text(
@@ -396,7 +396,7 @@ class _SectionHeader extends StatelessWidget {
           width: 32.r,
           height: 32.r,
           decoration: BoxDecoration(
-            color: AppColors.brandNavy,
+            color: AppColors.navyFill,
             borderRadius: BorderRadius.circular(10.r),
           ),
           child: icon,

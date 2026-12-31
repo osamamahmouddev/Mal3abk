@@ -43,7 +43,7 @@ class PendingTeamInvitationRowWidget extends StatelessWidget {
       decoration: BoxDecoration(
         border: isLast
             ? null
-            : const Border(bottom: BorderSide(color: AppColors.lightSurface)),
+            : Border(bottom: BorderSide(color: AppColors.lightSurface)),
       ),
       child: Row(
         children: [
@@ -92,7 +92,7 @@ class PendingTeamInvitationRowWidget extends StatelessWidget {
           if (avatarUrl == null)
             InitialsAvatarWidget(
               initials: name.initials,
-              color: AppColors.white,
+              color: AppColors.navyFill,
               size: 42,
               textStyle: AppTextStyles.font13Bold.copyWith(
                 color: AppColors.textSecondary,

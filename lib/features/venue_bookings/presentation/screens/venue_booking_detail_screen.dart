@@ -284,7 +284,7 @@ class _Body extends StatelessWidget {
             text: b.isManual ? t('cancel_manual') : t('cancel_app'),
             type: CustomButtonType.outline,
             borderColor: AppColors.brandRed,
-            foregroundColor: AppColors.brandRed,
+            foregroundColor: AppColors.redAccentText,
             height: 48.h,
             borderRadius: 14,
             isLoading: busy == VenueBookingAction.cancel,

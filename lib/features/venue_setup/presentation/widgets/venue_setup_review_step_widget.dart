@@ -72,7 +72,7 @@ class VenueSetupReviewStepWidget extends HookWidget {
                 ),
                 child: Row(
                   children: [
-                    const Icon(
+                    Icon(
                       AppIcons.checkCircleRounded,
                       color: AppColors.successGreen,
                     ),
@@ -155,7 +155,7 @@ class CommissionTermsWidget extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(icon, size: 18.r, color: AppColors.brandNavy),
+                  Icon(icon, size: 18.r, color: AppColors.navyText),
                   SizedBox(width: 10.w),
                   Expanded(
                     child: Text(text, style: AppTextStyles.font13Regular),

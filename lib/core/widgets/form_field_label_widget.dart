@@ -23,7 +23,7 @@ class FormFieldLabelWidget extends StatelessWidget {
         children: [
           TextSpan(text: label),
           if (isRequired)
-            const TextSpan(
+            TextSpan(
               text: '*',
               style: TextStyle(color: AppColors.redText),
             ),

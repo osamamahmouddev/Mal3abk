@@ -58,7 +58,7 @@ class _VenuePitchesScreenState extends State<VenuePitchesScreen> {
         body: Column(
           children: [
             Container(
-              color: AppColors.white,
+              color: AppColors.cardBackground,
               child: CustomTabBarWidget(
                 tabs: [t('tab_pitches'), t('tab_branches')],
                 selectedIndex: _tab,

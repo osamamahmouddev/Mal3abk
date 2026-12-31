@@ -77,7 +77,7 @@ class SearchablePickerSheetWidget extends HookWidget {
       constraints: BoxConstraints(maxHeight: media.size.height * 0.78),
       padding: EdgeInsets.only(bottom: media.viewInsets.bottom),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.cardBackground,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
       ),
       child: Column(

@@ -76,9 +76,9 @@ class CaptaincyOfferBannerWidget extends StatelessWidget {
                     color: AppColors.accentGold,
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(
+                  child: Icon(
                     AppIcons.swapHorizRounded,
-                    color: AppColors.brandNavy,
+                    color: AppColors.navyText,
                   ),
                 ),
               ),
@@ -99,7 +99,7 @@ class CaptaincyOfferBannerWidget extends StatelessWidget {
                           .cancelCaptaincyOffer(teamId, offer.id),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: AppColors.redText,
-                        side: const BorderSide(color: AppColors.redBorder),
+                        side: BorderSide(color: AppColors.redBorder),
                       ),
                       child: Text(
                         'teams.captaincy.cancel'.tr(context: context),
@@ -115,9 +115,7 @@ class CaptaincyOfferBannerWidget extends StatelessWidget {
                                 .respondCaptaincyOffer(teamId, offer.id, false),
                             style: OutlinedButton.styleFrom(
                               foregroundColor: AppColors.redText,
-                              side: const BorderSide(
-                                color: AppColors.redBorder,
-                              ),
+                              side: BorderSide(color: AppColors.redBorder),
                             ),
                             child: Text(
                               'teams.captaincy.decline'.tr(context: context),
@@ -131,7 +129,7 @@ class CaptaincyOfferBannerWidget extends StatelessWidget {
                                 .read<TeamActionCubit>()
                                 .respondCaptaincyOffer(teamId, offer.id, true),
                             style: FilledButton.styleFrom(
-                              backgroundColor: AppColors.brandNavy,
+                              backgroundColor: AppColors.navyFill,
                               foregroundColor: AppColors.white,
                             ),
                             child: Text(

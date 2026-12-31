@@ -130,7 +130,7 @@ class VenuePitchOptionCardWidget extends StatelessWidget {
                       args: [resolvedPhotos.length.toLocalizedDigits(lang)],
                     ),
                     style: AppTextStyles.font11Bold.copyWith(
-                      color: AppColors.brandRed,
+                      color: AppColors.redAccentText,
                     ),
                   ),
                 ],

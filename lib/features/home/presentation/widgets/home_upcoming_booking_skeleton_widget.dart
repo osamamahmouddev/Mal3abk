@@ -22,7 +22,7 @@ class HomeUpcomingBookingSkeletonWidget extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.all(12.r),
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: AppColors.cardBackground,
           borderRadius: BorderRadius.circular(20.r),
           border: Border.all(color: AppColors.borderCard),
         ),

@@ -141,7 +141,7 @@ class _Body extends StatelessWidget {
                   Text(
                     PricingFormat.value(context, r),
                     style: AppTextStyles.font13SemiBold.copyWith(
-                      color: AppColors.brandNavy,
+                      color: AppColors.navyText,
                     ),
                   ),
                   Text(

@@ -59,7 +59,7 @@ class _SupportTicketsScreenState extends State<SupportTicketsScreen> {
             onPressed: () =>
                 Navigator.of(context).pushNamed(AppRoutes.supportNewTicket),
             icon: const Icon(AppIcons.addCommentOutlined),
-            color: AppColors.brandNavy,
+            color: AppColors.navyText,
           ),
         ],
       ),
@@ -144,9 +144,9 @@ class _TicketCard extends StatelessWidget {
               color: AppColors.lightSurface,
               borderRadius: BorderRadius.circular(14.r),
             ),
-            child: const Icon(
+            child: Icon(
               AppIcons.supportAgentRounded,
-              color: AppColors.brandNavy,
+              color: AppColors.navyText,
             ),
           ),
           vSpace(12),
@@ -194,7 +194,7 @@ class _StatusChip extends StatelessWidget {
     final resolved = switch (status) {
       'Resolved' || 'Closed' => (AppColors.successLight, AppColors.successText),
       'WaitingOnRequester' => (AppColors.goldLight, AppColors.goldDark),
-      _ => (AppColors.lightSurface, AppColors.brandNavy),
+      _ => (AppColors.lightSurface, AppColors.navyText),
     };
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 5.h),
@@ -221,7 +221,7 @@ class _EmptyState extends StatelessWidget {
       padding: EdgeInsets.all(24.w),
       child: Column(
         children: [
-          Icon(AppIcons.forumOutlined, size: 44.r, color: AppColors.brandNavy),
+          Icon(AppIcons.forumOutlined, size: 44.r, color: AppColors.navyText),
           hSpace(12),
           Text(
             'support.tickets.empty_title'.tr(context: context),

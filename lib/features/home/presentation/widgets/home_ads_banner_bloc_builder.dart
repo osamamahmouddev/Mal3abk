@@ -135,15 +135,15 @@ class HomeAdBannerCardWidget extends StatelessWidget {
             fit: StackFit.expand,
             children: [
               imageUrl == null || imageUrl.isEmpty
-                  ? const ColoredBox(color: AppColors.lightSurface)
+                  ? ColoredBox(color: AppColors.lightSurface)
                   : CachedNetworkImage(
                       imageUrl: imageUrl,
                       fit: BoxFit.cover,
                       memCacheWidth: 1200,
                       placeholder: (_, _) =>
-                          const ColoredBox(color: AppColors.lightSurface),
+                          ColoredBox(color: AppColors.lightSurface),
                       errorWidget: (_, _, _) =>
-                          const ColoredBox(color: AppColors.lightSurface),
+                          ColoredBox(color: AppColors.lightSurface),
                     ),
               PositionedDirectional(
                 top: 12.h,

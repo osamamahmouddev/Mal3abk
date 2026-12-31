@@ -70,9 +70,9 @@ class VenueSetupPitchesStepWidget extends HookWidget {
                   onPressed: state.saving
                       ? null
                       : () => cubit.deletePitch(p.id),
-                  icon: const Icon(
+                  icon: Icon(
                     AppIcons.deleteOutlineRounded,
-                    color: AppColors.brandRed,
+                    color: AppColors.redAccentText,
                   ),
                 ),
                 child: Column(

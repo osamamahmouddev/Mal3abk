@@ -37,9 +37,9 @@ class VenueSetupStepsHeaderWidget extends StatelessWidget {
                       CircleAvatar(
                         radius: 15.r,
                         backgroundColor: n < state.step
-                            ? AppColors.successGreen
+                            ? AppColors.successFill
                             : n == state.step
-                            ? AppColors.brandNavy
+                            ? AppColors.navyFill
                             : AppColors.lightSurfaceDeep,
                         child: n < state.step
                             ? Icon(
@@ -63,7 +63,7 @@ class VenueSetupStepsHeaderWidget extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: AppTextStyles.font11Bold.copyWith(
                           color: n == state.step
-                              ? AppColors.brandNavy
+                              ? AppColors.navyText
                               : AppColors.textSecondary,
                         ),
                       ),

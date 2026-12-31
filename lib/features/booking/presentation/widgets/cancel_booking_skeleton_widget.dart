@@ -39,7 +39,7 @@ class CancelBookingSkeletonWidget extends StatelessWidget {
               Container(
                 height: 48.h,
                 decoration: BoxDecoration(
-                  color: AppColors.white,
+                  color: AppColors.cardBackground,
                   borderRadius: BorderRadius.circular(12.r),
                   border: Border.all(color: AppColors.borderCard),
                 ),

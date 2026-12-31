@@ -39,9 +39,7 @@ class HomePendingResultCardWidget extends StatelessWidget {
           ),
           Text(
             'home.review'.tr(context: context),
-            style: AppTextStyles.font12Bold.copyWith(
-              color: AppColors.brandNavy,
-            ),
+            style: AppTextStyles.font12Bold.copyWith(color: AppColors.navyText),
           ),
         ],
       ),

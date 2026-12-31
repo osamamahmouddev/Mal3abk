@@ -19,10 +19,10 @@ class AppCheckboxWidget extends StatelessWidget {
       width: 22.r,
       height: 22.r,
       decoration: BoxDecoration(
-        color: value ? AppColors.brandNavy : AppColors.white,
+        color: value ? AppColors.navyFill : AppColors.cardBackground,
         borderRadius: BorderRadius.circular(6.r),
         border: Border.all(
-          color: value ? AppColors.brandNavy : AppColors.checkboxBorder,
+          color: value ? AppColors.navyFill : AppColors.checkboxBorder,
           width: 2,
         ),
       ),

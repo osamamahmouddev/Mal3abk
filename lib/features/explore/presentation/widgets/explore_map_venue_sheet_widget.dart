@@ -34,7 +34,7 @@ class ExploreMapVenueSheetWidget extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(14.r),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.cardBackground,
         borderRadius: BorderRadius.circular(18.r),
         boxShadow: [
           BoxShadow(
@@ -104,9 +104,9 @@ class ExploreMapVenueSheetWidget extends StatelessWidget {
                   type: CustomButtonType.outline,
                   height: 44.h,
                   borderRadius: 10,
-                  borderColor: AppColors.brandNavy,
+                  borderColor: AppColors.navyText,
                   textStyle: AppTextStyles.font14Bold.copyWith(
-                    color: AppColors.brandNavy,
+                    color: AppColors.navyText,
                   ),
                   onTap: () => navigator.pushNamed(
                     AppRoutes.venueProfile,

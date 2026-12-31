@@ -184,12 +184,12 @@ class _Dot extends StatelessWidget {
     final digit = number.toLocalizedDigits(context.locale.languageCode);
     final (Color bg, Color fg, Widget child) = switch (state) {
       ProgressStepState.done => (
-        AppColors.successGreen,
+        AppColors.successFill,
         AppColors.white,
         Icon(AppIcons.checkRounded, size: 16.r, color: AppColors.white),
       ),
       ProgressStepState.failed => (
-        AppColors.redText,
+        AppColors.brandRed,
         AppColors.white,
         Icon(AppIcons.closeRounded, size: 16.r, color: AppColors.white),
       ),

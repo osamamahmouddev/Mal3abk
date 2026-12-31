@@ -54,7 +54,7 @@ class ManualBookingCustomerSheetWidget extends HookWidget {
       child: Container(
         height: MediaQuery.sizeOf(context).height * 0.75,
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: AppColors.cardBackground,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
         ),
         padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 16.h),
@@ -132,7 +132,7 @@ class ManualBookingCustomerSheetWidget extends HookWidget {
                           trailing: Text(
                             t('pick'),
                             style: AppTextStyles.font13Bold.copyWith(
-                              color: AppColors.brandRed,
+                              color: AppColors.redAccentText,
                             ),
                           ),
                           onTap: () => Navigator.of(context).pop(c),

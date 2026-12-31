@@ -54,7 +54,7 @@ class PickerOptionTileWidget extends StatelessWidget {
                 Icon(
                   AppIcons.checkCircleRounded,
                   size: 20.r,
-                  color: AppColors.brandNavy,
+                  color: AppColors.navyText,
                 ),
             ],
           ),

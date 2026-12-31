@@ -227,7 +227,11 @@ class _ChatErrorState extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(AppIcons.cloudOffRounded, color: AppColors.brandRed, size: 42.r),
+          Icon(
+            AppIcons.cloudOffRounded,
+            color: AppColors.redAccentText,
+            size: 42.r,
+          ),
           SizedBox(height: 12.h),
           Text(
             message,

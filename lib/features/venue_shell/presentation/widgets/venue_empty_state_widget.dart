@@ -29,7 +29,7 @@ class VenueEmptyStateWidget extends StatelessWidget {
           Container(
             width: 72.r,
             height: 72.r,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: AppColors.lightSurface,
               shape: BoxShape.circle,
             ),

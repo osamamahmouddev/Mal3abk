@@ -35,7 +35,7 @@ class MyProfileScreen extends StatelessWidget {
                       child: Column(
                         children: [
                           const ProfileTeamsTileBlocBuilder(),
-                          const Divider(height: 1, color: AppColors.border),
+                          Divider(height: 1, color: AppColors.border),
                           ProfileNavTileWidget(
                             icon: AppIcons.calendarTodayOutlined,
                             title: 'profile.booking_history'.tr(
@@ -45,7 +45,7 @@ class MyProfileScreen extends StatelessWidget {
                               context,
                             ).pushNamed(AppRoutes.myBookings),
                           ),
-                          const Divider(height: 1, color: AppColors.border),
+                          Divider(height: 1, color: AppColors.border),
                           ProfileNavTileWidget(
                             icon: AppIcons.favoriteBorderRounded,
                             title: 'profile.favorite_pitches'.tr(
@@ -55,7 +55,7 @@ class MyProfileScreen extends StatelessWidget {
                               context,
                             ).pushNamed(AppRoutes.favorites),
                           ),
-                          const Divider(height: 1, color: AppColors.border),
+                          Divider(height: 1, color: AppColors.border),
                           ProfileNavTileWidget(
                             icon: AppIcons.notificationsNoneRounded,
                             title: 'profile.notifications'.tr(context: context),
@@ -83,7 +83,7 @@ class MyProfileScreen extends StatelessWidget {
                               context,
                             ).pushNamed(AppRoutes.settings),
                           ),
-                          const Divider(height: 1, color: AppColors.border),
+                          Divider(height: 1, color: AppColors.border),
                           ProfileNavTileWidget(
                             icon: AppIcons.helpOutlineRounded,
                             title: 'profile.help_and_support'.tr(

@@ -25,7 +25,7 @@ class UploadProofSubmittedWidget extends StatelessWidget {
               width: 88.r,
               height: 88.r,
               alignment: Alignment.center,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: AppColors.successLight,
                 shape: BoxShape.circle,
               ),

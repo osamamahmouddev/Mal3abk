@@ -99,7 +99,7 @@ class VenuePoliciesTabWidget extends StatelessWidget {
                 child: Icon(
                   AppIcons.shieldOutlined,
                   size: 20.r,
-                  color: AppColors.pitchGreenDark,
+                  color: AppColors.successGreen,
                 ),
               ),
               SizedBox(width: 10.w),
@@ -112,7 +112,7 @@ class VenuePoliciesTabWidget extends StatelessWidget {
             ],
           ),
           SizedBox(height: 12.h),
-          const Divider(height: 1, color: AppColors.borderCard),
+          Divider(height: 1, color: AppColors.borderCard),
           SizedBox(height: 12.h),
           for (var i = 0; i < items.length; i++) ...[
             Row(

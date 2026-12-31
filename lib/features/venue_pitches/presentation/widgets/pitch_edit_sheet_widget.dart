@@ -65,7 +65,7 @@ class PitchEditSheetWidget extends HookWidget {
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: Container(
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: AppColors.cardBackground,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
         ),
         padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 20.h),
@@ -237,7 +237,7 @@ class PitchEditSheetWidget extends HookWidget {
                   CustomButton(
                     text: t('delete'),
                     type: CustomButtonType.ghost,
-                    foregroundColor: AppColors.brandRed,
+                    foregroundColor: AppColors.redAccentText,
                     height: 44.h,
                     onTap: () => CustomDialogWidget.show<void>(
                       context: context,

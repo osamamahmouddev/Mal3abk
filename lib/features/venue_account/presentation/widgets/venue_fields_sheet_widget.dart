@@ -108,7 +108,7 @@ class _VenueFieldsSheetWidgetState extends State<VenueFieldsSheetWidget> {
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: Container(
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: AppColors.cardBackground,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
         ),
         padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 20.h),

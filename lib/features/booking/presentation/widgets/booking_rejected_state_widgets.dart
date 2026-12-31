@@ -93,7 +93,7 @@ class _BookingRejectedBannerWidgetState
           Container(
             padding: EdgeInsets.all(12.r),
             decoration: BoxDecoration(
-              color: AppColors.white,
+              color: AppColors.cardBackground,
               borderRadius: BorderRadius.circular(12.r),
             ),
             child: Column(

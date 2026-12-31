@@ -42,7 +42,7 @@ class PlayerInviteRowWidget extends StatelessWidget {
       decoration: BoxDecoration(
         border: isLast
             ? null
-            : const Border(bottom: BorderSide(color: AppColors.lightSurface)),
+            : Border(bottom: BorderSide(color: AppColors.lightSurface)),
       ),
       child: Row(
         children: [
@@ -52,7 +52,7 @@ class PlayerInviteRowWidget extends StatelessWidget {
               color: AppColors.lightSurface,
               size: 42,
               textStyle: AppTextStyles.font14Bold.copyWith(
-                color: AppColors.brandNavy,
+                color: AppColors.navyText,
               ),
             )
           else

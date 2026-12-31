@@ -29,7 +29,7 @@ class TeamJoinRequestRowWidget extends StatelessWidget {
         children: [
           InitialsAvatarWidget(
             initials: name.initials,
-            color: AppColors.brandNavy,
+            color: AppColors.navyFill,
             size: 40,
           ),
           vSpace(10),
@@ -57,7 +57,7 @@ class TeamJoinRequestRowWidget extends StatelessWidget {
             borderRadius: 10,
             padding: EdgeInsets.symmetric(horizontal: 10.w),
             textStyle: AppTextStyles.font13SemiBold.copyWith(
-              color: AppColors.brandNavy,
+              color: AppColors.navyText,
             ),
             onTap: () => context.read<TeamActionCubit>().declineRequest(
               request.teamId,

@@ -14,7 +14,7 @@ class LocationIllustrationWidget extends StatelessWidget {
     return Container(
       width: 200.r,
       height: 200.r,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.lightSurface,
         shape: BoxShape.circle,
       ),
@@ -24,7 +24,7 @@ class LocationIllustrationWidget extends StatelessWidget {
           Container(
             width: 130.r,
             height: 130.r,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: AppColors.lightSurfaceDeep,
               shape: BoxShape.circle,
             ),
@@ -33,8 +33,8 @@ class LocationIllustrationWidget extends StatelessWidget {
             width: 64.r,
             height: 64.r,
             alignment: Alignment.center,
-            decoration: const BoxDecoration(
-              color: AppColors.brandNavy,
+            decoration: BoxDecoration(
+              color: AppColors.navyFill,
               shape: BoxShape.circle,
             ),
             child: Icon(

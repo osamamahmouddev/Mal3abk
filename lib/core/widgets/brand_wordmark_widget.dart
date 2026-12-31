@@ -24,7 +24,7 @@ class BrandWordmarkWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Image.asset(
-      isDarkBackground
+      isDarkBackground || Theme.of(context).brightness == Brightness.dark
           ? AppAssets.logoHorizontalWhite
           : AppAssets.logoHorizontalNavy,
       height: height ?? 52.h,

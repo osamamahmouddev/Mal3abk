@@ -86,7 +86,7 @@ class MatchResultActionsBlocBuilder extends StatelessWidget {
                 height: 52.h,
                 borderRadius: 12,
                 isLoading: busy,
-                backgroundColor: AppColors.successGreen,
+                backgroundColor: AppColors.successFill,
                 textStyle: primaryStyle,
                 onTap: () {
                   HapticFeedback.mediumImpact();

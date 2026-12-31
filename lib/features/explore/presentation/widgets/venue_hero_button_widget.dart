@@ -31,19 +31,15 @@ class VenueHeroButtonWidget extends StatelessWidget {
         ],
       ),
       child: Material(
-        color: AppColors.white,
+        color: AppColors.cardBackground,
         shape: const CircleBorder(),
         child: InkWell(
           onTap: onTap,
           customBorder: const CircleBorder(),
           child: Padding(
             padding: EdgeInsets.all(icon == null ? 12.r : 6.r),
-            child: icon ??
-                Icon(
-                  iconData,
-                  size: 20.r,
-                  color: AppColors.brandNavy,
-                ),
+            child:
+                icon ?? Icon(iconData, size: 20.r, color: AppColors.navyText),
           ),
         ),
       ),

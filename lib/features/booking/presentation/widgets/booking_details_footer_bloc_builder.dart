@@ -66,7 +66,7 @@ class BookingDetailsFooterBlocBuilder extends StatelessWidget {
                     height: 52.h,
                     borderRadius: 16,
                     textStyle: AppTextStyles.font14SemiBold.copyWith(
-                      color: AppColors.brandNavy,
+                      color: AppColors.navyText,
                     ),
                     enabled: phone != null && phone.isNotEmpty,
                     onTap: () async {

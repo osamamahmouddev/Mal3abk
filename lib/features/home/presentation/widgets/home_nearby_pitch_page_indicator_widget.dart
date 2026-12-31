@@ -41,7 +41,7 @@ class HomeNearbyPitchPageIndicatorWidget extends StatelessWidget {
                 height: 6.r,
                 decoration: BoxDecoration(
                   color: index == currentPage
-                      ? AppColors.brandNavy
+                      ? AppColors.navyText
                       : AppColors.borderInput,
                   borderRadius: BorderRadius.circular(3.r),
                 ),

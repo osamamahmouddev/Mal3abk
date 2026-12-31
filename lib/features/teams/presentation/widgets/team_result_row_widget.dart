@@ -36,7 +36,7 @@ class TeamResultRowWidget extends StatelessWidget {
     final (bg, fg) = switch (type) {
       TeamResultType.win => (AppColors.successLight, AppColors.successGreen),
       TeamResultType.loss => (AppColors.redLight, AppColors.redText),
-      _ => (AppColors.lightSurface, AppColors.offlineBanner),
+      _ => (AppColors.lightSurface, AppColors.textBody),
     };
 
     return InkWell(
@@ -46,7 +46,7 @@ class TeamResultRowWidget extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
         decoration: BoxDecoration(
           border: showDivider
-              ? const Border(bottom: BorderSide(color: AppColors.lightSurface))
+              ? Border(bottom: BorderSide(color: AppColors.lightSurface))
               : null,
         ),
         child: Row(

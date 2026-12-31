@@ -37,7 +37,7 @@ class RecoverPhoneConfirmWidget extends StatelessWidget {
     return CustomStateWidget(
       icon: Icon(
         AppIcons.shieldOutlined,
-        color: AppColors.brandNavy,
+        color: AppColors.navyText,
         size: 56.sp,
       ),
       title: 'phone_change.recover.confirm_title'.tr(context: context),

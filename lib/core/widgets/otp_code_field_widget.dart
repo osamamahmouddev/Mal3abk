@@ -71,7 +71,7 @@ class OtpCodeFieldWidget extends HookWidget {
                             decoration: BoxDecoration(
                               color: i < value.length
                                   ? AppColors.infoLight
-                                  : AppColors.white,
+                                  : AppColors.cardBackground,
                               borderRadius: BorderRadius.circular(12.r),
                               border: Border.all(
                                 width: 1.5,
@@ -80,7 +80,7 @@ class OtpCodeFieldWidget extends HookWidget {
                                     : focused &&
                                           i == activeIndex &&
                                           activeIndex < length
-                                    ? AppColors.brandNavy
+                                    ? AppColors.navyText
                                     : AppColors.borderInput,
                               ),
                               boxShadow:
@@ -119,8 +119,8 @@ class OtpCodeFieldWidget extends HookWidget {
                                 ),
                                 style: AppTextStyles.font20Bold.copyWith(
                                   color: hasError
-                                      ? AppColors.brandRed
-                                      : AppColors.brandNavy,
+                                      ? AppColors.redAccentText
+                                      : AppColors.navyText,
                                 ),
                               ),
                             ),

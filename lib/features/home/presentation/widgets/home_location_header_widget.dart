@@ -97,7 +97,7 @@ class HomeLocationHeaderWidget extends StatelessWidget {
                         child: Icon(
                           AppIcons.mapPinSmall,
                           size: 20.r,
-                          color: AppColors.brandRed,
+                          color: AppColors.redAccentText,
                         ),
                       ),
                       vSpace(10),

@@ -78,8 +78,8 @@ class FavoriteHeartWidget extends HookWidget {
                         AppIcons.favorite,
                         size: size * (i.isEven ? 0.42 : 0.3),
                         color: i % 3 == 0
-                            ? AppColors.brandRed
-                            : AppColors.brandRed.withValues(alpha: 0.6),
+                            ? AppColors.redAccentText
+                            : AppColors.redAccentText.withValues(alpha: 0.6),
                       ),
                     ),
                   ),
@@ -102,7 +102,7 @@ class FavoriteHeartWidget extends HookWidget {
                       ? AppIcons.favorite
                       : AppIcons.favoriteBorderRounded,
                   size: size,
-                  color: AppColors.brandRed,
+                  color: AppColors.redAccentText,
                 ),
               ),
             ],

@@ -31,7 +31,7 @@ class DepositCommitmentReportButton extends StatelessWidget {
     return OutlinedButton.icon(
       style: OutlinedButton.styleFrom(
         foregroundColor: AppColors.redText,
-        side: const BorderSide(color: AppColors.redBorder),
+        side: BorderSide(color: AppColors.redBorder),
         padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 14.w),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14.r),
@@ -119,9 +119,9 @@ class DepositCommitmentReportButton extends StatelessWidget {
                         await showDialog<void>(
                           context: dialogContext,
                           builder: (context) => AlertDialog(
-                            icon: const Icon(
+                            icon: Icon(
                               AppIcons.errorOutline,
-                              color: AppColors.brandRed,
+                              color: AppColors.redAccentText,
                             ),
                             content: Text(failure),
                             actions: [
@@ -151,7 +151,7 @@ class DepositCommitmentReportButton extends StatelessWidget {
       await showDialog<void>(
         context: context,
         builder: (context) => AlertDialog(
-          icon: const Icon(
+          icon: Icon(
             AppIcons.checkCircleOutline,
             color: AppColors.successGreen,
           ),

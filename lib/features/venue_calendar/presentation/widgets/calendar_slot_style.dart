@@ -21,21 +21,21 @@ abstract final class CalendarSlotStyle {
   static Color foreground(CalendarSlotKind kind) => switch (kind) {
     CalendarSlotKind.confirmed => AppColors.white,
     CalendarSlotKind.review => AppColors.goldText,
-    CalendarSlotKind.blocked => AppColors.offlineBanner,
-    _ => AppColors.brandNavy,
+    CalendarSlotKind.blocked => AppColors.textBody,
+    _ => AppColors.navyText,
   };
 
   static BoxDecoration decoration(CalendarSlotKind kind) {
     final radius = BorderRadius.circular(6.r);
     return switch (kind) {
       CalendarSlotKind.confirmed => BoxDecoration(
-        color: AppColors.brandNavy,
+        color: AppColors.navyFill,
         borderRadius: radius,
       ),
       CalendarSlotKind.tentative => BoxDecoration(
         color: AppColors.slotTentative,
         borderRadius: radius,
-        border: Border.all(color: AppColors.brandNavy, width: 1.5),
+        border: Border.all(color: AppColors.navyText, width: 1.5),
       ),
       CalendarSlotKind.review => BoxDecoration(
         color: AppColors.goldLight,
@@ -43,18 +43,18 @@ abstract final class CalendarSlotStyle {
         border: Border.all(color: AppColors.slotReviewBorder, width: 1.5),
       ),
       CalendarSlotKind.waiting => BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.cardBackground,
         borderRadius: radius,
         border: Border.all(color: AppColors.textDisabled, width: 1.5),
       ),
       CalendarSlotKind.blocked => BoxDecoration(
         borderRadius: radius,
         border: Border.all(color: AppColors.borderInput),
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
-          end: Alignment(-0.6, -0.4),
+          end: const Alignment(-0.6, -0.4),
           colors: [AppColors.lightSurfaceDeep, AppColors.lightSurface],
-          stops: [0.5, 0.5],
+          stops: const [0.5, 0.5],
           tileMode: TileMode.repeated,
         ),
       ),

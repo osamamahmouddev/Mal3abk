@@ -78,7 +78,7 @@ class MatchStatusSummaryCardWidget extends StatelessWidget {
           ),
           Padding(
             padding: EdgeInsets.symmetric(vertical: 10.h),
-            child: const Divider(height: 1, color: AppColors.border),
+            child: Divider(height: 1, color: AppColors.border),
           ),
           Row(
             children: [

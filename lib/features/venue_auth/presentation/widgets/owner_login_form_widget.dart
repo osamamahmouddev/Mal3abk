@@ -163,7 +163,7 @@ class OwnerLoginFormWidget extends HookWidget {
                     child: Text(
                       t('register_venue'),
                       style: AppTextStyles.font14Bold.copyWith(
-                        color: AppColors.brandRed,
+                        color: AppColors.redAccentText,
                       ),
                     ),
                   ),

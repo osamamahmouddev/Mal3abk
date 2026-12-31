@@ -29,7 +29,7 @@ class MyTeamsSkeletonWidget extends StatelessWidget {
         itemBuilder: (_, _) => Container(
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
-            color: AppColors.white,
+            color: AppColors.cardBackground,
             borderRadius: BorderRadius.circular(20.r),
             border: Border.all(color: AppColors.borderCard),
           ),
@@ -43,7 +43,7 @@ class MyTeamsSkeletonWidget extends StatelessWidget {
                     Container(
                       width: 48.r,
                       height: 48.r,
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         color: AppColors.lightSurface,
                         shape: BoxShape.circle,
                       ),

@@ -52,7 +52,7 @@ class VenueHeroWidget extends HookWidget {
       }
     }
 
-    const placeholder = ColoredBox(color: AppColors.lightSurface);
+    final placeholder = ColoredBox(color: AppColors.lightSurface);
 
     return SizedBox(
       height: 230.h,

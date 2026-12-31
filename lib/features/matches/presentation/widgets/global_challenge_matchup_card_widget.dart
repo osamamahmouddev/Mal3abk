@@ -55,7 +55,7 @@ class GlobalChallengeMatchupCardWidget extends StatelessWidget {
                   Expanded(
                     child: ChallengeTeamIdentityWidget(
                       name: challenger,
-                      color: AppColors.brandNavy,
+                      color: AppColors.navyFill,
                     ),
                   ),
                   Padding(

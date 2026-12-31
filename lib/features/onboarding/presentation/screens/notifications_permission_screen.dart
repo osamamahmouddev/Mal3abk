@@ -105,7 +105,7 @@ class NotificationsPermissionScreen extends StatelessWidget {
                 type: CustomButtonType.ghost,
                 height: 48.h,
                 textStyle: AppTextStyles.font15SemiBold.copyWith(
-                  color: AppColors.brandNavy,
+                  color: AppColors.navyText,
                 ),
                 onTap: () => finish(allow: false),
               ),

@@ -191,7 +191,7 @@ class PitchPickerScreen extends HookWidget {
                     children: [
                       Icon(
                         AppIcons.placeRounded,
-                        color: AppColors.brandRed,
+                        color: AppColors.redAccentText,
                         size: 22.r,
                       ),
                       vSpace(12),

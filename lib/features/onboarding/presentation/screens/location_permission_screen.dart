@@ -70,9 +70,9 @@ class LocationPermissionScreen extends StatelessWidget {
                 type: CustomButtonType.outline,
                 height: 48.h,
                 borderRadius: 12,
-                backgroundColor: AppColors.white,
+                backgroundColor: AppColors.cardBackground,
                 textStyle: AppTextStyles.font15SemiBold.copyWith(
-                  color: AppColors.brandNavy,
+                  color: AppColors.navyText,
                 ),
                 onTap: () => next(granted: false),
               ),

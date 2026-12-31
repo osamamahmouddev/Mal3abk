@@ -37,7 +37,7 @@ class InternalGameDetailsWidget extends StatelessWidget {
           Text(
             message!.tr(context: context),
             style: AppTextStyles.font14Regular.copyWith(
-              color: AppColors.brandRed,
+              color: AppColors.redAccentText,
             ),
           ),
           hSpace(12),

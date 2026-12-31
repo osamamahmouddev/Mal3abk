@@ -10,7 +10,7 @@ class CustomSkeletonWidget extends HookWidget {
     this.width,
     this.height,
     this.borderRadius,
-    this.color = AppColors.border,
+    this.color,
   });
 
   final double? width;
@@ -18,7 +18,7 @@ class CustomSkeletonWidget extends HookWidget {
   final double? borderRadius;
 
   /// Pick a lighter or darker tone for use on a dark surface.
-  final Color color;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +45,7 @@ class CustomSkeletonWidget extends HookWidget {
           width: width,
           height: height,
           decoration: BoxDecoration(
-            color: color,
+            color: color ?? AppColors.border,
             borderRadius: BorderRadius.circular((borderRadius ?? 8).r),
           ),
         ),

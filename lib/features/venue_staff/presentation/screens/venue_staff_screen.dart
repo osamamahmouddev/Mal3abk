@@ -176,7 +176,7 @@ class _Body extends HookWidget {
                                   ),
                             child: Text(
                               t('remove'),
-                              style: const TextStyle(color: AppColors.brandRed),
+                              style: TextStyle(color: AppColors.redAccentText),
                             ),
                           ),
                         ],

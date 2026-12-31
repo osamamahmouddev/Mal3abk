@@ -47,7 +47,7 @@ class VenueBookingsListWidget extends StatelessWidget {
         return Column(
           children: [
             Container(
-              color: AppColors.white,
+              color: AppColors.cardBackground,
               child: CustomTabBarWidget(
                 tabs: [for (final tab in _tabs) t('tab_${tab.name}')],
                 selectedIndex: _tabs.indexOf(query.tab),

@@ -81,7 +81,7 @@ class VenueAmenitiesTabWidget extends StatelessWidget {
                     Icon(
                       AppIcons.checkCircleRounded,
                       size: 13.r,
-                      color: AppColors.pitchGreenDark,
+                      color: AppColors.successGreen,
                     ),
                     SizedBox(width: 4.w),
                     Text(
@@ -89,7 +89,7 @@ class VenueAmenitiesTabWidget extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 11.sp,
                         fontWeight: FontWeight.w600,
-                        color: AppColors.pitchGreenDark,
+                        color: AppColors.successGreen,
                       ),
                     ),
                   ],
@@ -157,7 +157,7 @@ class VenueAmenitiesTabWidget extends StatelessWidget {
                             Icon(
                               AppIcons.checkCircleRounded,
                               size: 11.r,
-                              color: AppColors.pitchGreenDark,
+                              color: AppColors.successGreen,
                             ),
                             SizedBox(width: 3.w),
                             Text(
@@ -165,7 +165,7 @@ class VenueAmenitiesTabWidget extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 10.sp,
                                 fontWeight: FontWeight.w600,
-                                color: AppColors.pitchGreenDark,
+                                color: AppColors.successGreen,
                               ),
                             ),
                           ],
@@ -301,9 +301,9 @@ _FacilityVisual _resolveVisual(String code, String nameAr, String nameEn) {
     );
   }
   if (c == 'ball_rental' || n.contains('كرة') || n.contains('ball')) {
-    return const _FacilityVisual(
+    return _FacilityVisual(
       icon: null,
-      iconColor: AppColors.pitchGreenDark,
+      iconColor: AppColors.successGreen,
       backgroundColor: AppColors.successLight,
       isSoccerBall: true,
     );
@@ -336,17 +336,17 @@ _FacilityVisual _resolveVisual(String code, String nameAr, String nameEn) {
       n.contains('حكم') ||
       n.contains('حَكَم') ||
       n.contains('referee')) {
-    return const _FacilityVisual(
+    return _FacilityVisual(
       icon: null,
-      iconColor: AppColors.brandNavy,
+      iconColor: AppColors.navyText,
       backgroundColor: AppColors.lightSurface,
       isSoccerBall: true,
     );
   }
 
-  return const _FacilityVisual(
+  return _FacilityVisual(
     icon: AppIcons.verifiedRounded,
-    iconColor: AppColors.pitchGreenDark,
+    iconColor: AppColors.successGreen,
     backgroundColor: AppColors.successLight,
   );
 }

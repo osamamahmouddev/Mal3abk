@@ -140,7 +140,7 @@ class _SettingsCard extends StatelessWidget {
         ),
       ],
     ),
-    child: child,
+    child: Material(type: MaterialType.transparency, child: child),
   );
 }
 
@@ -183,7 +183,7 @@ class _PolicyRow extends StatelessWidget {
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: 21.w, color: AppColors.brandRed),
+        Icon(icon, size: 21.w, color: AppColors.redAccentText),
         SizedBox(width: 12.w),
         Expanded(
           child: Text(

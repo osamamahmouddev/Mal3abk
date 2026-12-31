@@ -91,7 +91,7 @@ class VenueNotificationsScreen extends StatelessWidget {
                             padding: EdgeInsets.all(12.r),
                             borderRadius: 14,
                             backgroundColor: n.isRead
-                                ? AppColors.white
+                                ? AppColors.cardBackground
                                 : AppColors.unreadBackground,
                             onTap: () async {
                               final navigator = Navigator.of(context);

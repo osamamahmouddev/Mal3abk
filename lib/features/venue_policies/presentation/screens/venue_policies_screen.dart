@@ -174,7 +174,7 @@ class _Body extends HookWidget {
                       Text(
                         depositText(p),
                         style: AppTextStyles.font15Bold.copyWith(
-                          color: AppColors.brandNavy,
+                          color: AppColors.navyText,
                         ),
                       ),
                       hSpace(12),

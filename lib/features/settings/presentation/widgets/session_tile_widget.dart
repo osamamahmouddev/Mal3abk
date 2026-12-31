@@ -98,7 +98,7 @@ class SessionTileWidget extends StatelessWidget {
               onPressed: enabled ? onRevoke : null,
               style: OutlinedButton.styleFrom(
                 foregroundColor: AppColors.redText,
-                side: const BorderSide(color: AppColors.redBorder),
+                side: BorderSide(color: AppColors.redBorder),
                 padding: EdgeInsets.symmetric(horizontal: 12.w),
                 minimumSize: Size(0, 34.h),
                 shape: RoundedRectangleBorder(

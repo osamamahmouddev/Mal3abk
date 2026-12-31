@@ -64,7 +64,7 @@ class LeaveTeamScreen extends StatelessWidget {
                 children: [
                   InitialsAvatarWidget(
                     initials: profile.name.initials,
-                    color: AppColors.successGreen,
+                    color: AppColors.successFill,
                     size: 52,
                     textStyle: AppTextStyles.font18Bold,
                   ),

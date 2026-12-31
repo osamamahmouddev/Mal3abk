@@ -49,7 +49,7 @@ class VenueApprovalBannerWidget extends StatelessWidget {
         AppIcons.hourglassTopRounded,
         AppColors.tableHead,
         AppColors.borderCard,
-        AppColors.brandNavy,
+        AppColors.navyText,
         false,
       ),
       'Suspended' => (
@@ -65,7 +65,7 @@ class VenueApprovalBannerWidget extends StatelessWidget {
         AppIcons.editNoteRounded,
         AppColors.tableHead,
         AppColors.borderCard,
-        AppColors.brandNavy,
+        AppColors.navyText,
         true,
       ),
     };

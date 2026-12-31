@@ -292,7 +292,7 @@ class ExternalVenueFormScreen extends HookWidget {
                         child: Icon(
                           AppIcons.locationOnRounded,
                           size: 44.r,
-                          color: AppColors.brandRed,
+                          color: AppColors.redAccentText,
                         ),
                       ),
                     ),
@@ -301,8 +301,8 @@ class ExternalVenueFormScreen extends HookWidget {
                       bottom: 10.h,
                       child: FloatingActionButton.small(
                         heroTag: null,
-                        backgroundColor: AppColors.white,
-                        foregroundColor: AppColors.brandNavy,
+                        backgroundColor: AppColors.cardBackground,
+                        foregroundColor: AppColors.navyText,
                         onPressed: locating.value ? null : useMyLocation,
                         tooltip: t('my_location'),
                         child: locating.value

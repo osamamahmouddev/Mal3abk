@@ -28,7 +28,7 @@ class ExploreMapPillWidget extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: (dark ? 14 : 10).w),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: dark ? AppColors.brandNavy : AppColors.white,
+          color: dark ? AppColors.navyFill : AppColors.cardBackground,
           borderRadius: BorderRadius.circular((height / 2).r),
           boxShadow: [
             BoxShadow(

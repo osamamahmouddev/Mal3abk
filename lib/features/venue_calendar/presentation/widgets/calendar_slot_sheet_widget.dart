@@ -104,7 +104,7 @@ class CalendarSlotSheetWidget extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.cardBackground,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
       ),
       padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 20.h),
@@ -198,7 +198,7 @@ class CalendarSlotSheetWidget extends StatelessWidget {
                 text: t('cancel'),
                 type: CustomButtonType.outline,
                 borderColor: AppColors.brandRed,
-                foregroundColor: AppColors.brandRed,
+                foregroundColor: AppColors.redAccentText,
                 height: 46.h,
                 borderRadius: 14,
                 onTap: () async {

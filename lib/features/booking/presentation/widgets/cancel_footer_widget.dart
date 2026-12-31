@@ -32,7 +32,7 @@ class CancelFooterWidget extends StatelessWidget {
               height: 54.h,
               borderRadius: 16,
               textStyle: AppTextStyles.font15SemiBold.copyWith(
-                color: AppColors.brandNavy,
+                color: AppColors.navyText,
               ),
               onTap: () => Navigator.of(context).maybePop(),
             ),

@@ -52,7 +52,7 @@ class MyTeamsHeaderActionsWidget extends StatelessWidget {
                 color: AppColors.goldLight,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(13.r),
-                  side: const BorderSide(color: AppColors.goldBorder),
+                  side: BorderSide(color: AppColors.goldBorder),
                 ),
                 child: InkWell(
                   customBorder: RoundedRectangleBorder(

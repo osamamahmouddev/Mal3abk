@@ -82,7 +82,7 @@ class ChallengeVenueFieldWidget extends StatelessWidget {
             Text(
               t('pick'),
               style: AppTextStyles.font13SemiBold.copyWith(
-                color: AppColors.brandRed,
+                color: AppColors.redAccentText,
               ),
             ),
         ],

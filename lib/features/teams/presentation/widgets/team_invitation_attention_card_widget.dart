@@ -69,7 +69,7 @@ class TeamInvitationAttentionCardWidget extends StatelessWidget {
         return Container(
           padding: EdgeInsets.all(12.r),
           decoration: BoxDecoration(
-            color: AppColors.white,
+            color: AppColors.cardBackground,
             borderRadius: BorderRadius.circular(18.r),
             border: Border.all(color: AppColors.accentGold, width: 1.3),
             boxShadow: AppShadows.card,
@@ -82,7 +82,7 @@ class TeamInvitationAttentionCardWidget extends StatelessWidget {
                 children: [
                   InitialsAvatarWidget(
                     initials: initials,
-                    color: AppColors.successGreen,
+                    color: AppColors.successFill,
                     size: 38,
                     textStyle: AppTextStyles.font14Bold,
                   ),

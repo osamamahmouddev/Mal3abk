@@ -91,7 +91,7 @@ class AppStateContent extends StatelessWidget {
                     : AppColors.lightSurface,
                 iconColor: isMaintenance
                     ? AppColors.goldDark
-                    : AppColors.brandNavy,
+                    : AppColors.navyText,
               ),
               hSpace(22),
               Text(
@@ -124,7 +124,7 @@ class AppStateContent extends StatelessWidget {
                     : CustomButtonType.primary,
                 boxShadow: isMaintenance ? null : AppShadows.redGlow,
                 textStyle: AppTextStyles.font15SemiBold.copyWith(
-                  color: isMaintenance ? AppColors.brandNavy : AppColors.white,
+                  color: isMaintenance ? AppColors.navyText : AppColors.white,
                 ),
               ),
             ],
@@ -152,7 +152,7 @@ class _SplashContent extends StatelessWidget {
               TextSpan(
                 text: '3',
                 style: TextStyle(
-                  color: AppColors.brandRed,
+                  color: AppColors.redAccentText,
                   fontSize: 14.sp,
                   fontWeight: FontWeight.bold,
                 ),

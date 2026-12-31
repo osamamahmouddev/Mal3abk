@@ -18,7 +18,7 @@ class UploadProofSkeletonWidget extends StatelessWidget {
       borderRadius: BorderRadius.circular(8.r),
     );
     final card = BoxDecoration(
-      color: AppColors.white,
+      color: AppColors.cardBackground,
       borderRadius: BorderRadius.circular(18.r),
       border: Border.all(color: AppColors.borderCard),
     );
@@ -45,7 +45,7 @@ class UploadProofSkeletonWidget extends StatelessWidget {
             Container(
               height: 52.h,
               decoration: BoxDecoration(
-                color: AppColors.white,
+                color: AppColors.cardBackground,
                 borderRadius: BorderRadius.circular(12.r),
                 border: Border.all(color: AppColors.borderInput),
               ),

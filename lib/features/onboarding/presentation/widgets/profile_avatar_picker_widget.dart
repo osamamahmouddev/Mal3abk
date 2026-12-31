@@ -42,8 +42,8 @@ class ProfileAvatarPickerWidget extends StatelessWidget {
               height: size,
               alignment: Alignment.center,
               clipBehavior: Clip.antiAlias,
-              decoration: const BoxDecoration(
-                color: AppColors.brandNavy,
+              decoration: BoxDecoration(
+                color: AppColors.navyFill,
                 shape: BoxShape.circle,
               ),
               child: Stack(

@@ -43,16 +43,16 @@ class VenueProfileSkeletonWidget extends StatelessWidget {
                       imageUrl: imageUrl,
                       fit: BoxFit.cover,
                       placeholder: (_, _) =>
-                          const ColoredBox(color: AppColors.lightSurface),
+                          ColoredBox(color: AppColors.lightSurface),
                       errorWidget: (_, _, _) =>
-                          const ColoredBox(color: AppColors.lightSurface),
+                          ColoredBox(color: AppColors.lightSurface),
                     ),
-                  _ => const ColoredBox(color: AppColors.lightSurface),
+                  _ => ColoredBox(color: AppColors.lightSurface),
                 },
               ),
             ),
             Container(
-              color: AppColors.white,
+              color: AppColors.cardBackground,
               padding: EdgeInsets.fromLTRB(16.w, 10.h, 16.w, 16.h),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -66,7 +66,7 @@ class VenueProfileSkeletonWidget extends StatelessWidget {
             Container(
               height: 48.h,
               padding: EdgeInsets.symmetric(horizontal: 16.w),
-              color: AppColors.white,
+              color: AppColors.cardBackground,
               child: Row(
                 children: [
                   for (var i = 0; i < 3; i++) ...[
@@ -85,7 +85,7 @@ class VenueProfileSkeletonWidget extends StatelessWidget {
                     Container(
                       height: 140.h,
                       decoration: BoxDecoration(
-                        color: AppColors.white,
+                        color: AppColors.cardBackground,
                         borderRadius: BorderRadius.circular(18.r),
                         border: Border.all(color: AppColors.borderCard),
                       ),

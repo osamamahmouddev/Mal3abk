@@ -10,9 +10,9 @@ class NotificationCategoryIcon {
   static (IconData?, Color) of(String category) => switch (category) {
     'Bookings' => (AppIcons.eventAvailableRounded, AppColors.successGreen),
     'Payments' => (AppIcons.receiptLongRounded, AppColors.goldDark),
-    'Teams' => (null, AppColors.brandNavy),
+    'Teams' => (null, AppColors.navyText),
     'Security' => (AppIcons.shieldRounded, AppColors.brandRed),
-    'Venues' => (AppIcons.stadiumRounded, AppColors.brandNavy),
-    _ => (AppIcons.notificationsRounded, AppColors.offlineBanner),
+    'Venues' => (AppIcons.stadiumRounded, AppColors.navyText),
+    _ => (AppIcons.notificationsRounded, AppColors.textBody),
   };
 }

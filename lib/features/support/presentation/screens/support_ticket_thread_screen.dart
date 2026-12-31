@@ -88,7 +88,7 @@ class _SupportTicketThreadScreenState extends State<SupportTicketThreadScreen> {
                             detail.ticket.status == 'Closed'
                                 ? AppIcons.lockOutline
                                 : AppIcons.supportAgentRounded,
-                            color: AppColors.brandNavy,
+                            color: AppColors.navyText,
                           ),
                         ],
                       ),
@@ -105,8 +105,8 @@ class _SupportTicketThreadScreenState extends State<SupportTicketThreadScreen> {
                           padding: EdgeInsets.all(13.w),
                           decoration: BoxDecoration(
                             color: message.authorKind == 'Requester'
-                                ? AppColors.brandNavy
-                                : AppColors.white,
+                                ? AppColors.navyFill
+                                : AppColors.cardBackground,
                             borderRadius: BorderRadius.circular(16.r),
                             border: Border.all(color: AppColors.borderCard),
                           ),

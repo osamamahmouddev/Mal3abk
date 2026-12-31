@@ -47,7 +47,7 @@ class TeamProfileChatActionWidget extends StatelessWidget {
                   context: context,
                   useSafeArea: true,
                   showDragHandle: true,
-                  backgroundColor: AppColors.white,
+                  backgroundColor: AppColors.cardBackground,
                   builder: (sheetContext) => ListView(
                     shrinkWrap: true,
                     padding: EdgeInsetsDirectional.fromSTEB(
@@ -76,7 +76,7 @@ class TeamProfileChatActionWidget extends StatelessWidget {
                   context: context,
                   useSafeArea: true,
                   showDragHandle: true,
-                  backgroundColor: AppColors.white,
+                  backgroundColor: AppColors.cardBackground,
                   builder: (sheetContext) => Padding(
                     padding: EdgeInsetsDirectional.fromSTEB(
                       24.w,

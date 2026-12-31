@@ -32,7 +32,7 @@ class TeamsActionCardWidget extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final pressed = useState(false);
-    final fg = filled ? AppColors.white : AppColors.brandNavy;
+    final fg = filled ? AppColors.white : AppColors.navyText;
     return GestureDetector(
       onTapDown: (_) => pressed.value = true,
       onTapCancel: () => pressed.value = false,
@@ -58,7 +58,7 @@ class TeamsActionCardWidget extends HookWidget {
                     ],
                   )
                 : null,
-            color: filled ? null : AppColors.white,
+            color: filled ? null : AppColors.cardBackground,
             borderRadius: BorderRadius.circular(14.r),
             border: filled ? null : Border.all(color: AppColors.border),
             boxShadow: filled

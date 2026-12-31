@@ -18,7 +18,7 @@ class BookingDetailsSkeletonWidget extends StatelessWidget {
       borderRadius: BorderRadius.circular(8.r),
     );
     final card = BoxDecoration(
-      color: AppColors.white,
+      color: AppColors.cardBackground,
       borderRadius: BorderRadius.circular(18.r),
       border: Border.all(color: AppColors.borderCard),
     );

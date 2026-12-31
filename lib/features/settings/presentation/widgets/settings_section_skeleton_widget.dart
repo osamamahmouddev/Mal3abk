@@ -28,14 +28,14 @@ class SettingsSectionSkeletonWidget extends StatelessWidget {
           hSpace(8),
           Container(
             decoration: BoxDecoration(
-              color: AppColors.white,
+              color: AppColors.cardBackground,
               borderRadius: BorderRadius.circular(20.r),
               border: Border.all(color: AppColors.borderCard),
             ),
             child: Column(
               children: [
                 for (var i = 0; i < rowCount; i++) ...[
-                  if (i > 0) const Divider(height: 1, color: AppColors.border),
+                  if (i > 0) Divider(height: 1, color: AppColors.border),
                   Padding(
                     padding: EdgeInsets.symmetric(
                       horizontal: 16.w,

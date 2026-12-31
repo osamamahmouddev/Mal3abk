@@ -36,7 +36,7 @@ class ChatMessageReadersSheet extends StatelessWidget {
     final locale = Localizations.localeOf(context).languageCode;
     return SafeArea(
       child: Material(
-        color: AppColors.white,
+        color: AppColors.cardBackground,
         borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
         child: Padding(
           padding: EdgeInsets.fromLTRB(16.w, 6.h, 16.w, 18.h),
@@ -112,7 +112,7 @@ class ChatMessageReadersSheet extends StatelessWidget {
                             contentPadding: EdgeInsets.zero,
                             leading: CircleAvatar(
                               radius: 17.r,
-                              backgroundColor: AppColors.brandNavy.withValues(
+                              backgroundColor: AppColors.navyFill.withValues(
                                 alpha: 0.1,
                               ),
                               child: Text(

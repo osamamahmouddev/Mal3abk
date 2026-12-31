@@ -10,6 +10,8 @@ import '../styles/app_font_family.dart';
 class AppTheme {
   const AppTheme._();
 
+  /// Chips, outlined buttons and dialogs come from [light]: their [AppColors]
+  /// follow the chosen theme.
   static ThemeData get dark => light.copyWith(
     brightness: Brightness.dark,
     colorScheme: const ColorScheme.dark(
@@ -30,6 +32,11 @@ class AppTheme {
     scaffoldBackgroundColor: AppColors.darkPageBackground,
     canvasColor: AppColors.darkPageBackground,
     cardColor: AppColors.darkCardBackground,
+    iconTheme: const IconThemeData(color: AppColors.darkTextPrimary),
+    primaryIconTheme: const IconThemeData(color: AppColors.darkTextPrimary),
+    hintColor: AppColors.darkTextMuted,
+    disabledColor: AppColors.darkTextMuted,
+    unselectedWidgetColor: AppColors.darkTextSecondary,
     appBarTheme: const AppBarTheme(
       backgroundColor: AppColors.darkPageBackground,
       foregroundColor: AppColors.darkTextPrimary,
@@ -40,10 +47,6 @@ class AppTheme {
     bottomSheetTheme: const BottomSheetThemeData(
       backgroundColor: AppColors.darkSurface,
       modalBackgroundColor: AppColors.darkSurface,
-      surfaceTintColor: Colors.transparent,
-    ),
-    dialogTheme: const DialogThemeData(
-      backgroundColor: AppColors.darkSurface,
       surfaceTintColor: Colors.transparent,
     ),
     dividerTheme: const DividerThemeData(color: AppColors.darkBorder),
@@ -66,7 +69,6 @@ class AppTheme {
       ),
     ),
     listTileTheme: const ListTileThemeData(
-      tileColor: AppColors.darkCardBackground,
       textColor: AppColors.darkTextPrimary,
       iconColor: AppColors.darkTextSecondary,
     ),
@@ -77,16 +79,6 @@ class AppTheme {
     snackBarTheme: const SnackBarThemeData(
       backgroundColor: AppColors.darkSurface,
       contentTextStyle: TextStyle(color: AppColors.darkTextPrimary),
-    ),
-    chipTheme: ChipThemeData(
-      backgroundColor: AppColors.darkInputBackground,
-      selectedColor: AppColors.brandPrimaryLight,
-      labelStyle: TextStyle(
-        color: AppColors.darkTextPrimary,
-        fontFamily: AppFontFamily.current,
-        fontSize: 13.sp,
-      ),
-      side: const BorderSide(color: AppColors.darkBorder),
     ),
     switchTheme: SwitchThemeData(
       thumbColor: const WidgetStatePropertyAll(AppColors.darkTextPrimary),
@@ -108,13 +100,6 @@ class AppTheme {
         textStyle: _buttonText,
       ),
     ),
-    outlinedButtonTheme: OutlinedButtonThemeData(
-      style: OutlinedButton.styleFrom(
-        foregroundColor: AppColors.darkTextPrimary,
-        backgroundColor: AppColors.darkSurface,
-        side: const BorderSide(color: AppColors.darkBorder),
-      ),
-    ),
     textTheme: light.textTheme.apply(
       bodyColor: AppColors.darkTextPrimary,
       displayColor: AppColors.darkTextPrimary,
@@ -129,20 +114,20 @@ class AppTheme {
         seedColor: AppColors.brandPrimary,
         primary: AppColors.brandPrimary,
         secondary: AppColors.brandRed,
-        surface: AppColors.white,
+        surface: AppColors.cardBackground,
       ),
       scaffoldBackgroundColor: AppColors.pageBackground,
-      canvasColor: AppColors.white,
+      canvasColor: AppColors.cardBackground,
       cardColor: AppColors.cardBackground,
-      appBarTheme: const AppBarTheme(
+      appBarTheme: AppBarTheme(
         backgroundColor: AppColors.pageBackground,
         elevation: 0,
         centerTitle: true,
         iconTheme: IconThemeData(color: AppColors.textPrimary),
       ),
-      inputDecorationTheme: const InputDecorationTheme(
+      inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.white,
+        fillColor: AppColors.cardBackground,
         enabledBorder: OutlineInputBorder(
           borderSide: BorderSide(color: AppColors.borderInput),
         ),
@@ -155,9 +140,9 @@ class AppTheme {
       segmentedButtonTheme: _segmentedButton,
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.brandNavy,
-          backgroundColor: AppColors.white,
-          side: const BorderSide(color: AppColors.borderInput),
+          foregroundColor: AppColors.navyText,
+          backgroundColor: AppColors.cardBackground,
+          side: BorderSide(color: AppColors.borderInput),
           minimumSize: const Size(64, 48),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           shape: const RoundedRectangleBorder(borderRadius: _buttonRadius),
@@ -172,10 +157,10 @@ class AppTheme {
           textStyle: _buttonText,
         ),
       ),
-      dividerTheme: const DividerThemeData(color: AppColors.border),
-      dialogTheme: const DialogThemeData(
-        backgroundColor: AppColors.white,
-        shape: RoundedRectangleBorder(borderRadius: defaultBorderRadius),
+      dividerTheme: DividerThemeData(color: AppColors.border),
+      dialogTheme: DialogThemeData(
+        backgroundColor: AppColors.cardBackground,
+        shape: const RoundedRectangleBorder(borderRadius: defaultBorderRadius),
       ),
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: {
@@ -203,10 +188,10 @@ class AppTheme {
   /// selected chip stays navy when disabled, so a read-only choice is clear.
   static ChipThemeData get _chip => ChipThemeData(
     color: WidgetStateProperty.resolveWith((states) {
-      if (states.contains(WidgetState.selected)) return AppColors.brandNavy;
+      if (states.contains(WidgetState.selected)) return AppColors.navyFill;
       return states.contains(WidgetState.disabled)
           ? AppColors.lightGrayBackground
-          : AppColors.white;
+          : AppColors.cardBackground;
     }),
     labelStyle: TextStyle(
       fontFamily: AppFontFamily.current,
@@ -222,7 +207,7 @@ class AppTheme {
     side: WidgetStateBorderSide.resolveWith(
       (states) => BorderSide(
         color: states.contains(WidgetState.selected)
-            ? AppColors.brandNavy
+            ? AppColors.navyFill
             : AppColors.borderInput,
       ),
     ),
@@ -240,7 +225,7 @@ class AppTheme {
       if (states.contains(WidgetState.disabled)) {
         return on ? AppColors.textDisabled : AppColors.border;
       }
-      return on ? AppColors.brandNavy : AppColors.checkboxBorder;
+      return on ? AppColors.navyFill : AppColors.checkboxBorder;
     }),
     trackOutlineColor: const WidgetStatePropertyAll(AppColors.transparent),
   );
@@ -249,9 +234,9 @@ class AppTheme {
       SegmentedButtonThemeData(
         style: SegmentedButton.styleFrom(
           foregroundColor: AppColors.textPrimary,
-          selectedBackgroundColor: AppColors.brandNavy,
+          selectedBackgroundColor: AppColors.navyFill,
           selectedForegroundColor: AppColors.white,
-          side: const BorderSide(color: AppColors.borderInput),
+          side: BorderSide(color: AppColors.borderInput),
           shape: const RoundedRectangleBorder(borderRadius: _buttonRadius),
           textStyle: _buttonText,
         ),

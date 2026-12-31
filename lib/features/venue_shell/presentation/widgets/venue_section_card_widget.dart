@@ -56,13 +56,13 @@ class VenueSectionCardWidget extends StatelessWidget {
                       Text(
                         actionText!,
                         style: AppTextStyles.font13Bold.copyWith(
-                          color: AppColors.brandRed,
+                          color: AppColors.redAccentText,
                         ),
                       ),
                       Icon(
                         AppIcons.chevronRightRounded,
                         size: 18.r,
-                        color: AppColors.brandRed,
+                        color: AppColors.redAccentText,
                         textDirection: TextDirection.ltr,
                       ),
                     ],

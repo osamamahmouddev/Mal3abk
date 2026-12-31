@@ -29,14 +29,14 @@ class PitchSlotLegendWidget extends StatelessWidget {
       children: [
         PitchSlotLegendItemWidget(
           label: 'explore.slots.legend_selected'.tr(context: context),
-          swatchColor: AppColors.brandNavy,
+          swatchColor: AppColors.navyFill,
           isActive: activeFilter == PitchSlotFilter.selected,
           onTap: () => select(PitchSlotFilter.selected),
         ),
         vSpace(4),
         PitchSlotLegendItemWidget(
           label: 'explore.slots.legend_available'.tr(context: context),
-          swatchColor: AppColors.white,
+          swatchColor: AppColors.cardBackground,
           swatchBorderColor: AppColors.borderInput,
           isActive: activeFilter == PitchSlotFilter.available,
           onTap: () => select(PitchSlotFilter.available),

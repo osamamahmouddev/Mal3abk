@@ -63,7 +63,7 @@ class StepUpSheetWidget extends HookWidget {
           ),
           child: Container(
             decoration: BoxDecoration(
-              color: AppColors.white,
+              color: AppColors.cardBackground,
               borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
             ),
             child: SafeArea(

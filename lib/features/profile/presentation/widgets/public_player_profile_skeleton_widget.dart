@@ -54,8 +54,8 @@ class PublicPlayerProfileSkeletonWidget extends StatelessWidget {
                       child: Center(
                         child: Container(
                           padding: EdgeInsets.all(4.r),
-                          decoration: const BoxDecoration(
-                            color: AppColors.white,
+                          decoration: BoxDecoration(
+                            color: AppColors.cardBackground,
                             shape: BoxShape.circle,
                           ),
                           child: CustomSkeletonWidget(

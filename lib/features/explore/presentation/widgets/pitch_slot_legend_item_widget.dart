@@ -61,7 +61,7 @@ class PitchSlotLegendItemWidget extends StatelessWidget {
                           color: Theme.of(context).colorScheme.onSurface,
                         )
                       : AppTextStyles.font12Regular.copyWith(
-                          color: AppColors.offlineBanner,
+                          color: AppColors.textBody,
                         ),
                 ),
               ],

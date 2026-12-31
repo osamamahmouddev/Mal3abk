@@ -40,7 +40,7 @@ class HomePlayTimeSheetWidget extends HookWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.cardBackground,
         borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
       ),
       padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 20.h),

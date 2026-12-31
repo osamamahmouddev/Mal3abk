@@ -11,12 +11,12 @@ class IconNoteWidget extends StatelessWidget {
     required this.icon,
     required this.text,
     super.key,
-    this.iconColor = AppColors.brandNavy,
+    this.iconColor,
   });
 
   final IconData icon;
   final String text;
-  final Color iconColor;
+  final Color? iconColor;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +32,11 @@ class IconNoteWidget extends StatelessWidget {
         children: [
           Padding(
             padding: EdgeInsets.only(top: 1.h),
-            child: Icon(icon, size: 18.r, color: iconColor),
+            child: Icon(
+              icon,
+              size: 18.r,
+              color: iconColor ?? AppColors.navyText,
+            ),
           ),
           vSpace(9),
           Expanded(

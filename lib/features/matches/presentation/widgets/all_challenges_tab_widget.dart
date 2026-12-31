@@ -165,14 +165,14 @@ class _GlobalChallengeFilterBar extends StatelessWidget {
                 ),
                 selected: selected == filter,
                 onSelected: (_) => onChanged(filter),
-                selectedColor: AppColors.brandNavy,
+                selectedColor: AppColors.navyFill,
                 labelStyle: AppTextStyles.font12SemiBold.copyWith(
                   color: selected == filter
                       ? AppColors.white
                       : AppColors.textPrimary,
                 ),
-                backgroundColor: AppColors.white,
-                side: const BorderSide(color: AppColors.border),
+                backgroundColor: AppColors.cardBackground,
+                side: BorderSide(color: AppColors.border),
               ),
             ),
         ],

@@ -96,7 +96,7 @@ class CreateTeamFormWidget extends HookWidget {
                     style: AppTextStyles.font11Regular.copyWith(
                       color: value.isAvailable
                           ? AppColors.successGreen
-                          : AppColors.brandRed,
+                          : AppColors.redAccentText,
                     ),
                   ),
                   _ => const SizedBox.shrink(),

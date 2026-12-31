@@ -53,7 +53,7 @@ class HomeAreaSheetWidget extends HookWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.cardBackground,
         borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
       ),
       padding: EdgeInsets.fromLTRB(
@@ -99,9 +99,9 @@ class HomeAreaSheetWidget extends HookWidget {
                 icon: const Icon(AppIcons.myLocation),
                 label: Text('home.use_my_location'.tr(context: context)),
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: AppColors.brandNavy,
+                  foregroundColor: AppColors.navyText,
                   minimumSize: Size.fromHeight(48.h),
-                  side: const BorderSide(color: AppColors.borderInput),
+                  side: BorderSide(color: AppColors.borderInput),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14.r),
                   ),

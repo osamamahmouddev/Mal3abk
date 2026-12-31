@@ -77,7 +77,7 @@ class _SuccessCard extends StatelessWidget {
                 ),
                 child: Icon(
                   AppIcons.groupsRounded,
-                  color: AppColors.brandNavy,
+                  color: AppColors.navyText,
                   size: 22.r,
                 ),
               ),
@@ -293,7 +293,7 @@ class _ErrorCard extends StatelessWidget {
       padding: EdgeInsets.all(14.w),
       child: Row(
         children: [
-          const Icon(AppIcons.infoOutlineRounded, color: AppColors.textMuted),
+          Icon(AppIcons.infoOutlineRounded, color: AppColors.textMuted),
           vSpace(8),
           Expanded(
             child: Text(

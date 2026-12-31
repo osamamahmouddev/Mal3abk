@@ -61,9 +61,9 @@ class HomeNearbyPitchesBlocBuilder extends StatelessWidget {
                     child: Text(
                       'home.see_all'.tr(context: context),
                       style: AppTextStyles.font13SemiBold.copyWith(
-                        color: AppColors.brandRed,
+                        color: AppColors.redAccentText,
                         decoration: TextDecoration.underline,
-                        decorationColor: AppColors.brandRed,
+                        decorationColor: AppColors.redAccentText,
                       ),
                     ),
                   ),

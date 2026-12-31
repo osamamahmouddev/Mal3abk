@@ -24,7 +24,7 @@ class InternalGameAttendeeAvatarWidget extends StatelessWidget {
         : player.playerName.initials;
     final fallback = InitialsAvatarWidget(
       initials: initials,
-      color: AppColors.brandNavy,
+      color: AppColors.navyFill,
       size: 24,
     );
 
@@ -32,8 +32,8 @@ class InternalGameAttendeeAvatarWidget extends StatelessWidget {
       width: size,
       height: size,
       padding: EdgeInsets.all(2.r),
-      decoration: const BoxDecoration(
-        color: AppColors.white,
+      decoration: BoxDecoration(
+        color: AppColors.cardBackground,
         shape: BoxShape.circle,
       ),
       child: ClipOval(

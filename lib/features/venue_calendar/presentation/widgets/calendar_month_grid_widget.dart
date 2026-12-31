@@ -87,7 +87,7 @@ class CalendarMonthGridWidget extends StatelessWidget {
                       child: Container(
                         padding: EdgeInsets.all(4.r),
                         decoration: BoxDecoration(
-                          color: AppColors.white,
+                          color: AppColors.cardBackground,
                           borderRadius: BorderRadius.circular(10.r),
                           border: Border.all(
                             color: isToday
@@ -108,7 +108,7 @@ class CalendarMonthGridWidget extends StatelessWidget {
                                 Text(
                                   VenueFormat.number(context, list.length),
                                   style: AppTextStyles.font12Bold.copyWith(
-                                    color: AppColors.brandNavy,
+                                    color: AppColors.navyText,
                                   ),
                                 ),
                               if (review > 0)

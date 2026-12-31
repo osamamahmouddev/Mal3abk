@@ -3,7 +3,6 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/app/app_spaces.dart';
-import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 
 class TeamStatBoxWidget extends StatelessWidget {
@@ -11,12 +10,12 @@ class TeamStatBoxWidget extends StatelessWidget {
     required this.value,
     required this.label,
     super.key,
-    this.valueColor = AppColors.textPrimary,
+    this.valueColor,
   });
 
   final String value;
   final String label;
-  final Color valueColor;
+  final Color? valueColor;
 
   @override
   Widget build(BuildContext context) {
@@ -36,9 +35,7 @@ class TeamStatBoxWidget extends StatelessWidget {
           Text(
             value,
             style: AppTextStyles.font20Bold.copyWith(
-              color: valueColor == AppColors.textPrimary
-                  ? colorScheme.onSurface
-                  : valueColor,
+              color: valueColor ?? colorScheme.onSurface,
               fontSize: isZero ? 24.sp : 20.sp,
             ),
           ),
