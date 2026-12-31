@@ -25,7 +25,7 @@ class _VenueRecommendationHomeCardState
     extends State<VenueRecommendationHomeCard>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
-  bool _reduceMotion = false;
+  bool? _reduceMotion;
 
   @override
   void initState() {
@@ -73,76 +73,78 @@ class _VenueRecommendationHomeCardState
             );
           }
         },
-        child: AnimatedBuilder(
-          animation: _controller,
-          builder: (context, child) => CustomPaint(
-            foregroundPainter: _GlowBorderPainter(
-              progress: _controller.value,
-              reduced: _reduceMotion,
-            ),
-            child: child,
-          ),
-          child: Container(
-            margin: EdgeInsets.symmetric(horizontal: 16.w),
-            padding: EdgeInsets.all(18.w),
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [AppColors.brandNavy, Color(0xFF102B52)],
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          child: AnimatedBuilder(
+            animation: _controller,
+            builder: (context, child) => CustomPaint(
+              foregroundPainter: _GlowBorderPainter(
+                progress: _controller.value,
+                reduced: _reduceMotion ?? false,
               ),
-              borderRadius: BorderRadius.circular(30.r),
-              boxShadow: const [
-                BoxShadow(
-                  color: AppColors.navyShadow30,
-                  blurRadius: 18,
-                  offset: Offset(0, 9),
-                ),
-              ],
+              child: child,
             ),
-            child: Row(
-              children: [
-                Container(
-                  width: 48.w,
-                  height: 48.w,
-                  decoration: BoxDecoration(
-                    color: AppColors.accentGold,
-                    borderRadius: BorderRadius.circular(16.r),
-                  ),
-                  child: const Icon(
-                    Icons.add_location_alt_rounded,
-                    color: AppColors.brandNavy,
-                    size: 26,
-                  ),
+            child: Container(
+              padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [AppColors.brandNavy, Color(0xFF102B52)],
                 ),
-                vSpace(14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'home.recommend_venue_title'.tr(),
-                        style: AppTextStyles.font17Bold.copyWith(
-                          color: AppColors.white,
+                borderRadius: BorderRadius.circular(30.r),
+                boxShadow: const [
+                  BoxShadow(
+                    color: AppColors.navyShadow30,
+                    blurRadius: 18,
+                    offset: Offset(0, 9),
+                  ),
+                ],
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    width: 40.w,
+                    height: 40.w,
+                    decoration: BoxDecoration(
+                      color: AppColors.accentGold,
+                      borderRadius: BorderRadius.circular(13.r),
+                    ),
+                    child: const Icon(
+                      Icons.add_location_alt_rounded,
+                      color: AppColors.brandNavy,
+                      size: 22,
+                    ),
+                  ),
+                  vSpace(14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'home.recommend_venue_title'.tr(),
+                          style: AppTextStyles.font15Bold.copyWith(
+                            color: AppColors.white,
+                          ),
                         ),
-                      ),
-                      hSpace(4),
-                      Text(
-                        'home.recommend_venue_subtitle'.tr(),
-                        style: AppTextStyles.font13Regular.copyWith(
-                          color: AppColors.onNavyMuted,
-                          height: 1.35,
+                        hSpace(4),
+                        Text(
+                          'home.recommend_venue_subtitle'.tr(),
+                          style: AppTextStyles.font12Regular.copyWith(
+                            color: AppColors.onNavyMuted,
+                            height: 1.35,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-                const Icon(
-                  Icons.arrow_forward_ios_rounded,
-                  color: AppColors.white,
-                  size: 17,
-                ),
-              ],
+                  const Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    color: AppColors.white,
+                    size: 17,
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -196,6 +198,23 @@ class _GlowBorderPainter extends CustomPainter {
       final point = metric
           .getTangentForOffset(metric.length * progress)!
           .position;
+      for (var index = 8; index >= 1; index--) {
+        final trailProgress = (progress - index * .004).remainder(1.0);
+        final trailOffset =
+            (trailProgress < 0 ? trailProgress + 1 : trailProgress) *
+            metric.length;
+        final trailPoint = metric.getTangentForOffset(trailOffset)!.position;
+        final tailPaint = Paint()
+          ..color = AppColors.accentGold.withValues(
+            alpha: .44 * (1 - index / 9),
+          )
+          ..maskFilter = MaskFilter.blur(
+            BlurStyle.normal,
+            (4.2 - index * .35).r,
+          );
+        canvas.drawCircle(trailPoint, (6.8 - index * .48).r, tailPaint);
+      }
+
       final glow = Paint()
         ..shader = const RadialGradient(
           colors: [AppColors.white, AppColors.accentGold, Colors.transparent],
