@@ -157,6 +157,16 @@ class _GlowBorderPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final rect = Offset.zero & size;
     final radius = 30.r;
+    final borderPath = Path()
+      ..addRRect(
+        RRect.fromRectAndRadius(rect.deflate(1.5.w), Radius.circular(radius)),
+      );
+    final basePaint = Paint()
+      ..color = AppColors.white.withValues(alpha: .16)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.2.w;
+    canvas.drawPath(borderPath, basePaint);
+
     final shader = SweepGradient(
       transform: GradientRotation(reduced ? 0 : progress * math.pi * 2),
       colors: const [
@@ -176,6 +186,26 @@ class _GlowBorderPainter extends CustomPainter {
       RRect.fromRectAndRadius(rect.deflate(1.2.w), Radius.circular(radius)),
       paint,
     );
+
+    if (!reduced) {
+      final metric = borderPath.computeMetrics().first;
+      final point = metric
+          .getTangentForOffset(metric.length * progress)!
+          .position;
+      final glow = Paint()
+        ..shader = const RadialGradient(
+          colors: [
+            AppColors.white,
+            AppColors.accentGold,
+            Colors.transparent,
+          ],
+        ).createShader(Rect.fromCircle(center: point, radius: 13.r))
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, 4.r);
+      canvas.drawCircle(point, 9.r, glow);
+
+      final core = Paint()..color = AppColors.white;
+      canvas.drawCircle(point, 2.2.r, core);
+    }
   }
 
   @override
