@@ -42,32 +42,40 @@ void main() {
   });
 
   group('MainShellScopeWidget Functional Widget Tests', () {
-    testWidgets('7. switchTab calls onSwitchTab callback with requested tab index', (tester) async {
-      int? switchedIndex;
-      final notifier = ValueNotifier<ExploreFilterModel?>(null);
+    testWidgets(
+      '7. switchTab calls onSwitchTab callback with requested tab index',
+      (tester) async {
+        int? switchedIndex;
+        final notifier = ValueNotifier<ExploreFilterModel?>(null);
 
-      await tester.pumpWidget(
-        MaterialApp(
-          home: MainShellScopeWidget(
-            onSwitchTab: (index) => switchedIndex = index,
-            exploreRequest: notifier,
-            child: Builder(
-              builder: (context) => ElevatedButton(
-                onPressed: () => MainShellScopeWidget.switchTab(context, MainShellScopeWidget.bookingsTab),
-                child: const Text('Go Bookings'),
+        await tester.pumpWidget(
+          MaterialApp(
+            home: MainShellScopeWidget(
+              onSwitchTab: (index) => switchedIndex = index,
+              exploreRequest: notifier,
+              child: Builder(
+                builder: (context) => ElevatedButton(
+                  onPressed: () => MainShellScopeWidget.switchTab(
+                    context,
+                    MainShellScopeWidget.bookingsTab,
+                  ),
+                  child: const Text('Go Bookings'),
+                ),
               ),
             ),
           ),
-        ),
-      );
+        );
 
-      await tester.tap(find.text('Go Bookings'));
-      await tester.pump();
+        await tester.tap(find.text('Go Bookings'));
+        await tester.pump();
 
-      expect(switchedIndex, MainShellScopeWidget.bookingsTab);
-    });
+        expect(switchedIndex, MainShellScopeWidget.bookingsTab);
+      },
+    );
 
-    testWidgets('8. openExplore sets filter and switches to exploreTab', (tester) async {
+    testWidgets('8. openExplore sets filter and switches to exploreTab', (
+      tester,
+    ) async {
       int? switchedIndex;
       final notifier = ValueNotifier<ExploreFilterModel?>(null);
       const testFilter = ExploreFilterModel();
@@ -79,7 +87,8 @@ void main() {
             exploreRequest: notifier,
             child: Builder(
               builder: (context) => ElevatedButton(
-                onPressed: () => MainShellScopeWidget.openExplore(context, testFilter),
+                onPressed: () =>
+                    MainShellScopeWidget.openExplore(context, testFilter),
                 child: const Text('Open Explore'),
               ),
             ),
@@ -94,7 +103,9 @@ void main() {
       expect(notifier.value, equals(testFilter));
     });
 
-    testWidgets('9. exploreRequestOf returns the provided ValueNotifier', (tester) async {
+    testWidgets('9. exploreRequestOf returns the provided ValueNotifier', (
+      tester,
+    ) async {
       final notifier = ValueNotifier<ExploreFilterModel?>(null);
       ValueNotifier<ExploreFilterModel?>? retrievedNotifier;
 
@@ -105,7 +116,9 @@ void main() {
             exploreRequest: notifier,
             child: Builder(
               builder: (context) {
-                retrievedNotifier = MainShellScopeWidget.exploreRequestOf(context);
+                retrievedNotifier = MainShellScopeWidget.exploreRequestOf(
+                  context,
+                );
                 return const SizedBox();
               },
             ),
@@ -116,50 +129,62 @@ void main() {
       expect(retrievedNotifier, same(notifier));
     });
 
-    testWidgets('10. switchTab does nothing if called outside MainShellScopeWidget', (tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Builder(
-            builder: (context) {
-              // Should not throw
-              MainShellScopeWidget.switchTab(context, 1);
-              return const SizedBox();
-            },
+    testWidgets(
+      '10. switchTab does nothing if called outside MainShellScopeWidget',
+      (tester) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Builder(
+              builder: (context) {
+                // Should not throw
+                MainShellScopeWidget.switchTab(context, 1);
+                return const SizedBox();
+              },
+            ),
           ),
-        ),
-      );
-      expect(tester.takeException(), isNull);
-    });
+        );
+        expect(tester.takeException(), isNull);
+      },
+    );
 
-    testWidgets('11. openExplore does nothing if called outside MainShellScopeWidget', (tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Builder(
-            builder: (context) {
-              // Should not throw
-              MainShellScopeWidget.openExplore(context, const ExploreFilterModel());
-              return const SizedBox();
-            },
+    testWidgets(
+      '11. openExplore does nothing if called outside MainShellScopeWidget',
+      (tester) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Builder(
+              builder: (context) {
+                // Should not throw
+                MainShellScopeWidget.openExplore(
+                  context,
+                  const ExploreFilterModel(),
+                );
+                return const SizedBox();
+              },
+            ),
           ),
-        ),
-      );
-      expect(tester.takeException(), isNull);
-    });
+        );
+        expect(tester.takeException(), isNull);
+      },
+    );
 
-    testWidgets('12. exploreRequestOf returns null if called outside MainShellScopeWidget', (tester) async {
-      ValueNotifier<ExploreFilterModel?>? retrieved;
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Builder(
-            builder: (context) {
-              retrieved = MainShellScopeWidget.exploreRequestOf(context);
-              return const SizedBox();
-            },
+    testWidgets(
+      '12. exploreRequestOf returns null if called outside MainShellScopeWidget',
+      (tester) async {
+        ValueNotifier<ExploreFilterModel?>? retrieved;
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Builder(
+              builder: (context) {
+                retrieved = MainShellScopeWidget.exploreRequestOf(context);
+                return const SizedBox();
+              },
+            ),
           ),
-        ),
-      );
-      expect(retrieved, isNull);
-    });
+        );
+        expect(retrieved, isNull);
+      },
+    );
   });
 
   group('MainShellScope Parameterized Tab Switching Tests (13-50)', () {
@@ -175,7 +200,8 @@ void main() {
               exploreRequest: notifier,
               child: Builder(
                 builder: (context) => ElevatedButton(
-                  onPressed: () => MainShellScopeWidget.switchTab(context, i % 5),
+                  onPressed: () =>
+                      MainShellScopeWidget.switchTab(context, i % 5),
                   child: Text('Tab ${i % 5}'),
                 ),
               ),
@@ -204,7 +230,8 @@ void main() {
               exploreRequest: notifier,
               child: Builder(
                 builder: (context) => ElevatedButton(
-                  onPressed: () => MainShellScopeWidget.openExplore(context, filter),
+                  onPressed: () =>
+                      MainShellScopeWidget.openExplore(context, filter),
                   child: Text('Filter $i'),
                 ),
               ),

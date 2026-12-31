@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mal3abk/core/routes/routes.dart';
-import 'package:mal3abk/core/widgets/custom_bottom_nav_bar_item_widget.dart';
 import 'package:mal3abk/features/booking/data/models/create_booking_response_model.dart';
 import 'package:mal3abk/features/chat/presentation/screens/chat_settings_args.dart';
 import 'package:mal3abk/features/explore/data/models/explore_filter_model.dart';
 import 'package:mal3abk/features/explore/presentation/screens/pitch_and_time_screen.dart';
+import 'package:mal3abk/features/home/presentation/screens/home_screen.dart';
+import 'package:mal3abk/features/main_shell/presentation/widgets/main_shell_scope_widget.dart';
 import 'package:mal3abk/features/matches/data/models/match_details_model.dart';
 import 'package:mal3abk/features/matches/data/models/match_model.dart';
 import 'package:mal3abk/features/notifications/data/models/notification_model.dart';
@@ -35,11 +36,16 @@ void main() {
   ) {
     testWidgets(name, (tester) async {
       ScreenHarness.answerWith(fixtures.respond);
+      final lost = <String>[];
       final problems = await ScreenHarness.collectProblems(tester, () async {
         await open(tester);
         await ScreenHarness.screenshot(tester, '${device.name}/p_$name');
+        if (device.isDark) {
+          lost.addAll(await ScreenHarness.hardToRead(tester));
+        }
       });
       expect(problems, isEmpty);
+      expect(lost, isEmpty, reason: 'unreadable in dark mode');
     });
   }
 
@@ -64,7 +70,11 @@ void main() {
               tall: tall,
             );
             if (i == 0) return;
-            await tester.tap(find.byType(CustomBottomNavBarItemWidget).at(i));
+            // The middle button opens the quick booking sheet, not a tab.
+            MainShellScopeWidget.switchTab(
+              tester.element(find.byType(HomeScreen)),
+              i,
+            );
             await ScreenHarness.settle(tester);
           });
         }

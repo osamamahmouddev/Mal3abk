@@ -29,11 +29,16 @@ void main() {
   ) {
     testWidgets(name, (tester) async {
       ScreenHarness.answerWith(fixtures.respond);
+      final lost = <String>[];
       final problems = await ScreenHarness.collectProblems(tester, () async {
         await open(tester);
         await ScreenHarness.screenshot(tester, '${device.name}/$name');
+        if (device.isDark) {
+          lost.addAll(await ScreenHarness.hardToRead(tester));
+        }
       });
       expect(problems, isEmpty);
+      expect(lost, isEmpty, reason: 'unreadable in dark mode');
     });
   }
 
@@ -111,18 +116,18 @@ void main() {
           ),
         ),
       ]) {
-        screenTest(
-          device,
-          name,
-          fixtures,
-          (tester) => ScreenHarness.open(
+        screenTest(device, name, fixtures, (tester) async {
+          if (route == AppRoutes.venueSetup) {
+            await ScreenHarness.authenticateVenue();
+          }
+          await ScreenHarness.open(
             tester,
             device,
             routeName: route,
             arguments: args,
             tall: tall,
-          ),
-        );
+          );
+        });
       }
 
       // Sheets, inner tabs and steps that open from those screens.

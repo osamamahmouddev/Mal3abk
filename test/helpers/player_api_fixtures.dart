@@ -233,7 +233,80 @@ class PlayerApiFixtures {
         : <Object>[],
   };
 
+  Map<String, Object?> _internalGame(int i) => {
+    'id': 'g$i',
+    'teamId': 't1',
+    'title': i.isEven ? 'تقسيمة الخميس الأسبوعية للفريق كله' : 'تقسيمة',
+    'location': i.isEven ? _longVenue : null,
+    'startsAtUtc': _at(30 - i * 40),
+    'responseDeadlineUtc': _at(26 - i * 40),
+    'durationMinutes': 90,
+    'playersPerSide': 5,
+    'status': i + 1,
+    'version': 1,
+    'cancellationReason': i == 2 ? 'الجو مش مناسب' : null,
+    'canManage': true,
+    'canRespond': i == 0,
+    'canFinalize': i == 0,
+    'participants': [
+      for (var j = 0; j < 12; j++)
+        {
+          'playerId': 'u$j',
+          'playerName': j.isEven ? _longPlayer : 'منى',
+          'isMe': j == 0,
+          'attendance': j < 9 ? 1 : (j == 9 ? 2 : null),
+          'side': j < 8 ? j % 2 + 1 : null,
+          'positionIndex': j < 8 ? j ~/ 2 : null,
+        },
+    ],
+  };
+
+  Map<String, Object?> _ticket(int i) => {
+    'id': 's$i',
+    'number': 'SUP-10$i',
+    'category': 'Booking',
+    'priority': 'High',
+    'status': ['Open', 'InProgress', 'WaitingOnRequester', 'Resolved'][i % 4],
+    'subject': 'العربون اتخصم مرتين من محفظة فودافون كاش',
+    'createdAtUtc': _at(-60),
+    'lastActivityAtUtc': _at(-2 - i),
+  };
+
   Object? _get(String p, Map<String, dynamic> query) {
+    if (p.endsWith('/internal-games')) {
+      return {
+        'items': _some([for (var i = 0; i < 3; i++) _internalGame(i)]),
+        'totalCount': isEmpty ? 0 : 3,
+        'page': 1,
+        'pageSize': 20,
+      };
+    }
+    if (p.startsWith('/api/v1/internal-games/')) return _internalGame(0);
+    if (p == '/api/v1/support/tickets') {
+      return {
+        'items': _some([for (var i = 0; i < 4; i++) _ticket(i)]),
+        'page': 1,
+        'pageSize': 20,
+        'total': isEmpty ? 0 : 4,
+      };
+    }
+    if (p.startsWith('/api/v1/support/tickets/')) {
+      return {
+        'ticket': _ticket(0),
+        'messages': [
+          for (var i = 0; i < 4; i++)
+            {
+              'id': 'sm$i',
+              'authorKind': i.isEven ? 'Requester' : 'Agent',
+              'body': i.isEven
+                  ? 'حوّلت العربون واتخصم مرتين، ممكن حد يراجع العملية؟'
+                  : 'أهلاً بيك، بنراجع العملية وهنرد عليك خلال ٢٤ ساعة.',
+              'isInternal': false,
+              'createdAtUtc': _at(-10 + i),
+            },
+        ],
+      };
+    }
     if (p == '/api/v1/home') {
       Map<String, Object?> section(int from) => {
         'status': isEmpty ? 'empty' : 'ok',
@@ -640,6 +713,19 @@ class PlayerApiFixtures {
     'venuePayAmount': 850.0,
   };
 
-  Map<String, Object?> matchToScore() => {..._match(1), 'id': 'm1'};
+  Map<String, Object?> matchToScore() => {
+    ..._match(1),
+    'id': 'm1',
+    'bookingId': 'b1',
+    'scheduledStartUtc': DateTime.now()
+        .toUtc()
+        .subtract(const Duration(hours: 3))
+        .toIso8601String(),
+    'scheduledEndUtc': DateTime.now()
+        .toUtc()
+        .subtract(const Duration(hours: 2))
+        .toIso8601String(),
+  };
   Map<String, Object?> get myTeam => _teamRow(0);
+  Map<String, Object?> chatMessage() => _message(2);
 }

@@ -294,11 +294,11 @@ void main() {
     });
 
     test(
-      '22. Unknown category falls back to bell icon and offlineBanner color',
+      '22. Unknown category falls back to bell icon and body text color',
       () {
         final (icon, color) = NotificationCategoryIcon.of('AnyOtherUnknown');
         expect(icon, AppIcons.notificationsRounded);
-        expect(color, AppColors.offlineBanner);
+        expect(color, AppColors.textBody);
       },
     );
   });
@@ -1101,7 +1101,7 @@ void main() {
       () {
         final (icon, color) = NotificationCategoryIcon.of('');
         expect(icon, AppIcons.notificationsRounded);
-        expect(color, AppColors.offlineBanner);
+        expect(color, AppColors.textBody);
       },
     );
 
@@ -1110,7 +1110,7 @@ void main() {
         'bookings',
       ); // lowercase
       expect(icon, AppIcons.notificationsRounded);
-      expect(color, AppColors.offlineBanner);
+      expect(color, AppColors.textBody);
     });
 
     test('69. NotificationPageModel serialization round trip', () {
@@ -1287,7 +1287,7 @@ void main() {
         expect(bColor, AppColors.successGreen);
         expect(pColor, AppColors.goldDark);
         expect(sColor, AppColors.brandRed);
-        expect(defColor, AppColors.offlineBanner);
+        expect(defColor, AppColors.textBody);
       },
     );
 

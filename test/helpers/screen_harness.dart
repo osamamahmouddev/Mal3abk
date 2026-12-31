@@ -14,14 +14,20 @@ import 'package:mal3abk/core/app/app_locale.dart';
 import 'package:mal3abk/core/config/env_config.dart';
 import 'package:mal3abk/core/di/service_locator.dart';
 import 'package:mal3abk/core/local_storage/auth_token_storage.dart';
+import 'package:mal3abk/core/network/api_result.dart';
 import 'package:mal3abk/core/routes/app_navigator.dart';
 import 'package:mal3abk/core/routes/app_router.dart';
 import 'package:mal3abk/core/services/realtime_service.dart';
 import 'package:mal3abk/core/theme/app_theme.dart';
+import 'package:mal3abk/core/theme/app_theme_preference.dart';
 import 'package:mal3abk/core/utils/cairo_time.dart';
+import 'package:mal3abk/features/internal_games/data/models/internal_game_preferences_model.dart';
+import 'package:mal3abk/features/internal_games/domain/repos/internal_game_preferences_repo.dart';
+import 'package:mal3abk/features/main_shell/presentation/widgets/whats_new_dialog.dart';
 import 'package:mal3abk/features/reference/presentation/cubit/governorates_cubit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'contrast_check.dart';
 import 'fake_auth_token_storage.dart';
 import 'fake_http_adapter.dart';
 
@@ -33,6 +39,7 @@ class ScreenDevice {
     this.height, {
     this.textScale = 1,
     this.locale = 'ar',
+    this.isDark = false,
   });
 
   final String name;
@@ -40,6 +47,7 @@ class ScreenDevice {
   final double height;
   final double textScale;
   final String locale;
+  final bool isDark;
 
   static const ScreenDevice phone = ScreenDevice('phone', 390, 844);
   static const ScreenDevice english = ScreenDevice(
@@ -56,7 +64,15 @@ class ScreenDevice {
     textScale: 1.3,
   );
 
-  static const List<ScreenDevice> all = [phone, english, small, largeText];
+  static const ScreenDevice dark = ScreenDevice('dark', 390, 844, isDark: true);
+
+  static const List<ScreenDevice> all = [
+    phone,
+    english,
+    small,
+    largeText,
+    dark,
+  ];
 }
 
 class _FakeRealtime extends RealtimeService {
@@ -74,6 +90,16 @@ class _FakeRealtime extends RealtimeService {
   Future<void> connect() async {}
   @override
   Future<void> disconnect() async {}
+}
+
+class _FakeGamePreferences implements InternalGamePreferencesRepo {
+  @override
+  Future<ApiResult<InternalGamePreferencesModel>> load() async =>
+      const ApiResult.success(InternalGamePreferencesModel());
+  @override
+  Future<ApiResult<InternalGamePreferencesModel>> save(
+    InternalGamePreferencesModel preferences,
+  ) async => ApiResult.success(preferences);
 }
 
 /// Opens real screens through the app's own router and service locator, with
@@ -97,7 +123,8 @@ class ScreenHarness {
 
   static Future<void> setUpAll() async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    SharedPreferences.setMockInitialValues({});
+    // The release highlights would cover the home screen.
+    SharedPreferences.setMockInitialValues({WhatsNewDialog.storageKey: true});
     CairoTime.initialize();
     EasyLocalization.logger.enableBuildModes = [];
     await EasyLocalization.ensureInitialized();
@@ -108,6 +135,9 @@ class ScreenHarness {
       () => FakeAuthTokenStorage(accessToken: 'a', refreshToken: 'r'),
     );
     sl.registerLazySingleton<RealtimeService>(_FakeRealtime.new);
+    sl.registerLazySingleton<InternalGamePreferencesRepo>(
+      _FakeGamePreferences.new,
+    );
   }
 
   static void answerWith(ResponseBody Function(RequestOptions) respond) {
@@ -150,6 +180,10 @@ class ScreenHarness {
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     AppLocale.update(device.locale);
+    AppThemePreference.mode.value = device.isDark
+        ? ThemeMode.dark
+        : ThemeMode.light;
+    addTearDown(() => AppThemePreference.mode.value = ThemeMode.light);
 
     final locale = Locale(device.locale);
     await tester.pumpWidget(
@@ -169,6 +203,8 @@ class ScreenHarness {
               debugShowCheckedModeBanner: false,
               navigatorKey: AppNavigator.navigatorKey,
               theme: AppTheme.light,
+              darkTheme: AppTheme.dark,
+              themeMode: AppThemePreference.mode.value,
               locale: context.locale,
               supportedLocales: context.supportedLocales,
               localizationsDelegates: context.localizationDelegates,
@@ -223,6 +259,7 @@ class ScreenHarness {
     debugDisableShadows = false;
     try {
       await body();
+      problems.addAll(_untranslated(tester));
     } finally {
       // Dispose the page first, so its timers don't outlive the test.
       await tester.pumpWidget(const SizedBox.shrink());
@@ -232,6 +269,30 @@ class ScreenHarness {
     }
     return List.of(problems);
   }
+
+  /// Translation keys shown as they are, because the text is missing.
+  static Iterable<String> _untranslated(WidgetTester tester) {
+    final roots =
+        (jsonDecode(File('assets/translations/ar.json').readAsStringSync())
+                as Map<String, dynamic>)
+            .keys
+            .join('|');
+    final key = RegExp('(?<![\\w.@/])($roots)(\\.\\w+)+(?![\\w@])');
+    return {
+      for (final text in tester.widgetList<RichText>(find.byType(RichText)))
+        ...key.allMatches(text.text.toPlainText()).map((m) => m[0]!),
+    }.map((key) => 'missing text: $key');
+  }
+
+  /// Texts and icons on the open screen that are too close in colour to what
+  /// is painted behind them.
+  static Future<List<String>> hardToRead(WidgetTester tester) async =>
+      (await tester.runAsync(
+        () => findHardToRead(
+          _boundaryKey.currentContext!.findRenderObject()!
+              as RenderRepaintBoundary,
+        ),
+      ))!;
 
   static Future<void> screenshot(WidgetTester tester, String name) async {
     if (_screenshotDir.isEmpty) return;
