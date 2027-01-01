@@ -195,6 +195,12 @@ import '../../features/profile/domain/use_cases/upload_avatar_use_case.dart';
 import '../../features/profile/domain/use_cases/get_my_profile_use_case.dart';
 import '../../features/profile/presentation/cubit/profile_cubit.dart';
 import '../../features/profile/presentation/cubit/public_player_profile_cubit.dart';
+import '../../features/squad_promo/data/apis/squad_promo_api_service.dart';
+import '../../features/squad_promo/data/repos/squad_promo_repo_impl.dart';
+import '../../features/squad_promo/domain/repos/squad_promo_repo.dart';
+import '../../features/squad_promo/domain/use_cases/create_squad_promo_invite_use_case.dart';
+import '../../features/squad_promo/domain/use_cases/get_squad_promo_status_use_case.dart';
+import '../../features/squad_promo/presentation/cubit/squad_promo_cubit.dart';
 import '../../features/splash/data/repos/splash_repo_impl.dart';
 import '../../features/splash/domain/repos/splash_repo.dart';
 import '../../features/splash/domain/use_cases/check_auth_status_use_case.dart';
@@ -509,6 +515,27 @@ Future<void> setupServiceLocator(EnvConfig envConfig) async {
     () => ProfileSetupCubit(saveProfileUseCase: sl<SaveProfileUseCase>()),
   );
 
+  // Squad promo code journey
+  sl.registerLazySingleton<SquadPromoApiService>(
+    () => SquadPromoApiService(sl<Dio>()),
+  );
+  sl.registerLazySingleton<SquadPromoRepo>(
+    () => SquadPromoRepoImpl(api: sl<SquadPromoApiService>()),
+  );
+  sl.registerLazySingleton<GetSquadPromoStatusUseCase>(
+    () => GetSquadPromoStatusUseCase(squadPromoRepo: sl<SquadPromoRepo>()),
+  );
+  sl.registerLazySingleton<CreateSquadPromoInviteUseCase>(
+    () => CreateSquadPromoInviteUseCase(squadPromoRepo: sl<SquadPromoRepo>()),
+  );
+  sl.registerFactory<SquadPromoCubit>(
+    () => SquadPromoCubit(
+      teamsRepo: sl<TeamsRepo>(),
+      getSquadPromoStatusUseCase: sl<GetSquadPromoStatusUseCase>(),
+      createSquadPromoInviteUseCase: sl<CreateSquadPromoInviteUseCase>(),
+    ),
+  );
+
   // Explore Feature
   sl.registerLazySingleton<ReviewsApiService>(
     () => ReviewsApiService(sl<Dio>()),
@@ -557,6 +584,7 @@ Future<void> setupServiceLocator(EnvConfig envConfig) async {
     () => PitchBookingCubit(
       getVenueAvailabilityUseCase: sl<GetVenueAvailabilityUseCase>(),
       getBookingQuoteUseCase: sl<GetBookingQuoteUseCase>(),
+      getSquadPromoStatusUseCase: sl<GetSquadPromoStatusUseCase>(),
       createBookingUseCase: sl<CreateBookingUseCase>(),
       createMatchBookingUseCase: sl<CreateMatchBookingUseCase>(),
       realtime: sl<RealtimeService>(),

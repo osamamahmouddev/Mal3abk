@@ -51,9 +51,9 @@
                       android:host="malabak.app"
                       android:pathPrefix="/recover-phone"/>
             </intent-filter>
-            <!-- Team invite handed over by the /join web page:
-                 malabak://app/join/<CODE>. It only opens the join screen with
-                 the code filled in; the player confirms before joining. -->
+            <!-- Team and squad-promo links handed over by public landing pages.
+                 They open the app with the code prefilled for confirmation or
+                 attribution, without granting team membership by themselves. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
@@ -61,8 +61,11 @@
                 <data android:scheme="${INVITE_SCHEME}"
                       android:host="app"
                       android:pathPrefix="/join/"/>
+                <data android:scheme="${INVITE_SCHEME}"
+                      android:host="app"
+                      android:pathPrefix="/squad-promo/"/>
             </intent-filter>
-            <!-- Shared team invite link: mal3abk.runasp.net/join/<CODE>.
+            <!-- Shared team and squad-promo links on mal3abk.runasp.net.
                  Verified by /.well-known/assetlinks.json on that host, so
                  Android opens the app directly instead of a browser. -->
             <intent-filter android:autoVerify="true">
@@ -73,6 +76,7 @@
                 <data android:scheme="http"/>
                 <data android:host="mal3abk.runasp.net"/>
                 <data android:pathPrefix="/join/"/>
+                <data android:pathPrefix="/squad-promo/"/>
             </intent-filter>
         </activity>
         <!-- Small icon and accent color for pushes FCM shows itself (app in

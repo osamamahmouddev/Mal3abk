@@ -8,11 +8,13 @@ class FirebaseAuthRequestBody {
     required this.idToken,
     this.fullName,
     this.restoreAccount = false,
+    this.squadPromoCode,
   });
 
   final String idToken;
   final String? fullName;
   final bool restoreAccount;
+  final String? squadPromoCode;
 
   factory FirebaseAuthRequestBody.fromJson(Map<String, dynamic> json) =>
       _$FirebaseAuthRequestBodyFromJson(json);

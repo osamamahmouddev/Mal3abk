@@ -12,6 +12,7 @@ FirebaseAuthRequestBody _$FirebaseAuthRequestBodyFromJson(
   idToken: json['idToken'] as String,
   fullName: json['fullName'] as String?,
   restoreAccount: json['restoreAccount'] as bool? ?? false,
+  squadPromoCode: json['squadPromoCode'] as String?,
 );
 
 Map<String, dynamic> _$FirebaseAuthRequestBodyToJson(
@@ -20,4 +21,5 @@ Map<String, dynamic> _$FirebaseAuthRequestBodyToJson(
   'idToken': instance.idToken,
   'fullName': ?instance.fullName,
   'restoreAccount': instance.restoreAccount,
+  'squadPromoCode': ?instance.squadPromoCode,
 };

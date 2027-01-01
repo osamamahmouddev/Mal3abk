@@ -26,6 +26,8 @@ class CreateBookingResponseModel {
     this.onlineDepositAmount = 0.0,
     this.venuePayAmount = 0.0,
     this.holdDurationMinutes = 15,
+    this.squadPromoDiscount = 0,
+    this.squadPromoTeamId,
   });
 
   final String bookingId;
@@ -48,6 +50,8 @@ class CreateBookingResponseModel {
   final double onlineDepositAmount;
   final double venuePayAmount;
   final int holdDurationMinutes;
+  final double squadPromoDiscount;
+  final String? squadPromoTeamId;
 
   CreateBookingResponseModel copyWith({
     String? pitchName,
@@ -74,6 +78,8 @@ class CreateBookingResponseModel {
       onlineDepositAmount: onlineDepositAmount,
       venuePayAmount: venuePayAmount,
       holdDurationMinutes: holdDurationMinutes ?? this.holdDurationMinutes,
+      squadPromoDiscount: squadPromoDiscount,
+      squadPromoTeamId: squadPromoTeamId,
     );
   }
 

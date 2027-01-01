@@ -16,6 +16,8 @@ import 'package:mal3abk/features/explore/data/models/venue_availability_model.da
 import 'package:mal3abk/features/explore/domain/use_cases/get_venue_availability_use_case.dart';
 import 'package:mal3abk/features/explore/presentation/cubit/pitch_booking_cubit.dart';
 import 'package:mal3abk/features/explore/presentation/cubit/pitch_booking_state.dart';
+import 'package:mal3abk/features/squad_promo/data/models/squad_promo_status_model.dart';
+import 'package:mal3abk/features/squad_promo/domain/use_cases/get_squad_promo_status_use_case.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockAvailability extends Mock implements GetVenueAvailabilityUseCase {}
@@ -25,6 +27,9 @@ class _MockQuote extends Mock implements GetBookingQuoteUseCase {}
 class _MockCreate extends Mock implements CreateBookingUseCase {}
 
 class _MockDetail extends Mock implements GetBookingDetailUseCase {}
+
+class _MockSquadPromoStatus extends Mock
+    implements GetSquadPromoStatusUseCase {}
 
 /// Live updates pushed by hand, and the venue days asked for recorded.
 class _FakeRealtime implements RealtimeService {
@@ -147,6 +152,7 @@ void main() {
   late _MockQuote quote;
   late _MockCreate create;
   late _FakeRealtime realtime;
+  late _MockSquadPromoStatus squadPromoStatus;
   late PitchBookingCubit cubit;
 
   setUpAll(() {
@@ -169,6 +175,7 @@ void main() {
     availability = _MockAvailability();
     quote = _MockQuote();
     create = _MockCreate();
+    squadPromoStatus = _MockSquadPromoStatus();
     realtime = _FakeRealtime();
     when(
       () => availability(any(), any()),
@@ -181,6 +188,7 @@ void main() {
       getVenueAvailabilityUseCase: availability,
       getBookingQuoteUseCase: quote,
       createBookingUseCase: create,
+      getSquadPromoStatusUseCase: squadPromoStatus,
       realtime: realtime,
     );
   });
@@ -195,6 +203,61 @@ void main() {
   Future<void> settle() => Future<void>.delayed(Duration.zero);
 
   group('PitchBookingCubit quotes', () {
+    test(
+      'requests a team discount only when the server reports it redeemable',
+      () async {
+        const promoStatus = SquadPromoStatusModel(
+          status: 'available',
+          reasonCode: 'reward_ready',
+          featureEnabled: true,
+          isQualified: true,
+          canRedeem: true,
+          activeTeamMembers: 5,
+          requiredTeamMembers: 5,
+          attributedActiveMembers: 4,
+          requiredAttributedMembers: 4,
+          discountPercent: 15,
+        );
+        when(
+          () => squadPromoStatus('team-1'),
+        ).thenAnswer((_) async => const ApiResult.success(promoStatus));
+        when(() => quote(any())).thenAnswer(
+          (_) async => const ApiResult.success(
+            BookingQuoteResponseModel(
+              quoteToken: 'team-quote',
+              expiresAtUtc: '2026-11-19T12:15:00Z',
+              currency: 'EGP',
+              subtotal: 400,
+              discount: 60,
+              fees: 0,
+              total: 340,
+              deposit: 102,
+              remainingBalance: 238,
+              subjectToConfirmation: true,
+              confirmationNote: '',
+              squadPromoDiscount: 60,
+              squadPromoTeamId: 'team-1',
+            ),
+          ),
+        );
+
+        await cubit.loadAvailability(
+          _venue,
+          matchId: 'match-1',
+          teamId: 'team-1',
+        );
+
+        final quoteRequest =
+            verify(() => quote(captureAny())).captured.single
+                as BookingQuoteRequestBody;
+        expect(quoteRequest.squadPromoTeamId, 'team-1');
+        final loaded = cubit.state as PitchBookingLoaded;
+        expect(loaded.quote?.squadPromoDiscount, 60);
+        expect(loaded.quote?.squadPromoTeamId, 'team-1');
+        verify(() => squadPromoStatus('team-1')).called(1);
+      },
+    );
+
     test(
       'changing to two hours quotes the full interval and clears the old price',
       () async {

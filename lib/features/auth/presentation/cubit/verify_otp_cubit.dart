@@ -2,6 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/config/env_config.dart';
+import '../../../../core/local_storage/pending_squad_promo_attribution.dart';
 import '../../../../core/network/api_failure_mapper.dart';
 import '../../../../core/network/api_result.dart';
 import '../../../../core/network/app_api_failure.dart';
@@ -76,7 +77,11 @@ class VerifyOtpCubit extends Cubit<VerifyOtpState>
       phoneNumber: phoneNumber,
       code: code,
       restoreAccount: shouldRestore ? true : null,
+      squadPromoCode: PendingSquadPromoAttribution.code,
     );
+    if (result is Success<VerifyOtpResponseModel>) {
+      PendingSquadPromoAttribution.clear();
+    }
     _emitResult(result);
   }
 
@@ -112,9 +117,11 @@ class VerifyOtpCubit extends Cubit<VerifyOtpState>
       final result = await authenticateWithFirebaseUseCase!(
         idToken: idToken,
         restoreAccount: restoreAccount,
+        squadPromoCode: PendingSquadPromoAttribution.code,
       );
       if (result is Success<VerifyOtpResponseModel>) {
         _verificationId = null;
+        PendingSquadPromoAttribution.clear();
       }
       _emitResult(result);
     } catch (error, stackTrace) {

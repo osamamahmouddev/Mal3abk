@@ -63,6 +63,16 @@ class MyProfileScreen extends StatelessWidget {
                               context,
                             ).pushNamed(AppRoutes.notifications),
                           ),
+                          Divider(height: 1, color: AppColors.border),
+                          ProfileNavTileWidget(
+                            icon: AppIcons.groupsOutlined,
+                            title: 'squad_promo.profile_entry'.tr(
+                              context: context,
+                            ),
+                            onTap: () => Navigator.of(
+                              context,
+                            ).pushNamed(AppRoutes.squadPromo),
+                          ),
                         ],
                       ),
                     ),

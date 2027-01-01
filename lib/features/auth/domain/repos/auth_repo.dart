@@ -12,6 +12,7 @@ abstract class AuthRepo {
     required String idToken,
     String? fullName,
     bool restoreAccount = false,
+    String? squadPromoCode,
   });
   Future<ApiResult<void>> saveSession({
     required String accessToken,

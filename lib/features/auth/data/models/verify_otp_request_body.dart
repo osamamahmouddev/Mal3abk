@@ -9,12 +9,14 @@ class VerifyOtpRequestBody {
     required this.code,
     this.fullName,
     this.restoreAccount,
+    this.squadPromoCode,
   });
 
   final String phoneNumber;
   final String code;
   final String? fullName;
   final bool? restoreAccount;
+  final String? squadPromoCode;
 
   factory VerifyOtpRequestBody.fromJson(Map<String, dynamic> json) =>
       _$VerifyOtpRequestBodyFromJson(json);

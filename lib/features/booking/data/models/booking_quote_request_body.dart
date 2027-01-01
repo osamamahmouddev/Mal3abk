@@ -8,11 +8,13 @@ class BookingQuoteRequestBody {
     required this.pitchId,
     required this.startUtc,
     required this.endUtc,
+    this.squadPromoTeamId,
   });
 
   final String pitchId;
   final String startUtc;
   final String endUtc;
+  final String? squadPromoTeamId;
 
   factory BookingQuoteRequestBody.fromJson(Map<String, dynamic> json) =>
       _$BookingQuoteRequestBodyFromJson(json);

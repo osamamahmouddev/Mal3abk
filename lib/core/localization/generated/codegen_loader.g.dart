@@ -3110,6 +3110,33 @@ class CodegenLoader extends AssetLoader {
       "performance_body":
           "تحسينات في التنقل والتحميل عشان التطبيق يبقى أخف وأسرع.",
     },
+    "squad_promo": {
+      "profile_entry": "كود خصم الفريق",
+      "title": "كود خصم الفريق",
+      "intro_title": "العبوا مع بعض ووفروا مع بعض",
+      "intro_body":
+          "كمّلوا فريق من خمسة لاعبين، بينهم الكابتن، مع أربعة لاعبين جدد من رابط دعوة خارجي. فريقكم يحصل على خصم ١٥٪ على حجز واحد.",
+      "choose_team": "اختار الفريق",
+      "no_teams": "أنشئ فريق أو انضم لفريق عشان تبدأ تجمع المكافأة.",
+      "progress": "تقدم الفريق",
+      "members": "أعضاء الفريق النشطون",
+      "external_members": "لاعبون جدد من الرابط",
+      "status_in_progress": "ادعوا لاعبين جدد عشان يكتمل الفريق.",
+      "status_issuing": "بنجهز مكافأة الفريق.",
+      "status_available": "مكافأة الفريق جاهزة.",
+      "status_consumed": "الفريق استخدم المكافأة.",
+      "status_disabled": "مكافآت الفرق غير متاحة مؤقتاً.",
+      "status_unavailable": "حالة المكافأة غير متاحة. جرّب مرة تانية.",
+      "reward_ready": "فريقكم يقدر يوفر {percent}٪ على حجز واحد.",
+      "invite_title": "ادعوا لاعبين جدد",
+      "invite_body":
+          "شاركوا الرابط الخارجي مع لاعب جديد. دعوات الفريق العادية لا تدخل ضمن شروط المكافأة.",
+      "create_invite": "إنشاء رابط دعوة",
+      "share_invite": "مشاركة رابط الدعوة",
+      "share_text": "انضم لفريقنا على ملعبك وساعدنا نفتح مكافأة حجز للفريق.",
+      "share_failed": "تعذر فتح قائمة المشاركة. حاول مرة أخرى.",
+      "booking_discount": "خصم حجز الفريق",
+    },
   };
   static const Map<String, dynamic> _en = {
     "app": {"name": "Mal3abk"},
@@ -6302,6 +6329,34 @@ class CodegenLoader extends AssetLoader {
           "Switch to a comfortable dark experience across the app.",
       "performance_title": "Faster experience",
       "performance_body": "Smoother navigation and loading across the app.",
+    },
+    "squad_promo": {
+      "profile_entry": "Squad promo code",
+      "title": "Squad promo code",
+      "intro_title": "Play together, save together",
+      "intro_body":
+          "Complete a squad of five, including the captain, with four new players joining from an external invite link. Your team gets 15% off one booking.",
+      "choose_team": "Choose a team",
+      "no_teams": "Create or join a team to start your squad reward.",
+      "progress": "Team progress",
+      "members": "Active team members",
+      "external_members": "New players from links",
+      "status_in_progress": "Invite new players to complete your squad.",
+      "status_issuing": "Your reward is being prepared.",
+      "status_available": "Your team reward is ready.",
+      "status_consumed": "Your team has used its reward.",
+      "status_disabled": "Squad rewards are temporarily unavailable.",
+      "status_unavailable": "Reward status is unavailable. Try again.",
+      "reward_ready": "Your team can save {percent}% on one booking.",
+      "invite_title": "Invite new players",
+      "invite_body":
+          "Share this external link with a new player. Regular team invites do not count toward the reward.",
+      "create_invite": "Create invite link",
+      "share_invite": "Share invite link",
+      "share_text":
+          "Join our squad on Mal3abk and help us unlock a team booking reward.",
+      "share_failed": "Could not open sharing options. Please try again.",
+      "booking_discount": "Squad booking discount",
     },
   };
   static const Map<String, Map<String, dynamic>> mapLocales = {

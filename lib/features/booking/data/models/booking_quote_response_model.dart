@@ -21,6 +21,8 @@ class BookingQuoteResponseModel {
     this.platformCommission = 0,
     this.onlineDepositAmount = 0,
     this.venuePayAmount = 0,
+    this.squadPromoTeamId,
+    this.squadPromoDiscount = 0,
   });
 
   final String quoteToken;
@@ -51,6 +53,8 @@ class BookingQuoteResponseModel {
   /// The net amount the player pays at the venue on arrival.
   @JsonKey(defaultValue: 0)
   final double venuePayAmount;
+  final String? squadPromoTeamId;
+  final double squadPromoDiscount;
 
   factory BookingQuoteResponseModel.fromJson(Map<String, dynamic> json) =>
       _$BookingQuoteResponseModelFromJson(json);

@@ -53,6 +53,7 @@ class AppRoutes {
   static const String submitResult = '/submit-result';
 
   static const String myProfile = '/my-profile';
+  static const String squadPromo = '/squad-promo';
   static const String playerProfile = '/player-profile';
   static const String notifications = '/notifications';
   static const String notificationDetail = '/notification-detail';

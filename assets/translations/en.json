@@ -2909,5 +2909,30 @@
     "dark_mode_body": "Switch to a comfortable dark experience across the app.",
     "performance_title": "Faster experience",
     "performance_body": "Smoother navigation and loading across the app."
+  },
+  "squad_promo": {
+    "profile_entry": "Squad promo code",
+    "title": "Squad promo code",
+    "intro_title": "Play together, save together",
+    "intro_body": "Complete a squad of five, including the captain, with four new players joining from an external invite link. Your team gets 15% off one booking.",
+    "choose_team": "Choose a team",
+    "no_teams": "Create or join a team to start your squad reward.",
+    "progress": "Team progress",
+    "members": "Active team members",
+    "external_members": "New players from links",
+    "status_in_progress": "Invite new players to complete your squad.",
+    "status_issuing": "Your reward is being prepared.",
+    "status_available": "Your team reward is ready.",
+    "status_consumed": "Your team has used its reward.",
+    "status_disabled": "Squad rewards are temporarily unavailable.",
+    "status_unavailable": "Reward status is unavailable. Try again.",
+    "reward_ready": "Your team can save {percent}% on one booking.",
+    "invite_title": "Invite new players",
+    "invite_body": "Share this external link with a new player. Regular team invites do not count toward the reward.",
+    "create_invite": "Create invite link",
+    "share_invite": "Share invite link",
+    "share_text": "Join our squad on Mal3abk and help us unlock a team booking reward.",
+    "share_failed": "Could not open sharing options. Please try again.",
+    "booking_discount": "Squad booking discount"
   }
 }

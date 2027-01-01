@@ -104,6 +104,8 @@
 				<key>CFBundleURLSchemes</key>
 				<array>
 					<string>malabak</string>
+					<string>malabak-dev</string>
+					<string>malabak-staging</string>
 				</array>
 			</dict>
 		</array>

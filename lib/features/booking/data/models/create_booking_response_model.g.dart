@@ -32,6 +32,8 @@ CreateBookingResponseModel _$CreateBookingResponseModelFromJson(
   onlineDepositAmount: (json['onlineDepositAmount'] as num?)?.toDouble() ?? 0.0,
   venuePayAmount: (json['venuePayAmount'] as num?)?.toDouble() ?? 0.0,
   holdDurationMinutes: (json['holdDurationMinutes'] as num?)?.toInt() ?? 15,
+  squadPromoDiscount: (json['squadPromoDiscount'] as num?)?.toDouble() ?? 0,
+  squadPromoTeamId: json['squadPromoTeamId'] as String?,
 );
 
 Map<String, dynamic> _$CreateBookingResponseModelToJson(
@@ -56,6 +58,8 @@ Map<String, dynamic> _$CreateBookingResponseModelToJson(
   'onlineDepositAmount': instance.onlineDepositAmount,
   'venuePayAmount': instance.venuePayAmount,
   'holdDurationMinutes': instance.holdDurationMinutes,
+  'squadPromoDiscount': instance.squadPromoDiscount,
+  'squadPromoTeamId': instance.squadPromoTeamId,
 };
 
 const _$BookingStatusEnumMap = {

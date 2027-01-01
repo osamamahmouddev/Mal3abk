@@ -49,6 +49,11 @@ class BookingReviewPriceCardWidget extends StatelessWidget {
               label: 'booking.review.discount'.tr(context: context),
               value: '− ${egp(quote.discount)}',
             ),
+          if (quote.squadPromoDiscount > 0)
+            BookingDetailRowWidget(
+              label: 'squad_promo.booking_discount'.tr(context: context),
+              value: '− ${egp(quote.squadPromoDiscount)}',
+            ),
           BookingDetailRowWidget(
             label: 'booking.review.deposit'.tr(context: context),
             value: egp(payNow),
