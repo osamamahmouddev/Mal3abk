@@ -49,7 +49,7 @@ class TeamProfileHeroWidget extends StatelessWidget {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: AppSystemUi.onDark,
       child: Container(
-        color: AppColors.brandNavy,
+        color: AppColors.brandSurface,
         child: Stack(
           children: [
             Positioned.fill(
@@ -148,7 +148,7 @@ class TeamProfileHeroWidget extends StatelessWidget {
                           badgeText,
                           style: AppTextStyles.font12Bold.copyWith(
                             color: rankedBadge
-                                ? AppColors.brandNavy
+                                ? AppColors.brandSurface
                                 : AppColors.white,
                           ),
                         ),

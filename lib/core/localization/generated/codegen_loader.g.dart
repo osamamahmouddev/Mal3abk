@@ -233,6 +233,9 @@ class CodegenLoader extends AssetLoader {
         "invalid_image": "الملف ده مش صورة. اختار صورة JPG أو PNG أو WebP.",
         "too_large": "الصورة كبيرة أوي (أقصى حجم ٨ ميجا).",
         "upload_expired": "انتهت مهلة الرفع. جرّب تاني.",
+        "upload_not_ready": "الصورة لسه ما اكتملش رفعها. هنجرب نرفعها تاني.",
+        "not_found": "الصورة مش متاحة. اختارها وارفعها تاني.",
+        "invalid_purpose": "نوع الصورة غير مناسب للطلب ده.",
       },
       "booking": {
         "date_out_of_range":
@@ -1009,6 +1012,7 @@ class CodegenLoader extends AssetLoader {
         "search_hint": "دوّر باسم الفريق",
         "challenge_action": "تحدي",
         "last_five": "آخر ٥:",
+        "story_available": "عند الفريق حالة جديدة",
         "not_played_yet": "لسه ملعبش",
         "result_win_short": "ف",
         "result_win": "فاز",
@@ -1067,6 +1071,26 @@ class CodegenLoader extends AssetLoader {
         "pitch_booked": "الملعب محجوز",
         "pitch_needs_booking": "محتاج حجز",
         "accept_invitation": "قبول الدعوة",
+        "follow_team": "تابع الفريق",
+        "unfollow_team": "إلغاء المتابعة",
+        "followed_by_your_teams": "متابع من فرقك",
+        "following_list": "الفرق اللي بتتابعها فرقك",
+        "following": "يتابع",
+        "followers": "المتابعون",
+        "followers_empty": "مفيش فرق بتتابع الفريق لسه.",
+        "following_empty": "فرقك لسه ما بتتابعش فرق تانية",
+        "matches_against": "لعبتم ضد بعض {} مرة",
+        "story_choose_team": "هتنزل الحالة باسم أنهي فريق؟",
+        "story_choose_team_hint": "اختار فريقك قبل ما تختار الصورة.",
+        "follow_success": "فرقك بدأت تتابع الفريق",
+        "unfollow_success": "فرقك ألغت متابعة الفريق",
+        "stories_title": "حالات الفرق",
+        "add_story": "أضف ستوري",
+        "story_uploading": "بنرفع الستوري...",
+        "story_published": "الستوري اتنشرت لمدة ٢٤ ساعة",
+        "story_remove": "حذف الستوري",
+        "story_expiry_hint": "هتختفي بعد ٢٤ ساعة",
+        "story_load_failed": "مش قادرين نعرض الحالات دلوقتي",
       },
       "edit_profile": {
         "title": "تعديل بيانات الفريق",
@@ -2920,6 +2944,8 @@ class CodegenLoader extends AssetLoader {
         "load_direct": "تعذر تحميل المحادثة الخاصة. حاول مرة أخرى.",
         "send": "تعذر إرسال الرسالة. حاول مرة أخرى.",
         "banned": "تم إيقافك عن استخدام المحادثة.",
+        "links_require_verification":
+            "مشاركة الروابط في الشات العام متاحة لأعضاء ملعبك الموثقين فقط.",
       },
       "composer_placeholder": "اكتب رسالة ...",
       "team_tab": "فريقي",
@@ -2988,6 +3014,9 @@ class CodegenLoader extends AssetLoader {
       "action_legacy_title": "دعوة تفاعلية",
       "action_legacy_card":
           "الدعوة دي قديمة. اطلب من المرسل إرسالها مرة تانية عشان تظهر التفاصيل.",
+      "links_require_verification":
+          "مشاركة الروابط متاحة لأعضاء ملعبك الموثقين فقط.",
+      "verified_member": "عضو موثق في ملعبك",
     },
     "reviews": {
       "submit": {
@@ -3112,12 +3141,18 @@ class CodegenLoader extends AssetLoader {
     },
     "squad_promo": {
       "profile_entry": "كود خصم الفريق",
+      "profile_entry_details": "على حجز فريقكم القادم",
+      "coupon_title": "كوبون مكافأة الفريق",
+      "coupon_booking_details": "خصم على حجز واحد لفريقكم",
       "title": "كود خصم الفريق",
       "intro_title": "العبوا مع بعض ووفروا مع بعض",
       "intro_body":
           "كمّلوا فريق من خمسة لاعبين، بينهم الكابتن، مع أربعة لاعبين جدد من رابط دعوة خارجي. فريقكم يحصل على خصم ١٥٪ على حجز واحد.",
       "choose_team": "اختار الفريق",
       "no_teams": "أنشئ فريق أو انضم لفريق عشان تبدأ تجمع المكافأة.",
+      "no_teams_title": "أنشئ فريقك أولاً",
+      "no_teams_body":
+          "ابدأ بإنشاء فريقك، وبعدها ادعُ أصحابك للانضمام والمشاركة في مكافأة الفريق.",
       "progress": "تقدم الفريق",
       "members": "أعضاء الفريق النشطون",
       "external_members": "لاعبون جدد من الرابط",
@@ -3382,6 +3417,11 @@ class CodegenLoader extends AssetLoader {
             "That file isn't a photo. Choose a JPG, PNG or WebP image.",
         "too_large": "The photo is too large (8 MB max).",
         "upload_expired": "The upload expired. Please try again.",
+        "upload_not_ready":
+            "The photo did not finish uploading. We'll try uploading it again.",
+        "not_found":
+            "The photo is unavailable. Please select and upload it again.",
+        "invalid_purpose": "This image type isn't valid for this request.",
       },
       "booking": {
         "date_out_of_range":
@@ -4184,6 +4224,7 @@ class CodegenLoader extends AssetLoader {
         "search_hint": "Search by team name",
         "challenge_action": "Challenge",
         "last_five": "Last 5:",
+        "story_available": "Team has an active story",
         "not_played_yet": "No matches played yet",
         "result_win_short": "W",
         "result_win": "Won",
@@ -4242,6 +4283,26 @@ class CodegenLoader extends AssetLoader {
         "pitch_booked": "Pitch booked",
         "pitch_needs_booking": "Needs booking",
         "accept_invitation": "Accept invitation",
+        "follow_team": "Follow team",
+        "unfollow_team": "Unfollow",
+        "followed_by_your_teams": "Followed by your teams",
+        "following_list": "Teams your teams follow",
+        "following": "Following",
+        "followers": "Followers",
+        "followers_empty": "No teams follow this team yet.",
+        "following_empty": "Your teams aren't following any other teams yet",
+        "matches_against": "Played each other {} times",
+        "story_choose_team": "Which team is posting this story?",
+        "story_choose_team_hint": "Choose a team before selecting a photo.",
+        "follow_success": "Your teams are now following this team",
+        "unfollow_success": "Your teams unfollowed this team",
+        "stories_title": "Team stories",
+        "add_story": "Add story",
+        "story_uploading": "Uploading story...",
+        "story_published": "Story posted for 24 hours",
+        "story_remove": "Delete story",
+        "story_expiry_hint": "It disappears after 24 hours",
+        "story_load_failed": "Stories are unavailable right now",
       },
       "edit_profile": {
         "title": "Edit team details",
@@ -6134,6 +6195,8 @@ class CodegenLoader extends AssetLoader {
         "load_direct": "Couldn't load the private chat. Please try again.",
         "send": "Couldn't send the message. Please try again.",
         "banned": "You have been restricted from using chat.",
+        "links_require_verification":
+            "Only verified Mal3abk members can share links in the global chat.",
       },
       "composer_placeholder": "Write a message ...",
       "team_tab": "My team",
@@ -6204,6 +6267,9 @@ class CodegenLoader extends AssetLoader {
       "action_legacy_title": "Interactive invitation",
       "action_legacy_card":
           "This invitation is old. Ask the sender to send it again to show its details.",
+      "links_require_verification":
+          "Only verified Mal3abk members can share links.",
+      "verified_member": "Verified Mal3abk member",
     },
     "reviews": {
       "submit": {
@@ -6332,12 +6398,18 @@ class CodegenLoader extends AssetLoader {
     },
     "squad_promo": {
       "profile_entry": "Squad promo code",
+      "profile_entry_details": "On your team's next booking",
+      "coupon_title": "Your squad reward coupon",
+      "coupon_booking_details": "Off one booking for your team",
       "title": "Squad promo code",
       "intro_title": "Play together, save together",
       "intro_body":
           "Complete a squad of five, including the captain, with four new players joining from an external invite link. Your team gets 15% off one booking.",
       "choose_team": "Choose a team",
       "no_teams": "Create or join a team to start your squad reward.",
+      "no_teams_title": "Create your team first",
+      "no_teams_body":
+          "Start by creating your team, then invite your friends to join and work toward the squad reward.",
       "progress": "Team progress",
       "members": "Active team members",
       "external_members": "New players from links",

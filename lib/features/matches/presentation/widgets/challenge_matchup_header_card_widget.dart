@@ -29,15 +29,15 @@ class ChallengeMatchupHeaderCardWidget extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(16.w),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: AlignmentDirectional.topStart,
           end: AlignmentDirectional.bottomEnd,
-          colors: [AppColors.brandPrimaryLight, AppColors.brandNavy],
+          colors: [AppColors.brandSurfaceRaised, AppColors.brandSurface],
         ),
         borderRadius: BorderRadius.circular(22.r),
         boxShadow: [
           BoxShadow(
-            color: AppColors.brandNavy.withValues(alpha: 0.16),
+            color: AppColors.brandSurface.withValues(alpha: 0.16),
             blurRadius: 18.r,
             offset: Offset(0, 8.h),
           ),

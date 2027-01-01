@@ -43,7 +43,7 @@ class RankingsHeaderWidget extends StatelessWidget {
       value: AppSystemUi.onDark,
       child: Container(
         decoration: BoxDecoration(
-          color: AppColors.brandNavy,
+          color: AppColors.brandSurface,
           borderRadius: BorderRadius.vertical(bottom: Radius.circular(28.r)),
         ),
         clipBehavior: Clip.antiAlias,

@@ -54,7 +54,7 @@ class VenueFinanceStripWidget extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.all(16.r),
         decoration: BoxDecoration(
-          color: AppColors.brandNavy,
+          color: AppColors.brandSurface,
           borderRadius: BorderRadius.circular(18.r),
         ),
         child: LayoutBuilder(

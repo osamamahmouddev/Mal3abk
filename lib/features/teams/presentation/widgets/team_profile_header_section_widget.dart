@@ -11,6 +11,7 @@ import '../../../../core/routes/routes.dart';
 import '../cubit/team_dashboard_cubit.dart';
 import 'team_profile_chat_action_widget.dart';
 import 'team_profile_hero_widget.dart';
+import 'team_follow_card_widget.dart';
 import 'team_stats_grid_widget.dart';
 
 class TeamProfileHeaderSectionWidget extends StatelessWidget {
@@ -66,6 +67,8 @@ class TeamProfileHeaderSectionWidget extends StatelessWidget {
                 }
               : null,
         ),
+        SizedBox(height: 10.h),
+        TeamFollowCardWidget(profile: profile),
         Padding(
           padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
           child: TeamStatsGridWidget(

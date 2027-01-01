@@ -26,7 +26,7 @@ class ChallengeMatchupBottomSheetWidget extends StatelessWidget {
     isScrollControlled: true,
     useSafeArea: true,
     backgroundColor: Colors.transparent,
-    barrierColor: AppColors.brandNavy.withValues(alpha: 0.42),
+    barrierColor: AppColors.brandSurface.withValues(alpha: 0.42),
     builder: (_) => MultiBlocProvider(
       providers: [
         BlocProvider<ChallengeTeamsCubit>(

@@ -17,7 +17,18 @@ class AppColors {
   static Color get navyText => _isDark ? darkTextPrimary : brandNavy;
 
   /// A navy shape with white content on a page or a card.
-  static Color get navyFill => _isDark ? const Color(0xFF34509A) : brandNavy;
+  static Color get navyFill => _isDark ? darkAccentStrong : brandNavy;
+
+  /// A brand panel that becomes charcoal in dark mode.
+  static Color get brandSurface => _isDark ? darkSurface : brandNavy;
+
+  /// A raised brand panel that keeps its tonal hierarchy in dark mode.
+  static Color get brandSurfaceRaised =>
+      _isDark ? darkInputBackground : brandPrimaryLight;
+
+  /// A deep brand backdrop that becomes the page charcoal in dark mode.
+  static Color get brandSurfaceDeep =>
+      _isDark ? darkPageBackground : brandPrimaryDark;
   static const Color brandPrimary = Color(0xFF0F1B3D);
   static const Color brandPrimaryDark = Color(0xFF071832);
   static const Color brandPrimaryLight = Color(0xFF1B2A52);
@@ -51,10 +62,14 @@ class AppColors {
   // Accent Red (CTA buttons / Cancel / Urgent badges: #D63B2F)
   static const Color brandRed = Color(0xFFD63B2F);
 
-  /// Warm accent used by the dark theme so primary actions stay visible on
-  /// charcoal surfaces without changing the existing light theme branding.
-  static const Color darkAccent = Color(0xFFFF8A4C);
-  static const Color darkAccentStrong = Color(0xFFFF6B3D);
+  /// Stadium blue used by the dark theme, matching the supplied reference.
+  static const Color darkAccent = Color(0xFF3194EF);
+  // A deeper blue supports white labels on filled controls and panels.
+  static const Color darkAccentStrong = Color(0xFF155A9E);
+  static Color get primaryAction => _isDark ? darkAccent : brandRed;
+  static Color get onPrimaryAction => _isDark ? black : white;
+  static Color get focusGlowLead => _isDark ? darkAccent : accentGold;
+  static Color get focusGlowTrail => _isDark ? darkAccentStrong : brandRed;
   static const Color secondary = brandRed;
 
   /// Red text and icons on a page or a card.
@@ -71,11 +86,11 @@ class AppColors {
 
   // Status Green / Grass pitch (#1B6E3E, #287D4C, #2E8B55)
   static Color get successGreen =>
-      _isDark ? const Color(0xFF4FC384) : const Color(0xFF1B6E3E);
+      _isDark ? const Color(0xFF9BDD4B) : const Color(0xFF1B6E3E);
   static Color get successLight =>
-      _isDark ? const Color(0xFF143626) : const Color(0xFFE5F5EB);
+      _isDark ? const Color(0xFF1D2B17) : const Color(0xFFE5F5EB);
   static Color get successBorder =>
-      _isDark ? const Color(0xFF25593E) : const Color(0xFFC3E8D0);
+      _isDark ? const Color(0xFF40562A) : const Color(0xFFC3E8D0);
 
   /// A green shape with white content.
   static const Color successFill = Color(0xFF1B6E3E);
@@ -134,14 +149,14 @@ class AppColors {
       _isDark ? darkTextMuted : const Color(0xFF757575);
   static const Color onNavySoft = Color(0xFFD5DBE7);
   static Color get successText =>
-      _isDark ? const Color(0xFF8FE0B3) : const Color(0xFF155C33);
+      _isDark ? const Color(0xFFB7E975) : const Color(0xFF155C33);
   static const Color white14 = Color(0x24FFFFFF);
   static const Color white25 = Color(0x40FFFFFF);
   static const Color white35 = Color(0x59FFFFFF);
   static Color get successBorderSoft =>
       _isDark ? const Color(0xFF25593E) : const Color(0xFFB9E2C8);
   static Color get tableHead =>
-      _isDark ? const Color(0xFF1F2C43) : const Color(0xFFF8F9FB);
+      _isDark ? const Color(0xFF202522) : const Color(0xFFF8F9FB);
   static const Color white8 = Color(0x14FFFFFF);
   static const Color white18 = Color(0x2EFFFFFF);
   static Color get lightSurfaceDeep =>
@@ -150,11 +165,11 @@ class AppColors {
       _isDark ? darkInputBackground : const Color(0xFFEEF1F7);
   static const Color slotReviewBorder = Color(0xFFD9A21B);
   static Color get infoLight =>
-      _isDark ? const Color(0xFF22345C) : const Color(0xFFEEF2FF);
+      _isDark ? const Color(0xFF20291B) : const Color(0xFFEEF2FF);
   static Color get unreadBackground =>
       _isDark ? const Color(0xFF2A2233) : const Color(0xFFFFF7F6);
   static Color get chartMuted =>
-      _isDark ? const Color(0xFF4A5C80) : const Color(0xFFC9D3E6);
+      _isDark ? const Color(0xFF4B544E) : const Color(0xFFC9D3E6);
 
   // Neutral scale & Surfaces
   static const Color white = Color(0xFFFFFFFF);
@@ -167,19 +182,25 @@ class AppColors {
   static Color get cardBackground =>
       _isDark ? darkCardBackground : const Color(0xFFFFFFFF);
   static Color get lightGrayBackground =>
-      _isDark ? const Color(0xFF1F2C43) : const Color(0xFFF4F5F7);
+      _isDark ? const Color(0xFF202522) : const Color(0xFFF4F5F7);
   static Color get lightSurface =>
       _isDark ? darkInputBackground : const Color(0xFFEEF0F5);
 
-  // Dark-mode surfaces use the original navy family instead of flat black.
-  static const Color darkPageBackground = Color(0xFF0B1425);
-  static const Color darkCardBackground = Color(0xFF18243A);
-  static const Color darkSurface = Color(0xFF18243A);
-  static const Color darkInputBackground = Color(0xFF24324A);
-  static const Color darkBorder = Color(0xFF344159);
-  static const Color darkTextPrimary = Color(0xFFF2F5FA);
-  static const Color darkTextSecondary = Color(0xFFB7C4D8);
-  static const Color darkTextMuted = Color(0xFF7F8DA6);
+  // Charcoal surfaces and stadium-blue accents from the supplied reference.
+  static const Color darkPageBackground = Color(0xFF0B0E0D);
+  static const Color darkCardBackground = Color(0xFF171A18);
+  static const Color darkSurface = Color(0xFF1D211F);
+  static const Color darkInputBackground = Color(0xFF252A27);
+  static const Color darkBorder = Color(0xFF363C38);
+  static const Color darkTextPrimary = Color(0xFFF2F5F1);
+  static const Color darkTextSecondary = Color(0xFFBCC4BE);
+  static const Color darkTextMuted = Color(0xFF89938C);
+  static const Color darkPlayCardStart = Color(0xFF1B3856);
+  static const Color darkPlayCardEnd = Color(0xFF13283D);
+  static const Color darkPlayCardBorder = Color(0xFF2B4B69);
+  static const Color darkPitchBase = Color(0xFF111713);
+  static const Color darkPitchStripe = Color(0xFF1A211C);
+  static const Color darkPitchLine = Color(0xFF98A59B);
 
   // Text Colors
   static Color get textPrimary =>
@@ -194,7 +215,7 @@ class AppColors {
   static Color get border => _isDark ? darkBorder : const Color(0xFFE4E7EC);
   static Color get borderCard => _isDark ? darkBorder : const Color(0xFFEDF0F5);
   static Color get borderInput =>
-      _isDark ? const Color(0xFF465470) : const Color(0xFFC9CFD9);
+      _isDark ? const Color(0xFF48514A) : const Color(0xFFC9CFD9);
   static Color get focusedBorder =>
       _isDark ? darkAccent : const Color(0xFF0F1B3D);
 

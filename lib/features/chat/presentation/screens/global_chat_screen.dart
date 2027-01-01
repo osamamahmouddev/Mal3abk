@@ -87,8 +87,11 @@ class _GlobalChatScreenState extends State<GlobalChatScreen> {
     _chatCubit.setTyping(false);
     await _chatCubit.send(text);
 
-    if (!mounted || _chatCubit.state.error != 'chat.errors.send') return;
-    AppTopSnackBar.showError(context, 'chat.errors.send'.tr(context: context));
+    if (!mounted || _chatCubit.state.error == null) return;
+    AppTopSnackBar.showError(
+      context,
+      _chatCubit.state.error!.tr(context: context),
+    );
     if (_controller.text.isEmpty) {
       _controller.value = TextEditingValue(
         text: text,
@@ -260,6 +263,24 @@ class _GlobalChatScreenState extends State<GlobalChatScreen> {
                             namedArgs: {'name': state.typingUserName!},
                           ),
                           style: AppTextStyles.font12Regular.copyWith(
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ),
+                    ),
+                  if (state.globalPermissionsLoaded && !state.canSendLinks)
+                    Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: Padding(
+                        padding: EdgeInsetsDirectional.only(
+                          bottom: 5.h,
+                          end: 8.w,
+                        ),
+                        child: Text(
+                          'chat.links_require_verification'.tr(),
+                          style: AppTextStyles.font11Regular.copyWith(
                             color: Theme.of(
                               context,
                             ).colorScheme.onSurfaceVariant,

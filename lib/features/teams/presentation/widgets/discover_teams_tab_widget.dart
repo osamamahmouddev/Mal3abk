@@ -10,7 +10,8 @@ import '../../../../core/app/app_spaces.dart';
 import '../../../../core/widgets/custom_search_field_widget.dart';
 import '../cubit/discover_teams_cubit.dart';
 import 'discover_teams_bloc_builder.dart';
-import 'discover_teams_filters_widget.dart';
+import 'discover_teams_default_location_bloc_listener.dart';
+import 'discover_teams_filters_bloc_builder.dart';
 
 class DiscoverTeamsTabWidget extends HookWidget {
   const DiscoverTeamsTabWidget({super.key});
@@ -24,37 +25,39 @@ class DiscoverTeamsTabWidget extends HookWidget {
       const [],
     );
 
-    return Column(
-      children: [
-        Padding(
-          padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 8.h),
-          child: Row(
-            children: [
-              Expanded(
-                child: CustomSearchFieldWidget(
-                  hintText: 'teams.list.search_hint'.tr(context: context),
-                  onChanged: (value) {
-                    debounce.value?.cancel();
-                    debounce.value = Timer(
-                      const Duration(milliseconds: 400),
-                      () =>
-                          context.read<DiscoverTeamsCubit>().load(query: value),
-                    );
-                  },
+    return DiscoverTeamsDefaultLocationBlocListener(
+      child: Column(
+        children: [
+          Padding(
+            padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 8.h),
+            child: Row(
+              children: [
+                Expanded(
+                  child: CustomSearchFieldWidget(
+                    hintText: 'teams.list.search_hint'.tr(context: context),
+                    onChanged: (value) {
+                      debounce.value?.cancel();
+                      debounce.value = Timer(
+                        const Duration(milliseconds: 400),
+                        () => context.read<DiscoverTeamsCubit>().load(
+                          query: value,
+                        ),
+                      );
+                    },
+                  ),
                 ),
-              ),
-              vSpace(8),
-              DiscoverTeamsFiltersWidget(
-                filters: context.read<DiscoverTeamsCubit>().filters,
-                onApply: (filters) => context.read<DiscoverTeamsCubit>().load(
-                  nextFilters: filters,
+                vSpace(8),
+                DiscoverTeamsFiltersBlocBuilder(
+                  onApply: (filters) => context.read<DiscoverTeamsCubit>().load(
+                    nextFilters: filters,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
-        const Expanded(child: DiscoverTeamsBlocBuilder()),
-      ],
+          const Expanded(child: DiscoverTeamsBlocBuilder()),
+        ],
+      ),
     );
   }
 }

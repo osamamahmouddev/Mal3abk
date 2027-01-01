@@ -42,6 +42,7 @@ class HomeHeroSearchCardWidget extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final collapse = collapseProgress.clamp(0.0, 1.0);
     final lang = context.locale.languageCode;
     final usualHour = useState<int?>(null);
@@ -87,7 +88,7 @@ class HomeHeroSearchCardWidget extends HookWidget {
             height: 142.h - (70.h * collapse),
             width: double.infinity,
             decoration: BoxDecoration(
-              color: AppColors.brandNavy,
+              color: AppColors.brandSurface,
               borderRadius: BorderRadius.vertical(
                 bottom: Radius.circular(26.r),
               ),
@@ -140,7 +141,20 @@ class HomeHeroSearchCardWidget extends HookWidget {
                   child: Container(
                     padding: EdgeInsets.all(12.r),
                     decoration: BoxDecoration(
-                      color: colorScheme.surface,
+                      color: isDark ? null : colorScheme.surface,
+                      gradient: isDark
+                          ? const LinearGradient(
+                              begin: AlignmentDirectional.topStart,
+                              end: AlignmentDirectional.bottomEnd,
+                              colors: [
+                                AppColors.darkPlayCardStart,
+                                AppColors.darkPlayCardEnd,
+                              ],
+                            )
+                          : null,
+                      border: isDark
+                          ? Border.all(color: AppColors.darkPlayCardBorder)
+                          : null,
                       borderRadius: BorderRadius.circular(20.r),
                       boxShadow: AppShadows.card,
                     ),
@@ -191,7 +205,17 @@ class HomeHeroSearchCardWidget extends HookWidget {
                           ),
                           height: 44.h,
                           borderRadius: 12,
-                          boxShadow: AppShadows.redGlow,
+                          boxShadow: isDark
+                              ? [
+                                  BoxShadow(
+                                    color: colorScheme.secondary.withValues(
+                                      alpha: 0.34,
+                                    ),
+                                    blurRadius: 16.r,
+                                    offset: Offset(0, 5.h),
+                                  ),
+                                ]
+                              : AppShadows.redGlow,
                           textStyle: AppTextStyles.font16Bold.copyWith(
                             color: colorScheme.onSecondary,
                           ),

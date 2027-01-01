@@ -15,7 +15,7 @@ class SponsoredBadgeWidget extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
       decoration: BoxDecoration(
-        color: AppColors.brandNavy.withValues(alpha: 0.82),
+        color: AppColors.brandSurface.withValues(alpha: 0.82),
         borderRadius: BorderRadius.circular(8.r),
       ),
       child: Text(

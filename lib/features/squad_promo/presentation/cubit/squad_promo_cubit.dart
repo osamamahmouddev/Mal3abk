@@ -24,6 +24,7 @@ class SquadPromoCubit extends Cubit<SquadPromoState>
   Future<void> load() async {
     emitIfOpen(const SquadPromoState.loading());
     final result = await teamsRepo.getMyTeams();
+    String? firstTeamId;
     result.when(
       success: (teams) {
         if (teams.isEmpty) {
@@ -36,10 +37,11 @@ class SquadPromoCubit extends Cubit<SquadPromoState>
             selectedTeamId: teams.first.id,
           ),
         );
-        selectTeam(teams.first.id);
+        firstTeamId = teams.first.id;
       },
       failure: (failure) => emitIfOpen(SquadPromoState.error(failure.message)),
     );
+    if (firstTeamId != null) await selectTeam(firstTeamId!);
   }
 
   Future<void> selectTeam(String teamId) async {
@@ -82,7 +84,9 @@ class SquadPromoCubit extends Cubit<SquadPromoState>
         (teams: teams, teamId: selectedTeamId, status: status),
       _ => (teams: <TeamSummaryModel>[], teamId: null, status: null),
     };
-    if (current.teamId == null) return;
+    if (current.teamId == null || current.status?.featureEnabled != true) {
+      return;
+    }
     final requestedTeamId = current.teamId!;
     final result = await createSquadPromoInviteUseCase(requestedTeamId);
     final latestTeamId = switch (state) {

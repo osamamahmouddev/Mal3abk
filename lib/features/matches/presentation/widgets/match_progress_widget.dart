@@ -195,10 +195,12 @@ class _Dot extends StatelessWidget {
       ),
       ProgressStepState.current => (
         AppColors.accentGold,
-        AppColors.brandNavy,
+        AppColors.brandSurface,
         Text(
           digit,
-          style: AppTextStyles.font12Bold.copyWith(color: AppColors.brandNavy),
+          style: AppTextStyles.font12Bold.copyWith(
+            color: AppColors.brandSurface,
+          ),
         ),
       ),
       ProgressStepState.upcoming => (

@@ -175,9 +175,9 @@ class _BallRefreshIndicatorState extends State<BallRefreshIndicator>
                 alignment: Alignment.topCenter,
                 child: TickerMode(
                   enabled: !AppAnimations.isReduced(context),
-                  child: const SpinningBallWidget(
+                  child: SpinningBallWidget(
                     size: size,
-                    patternColor: AppColors.brandNavy,
+                    patternColor: AppColors.brandSurface,
                   ),
                 ),
               ),

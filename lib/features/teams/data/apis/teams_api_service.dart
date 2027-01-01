@@ -23,6 +23,10 @@ import '../models/update_member_role_request_body.dart';
 import '../models/update_team_settings_request_body.dart';
 import '../models/update_team_profile_request_body.dart';
 import '../models/respond_captaincy_offer_request_body.dart';
+import '../models/create_team_story_request_body.dart';
+import '../models/team_story_model.dart';
+import '../models/team_stories_page_model.dart';
+import '../models/team_following_page_model.dart';
 
 part 'teams_api_service.g.dart';
 
@@ -61,6 +65,50 @@ abstract class TeamsApiService {
 
   @GET(ApiConstants.teamProfile)
   Future<TeamProfileModel> getTeamProfile(@Path('id') String teamId);
+
+  @GET(ApiConstants.activeTeamStories)
+  Future<TeamStoriesPageModel> getActiveTeamStories({
+    @Query('page') int page = 1,
+    @Query('pageSize') int pageSize = 50,
+  });
+
+  @GET(ApiConstants.teamStories)
+  Future<TeamStoriesPageModel> getTeamStories(
+    @Path('id') String teamId, {
+    @Query('page') int page = 1,
+    @Query('pageSize') int pageSize = 50,
+  });
+
+  @POST(ApiConstants.teamStories)
+  Future<TeamStoryModel> createTeamStory(
+    @Path('id') String teamId,
+    @Body() CreateTeamStoryRequestBody body,
+  );
+
+  @DELETE(ApiConstants.teamStory)
+  Future<void> removeTeamStory(
+    @Path('id') String teamId,
+    @Path('storyId') String storyId,
+  );
+
+  @POST(ApiConstants.teamFollow)
+  Future<void> followTeam(@Path('id') String targetTeamId);
+
+  @DELETE(ApiConstants.teamFollow)
+  Future<void> unfollowTeam(@Path('id') String targetTeamId);
+
+  @GET(ApiConstants.myFollowedTeams)
+  Future<TeamFollowingPageModel> getFollowedTeams({
+    @Query('page') int page = 1,
+    @Query('pageSize') int pageSize = 20,
+  });
+
+  @GET(ApiConstants.teamFollowers)
+  Future<TeamFollowingPageModel> getTeamFollowers(
+    @Path('id') String teamId, {
+    @Query('page') int page = 1,
+    @Query('pageSize') int pageSize = 20,
+  });
 
   @POST(ApiConstants.teamFairPlayReport)
   Future<void> submitFairPlayReport(

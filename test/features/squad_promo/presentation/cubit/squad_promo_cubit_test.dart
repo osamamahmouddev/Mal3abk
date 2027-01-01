@@ -129,6 +129,43 @@ void main() {
   });
 
   test(
+    'does not request an invite when the server disables referrals',
+    () async {
+      const disabledStatus = SquadPromoStatusModel(
+        status: 'feature_disabled',
+        reasonCode: 'feature_disabled',
+        featureEnabled: false,
+        isQualified: false,
+        canRedeem: false,
+        activeTeamMembers: 3,
+        requiredTeamMembers: 5,
+        attributedActiveMembers: 0,
+        requiredAttributedMembers: 4,
+        discountPercent: 15,
+      );
+      when(
+        () => teamsRepo.getMyTeams(),
+      ).thenAnswer((_) async => const ApiResult.success([team]));
+      when(
+        () => getStatus('team-1'),
+      ).thenAnswer((_) async => const ApiResult.success(disabledStatus));
+
+      await cubit.load();
+      await cubit.createInvite();
+
+      verifyNever(() => createInvite('team-1'));
+      expect(
+        cubit.state,
+        const SquadPromoState.teamsLoaded(
+          teams: [team],
+          selectedTeamId: 'team-1',
+          status: disabledStatus,
+        ),
+      );
+    },
+  );
+
+  test(
     'keeps the server error visible when campaign invite creation fails',
     () async {
       when(

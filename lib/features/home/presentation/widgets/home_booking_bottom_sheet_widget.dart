@@ -116,7 +116,7 @@ class _HomeBookingBottomSheetWidgetState
                   sigmaY: reduced ? 0 : 10 * backgroundProgress,
                 ),
                 child: ColoredBox(
-                  color: AppColors.brandNavy.withValues(
+                  color: AppColors.brandSurface.withValues(
                     alpha: 0.24 * backgroundProgress,
                   ),
                 ),

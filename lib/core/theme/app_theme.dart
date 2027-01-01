@@ -20,7 +20,7 @@ class AppTheme {
       primaryContainer: AppColors.darkSurface,
       onPrimaryContainer: AppColors.darkTextPrimary,
       secondary: AppColors.darkAccentStrong,
-      onSecondary: AppColors.black,
+      onSecondary: AppColors.white,
       surface: AppColors.darkSurface,
       onSurface: AppColors.darkTextPrimary,
       surfaceContainerHighest: AppColors.darkInputBackground,

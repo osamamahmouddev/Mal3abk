@@ -15,6 +15,7 @@ import '../../../matches/presentation/widgets/all_challenges_tab_widget.dart';
 import '../widgets/discover_teams_tab_widget.dart';
 import '../widgets/my_teams_bloc_builder.dart';
 import '../widgets/my_teams_header_actions_widget.dart';
+import '../widgets/team_stories_feed_widget.dart';
 
 class MyTeamsScreen extends HookWidget {
   const MyTeamsScreen({super.key});
@@ -56,6 +57,7 @@ class MyTeamsScreen extends HookWidget {
                 ],
               ),
             ),
+            const TeamStoriesFeedWidget(),
             Expanded(
               child: FadeIndexedStackWidget(
                 index: selectedTab.value,

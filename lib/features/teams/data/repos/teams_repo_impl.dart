@@ -23,6 +23,10 @@ import '../models/pending_team_invitation_model.dart';
 import '../models/team_join_request_model.dart';
 import '../models/team_leaderboard_page_model.dart';
 import '../models/team_profile_model.dart';
+import '../models/team_story_model.dart';
+import '../models/team_stories_page_model.dart';
+import '../models/team_following_page_model.dart';
+import '../models/create_team_story_request_body.dart';
 import '../models/team_summary_model.dart';
 import '../models/team_name_availability_model.dart';
 import '../models/transfer_captaincy_request_body.dart';
@@ -125,6 +129,133 @@ class TeamsRepoImpl implements TeamsRepo {
   Future<ApiResult<TeamProfileModel>> getTeamProfile(String teamId) async {
     try {
       return ApiResult.success(await teamsApiService.getTeamProfile(teamId));
+    } catch (e, st) {
+      return ApiResult.failure(ApiFailureMapper.map(e, st));
+    }
+  }
+
+  @override
+  Future<ApiResult<TeamStoriesPageModel>> getActiveTeamStories() async {
+    try {
+      return ApiResult.success(await teamsApiService.getActiveTeamStories());
+    } catch (e, st) {
+      return ApiResult.failure(ApiFailureMapper.map(e, st));
+    }
+  }
+
+  @override
+  Future<ApiResult<TeamStoriesPageModel>> getTeamStories(String teamId) async {
+    try {
+      return ApiResult.success(await teamsApiService.getTeamStories(teamId));
+    } catch (e, st) {
+      return ApiResult.failure(ApiFailureMapper.map(e, st));
+    }
+  }
+
+  @override
+  Future<ApiResult<String>> uploadTeamStory(Uint8List bytes) async {
+    try {
+      final clean = await imageSanitizer.sanitize(bytes);
+      if (clean == null) {
+        return const ApiResult.failure(
+          AppApiFailure(message: 'errors.media.invalid_image'),
+        );
+      }
+      final uploadApi = profileApiService;
+      final uploadDio = dio;
+      if (uploadApi == null || uploadDio == null) {
+        return const ApiResult.failure(
+          AppApiFailure(message: 'errors.unknown'),
+        );
+      }
+      final ticket = await uploadApi.createUpload(
+        const CreateUploadRequestBody(purpose: MediaPurpose.teamStory),
+      );
+      if (ticket.maxBytes != null && clean.length > ticket.maxBytes!) {
+        return const ApiResult.failure(
+          AppApiFailure(message: 'errors.media.too_large'),
+        );
+      }
+      await uploadDio.put<void>(
+        ticket.uploadUrl.startsWith('/') || ticket.uploadUrl.startsWith('http')
+            ? ticket.uploadUrl
+            : '/${ticket.uploadUrl}',
+        data: clean,
+        options: Options(
+          headers: {
+            Headers.contentTypeHeader: ImageSanitizer.contentType,
+            Headers.contentLengthHeader: clean.length,
+          },
+        ),
+      );
+      return ApiResult.success(ticket.mediaId);
+    } catch (e, st) {
+      return ApiResult.failure(ApiFailureMapper.map(e, st));
+    }
+  }
+
+  @override
+  Future<ApiResult<TeamStoryModel>> createTeamStory(
+    String teamId,
+    String mediaId,
+  ) async {
+    try {
+      return ApiResult.success(
+        await teamsApiService.createTeamStory(
+          teamId,
+          CreateTeamStoryRequestBody(mediaId: mediaId),
+        ),
+      );
+    } catch (e, st) {
+      return ApiResult.failure(ApiFailureMapper.map(e, st));
+    }
+  }
+
+  @override
+  Future<ApiResult<void>> removeTeamStory(String teamId, String storyId) async {
+    try {
+      await teamsApiService.removeTeamStory(teamId, storyId);
+      return const ApiResult.success(null);
+    } catch (e, st) {
+      return ApiResult.failure(ApiFailureMapper.map(e, st));
+    }
+  }
+
+  @override
+  Future<ApiResult<void>> followTeam(String targetTeamId) async {
+    try {
+      await teamsApiService.followTeam(targetTeamId);
+      return const ApiResult.success(null);
+    } catch (e, st) {
+      return ApiResult.failure(ApiFailureMapper.map(e, st));
+    }
+  }
+
+  @override
+  Future<ApiResult<void>> unfollowTeam(String targetTeamId) async {
+    try {
+      await teamsApiService.unfollowTeam(targetTeamId);
+      return const ApiResult.success(null);
+    } catch (e, st) {
+      return ApiResult.failure(ApiFailureMapper.map(e, st));
+    }
+  }
+
+  @override
+  Future<ApiResult<TeamFollowingPageModel>> getFollowedTeams() async {
+    try {
+      return ApiResult.success(await teamsApiService.getFollowedTeams());
+    } catch (e, st) {
+      return ApiResult.failure(ApiFailureMapper.map(e, st));
+    }
+  }
+
+  @override
+  Future<ApiResult<TeamFollowingPageModel>> getTeamFollowers(
+    String teamId,
+  ) async {
+    try {
+      return ApiResult.success(await teamsApiService.getTeamFollowers(teamId));
     } catch (e, st) {
       return ApiResult.failure(ApiFailureMapper.map(e, st));
     }

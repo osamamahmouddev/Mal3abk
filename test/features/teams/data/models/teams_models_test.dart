@@ -104,6 +104,70 @@ void main() {
   });
 
   group('server payloads parse', () {
+    test('team social summary includes visibility and follower count', () {
+      final summary = TeamSummaryModel.fromJson({
+        'id': 't1',
+        'name': 'Stars',
+        'city': 'Cairo',
+        'governorate': 'Cairo',
+        'captainId': 'captain',
+        'memberCount': 5,
+        'rating': 1400,
+        'matchesPlayed': 3,
+        'isRecruiting': true,
+        'isOpenForChallenges': true,
+        'myRole': 1,
+        'isPublic': true,
+      });
+      expect(summary.isPublic, isTrue);
+
+      final profile = TeamProfileModel.fromJson({
+        'id': 't1',
+        'name': 'Stars',
+        'city': 'Cairo',
+        'governorate': 'Cairo',
+        'captainId': 'captain',
+        'isPublic': true,
+        'isRecruiting': true,
+        'isOpenForChallenges': true,
+        'canBeChallenged': true,
+        'isCallerMember': false,
+        'stats': {
+          'matchesPlayed': 0,
+          'wins': 0,
+          'draws': 0,
+          'losses': 0,
+          'goalsFor': 0,
+          'goalsAgainst': 0,
+          'goalDifference': 0,
+          'winPercentage': 0,
+          'rating': 1500,
+          'rank': 1,
+        },
+        'followerTeamCount': 9,
+      });
+      expect(profile.followerTeamCount, 9);
+    });
+
+    test('my team summary reads its district for discovery defaults', () {
+      final summary = TeamSummaryModel.fromJson({
+        'id': 't1',
+        'name': 'Stars',
+        'city': 'Cairo',
+        'governorate': 'Cairo',
+        'district': 'Helwan',
+        'captainId': 'captain',
+        'memberCount': 5,
+        'rating': 1400,
+        'matchesPlayed': 3,
+        'isRecruiting': true,
+        'isOpenForChallenges': true,
+      });
+
+      expect(summary.district, 'Helwan');
+      expect(summary.toJson()['district'], 'Helwan');
+    });
+
     test('team detail from create / accept', () {
       final d = TeamDetailModel.fromJson({
         'id': 'a7718a77-13bd-4616-a18d-4629c008d240',

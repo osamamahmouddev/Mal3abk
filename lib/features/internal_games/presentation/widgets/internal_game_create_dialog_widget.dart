@@ -22,7 +22,7 @@ class InternalGameCreateDialogWidget extends StatelessWidget {
         context: context,
         barrierDismissible: true,
         barrierLabel: 'internal_games.create'.tr(context: context),
-        barrierColor: AppColors.brandNavy.withValues(alpha: 0.55),
+        barrierColor: AppColors.brandSurface.withValues(alpha: 0.55),
         transitionDuration: AppAnimations.duration(context, AppAnimations.slow),
         pageBuilder: (context, animation, secondaryAnimation) =>
             BlocProvider<InternalGameFormCubit>(

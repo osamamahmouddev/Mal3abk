@@ -45,6 +45,8 @@ TeamProfileModel _$TeamProfileModelFromJson(
       ? null
       : TacticsBoardModel.fromJson(json['tactics'] as Map<String, dynamic>),
   pendingInviteCode: json['pendingInviteCode'] as String?,
+  isFollowedByCallerTeams: json['isFollowedByCallerTeams'] as bool? ?? false,
+  followerTeamCount: (json['followerTeamCount'] as num?)?.toInt() ?? 0,
 );
 
 Map<String, dynamic> _$TeamProfileModelToJson(TeamProfileModel instance) =>
@@ -71,4 +73,6 @@ Map<String, dynamic> _$TeamProfileModelToJson(TeamProfileModel instance) =>
       'upcomingMatches': instance.upcomingMatches,
       'tactics': instance.tactics,
       'pendingInviteCode': instance.pendingInviteCode,
+      'isFollowedByCallerTeams': instance.isFollowedByCallerTeams,
+      'followerTeamCount': instance.followerTeamCount,
     };

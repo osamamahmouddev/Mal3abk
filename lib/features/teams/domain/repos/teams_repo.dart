@@ -16,6 +16,9 @@ import '../../data/models/captaincy_offer_model.dart';
 import '../../data/models/update_team_settings_request_body.dart';
 import '../../data/models/update_team_profile_request_body.dart';
 import '../../data/models/team_discovery_filters.dart';
+import '../../data/models/team_following_page_model.dart';
+import '../../data/models/team_story_model.dart';
+import '../../data/models/team_stories_page_model.dart';
 
 abstract class TeamsRepo {
   Future<ApiResult<List<TeamSummaryModel>>> getMyTeams();
@@ -33,6 +36,18 @@ abstract class TeamsRepo {
   });
   Future<ApiResult<TeamDetailModel>> getTeam(String teamId);
   Future<ApiResult<TeamProfileModel>> getTeamProfile(String teamId);
+  Future<ApiResult<TeamStoriesPageModel>> getActiveTeamStories();
+  Future<ApiResult<TeamStoriesPageModel>> getTeamStories(String teamId);
+  Future<ApiResult<String>> uploadTeamStory(Uint8List bytes);
+  Future<ApiResult<TeamStoryModel>> createTeamStory(
+    String teamId,
+    String mediaId,
+  );
+  Future<ApiResult<void>> removeTeamStory(String teamId, String storyId);
+  Future<ApiResult<void>> followTeam(String targetTeamId);
+  Future<ApiResult<void>> unfollowTeam(String targetTeamId);
+  Future<ApiResult<TeamFollowingPageModel>> getFollowedTeams();
+  Future<ApiResult<TeamFollowingPageModel>> getTeamFollowers(String teamId);
   Future<ApiResult<void>> submitFairPlayReport(
     String reportedTeamId, {
     required String reporterTeamId,

@@ -32,7 +32,7 @@ class FootballMotionDemoScreen extends StatelessWidget {
           child: ScoreboardFlip(
             value: '03:02',
             style: AppTextStyles.font24Bold.copyWith(color: AppColors.white),
-            tileColor: AppColors.brandNavy,
+            tileColor: AppColors.brandSurface,
           ),
         ),
         hSpace(16),

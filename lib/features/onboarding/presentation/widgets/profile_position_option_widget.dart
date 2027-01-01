@@ -39,7 +39,7 @@ class ProfilePositionOptionWidget extends StatelessWidget {
         curve: AppAnimations.standard,
         decoration: BoxDecoration(
           color: isSelected
-              ? (isDark ? colorScheme.primary : AppColors.brandNavy)
+              ? (isDark ? colorScheme.primary : AppColors.brandSurface)
               : (isDark
                     ? colorScheme.surfaceContainerHighest
                     : AppColors.white),

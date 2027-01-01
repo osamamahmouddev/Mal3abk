@@ -48,7 +48,7 @@ class WelcomeLanguageToggleWidget extends StatelessWidget {
                   label,
                   style: AppTextStyles.font12Bold.copyWith(
                     color: code == current
-                        ? AppColors.brandNavy
+                        ? AppColors.brandSurface
                         : AppColors.white,
                   ),
                 ),

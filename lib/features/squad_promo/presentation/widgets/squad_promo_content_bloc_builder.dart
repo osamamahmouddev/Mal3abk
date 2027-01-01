@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/app/app_spaces.dart';
-import '../../../../core/widgets/custom_card_widget.dart';
+import 'squad_promo_no_teams_widget.dart';
+import 'squad_promo_skeleton_widget.dart';
 import '../cubit/squad_promo_cubit.dart';
 import '../cubit/squad_promo_state.dart';
 import 'squad_promo_invite_card_widget.dart';
@@ -20,7 +21,7 @@ class SquadPromoContentBlocBuilder extends StatelessWidget {
     return BlocBuilder<SquadPromoCubit, SquadPromoState>(
       builder: (context, state) => switch (state) {
         SquadPromoInitial() ||
-        SquadPromoLoading() => const Center(child: CircularProgressIndicator()),
+        SquadPromoLoading() => const SquadPromoSkeletonWidget(),
         SquadPromoError(:final message) => Center(
           child: Text(message.tr(context: context)),
         ),
@@ -32,9 +33,7 @@ class SquadPromoContentBlocBuilder extends StatelessWidget {
           :final message,
         ) =>
           teams.isEmpty
-              ? CustomCardWidget(
-                  child: Text('squad_promo.no_teams'.tr(context: context)),
-                )
+              ? const SquadPromoNoTeamsWidget()
               : Column(
                   children: [
                     SquadPromoTeamPickerWidget(
@@ -44,12 +43,14 @@ class SquadPromoContentBlocBuilder extends StatelessWidget {
                     if (status != null) ...[
                       hSpace(12),
                       SquadPromoProgressCardWidget(status: status),
-                      hSpace(12),
-                      SquadPromoInviteCardWidget(
-                        code: invite?.code,
-                        shareBaseUrl: shareBaseUrl,
-                        message: message,
-                      ),
+                      if (status.featureEnabled) ...[
+                        hSpace(12),
+                        SquadPromoInviteCardWidget(
+                          code: invite?.code,
+                          shareBaseUrl: shareBaseUrl,
+                          message: message,
+                        ),
+                      ],
                     ],
                   ],
                 ),

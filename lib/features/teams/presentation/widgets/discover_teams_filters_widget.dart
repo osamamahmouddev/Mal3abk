@@ -15,7 +15,7 @@ import '../../../reference/presentation/widgets/governorate_area_picker_bloc_bui
 import '../../data/models/team_discovery_filters.dart';
 import '../../../../core/styles/app_icons.dart';
 
-class DiscoverTeamsFiltersWidget extends StatelessWidget {
+class DiscoverTeamsFiltersWidget extends StatefulWidget {
   const DiscoverTeamsFiltersWidget({
     required this.filters,
     required this.onApply,
@@ -26,17 +26,91 @@ class DiscoverTeamsFiltersWidget extends StatelessWidget {
   final ValueChanged<TeamDiscoveryFilters> onApply;
 
   @override
+  State<DiscoverTeamsFiltersWidget> createState() =>
+      _DiscoverTeamsFiltersWidgetState();
+}
+
+class _DiscoverTeamsFiltersWidgetState extends State<DiscoverTeamsFiltersWidget>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _shakeController;
+  late final Animation<double> _shakeAngle;
+
+  @override
+  void initState() {
+    super.initState();
+    _shakeController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 2600),
+    );
+    _shakeAngle = TweenSequence<double>([
+      TweenSequenceItem(tween: ConstantTween(0), weight: 86),
+      TweenSequenceItem(tween: Tween(begin: 0, end: -0.11), weight: 3),
+      TweenSequenceItem(tween: Tween(begin: -0.11, end: 0.1), weight: 4),
+      TweenSequenceItem(tween: Tween(begin: 0.1, end: -0.06), weight: 3),
+      TweenSequenceItem(tween: Tween(begin: -0.06, end: 0), weight: 4),
+    ]).animate(_shakeController);
+    if (widget.filters.hasValues) _shakeController.repeat();
+  }
+
+  @override
+  void didUpdateWidget(covariant DiscoverTeamsFiltersWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.filters.hasValues == widget.filters.hasValues) return;
+    if (widget.filters.hasValues) {
+      _shakeController.repeat();
+    } else {
+      _shakeController.stop();
+      _shakeController.value = 0;
+    }
+  }
+
+  @override
+  void dispose() {
+    _shakeController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final tooltip = 'teams.list.filters'.tr(context: context);
+    final isActive = widget.filters.hasValues;
+    final colors = Theme.of(context).colorScheme;
     return IconButton(
       tooltip: tooltip,
-      icon: const Icon(AppIcons.tuneRounded),
+      icon: AnimatedBuilder(
+        animation: _shakeAngle,
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Icon(AppIcons.tuneRounded, size: 20.r),
+            if (isActive)
+              PositionedDirectional(
+                top: -5.h,
+                end: -6.w,
+                child: Container(
+                  width: 9.r,
+                  height: 9.r,
+                  decoration: BoxDecoration(
+                    color: colors.onPrimary,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: colors.primary, width: 1.5.r),
+                  ),
+                ),
+              ),
+          ],
+        ),
+        builder: (context, child) =>
+            Transform.rotate(angle: _shakeAngle.value, child: child),
+      ),
       style: IconButton.styleFrom(
         minimumSize: Size(48.w, 44.h),
         padding: EdgeInsets.zero,
-        backgroundColor: AppColors.cardBackground,
-        foregroundColor: AppColors.navyText,
-        side: BorderSide(color: AppColors.borderInput),
+        backgroundColor: isActive ? colors.primary : colors.surface,
+        foregroundColor: isActive ? colors.onPrimary : colors.onSurface,
+        side: BorderSide(
+          color: isActive ? colors.primary : colors.outlineVariant,
+          width: isActive ? 1.5.r : 1.r,
+        ),
         shape: const StadiumBorder(),
       ),
       onPressed: () async {
@@ -46,13 +120,13 @@ class DiscoverTeamsFiltersWidget extends StatelessWidget {
           isScrollControlled: true,
           showDragHandle: false,
           backgroundColor: AppColors.transparent,
-          barrierColor: AppColors.brandNavy.withValues(alpha: 0.48),
+          barrierColor: AppColors.brandSurface.withValues(alpha: 0.48),
           builder: (_) => BlocProvider.value(
             value: context.read<GovernoratesCubit>(),
-            child: DiscoverTeamsFilterSheet(initialFilters: filters),
+            child: DiscoverTeamsFilterSheet(initialFilters: widget.filters),
           ),
         );
-        if (result != null) onApply(result);
+        if (result != null) widget.onApply(result);
       },
     );
   }

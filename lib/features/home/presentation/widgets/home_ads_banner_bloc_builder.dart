@@ -126,7 +126,7 @@ class HomeAdBannerCardWidget extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       child: Material(
-        color: AppColors.brandNavy,
+        color: AppColors.brandSurface,
         clipBehavior: Clip.antiAlias,
         borderRadius: BorderRadius.circular(22.r),
         child: InkWell(

@@ -33,7 +33,7 @@ class LoginScreen extends HookWidget {
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: AnnotatedRegion<SystemUiOverlayStyle>(
         value: SystemUiOverlayStyle(
-          statusBarColor: AppColors.brandNavy,
+          statusBarColor: AppColors.brandSurface,
           statusBarIconBrightness: Brightness.light,
           statusBarBrightness: Brightness.dark,
           systemNavigationBarColor: Theme.of(context).scaffoldBackgroundColor,
@@ -54,7 +54,7 @@ class LoginScreen extends HookWidget {
                     height: 270.h,
                     child: Container(
                       decoration: BoxDecoration(
-                        color: AppColors.brandNavy,
+                        color: AppColors.brandSurface,
                         borderRadius: BorderRadius.vertical(
                           bottom: Radius.circular(32.r),
                         ),

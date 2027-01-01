@@ -32,7 +32,7 @@ class AppStateScreen extends StatelessWidget {
     canPop: false,
     child: Scaffold(
       backgroundColor: mode == AppStateScreenMode.splash
-          ? AppColors.brandPrimaryDark
+          ? AppColors.brandSurfaceDeep
           : AppColors.pageBackground,
       body: SafeArea(
         child: AppStateContent(

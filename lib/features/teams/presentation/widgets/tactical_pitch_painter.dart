@@ -5,7 +5,9 @@ import '../../../../core/styles/app_colors.dart';
 /// Top-down pitch: stripes, touchlines, halfway line, centre circle, both
 /// penalty and goal areas, penalty spots and goals. Own goal at the bottom.
 class TacticalPitchPainter extends CustomPainter {
-  const TacticalPitchPainter();
+  const TacticalPitchPainter({this.isDark = false});
+
+  final bool isDark;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -16,12 +18,16 @@ class TacticalPitchPainter extends CustomPainter {
       canvas.drawRect(
         Rect.fromLTWH(0, h / stripes * i, w, h / stripes),
         Paint()
-          ..color = i.isEven ? AppColors.pitchGreen : AppColors.pitchGreenDark,
+          ..color = isDark
+              ? (i.isEven ? AppColors.darkPitchBase : AppColors.darkPitchStripe)
+              : (i.isEven ? AppColors.pitchGreen : AppColors.pitchGreenDark),
       );
     }
 
     final line = Paint()
-      ..color = AppColors.white.withValues(alpha: 0.8)
+      ..color = (isDark ? AppColors.darkPitchLine : AppColors.white).withValues(
+        alpha: isDark ? 0.76 : 0.8,
+      )
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2;
     final spot = Paint()..color = AppColors.white.withValues(alpha: 0.8);
@@ -67,5 +73,6 @@ class TacticalPitchPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant TacticalPitchPainter oldDelegate) => false;
+  bool shouldRepaint(covariant TacticalPitchPainter oldDelegate) =>
+      oldDelegate.isDark != isDark;
 }

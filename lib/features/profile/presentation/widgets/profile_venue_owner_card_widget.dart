@@ -48,7 +48,7 @@ class ProfileVenueOwnerCardWidget extends StatelessWidget {
               child: Icon(
                 AppIcons.stadiumRounded,
                 size: 26.sp,
-                color: AppColors.brandNavy,
+                color: AppColors.brandSurface,
               ),
             ),
             hSpace(12),

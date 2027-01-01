@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:mal3abk/core/config/env_config.dart';
+import 'package:mal3abk/core/di/service_locator.dart';
 import 'package:mal3abk/features/teams/data/models/team_discovery_model.dart';
 import 'package:mal3abk/features/teams/presentation/widgets/discover_team_card_widget.dart';
 import 'package:mal3abk/features/reference/domain/repos/reference_repo.dart';
@@ -11,6 +14,21 @@ import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class MockReferenceRepo extends Mock implements ReferenceRepo {}
+
+class _FakeEnvConfig implements EnvConfig {
+  const _FakeEnvConfig();
+
+  @override
+  String get baseUrl => 'https://api.malabak.app';
+  @override
+  String get envName => 'test';
+  @override
+  bool get isDebug => true;
+  @override
+  String get turnstileToken => '';
+  @override
+  bool get useFirebasePhoneAuth => false;
+}
 
 void main() {
   setUpAll(() async {
@@ -21,6 +39,9 @@ void main() {
   testWidgets('English team card wraps recent form on a narrow screen', (
     tester,
   ) async {
+    await sl.reset();
+    sl.registerSingleton<EnvConfig>(const _FakeEnvConfig());
+    addTearDown(sl.reset);
     tester.view.physicalSize = const Size(320, 700);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -29,6 +50,7 @@ void main() {
       team: TeamDiscoveryModel(
         id: 'team-1',
         name: 'Long English Football Team Name',
+        logoUrl: '/api/v1/media/team-logo/medium',
         city: 'Cairo',
         governorate: 'Cairo',
         rating: 1200,
@@ -40,6 +62,8 @@ void main() {
         lastFiveResults: ['win', 'loss', 'draw', 'win', 'loss'],
       ),
       isMyTeam: false,
+      hasActiveStory: true,
+      storyPreviewUrl: 'https://cdn.mal3abk.app/team-stories/story.webp',
     );
 
     await tester.pumpWidget(
@@ -82,6 +106,25 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(DiscoverTeamCardWidget), findsOneWidget);
+    expect(find.byTooltip('Team has an active story'), findsOneWidget);
+    expect(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is CachedNetworkImage &&
+            widget.imageUrl ==
+                'https://cdn.mal3abk.app/team-stories/story.webp',
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is CachedNetworkImage &&
+            widget.imageUrl ==
+                'https://api.malabak.app/api/v1/media/team-logo/medium',
+      ),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
   });
 }

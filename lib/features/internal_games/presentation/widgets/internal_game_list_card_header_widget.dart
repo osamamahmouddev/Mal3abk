@@ -26,7 +26,7 @@ class InternalGameListCardHeaderWidget extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 9.h),
       decoration: BoxDecoration(
-        color: isDark ? colorScheme.primaryContainer : AppColors.brandNavy,
+        color: isDark ? colorScheme.primaryContainer : AppColors.brandSurface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(22.r)),
       ),
       child: Row(

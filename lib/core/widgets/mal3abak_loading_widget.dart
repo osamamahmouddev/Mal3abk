@@ -58,7 +58,10 @@ class _Mal3abakLoadingWidgetState extends State<Mal3abakLoadingWidget>
   Widget build(BuildContext context) {
     final ball = TickerMode(
       enabled: !reducedMotion,
-      child: SpinningBallWidget(size: 16.r, patternColor: AppColors.brandNavy),
+      child: SpinningBallWidget(
+        size: 16.r,
+        patternColor: AppColors.brandSurface,
+      ),
     );
 
     if (!widget.horizontalMovement) {

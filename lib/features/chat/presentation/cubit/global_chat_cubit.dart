@@ -8,6 +8,7 @@ import '../../data/apis/chat_api_service.dart';
 import '../../data/models/chat_message_model.dart';
 import '../../data/models/report_chat_message_request.dart';
 import '../../data/models/send_chat_message_request.dart';
+import '../../domain/use_cases/contains_chat_link_use_case.dart';
 
 class GlobalChatState {
   const GlobalChatState({
@@ -18,6 +19,8 @@ class GlobalChatState {
     this.isTeamMuted = false,
     this.isLoadingMore = false,
     this.hasMore = false,
+    this.canSendLinks = false,
+    this.globalPermissionsLoaded = false,
     this.replyTo,
     this.error,
     this.typingUserName,
@@ -30,6 +33,8 @@ class GlobalChatState {
   final bool isTeamMuted;
   final bool isLoadingMore;
   final bool hasMore;
+  final bool canSendLinks;
+  final bool globalPermissionsLoaded;
   final ChatMessageModel? replyTo;
   final String? error;
   final String? typingUserName;
@@ -42,6 +47,8 @@ class GlobalChatState {
     bool? isTeamMuted,
     bool? isLoadingMore,
     bool? hasMore,
+    bool? canSendLinks,
+    bool? globalPermissionsLoaded,
     ChatMessageModel? replyTo,
     bool clearReply = false,
     String? error,
@@ -56,6 +63,9 @@ class GlobalChatState {
     isTeamMuted: isTeamMuted ?? this.isTeamMuted,
     isLoadingMore: isLoadingMore ?? this.isLoadingMore,
     hasMore: hasMore ?? this.hasMore,
+    canSendLinks: canSendLinks ?? this.canSendLinks,
+    globalPermissionsLoaded:
+        globalPermissionsLoaded ?? this.globalPermissionsLoaded,
     replyTo: clearReply ? null : replyTo ?? this.replyTo,
     error: clearError ? null : error ?? this.error,
     typingUserName: clearTypingUser
@@ -99,18 +109,22 @@ class GlobalChatCubit extends Cubit<GlobalChatState>
         isLoading: true,
         isTeamMuted: false,
         hasMore: false,
+        globalPermissionsLoaded: false,
         clearError: true,
       ),
     );
     try {
       final page = await api.getGlobalMessages(pageSize: 20);
       final mute = await api.getGlobalMute();
+      final permissions = await api.getGlobalPermissions();
       final teamMute = teamId == null ? null : await api.getTeamMute(teamId);
       emitIfOpen(
         state.copyWith(
           messages: page.items.reversed.toList(),
           isLoading: false,
           isMuted: mute.isMuted,
+          canSendLinks: permissions.canSendLinks,
+          globalPermissionsLoaded: true,
           isTeamMuted: teamMute?.isMuted ?? false,
           hasMore: page.nextBeforeUtc != null && page.nextBeforeId != null,
         ),
@@ -260,6 +274,12 @@ class GlobalChatCubit extends Cubit<GlobalChatState>
   Future<void> send(String body) async {
     final text = body.trim();
     if (text.isEmpty || state.isSending) return;
+    if (!state.canSendLinks && const ContainsChatLinkUseCase().call(text)) {
+      emitIfOpen(
+        state.copyWith(error: 'chat.errors.links_require_verification'),
+      );
+      return;
+    }
     emitIfOpen(state.copyWith(isSending: true, clearError: true));
     try {
       final message = await api.sendGlobalMessage(
@@ -284,6 +304,7 @@ class GlobalChatCubit extends Cubit<GlobalChatState>
                 ),
               )
               .toList(growable: false),
+          senderIsMalabakMemberVerified: message.senderIsMalabakMemberVerified,
         ),
       );
       emitIfOpen(state.copyWith(isSending: false, clearReply: true));
@@ -319,6 +340,7 @@ class GlobalChatCubit extends Cubit<GlobalChatState>
                   ),
                 )
                 .toList(growable: false),
+            senderIsMalabakMemberVerified: update.senderIsMalabakMemberVerified,
           ),
         ],
       ),

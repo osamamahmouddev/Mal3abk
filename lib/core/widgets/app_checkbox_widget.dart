@@ -30,7 +30,12 @@ class AppCheckboxWidget extends StatelessWidget {
         scale: value ? 1 : 0,
         duration: AppMotion.medium,
         curve: AppMotion.emphasized,
-        child: Icon(AppIcons.checkRounded, size: 16.r, color: AppColors.white),
+        child: Icon(
+          AppIcons.checkRounded,
+          size: 16.r,
+          color: AppColors.white,
+          textDirection: TextDirection.ltr,
+        ),
       ),
     );
   }

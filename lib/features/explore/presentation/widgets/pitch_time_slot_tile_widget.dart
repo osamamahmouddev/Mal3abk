@@ -212,7 +212,7 @@ class _PitchTimeSlotTileWidgetState extends State<PitchTimeSlotTileWidget>
               boxShadow: selected
                   ? [
                       BoxShadow(
-                        color: AppColors.brandNavy.withValues(alpha: 0.28),
+                        color: AppColors.brandSurface.withValues(alpha: 0.28),
                         blurRadius: 14.r,
                         offset: Offset(0, 6.h),
                       ),
