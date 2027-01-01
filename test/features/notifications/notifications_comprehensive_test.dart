@@ -278,7 +278,7 @@ void main() {
     test('19. Teams category returns soccer icon and navy color', () {
       final (icon, color) = NotificationCategoryIcon.of('Teams');
       expect(icon, isNull);
-      expect(color, AppColors.brandNavy);
+      expect(color, AppColors.navyText);
     });
 
     test('20. Security category returns shield icon and red color', () {
@@ -290,7 +290,7 @@ void main() {
     test('21. Venues category returns stadium icon and navy color', () {
       final (icon, color) = NotificationCategoryIcon.of('Venues');
       expect(icon, AppIcons.stadiumRounded);
-      expect(color, AppColors.brandNavy);
+      expect(color, AppColors.navyText);
     });
 
     test(
