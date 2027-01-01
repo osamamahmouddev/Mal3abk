@@ -151,4 +151,83 @@ void main() {
       expect(current.invite, isNull);
     },
   );
+
+  test('refreshing keeps the chosen team and its link', () async {
+    const other = TeamSummaryModel(
+      id: 'team-2',
+      name: 'Other',
+      city: 'Cairo',
+      governorate: 'Cairo',
+      captainId: 'p2',
+      memberCount: 1,
+      rating: 0,
+      matchesPlayed: 0,
+      isRecruiting: false,
+      isOpenForChallenges: false,
+    );
+    when(
+      () => teamsRepo.getMyTeams(),
+    ).thenAnswer((_) async => const ApiResult.success([team, other]));
+    when(
+      () => getStatus(any()),
+    ).thenAnswer((_) async => const ApiResult.success(status));
+    when(() => createInvite('team-2')).thenAnswer(
+      (_) async => const ApiResult.success(
+        SquadPromoInviteModel(inviteId: 'i', code: 'LINK'),
+      ),
+    );
+    await cubit.load();
+    await cubit.selectTeam('team-2');
+    await cubit.createInvite();
+
+    await cubit.refresh();
+
+    final current = cubit.state as SquadPromoTeamsLoaded;
+    expect(current.selectedTeamId, 'team-2');
+    expect(current.invite?.code, 'LINK');
+    expect(current.status, status);
+  });
+
+  test('progress that did not load can be tried again', () async {
+    when(
+      () => teamsRepo.getMyTeams(),
+    ).thenAnswer((_) async => const ApiResult.success([team]));
+    when(() => getStatus('team-1')).thenAnswer(
+      (_) async =>
+          const ApiResult.failure(AppApiFailure(message: 'errors.network')),
+    );
+    await cubit.load();
+    final failed = cubit.state as SquadPromoTeamsLoaded;
+    expect(failed.status, isNull);
+    expect(failed.message, 'errors.network');
+
+    when(
+      () => getStatus('team-1'),
+    ).thenAnswer((_) async => const ApiResult.success(status));
+    await cubit.refresh();
+
+    final current = cubit.state as SquadPromoTeamsLoaded;
+    expect(current.status, status);
+    expect(current.message, isNull);
+  });
+
+  test('a double tap asks for one link', () async {
+    when(
+      () => teamsRepo.getMyTeams(),
+    ).thenAnswer((_) async => const ApiResult.success([team]));
+    when(
+      () => getStatus('team-1'),
+    ).thenAnswer((_) async => const ApiResult.success(status));
+    when(() => createInvite('team-1')).thenAnswer(
+      (_) async => const ApiResult.success(
+        SquadPromoInviteModel(inviteId: 'i', code: 'LINK'),
+      ),
+    );
+    await cubit.load();
+
+    await Future.wait([cubit.createInvite(), cubit.createInvite()]);
+
+    verify(() => createInvite('team-1')).called(1);
+    expect((cubit.state as SquadPromoTeamsLoaded).isCreatingInvite, isFalse);
+  });
 }

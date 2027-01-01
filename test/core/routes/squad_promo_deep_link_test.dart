@@ -19,13 +19,26 @@ void main() {
       );
     });
 
+    test('accepts the bare path Android hands over on a cold start', () {
+      expect(SquadPromoDeepLink.codeFrom('/squad-promo/$code'), code);
+    });
+
+    test('shares a link on the API host', () {
+      expect(
+        SquadPromoDeepLink.share('https://api.example.test/', code),
+        'https://api.example.test/squad-promo/$code',
+      );
+    });
+
     test('rejects untrusted hosts, wrong paths and malformed codes', () {
       expect(
         SquadPromoDeepLink.codeFrom('https://evil.test/squad-promo/$code'),
         isNull,
       );
       expect(
-        SquadPromoDeepLink.codeFrom('malabak-staging://elsewhere/squad-promo/$code'),
+        SquadPromoDeepLink.codeFrom(
+          'malabak-staging://elsewhere/squad-promo/$code',
+        ),
         isNull,
       );
       expect(

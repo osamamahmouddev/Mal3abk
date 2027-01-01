@@ -1,15 +1,25 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mal3abk/core/local_storage/pending_squad_promo_attribution.dart';
 import 'package:mal3abk/core/routes/routes.dart';
 import 'package:mal3abk/features/booking/data/models/create_booking_response_model.dart';
 import 'package:mal3abk/features/chat/presentation/screens/chat_settings_args.dart';
 import 'package:mal3abk/features/explore/data/models/explore_filter_model.dart';
+import 'package:mal3abk/features/explore/presentation/cubit/pitch_booking_cubit.dart';
 import 'package:mal3abk/features/explore/presentation/screens/pitch_and_time_screen.dart';
+import 'package:mal3abk/features/explore/presentation/widgets/pitch_and_time_loaded_widget.dart';
 import 'package:mal3abk/features/home/presentation/screens/home_screen.dart';
 import 'package:mal3abk/features/main_shell/presentation/widgets/main_shell_scope_widget.dart';
 import 'package:mal3abk/features/matches/data/models/match_details_model.dart';
 import 'package:mal3abk/features/matches/data/models/match_model.dart';
 import 'package:mal3abk/features/notifications/data/models/notification_model.dart';
+import 'package:mal3abk/features/squad_promo/presentation/cubit/squad_promo_cubit.dart';
+import 'package:mal3abk/features/squad_promo/presentation/widgets/squad_promo_booking_card_widget.dart';
+import 'package:mal3abk/features/squad_promo/presentation/widgets/squad_promo_content_bloc_builder.dart';
+import 'package:mal3abk/features/squad_promo/presentation/widgets/squad_promo_share_actions_widget.dart';
 import 'package:mal3abk/features/teams/data/models/team_profile_model.dart';
 import 'package:mal3abk/features/teams/data/models/team_summary_model.dart';
 
@@ -27,6 +37,7 @@ void main() {
   });
 
   const tall = 2600.0;
+  const squadCode = '0123456789ABCDEF0123456789ABCDEF';
 
   void screenTest(
     ScreenDevice device,
@@ -106,6 +117,7 @@ void main() {
           ('player_profile', AppRoutes.playerProfile, 'u2'),
           ('notifications', AppRoutes.notifications, null),
           ('settings', AppRoutes.settings, null),
+          ('squad_promo', AppRoutes.squadPromo, null),
         ]) {
           screenTest(
             device,
@@ -155,6 +167,7 @@ void main() {
         ('create_team', AppRoutes.createTeam, null),
         ('join_team', AppRoutes.joinTeamByCode, null),
         ('join_team_code', AppRoutes.joinTeamByCode, 'ABC234'),
+        ('join_squad_link', AppRoutes.joinTeamByCode, squadCode),
         (
           'chat_settings',
           AppRoutes.chatSettings,
@@ -200,6 +213,78 @@ void main() {
             arguments: args,
             tall: tall,
           ),
+        );
+      }
+
+      screenTest(device, 'squad_login', fixtures, (tester) async {
+        PendingSquadPromoAttribution.capture(squadCode);
+        addTearDown(PendingSquadPromoAttribution.clear);
+        await ScreenHarness.open(
+          tester,
+          device,
+          routeName: AppRoutes.login,
+          tall: tall,
+        );
+      });
+
+      for (final status in ['available', 'consumed', 'feature_disabled']) {
+        screenTest(
+          device,
+          'squad_promo_$status',
+          PlayerApiFixtures(squadStatus: status),
+          (tester) => ScreenHarness.open(
+            tester,
+            device,
+            routeName: AppRoutes.squadPromo,
+            tall: tall,
+          ),
+        );
+      }
+
+      screenTest(device, 'squad_promo_link', fixtures, (tester) async {
+        await ScreenHarness.open(
+          tester,
+          device,
+          routeName: AppRoutes.squadPromo,
+          tall: tall,
+        );
+        final context = tester.element(
+          find.byType(SquadPromoContentBlocBuilder),
+        );
+        unawaited(context.read<SquadPromoCubit>().createInvite());
+        await ScreenHarness.settle(tester);
+        expect(find.byType(SquadPromoShareActionsWidget), findsOneWidget);
+      });
+
+      for (final status in ['in_progress', 'available']) {
+        screenTest(
+          device,
+          'booking_review_squad_$status',
+          PlayerApiFixtures(squadStatus: status),
+          (tester) async {
+            await ScreenHarness.open(
+              tester,
+              device,
+              routeName: AppRoutes.pitchAndTime,
+              arguments: const PitchAndTimeArgs(
+                venueId: 'v1',
+                venueName: 'ملعب النجوم',
+              ),
+              tall: tall,
+            );
+            final context = tester.element(
+              find.byType(PitchAndTimeLoadedWidget),
+            );
+            Navigator.of(context).pushNamed(
+              AppRoutes.bookingReview,
+              arguments: context.read<PitchBookingCubit>(),
+            );
+            await ScreenHarness.settle(tester);
+            expect(
+              find.byType(SquadPromoBookingCardWidget),
+              status == 'available' ? findsOneWidget : findsNothing,
+            );
+          },
         );
       }
 

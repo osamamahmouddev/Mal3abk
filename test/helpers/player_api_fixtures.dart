@@ -7,12 +7,19 @@ import 'venue_api_fixtures.dart';
 /// API answers for the player screens: long names, big numbers and every
 /// booking and match status, or no data at all with [isEmpty].
 class PlayerApiFixtures {
-  const PlayerApiFixtures({this.isEmpty = false, this.bookingStatus = 5});
+  const PlayerApiFixtures({
+    this.isEmpty = false,
+    this.bookingStatus = 5,
+    this.squadStatus = 'in_progress',
+  });
 
   final bool isEmpty;
 
   /// Status of the booking the details screen opens.
   final int bookingStatus;
+
+  /// How far the squad promo of every team got.
+  final String squadStatus;
 
   static const _longVenue = 'ملاعب نادي الشرقية الرياضي الاجتماعي الكبرى';
   static const _longPlayer = 'عبد الرحمن محمد عبد اللطيف الشرقاوي';
@@ -273,6 +280,7 @@ class PlayerApiFixtures {
   };
 
   Object? _get(String p, Map<String, dynamic> query) {
+    if (p.endsWith('/squad-promo/status')) return _squadPromo();
     if (p.endsWith('/internal-games')) {
       return {
         'items': _some([for (var i = 0; i < 3; i++) _internalGame(i)]),
@@ -654,7 +662,7 @@ class PlayerApiFixtures {
   ResponseBody respond(RequestOptions options) {
     final body = options.method == 'GET'
         ? _get(options.path, options.queryParameters)
-        : _post(options.path);
+        : _post(options.path, options.data);
     if (body != null) {
       return ResponseBody.fromString(
         jsonEncode(body),
@@ -670,7 +678,24 @@ class PlayerApiFixtures {
     return shared;
   }
 
-  Object? _post(String p) {
+  Map<String, Object?> _squadPromo() => {
+    'status': squadStatus,
+    'reasonCode': squadStatus,
+    'featureEnabled': squadStatus != 'feature_disabled',
+    'isQualified': squadStatus == 'available' || squadStatus == 'consumed',
+    'canRedeem': squadStatus == 'available',
+    'activeTeamMembers': squadStatus == 'in_progress' ? 3 : 12,
+    'requiredTeamMembers': 5,
+    'attributedActiveMembers': squadStatus == 'in_progress' ? 2 : 4,
+    'requiredAttributedMembers': 4,
+    'discountPercent': 15,
+  };
+
+  Object? _post(String p, Object? data) {
+    if (p.endsWith('/squad-promo/invite')) {
+      return {'inviteId': 'i1', 'code': '0123456789ABCDEF0123456789ABCDEF'};
+    }
+    final usesSquadPromo = data is Map && data['squadPromoTeamId'] != null;
     if (p == '/api/v1/bookings/quote') {
       return {
         'quoteToken': 'q',
@@ -679,9 +704,13 @@ class PlayerApiFixtures {
         'subtotal': 1250.0,
         'discount': 150.0,
         'fees': 0,
-        'total': 1100.0,
+        if (usesSquadPromo) ...{
+          'squadPromoDiscount': 165.0,
+          'squadPromoTeamId': 't1',
+        },
+        'total': usesSquadPromo ? 935.0 : 1100.0,
         'deposit': 400.0,
-        'remainingBalance': 700.0,
+        'remainingBalance': usesSquadPromo ? 535.0 : 700.0,
         'subjectToConfirmation': true,
         'confirmationNote': 'الحجز بيتأكد بعد مراجعة إيصال العربون.',
         'policySummary': [
@@ -689,7 +718,7 @@ class PlayerApiFixtures {
           'لو اتأخرت أكتر من ١٥ دقيقة الملعب ممكن يلغي الحجز.',
         ],
         'onlineDepositAmount': 400.0,
-        'venuePayAmount': 700.0,
+        'venuePayAmount': usesSquadPromo ? 535.0 : 700.0,
       };
     }
     return null;
