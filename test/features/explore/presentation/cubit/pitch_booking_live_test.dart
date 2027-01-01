@@ -5,9 +5,11 @@ import 'package:mal3abk/core/network/api_result.dart';
 import 'package:mal3abk/core/network/app_api_failure.dart';
 import 'package:mal3abk/core/services/realtime_service.dart';
 import 'package:mal3abk/core/utils/cairo_time.dart';
+import 'package:mal3abk/features/booking/data/models/booking_status.dart';
 import 'package:mal3abk/features/booking/data/models/booking_quote_request_body.dart';
 import 'package:mal3abk/features/booking/data/models/booking_quote_response_model.dart';
 import 'package:mal3abk/features/booking/data/models/create_booking_request_body.dart';
+import 'package:mal3abk/features/booking/data/models/create_booking_response_model.dart';
 import 'package:mal3abk/features/booking/domain/use_cases/create_booking_use_case.dart';
 import 'package:mal3abk/features/booking/domain/use_cases/get_booking_detail_use_case.dart';
 import 'package:mal3abk/features/booking/domain/use_cases/get_booking_quote_use_case.dart';
@@ -145,6 +147,20 @@ const _quote = BookingQuoteResponseModel(
   confirmationNote: '',
 );
 
+const _booking = CreateBookingResponseModel(
+  bookingId: 'b1',
+  bookingReference: 'MLB-1',
+  venueId: _venue,
+  pitchId: _pitch,
+  startUtc: _nine,
+  endUtc: _ten,
+  status: BookingStatus.pendingDeposit,
+  holdExpiresAtUtc: '2026-11-19T12:30:00Z',
+  totalPrice: 400,
+  depositAmount: 120,
+  currency: 'EGP',
+);
+
 const _taken = AppApiFailure(
   message: 'errors.booking.slot_taken',
   code: 'Booking.SlotOverlap',
@@ -241,6 +257,29 @@ void main() {
 
       expect(askedFor(), [null, 'team-1', null]);
       expect(loaded().isQuoting, isFalse);
+    });
+
+    test('the next booking forgets the last one and its discount', () async {
+      when(() => findReward()).thenAnswer((_) async => reward);
+      await cubit.loadAvailability(_venue);
+      await cubit.prepareReview();
+      cubit.emit(loaded().copyWith(createdBooking: _booking));
+      // The booking used the squad's only discount.
+      when(() => findReward()).thenAnswer((_) async => null);
+
+      await cubit.startNextBooking();
+
+      expect(loaded().createdBooking, isNull);
+      expect(loaded().quote, isNull);
+      expect(loaded().selectedSlot, isNull);
+      expect(loaded().squadPromoReward, isNull);
+      expect(loaded().isSquadPromoUsed, isFalse);
+      verify(() => availability(_venue, any())).called(2);
+
+      await cubit.selectSlot(loaded().currentPitch!.slots.first);
+      expect(await cubit.prepareReview(), isFalse);
+      expect(askedFor().last, isNull, reason: 'no discount is asked for');
+      expect(loaded().quote, _quote);
     });
 
     test('without one the price already shown is kept', () async {

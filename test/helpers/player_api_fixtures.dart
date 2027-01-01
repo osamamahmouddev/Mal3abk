@@ -705,12 +705,12 @@ class PlayerApiFixtures {
         'discount': 150.0,
         'fees': 0,
         if (usesSquadPromo) ...{
-          'squadPromoDiscount': 165.0,
+          'squadPromoDiscount': 37.5,
           'squadPromoTeamId': 't1',
         },
-        'total': usesSquadPromo ? 935.0 : 1100.0,
+        'total': usesSquadPromo ? 1062.5 : 1100.0,
         'deposit': 400.0,
-        'remainingBalance': usesSquadPromo ? 535.0 : 700.0,
+        'remainingBalance': usesSquadPromo ? 662.5 : 700.0,
         'subjectToConfirmation': true,
         'confirmationNote': 'الحجز بيتأكد بعد مراجعة إيصال العربون.',
         'policySummary': [
@@ -718,7 +718,7 @@ class PlayerApiFixtures {
           'لو اتأخرت أكتر من ١٥ دقيقة الملعب ممكن يلغي الحجز.',
         ],
         'onlineDepositAmount': 400.0,
-        'venuePayAmount': usesSquadPromo ? 535.0 : 700.0,
+        'venuePayAmount': usesSquadPromo ? 662.5 : 700.0,
       };
     }
     return null;

@@ -280,10 +280,30 @@ void main() {
               arguments: context.read<PitchBookingCubit>(),
             );
             await ScreenHarness.settle(tester);
+            final card = find.byType(SquadPromoBookingCardWidget);
+            if (status == 'in_progress') {
+              expect(card, findsNothing);
+              return;
+            }
+            bool isUsed() =>
+                tester.widget<SquadPromoBookingCardWidget>(card).isUsed;
+            expect(isUsed(), isTrue);
             expect(
-              find.byType(SquadPromoBookingCardWidget),
-              status == 'available' ? findsOneWidget : findsNothing,
+              find.textContaining(device.locale == 'ar' ? '٣٧٫٥٠' : '37.50'),
+              findsOneWidget,
+              reason: 'the discount is shown with its piasters',
             );
+            // Anywhere on the card, not only on the switch.
+            await tester.tap(
+              find.descendant(of: card, matching: find.byType(Text)).first,
+            );
+            await ScreenHarness.settle(tester);
+            expect(isUsed(), isFalse);
+            await tester.tap(
+              find.descendant(of: card, matching: find.byType(Switch)),
+            );
+            await ScreenHarness.settle(tester);
+            expect(isUsed(), isTrue);
           },
         );
       }
