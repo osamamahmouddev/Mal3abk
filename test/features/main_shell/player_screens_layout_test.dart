@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mal3abk/core/local_storage/pending_squad_promo_attribution.dart';
 import 'package:mal3abk/core/routes/routes.dart';
+import 'package:mal3abk/features/booking/presentation/widgets/cancel_unpaid_box_widget.dart';
 import 'package:mal3abk/features/booking/data/models/create_booking_response_model.dart';
 import 'package:mal3abk/features/chat/presentation/screens/chat_settings_args.dart';
 import 'package:mal3abk/features/explore/data/models/explore_filter_model.dart';
@@ -280,6 +281,13 @@ void main() {
               arguments: context.read<PitchBookingCubit>(),
             );
             await ScreenHarness.settle(tester);
+            expect(
+              find.textContaining(
+                device.locale == 'ar' ? '٥٠٪ من العربون' : '50% of the deposit',
+              ),
+              findsOneWidget,
+              reason: "the venue's own refund rule, not a fixed text",
+            );
             final card = find.byType(SquadPromoBookingCardWidget);
             if (status == 'in_progress') {
               expect(card, findsNothing);
@@ -319,18 +327,33 @@ void main() {
         for (final (page, route) in [
           ('booking', AppRoutes.bookingDetails),
           if (status == 2) ('upload_proof', AppRoutes.uploadProof),
+          if (status == 2 || status == 5)
+            ('cancel_booking', AppRoutes.cancelBooking),
         ]) {
           screenTest(
             device,
             '${page}_$name',
             PlayerApiFixtures(bookingStatus: status),
-            (tester) => ScreenHarness.open(
-              tester,
-              device,
-              routeName: route,
-              arguments: 'b0',
-              tall: tall,
-            ),
+            (tester) async {
+              await ScreenHarness.open(
+                tester,
+                device,
+                routeName: route,
+                arguments: 'b0',
+                tall: tall,
+              );
+              if (route != AppRoutes.cancelBooking) return;
+              // Money comes back only once a deposit was sent.
+              final isPaid = status != 2;
+              expect(
+                find.byType(CancelUnpaidBoxWidget),
+                isPaid ? findsNothing : findsOneWidget,
+              );
+              expect(
+                find.text(device.locale == 'ar' ? 'هتسترد' : "You'll get back"),
+                isPaid ? findsOneWidget : findsNothing,
+              );
+            },
           );
         }
       }

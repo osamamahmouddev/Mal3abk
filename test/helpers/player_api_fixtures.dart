@@ -202,7 +202,7 @@ class PlayerApiFixtures {
     'depositValue': 30,
     'proofSubmissionWindowMinutes': 60,
     'cancellationDeadlineHours': 24,
-    'refundEligibility': 'Partial',
+    'refundEligibility': 'PartialRefund',
     'refundPercentage': 50,
     'noShowRule': 'ForfeitDeposit',
     'lateArrivalGraceMinutes': 15,
