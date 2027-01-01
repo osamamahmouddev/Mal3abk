@@ -40,12 +40,15 @@ class BookingReviewBlocBuilder extends StatelessWidget {
     // why submission is blocked and can go back deliberately.
     return SlotTakenListenerWidget(
       child: BlocConsumer<PitchBookingCubit, PitchBookingState>(
-        // A live slot update after the booking must not open its page again.
+        // Once per answer: a live slot update or the policy arriving must not
+        // open the booking's page or show the same error again.
         listenWhen: (previous, current) =>
             current is! PitchBookingLoaded ||
-            current.createdBooking == null ||
             previous is! PitchBookingLoaded ||
-            previous.createdBooking == null,
+            (current.createdBooking != null &&
+                previous.createdBooking == null) ||
+            (current.bookingError != null &&
+                current.bookingError != previous.bookingError),
         listener: (context, state) async {
           switch (state) {
             case PitchBookingLoaded(

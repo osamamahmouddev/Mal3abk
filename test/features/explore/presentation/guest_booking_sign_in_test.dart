@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -5,6 +7,7 @@ import 'package:mal3abk/core/di/service_locator.dart';
 import 'package:mal3abk/core/local_storage/auth_token_storage.dart';
 import 'package:mal3abk/core/routes/app_navigator.dart';
 import 'package:mal3abk/core/routes/routes.dart';
+import 'package:mal3abk/core/widgets/custom_bottom_modal_widget.dart';
 import 'package:mal3abk/core/widgets/login_required_bottom_sheet.dart';
 import 'package:mal3abk/features/auth/data/models/verify_otp_response_model.dart';
 import 'package:mal3abk/features/auth/presentation/cubit/verify_otp_cubit.dart';
@@ -127,6 +130,38 @@ void main() {
     await ScreenHarness.settle(tester);
     expectPricedPicker(tester);
     await expectHomeAfterBack(tester);
+  });
+
+  testWidgets('another day asks to sign in once, not twice', (tester) async {
+    await ScreenHarness.open(
+      tester,
+      ScreenDevice.phone,
+      routeName: AppRoutes.exploreList,
+    );
+    navigator().pushNamed(
+      AppRoutes.pitchAndTime,
+      arguments: const PitchAndTimeArgs(venueId: 'v1', venueName: 'النجوم'),
+    );
+    await ScreenHarness.settle(tester);
+    final sheet = find.byType(CustomBottomModalWidget, skipOffstage: false);
+    expect(sheet, findsOneWidget);
+    navigator().pop();
+    await ScreenHarness.settle(tester);
+    expect(sheet, findsNothing);
+
+    unawaited(
+      tester
+          .element(find.byType(PitchAndTimeLoadedWidget))
+          .read<PitchBookingCubit>()
+          .selectDay(2),
+    );
+    await ScreenHarness.settle(tester);
+    expect(sheet, findsOneWidget);
+    navigator().pop();
+    await ScreenHarness.settle(tester);
+    expect(sheet, findsNothing);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 5));
   });
 
   testWidgets('a guest who does not sign in keeps exploring', (tester) async {

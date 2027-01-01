@@ -246,6 +246,8 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
             // A day with nothing free must not keep the previous day's slot.
             clearSelectedSlot: initialSlot == null,
             clearQuote: true,
+            // Nor the price error of the previous day's slot.
+            clearQuoteError: true,
             isSlotsLoading: false,
           ),
         );

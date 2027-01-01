@@ -37,13 +37,11 @@ class PitchAndTimeBlocBuilder extends StatelessWidget {
   Widget build(BuildContext context) {
     final title = 'explore.slots.title'.tr(context: context);
     return BlocConsumer<PitchBookingCubit, PitchBookingState>(
-      listener: (context, state) async {
-        if (state is! PitchBookingLoaded ||
-            state.quoteError != 'errors.unauthorized') {
-          return;
-        }
-        await _promptAndRefreshQuote(context);
-      },
+      // Once per refused price: other changes keep the same error, and each
+      // would open one more sheet over the first.
+      listenWhen: (previous, current) =>
+          _needsSignIn(current) && !_needsSignIn(previous),
+      listener: (context, _) => _promptAndRefreshQuote(context),
       builder: (context, state) => switch (state) {
         PitchBookingLoaded() => SlotTakenListenerWidget(
           child: PitchAndTimeLoadedWidget(state: state, venueName: venueName),
@@ -75,6 +73,9 @@ class PitchAndTimeBlocBuilder extends StatelessWidget {
       },
     );
   }
+
+  static bool _needsSignIn(PitchBookingState state) =>
+      state is PitchBookingLoaded && state.quoteError == 'errors.unauthorized';
 
   Future<void> _promptAndRefreshQuote(BuildContext context) async {
     final cubit = context.read<PitchBookingCubit>();
