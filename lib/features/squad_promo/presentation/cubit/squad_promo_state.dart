@@ -15,6 +15,7 @@ sealed class SquadPromoState with _$SquadPromoState {
     String? selectedTeamId,
     SquadPromoStatusModel? status,
     SquadPromoInviteModel? invite,
+    @Default(false) bool isCreatingInvite,
     String? message,
   }) = SquadPromoTeamsLoaded;
   const factory SquadPromoState.error(String message) = SquadPromoError;

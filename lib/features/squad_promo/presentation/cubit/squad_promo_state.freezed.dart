@@ -125,12 +125,12 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( List<TeamSummaryModel> teams,  String? selectedTeamId,  SquadPromoStatusModel? status,  SquadPromoInviteModel? invite,  String? message)?  teamsLoaded,TResult Function( String message)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( List<TeamSummaryModel> teams,  String? selectedTeamId,  SquadPromoStatusModel? status,  SquadPromoInviteModel? invite,  bool isCreatingInvite,  String? message)?  teamsLoaded,TResult Function( String message)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case SquadPromoInitial() when initial != null:
 return initial();case SquadPromoLoading() when loading != null:
 return loading();case SquadPromoTeamsLoaded() when teamsLoaded != null:
-return teamsLoaded(_that.teams,_that.selectedTeamId,_that.status,_that.invite,_that.message);case SquadPromoError() when error != null:
+return teamsLoaded(_that.teams,_that.selectedTeamId,_that.status,_that.invite,_that.isCreatingInvite,_that.message);case SquadPromoError() when error != null:
 return error(_that.message);case _:
   return orElse();
 
@@ -149,12 +149,12 @@ return error(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( List<TeamSummaryModel> teams,  String? selectedTeamId,  SquadPromoStatusModel? status,  SquadPromoInviteModel? invite,  String? message)  teamsLoaded,required TResult Function( String message)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( List<TeamSummaryModel> teams,  String? selectedTeamId,  SquadPromoStatusModel? status,  SquadPromoInviteModel? invite,  bool isCreatingInvite,  String? message)  teamsLoaded,required TResult Function( String message)  error,}) {final _that = this;
 switch (_that) {
 case SquadPromoInitial():
 return initial();case SquadPromoLoading():
 return loading();case SquadPromoTeamsLoaded():
-return teamsLoaded(_that.teams,_that.selectedTeamId,_that.status,_that.invite,_that.message);case SquadPromoError():
+return teamsLoaded(_that.teams,_that.selectedTeamId,_that.status,_that.invite,_that.isCreatingInvite,_that.message);case SquadPromoError():
 return error(_that.message);}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -169,12 +169,12 @@ return error(_that.message);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( List<TeamSummaryModel> teams,  String? selectedTeamId,  SquadPromoStatusModel? status,  SquadPromoInviteModel? invite,  String? message)?  teamsLoaded,TResult? Function( String message)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( List<TeamSummaryModel> teams,  String? selectedTeamId,  SquadPromoStatusModel? status,  SquadPromoInviteModel? invite,  bool isCreatingInvite,  String? message)?  teamsLoaded,TResult? Function( String message)?  error,}) {final _that = this;
 switch (_that) {
 case SquadPromoInitial() when initial != null:
 return initial();case SquadPromoLoading() when loading != null:
 return loading();case SquadPromoTeamsLoaded() when teamsLoaded != null:
-return teamsLoaded(_that.teams,_that.selectedTeamId,_that.status,_that.invite,_that.message);case SquadPromoError() when error != null:
+return teamsLoaded(_that.teams,_that.selectedTeamId,_that.status,_that.invite,_that.isCreatingInvite,_that.message);case SquadPromoError() when error != null:
 return error(_that.message);case _:
   return null;
 
@@ -251,7 +251,7 @@ String toString() {
 
 
 class SquadPromoTeamsLoaded implements SquadPromoState {
-  const SquadPromoTeamsLoaded({required final  List<TeamSummaryModel> teams, this.selectedTeamId, this.status, this.invite, this.message}): _teams = teams;
+  const SquadPromoTeamsLoaded({required final  List<TeamSummaryModel> teams, this.selectedTeamId, this.status, this.invite, this.isCreatingInvite = false, this.message}): _teams = teams;
   
 
  final  List<TeamSummaryModel> _teams;
@@ -264,6 +264,7 @@ class SquadPromoTeamsLoaded implements SquadPromoState {
  final  String? selectedTeamId;
  final  SquadPromoStatusModel? status;
  final  SquadPromoInviteModel? invite;
+@JsonKey() final  bool isCreatingInvite;
  final  String? message;
 
 /// Create a copy of SquadPromoState
@@ -276,16 +277,16 @@ $SquadPromoTeamsLoadedCopyWith<SquadPromoTeamsLoaded> get copyWith => _$SquadPro
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SquadPromoTeamsLoaded&&const DeepCollectionEquality().equals(other._teams, _teams)&&(identical(other.selectedTeamId, selectedTeamId) || other.selectedTeamId == selectedTeamId)&&(identical(other.status, status) || other.status == status)&&(identical(other.invite, invite) || other.invite == invite)&&(identical(other.message, message) || other.message == message));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SquadPromoTeamsLoaded&&const DeepCollectionEquality().equals(other._teams, _teams)&&(identical(other.selectedTeamId, selectedTeamId) || other.selectedTeamId == selectedTeamId)&&(identical(other.status, status) || other.status == status)&&(identical(other.invite, invite) || other.invite == invite)&&(identical(other.isCreatingInvite, isCreatingInvite) || other.isCreatingInvite == isCreatingInvite)&&(identical(other.message, message) || other.message == message));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_teams),selectedTeamId,status,invite,message);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_teams),selectedTeamId,status,invite,isCreatingInvite,message);
 
 @override
 String toString() {
-  return 'SquadPromoState.teamsLoaded(teams: $teams, selectedTeamId: $selectedTeamId, status: $status, invite: $invite, message: $message)';
+  return 'SquadPromoState.teamsLoaded(teams: $teams, selectedTeamId: $selectedTeamId, status: $status, invite: $invite, isCreatingInvite: $isCreatingInvite, message: $message)';
 }
 
 
@@ -296,7 +297,7 @@ abstract mixin class $SquadPromoTeamsLoadedCopyWith<$Res> implements $SquadPromo
   factory $SquadPromoTeamsLoadedCopyWith(SquadPromoTeamsLoaded value, $Res Function(SquadPromoTeamsLoaded) _then) = _$SquadPromoTeamsLoadedCopyWithImpl;
 @useResult
 $Res call({
- List<TeamSummaryModel> teams, String? selectedTeamId, SquadPromoStatusModel? status, SquadPromoInviteModel? invite, String? message
+ List<TeamSummaryModel> teams, String? selectedTeamId, SquadPromoStatusModel? status, SquadPromoInviteModel? invite, bool isCreatingInvite, String? message
 });
 
 
@@ -313,13 +314,14 @@ class _$SquadPromoTeamsLoadedCopyWithImpl<$Res>
 
 /// Create a copy of SquadPromoState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? teams = null,Object? selectedTeamId = freezed,Object? status = freezed,Object? invite = freezed,Object? message = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? teams = null,Object? selectedTeamId = freezed,Object? status = freezed,Object? invite = freezed,Object? isCreatingInvite = null,Object? message = freezed,}) {
   return _then(SquadPromoTeamsLoaded(
 teams: null == teams ? _self._teams : teams // ignore: cast_nullable_to_non_nullable
 as List<TeamSummaryModel>,selectedTeamId: freezed == selectedTeamId ? _self.selectedTeamId : selectedTeamId // ignore: cast_nullable_to_non_nullable
 as String?,status: freezed == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as SquadPromoStatusModel?,invite: freezed == invite ? _self.invite : invite // ignore: cast_nullable_to_non_nullable
-as SquadPromoInviteModel?,message: freezed == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as SquadPromoInviteModel?,isCreatingInvite: null == isCreatingInvite ? _self.isCreatingInvite : isCreatingInvite // ignore: cast_nullable_to_non_nullable
+as bool,message: freezed == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }

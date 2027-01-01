@@ -71,7 +71,12 @@ abstract final class VenueFormat {
     num amount, [
     String currency = 'EGP',
   ]) {
-    final value = intl.NumberFormat.decimalPattern('en').format(amount.round());
+    // Piasters are kept: the owner checks a transfer against this amount.
+    final isWhole = (amount * 100).round() % 100 == 0;
+    final value = intl.NumberFormat(
+      isWhole ? '#,##0' : '#,##0.00',
+      'en',
+    ).format(amount);
     final text = _ar(context)
         ? value.toArabicDigits().replaceAll(',', '٬')
         : value;

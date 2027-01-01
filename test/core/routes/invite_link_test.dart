@@ -72,11 +72,16 @@ void main() {
   });
 
   group('InviteLinkObserver', () {
+    final squadCodes = <String>[];
+    setUp(squadCodes.clear);
     setUp(AppNavigator.reset);
     tearDown(AppNavigator.reset);
 
     test('takes an invite link and waits for the shell', () async {
-      final observer = InviteLinkObserver(webHosts: hosts);
+      final observer = InviteLinkObserver(
+        webHosts: hosts,
+        onSquadPromoCode: squadCodes.add,
+      );
 
       final handled = await observer.didPushRouteInformation(
         RouteInformation(uri: Uri.parse('/join/BJYFLU')),
@@ -87,8 +92,27 @@ void main() {
       expect(AppNavigator.pendingLink?.arguments, 'BJYFLU');
     });
 
+    test('hands the code of a squad link over, for sign-up first', () async {
+      const code = '0123456789ABCDEF0123456789ABCDEF';
+      final observer = InviteLinkObserver(
+        webHosts: hosts,
+        onSquadPromoCode: squadCodes.add,
+      );
+
+      final handled = await observer.didPushRouteInformation(
+        RouteInformation(uri: Uri.parse('malabak://app/squad-promo/$code')),
+      );
+
+      expect(handled, isTrue);
+      expect(squadCodes, [code]);
+      expect(AppNavigator.pendingLink, isNull);
+    });
+
     test('hands every other link on', () async {
-      final observer = InviteLinkObserver(webHosts: hosts);
+      final observer = InviteLinkObserver(
+        webHosts: hosts,
+        onSquadPromoCode: squadCodes.add,
+      );
 
       final handled = await observer.didPushRouteInformation(
         RouteInformation(uri: Uri.parse('/recover-phone?token=x')),

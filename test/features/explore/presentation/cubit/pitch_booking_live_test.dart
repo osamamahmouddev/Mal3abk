@@ -5,9 +5,11 @@ import 'package:mal3abk/core/network/api_result.dart';
 import 'package:mal3abk/core/network/app_api_failure.dart';
 import 'package:mal3abk/core/services/realtime_service.dart';
 import 'package:mal3abk/core/utils/cairo_time.dart';
+import 'package:mal3abk/features/booking/data/models/booking_status.dart';
 import 'package:mal3abk/features/booking/data/models/booking_quote_request_body.dart';
 import 'package:mal3abk/features/booking/data/models/booking_quote_response_model.dart';
 import 'package:mal3abk/features/booking/data/models/create_booking_request_body.dart';
+import 'package:mal3abk/features/booking/data/models/create_booking_response_model.dart';
 import 'package:mal3abk/features/booking/domain/use_cases/create_booking_use_case.dart';
 import 'package:mal3abk/features/booking/domain/use_cases/get_booking_detail_use_case.dart';
 import 'package:mal3abk/features/booking/domain/use_cases/get_booking_quote_use_case.dart';
@@ -17,6 +19,8 @@ import 'package:mal3abk/features/explore/domain/use_cases/get_venue_availability
 import 'package:mal3abk/features/explore/presentation/cubit/pitch_booking_cubit.dart';
 import 'package:mal3abk/features/explore/presentation/cubit/pitch_booking_state.dart';
 import 'package:mal3abk/features/squad_promo/data/models/squad_promo_status_model.dart';
+import 'package:mal3abk/features/squad_promo/data/models/squad_promo_reward_model.dart';
+import 'package:mal3abk/features/squad_promo/domain/use_cases/find_squad_promo_reward_use_case.dart';
 import 'package:mal3abk/features/squad_promo/domain/use_cases/get_squad_promo_status_use_case.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -27,6 +31,8 @@ class _MockQuote extends Mock implements GetBookingQuoteUseCase {}
 class _MockCreate extends Mock implements CreateBookingUseCase {}
 
 class _MockDetail extends Mock implements GetBookingDetailUseCase {}
+
+class _MockFindReward extends Mock implements FindSquadPromoRewardUseCase {}
 
 class _MockSquadPromoStatus extends Mock
     implements GetSquadPromoStatusUseCase {}
@@ -141,6 +147,20 @@ const _quote = BookingQuoteResponseModel(
   confirmationNote: '',
 );
 
+const _booking = CreateBookingResponseModel(
+  bookingId: 'b1',
+  bookingReference: 'MLB-1',
+  venueId: _venue,
+  pitchId: _pitch,
+  startUtc: _nine,
+  endUtc: _ten,
+  status: BookingStatus.pendingDeposit,
+  holdExpiresAtUtc: '2026-11-19T12:30:00Z',
+  totalPrice: 400,
+  depositAmount: 120,
+  currency: 'EGP',
+);
+
 const _taken = AppApiFailure(
   message: 'errors.booking.slot_taken',
   code: 'Booking.SlotOverlap',
@@ -153,6 +173,7 @@ void main() {
   late _MockCreate create;
   late _FakeRealtime realtime;
   late _MockSquadPromoStatus squadPromoStatus;
+  late _MockFindReward findReward;
   late PitchBookingCubit cubit;
 
   setUpAll(() {
@@ -176,6 +197,8 @@ void main() {
     quote = _MockQuote();
     create = _MockCreate();
     squadPromoStatus = _MockSquadPromoStatus();
+    findReward = _MockFindReward();
+    when(() => findReward()).thenAnswer((_) async => null);
     realtime = _FakeRealtime();
     when(
       () => availability(any(), any()),
@@ -189,6 +212,7 @@ void main() {
       getBookingQuoteUseCase: quote,
       createBookingUseCase: create,
       getSquadPromoStatusUseCase: squadPromoStatus,
+      findSquadPromoRewardUseCase: findReward,
       realtime: realtime,
     );
   });
@@ -201,6 +225,145 @@ void main() {
       loaded().currentPitch!.slots.firstWhere((s) => s.startUtc == start).state;
 
   Future<void> settle() => Future<void>.delayed(Duration.zero);
+
+  group('PitchBookingCubit squad discount on an ordinary booking', () {
+    const reward = SquadPromoRewardModel(
+      teamId: 'team-1',
+      teamName: 'Lions',
+      discountPercent: 15,
+    );
+
+    List<String?> askedFor() => verify(() => quote(captureAny())).captured
+        .map((b) => (b as BookingQuoteRequestBody).squadPromoTeamId)
+        .toList();
+
+    setUp(() {
+      when(
+        () => quote(any()),
+      ).thenAnswer((_) async => const ApiResult.success(_quote));
+    });
+
+    test('is used by default and can be kept for later', () async {
+      when(() => findReward()).thenAnswer((_) async => reward);
+      await cubit.loadAvailability(_venue);
+
+      expect(await cubit.prepareReview(), isTrue);
+      expect(loaded().squadPromoReward, reward);
+      expect(loaded().isSquadPromoUsed, isTrue);
+
+      await cubit.setSquadPromoUsed(false);
+      expect(loaded().isSquadPromoUsed, isFalse);
+      expect(loaded().squadPromoReward, reward, reason: 'still offered');
+
+      expect(askedFor(), [null, 'team-1', null]);
+      expect(loaded().isQuoting, isFalse);
+    });
+
+    test('the next booking forgets the last one and its discount', () async {
+      when(() => findReward()).thenAnswer((_) async => reward);
+      await cubit.loadAvailability(_venue);
+      await cubit.prepareReview();
+      cubit.emit(loaded().copyWith(createdBooking: _booking));
+      // The booking used the squad's only discount.
+      when(() => findReward()).thenAnswer((_) async => null);
+
+      await cubit.startNextBooking();
+
+      expect(loaded().createdBooking, isNull);
+      expect(loaded().quote, isNull);
+      expect(loaded().selectedSlot, isNull);
+      expect(loaded().squadPromoReward, isNull);
+      expect(loaded().isSquadPromoUsed, isFalse);
+      verify(() => availability(_venue, any())).called(2);
+
+      await cubit.selectSlot(loaded().currentPitch!.slots.first);
+      expect(await cubit.prepareReview(), isFalse);
+      expect(askedFor().last, isNull, reason: 'no discount is asked for');
+      expect(loaded().quote, _quote);
+    });
+
+    test('without one the price already shown is kept', () async {
+      await cubit.loadAvailability(_venue);
+
+      expect(await cubit.prepareReview(), isFalse);
+
+      expect(askedFor(), [null]);
+      expect(loaded().quote, _quote);
+      expect(loaded().isQuoting, isFalse);
+    });
+
+    test('a match booking keeps asking for its own team only', () async {
+      when(() => squadPromoStatus('team-9')).thenAnswer(
+        (_) async => const ApiResult.failure(AppApiFailure(message: 'x')),
+      );
+      await cubit.loadAvailability(_venue, matchId: 'm', teamId: 'team-9');
+
+      expect(await cubit.prepareReview(), isFalse);
+
+      verifyNever(() => findReward());
+    });
+
+    test('falls back to the normal price when it is gone', () async {
+      when(() => findReward()).thenAnswer((_) async => reward);
+      when(() => quote(any())).thenAnswer((call) async {
+        final body = call.positionalArguments.first as BookingQuoteRequestBody;
+        return body.squadPromoTeamId == null
+            ? const ApiResult.success(_quote)
+            : const ApiResult.failure(
+                AppApiFailure(
+                  message: 'errors.booking.squad_promo_gone',
+                  code: 'Quote.SquadPromoUnavailable',
+                ),
+              );
+      });
+      await cubit.loadAvailability(_venue);
+
+      await cubit.prepareReview();
+      await settle();
+
+      expect(loaded().quote, _quote);
+      expect(loaded().quoteError, isNull);
+      expect(loaded().squadPromoReward, isNull);
+      expect(askedFor(), [null, 'team-1', null]);
+    });
+
+    test(
+      'a teammate using it first is said once, with the new price',
+      () async {
+        when(() => findReward()).thenAnswer((_) async => reward);
+        when(
+          () => create(
+            body: any(named: 'body'),
+            idempotencyKey: any(named: 'idempotencyKey'),
+          ),
+        ).thenAnswer(
+          (_) async => const ApiResult.failure(
+            AppApiFailure(
+              message: 'errors.booking.squad_promo_gone',
+              code: 'Booking.SquadPromoAlreadyRedeemed',
+            ),
+          ),
+        );
+        await cubit.loadAvailability(_venue);
+        await cubit.prepareReview();
+        final errors = <String>[];
+        final listening = cubit.stream.listen((s) {
+          if (s is PitchBookingLoaded && s.bookingError != null) {
+            errors.add(s.bookingError!);
+          }
+        });
+
+        expect(await cubit.createBookingHold(), isFalse);
+        await settle();
+        await listening.cancel();
+
+        expect(errors, ['errors.booking.squad_promo_gone']);
+        expect(loaded().squadPromoReward, isNull);
+        expect(loaded().quote, _quote);
+        expect(askedFor().last, isNull);
+      },
+    );
+  });
 
   group('PitchBookingCubit quotes', () {
     test(

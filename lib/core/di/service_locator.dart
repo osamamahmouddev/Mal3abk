@@ -199,6 +199,7 @@ import '../../features/squad_promo/data/apis/squad_promo_api_service.dart';
 import '../../features/squad_promo/data/repos/squad_promo_repo_impl.dart';
 import '../../features/squad_promo/domain/repos/squad_promo_repo.dart';
 import '../../features/squad_promo/domain/use_cases/create_squad_promo_invite_use_case.dart';
+import '../../features/squad_promo/domain/use_cases/find_squad_promo_reward_use_case.dart';
 import '../../features/squad_promo/domain/use_cases/get_squad_promo_status_use_case.dart';
 import '../../features/squad_promo/presentation/cubit/squad_promo_cubit.dart';
 import '../../features/splash/data/repos/splash_repo_impl.dart';
@@ -527,6 +528,12 @@ Future<void> setupServiceLocator(EnvConfig envConfig) async {
   sl.registerLazySingleton<GetSquadPromoStatusUseCase>(
     () => GetSquadPromoStatusUseCase(squadPromoRepo: sl<SquadPromoRepo>()),
   );
+  sl.registerLazySingleton<FindSquadPromoRewardUseCase>(
+    () => FindSquadPromoRewardUseCase(
+      teamsRepo: sl<TeamsRepo>(),
+      squadPromoRepo: sl<SquadPromoRepo>(),
+    ),
+  );
   sl.registerLazySingleton<CreateSquadPromoInviteUseCase>(
     () => CreateSquadPromoInviteUseCase(squadPromoRepo: sl<SquadPromoRepo>()),
   );
@@ -587,8 +594,10 @@ Future<void> setupServiceLocator(EnvConfig envConfig) async {
       getVenueAvailabilityUseCase: sl<GetVenueAvailabilityUseCase>(),
       getBookingQuoteUseCase: sl<GetBookingQuoteUseCase>(),
       getSquadPromoStatusUseCase: sl<GetSquadPromoStatusUseCase>(),
+      findSquadPromoRewardUseCase: sl<FindSquadPromoRewardUseCase>(),
       createBookingUseCase: sl<CreateBookingUseCase>(),
       createMatchBookingUseCase: sl<CreateMatchBookingUseCase>(),
+      getVenueDetailsUseCase: sl<GetVenueDetailsUseCase>(),
       realtime: sl<RealtimeService>(),
     ),
   );

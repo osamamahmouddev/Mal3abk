@@ -32,6 +32,11 @@ class SquadPromoStatusModel {
   final DateTime? qualifiedAtUtc;
   final DateTime? consumedAtUtc;
 
+  /// New players still help this team: its discount is not used yet.
+  bool get canInvite =>
+      featureEnabled &&
+      const {'in_progress', 'issuing', 'available'}.contains(status);
+
   factory SquadPromoStatusModel.fromJson(Map<String, dynamic> json) =>
       _$SquadPromoStatusModelFromJson(json);
 

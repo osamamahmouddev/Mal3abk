@@ -79,9 +79,7 @@ class DepositInstructionsBodyWidget extends StatelessWidget {
                   if (key == 'step1')
                     'common.price_egp'.tr(
                       context: context,
-                      args: [
-                        booking.depositAmount.round().toLocalizedDigits(lang),
-                      ],
+                      args: [booking.depositAmount.toLocalizedAmount(lang)],
                     ),
                 ],
               ),

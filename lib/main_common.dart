@@ -12,7 +12,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'core/config/env_config.dart';
 import 'core/di/service_locator.dart';
 import 'core/offline/network_status.dart';
+import 'core/local_storage/auth_token_storage.dart';
+import 'core/local_storage/pending_squad_promo_attribution.dart';
 import 'core/routes/invite_link_observer.dart';
+import 'core/routes/squad_promo_invite_navigator.dart';
 import 'core/security/app_attestation_provider.dart';
 import 'core/services/crash_reporter.dart';
 import 'core/services/push_notification_service.dart';
@@ -115,9 +118,17 @@ Future<void> mainCommon(EnvConfig envConfig) async {
   await sl<AppAttestationProvider>().activate();
   unawaited(sl<NetworkStatus>().start());
 
+  await PendingSquadPromoAttribution.restore();
+  final squadPromoInvites = SquadPromoInviteNavigator(
+    tokenStorage: sl<AuthTokenStorage>(),
+  )..start();
+
   // Before the app's own route handling, so invite links are taken first.
   WidgetsBinding.instance.addObserver(
-    InviteLinkObserver(webHosts: {Uri.parse(envConfig.baseUrl).host}),
+    InviteLinkObserver(
+      webHosts: {Uri.parse(envConfig.baseUrl).host},
+      onSquadPromoCode: squadPromoInvites.onLink,
+    ),
   );
 
   // Push setup asks for permission and talks to the network; it must not

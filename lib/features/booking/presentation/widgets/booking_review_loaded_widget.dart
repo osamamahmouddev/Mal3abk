@@ -40,6 +40,7 @@ class BookingReviewLoadedWidget extends StatelessWidget {
     final isReady =
         agreedToPolicy &&
         state.quote != null &&
+        !state.isQuoting &&
         state.selectedSlot != null &&
         !state.selectedSlotTaken;
 

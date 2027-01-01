@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/app/app_spaces.dart';
+import '../../../../core/extensions/app_display_extensions.dart';
 import '../../../../core/routes/routes.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
@@ -108,7 +109,11 @@ class MatchBookingActionWidget extends StatelessWidget {
                   args: [
                     'common.price_egp'.tr(
                       context: context,
-                      args: [paidAmount.round().toString()],
+                      args: [
+                        paidAmount.toLocalizedAmount(
+                          context.locale.languageCode,
+                        ),
+                      ],
                     ),
                   ],
                 ),

@@ -40,6 +40,15 @@ class BookingReviewBlocBuilder extends StatelessWidget {
     // why submission is blocked and can go back deliberately.
     return SlotTakenListenerWidget(
       child: BlocConsumer<PitchBookingCubit, PitchBookingState>(
+        // Once per answer: a live slot update or the policy arriving must not
+        // open the booking's page or show the same error again.
+        listenWhen: (previous, current) =>
+            current is! PitchBookingLoaded ||
+            previous is! PitchBookingLoaded ||
+            (current.createdBooking != null &&
+                previous.createdBooking == null) ||
+            (current.bookingError != null &&
+                current.bookingError != previous.bookingError),
         listener: (context, state) async {
           switch (state) {
             case PitchBookingLoaded(
@@ -52,11 +61,12 @@ class BookingReviewBlocBuilder extends StatelessWidget {
                   context,
                   descriptionKey: 'auth.login_required.booking_description',
                 );
-                if (signedIn && context.mounted) {
-                  await context.read<PitchBookingCubit>().createBookingHold(
-                    bookForTeam: bookingForTeam,
-                  );
-                }
+                if (!signedIn || !context.mounted) return;
+                final cubit = context.read<PitchBookingCubit>();
+                // A squad discount changes the price: the player sees it
+                // before booking.
+                if (await cubit.prepareReview()) return;
+                await cubit.createBookingHold(bookForTeam: bookingForTeam);
               } else if (bookingError case final error?) {
                 HapticFeedback.heavyImpact();
                 AppTopSnackBar.showError(context, error.tr(context: context));
@@ -65,10 +75,12 @@ class BookingReviewBlocBuilder extends StatelessWidget {
                 final bookingWithPitch = booking.copyWith(
                   pitchName: currentPitch?.name,
                 );
-                Navigator.of(context).pushReplacementNamed(
+                final cubit = context.read<PitchBookingCubit>();
+                await Navigator.of(context).pushReplacementNamed(
                   AppRoutes.depositInstructions,
                   arguments: bookingWithPitch,
                 );
+                await cubit.startNextBooking();
               }
             case PitchBookingInitial() || PitchBookingLoading():
             case PitchBookingError():

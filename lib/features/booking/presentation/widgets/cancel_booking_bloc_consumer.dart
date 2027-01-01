@@ -15,6 +15,7 @@ import '../../../../core/widgets/app_top_snack_bar.dart';
 import '../../../../core/widgets/custom_app_bar_widget.dart';
 import '../../../../core/widgets/custom_state_widget.dart';
 import '../../../../core/widgets/plain_note_box_widget.dart';
+import '../../data/models/booking_status.dart';
 import '../cubit/cancel_booking_cubit.dart';
 import '../cubit/cancel_booking_state.dart';
 import 'cancel_booking_skeleton_widget.dart';
@@ -66,8 +67,11 @@ class CancelBookingBlocConsumer extends HookWidget {
       builder: (context, state) {
         final ready = state is CancelBookingReady ? state : null;
         final deadline = ready?.preview.cancellationDeadlineUtc?.toUtc();
+        // A booking with no deposit yet can be cancelled at any time.
         final refundWindowPassed =
-            deadline != null && deadline.isBefore(now.value);
+            cubit.bookingDetail?.status != BookingStatus.pendingDeposit &&
+            deadline != null &&
+            deadline.isBefore(now.value);
         final canCancel =
             (ready?.preview.canCancel ?? false) && !refundWindowPassed;
         return Scaffold(

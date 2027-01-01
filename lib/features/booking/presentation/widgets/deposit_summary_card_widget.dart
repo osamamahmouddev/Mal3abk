@@ -32,7 +32,7 @@ class DepositSummaryCardWidget extends StatelessWidget {
     final lang = context.locale.languageCode;
     String egp(double value) => 'common.price_egp'.tr(
       context: context,
-      args: [value.round().toLocalizedDigits(lang)],
+      args: [value.toLocalizedAmount(lang)],
     );
     final ref = bookingReference;
     final pitch = pitchName ?? '';

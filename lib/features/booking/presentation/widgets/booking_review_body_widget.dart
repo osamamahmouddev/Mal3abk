@@ -8,6 +8,7 @@ import '../../../../core/styles/app_icons.dart';
 import '../../../../core/widgets/fade_slide_in_widget.dart';
 import '../../../../core/widgets/icon_note_widget.dart';
 import '../../../explore/presentation/cubit/pitch_booking_state.dart';
+import '../../../squad_promo/presentation/widgets/squad_promo_booking_card_widget.dart';
 import 'booking_policy_agreement_card_widget.dart';
 import 'booking_review_pitch_card_widget.dart';
 import 'booking_review_quote_section_widget.dart';
@@ -56,6 +57,14 @@ class BookingReviewBodyWidget extends StatelessWidget {
           bookingForTeam: bookingForTeam,
         ),
         hSpace(14),
+        if (state.squadPromoReward case final reward?) ...[
+          SquadPromoBookingCardWidget(
+            reward: reward,
+            isUsed: state.isSquadPromoUsed,
+            enabled: !state.isQuoting && !state.isBooking,
+          ),
+          hSpace(14),
+        ],
         BookingReviewQuoteSectionWidget(
           quote: state.quote,
           quoteError: state.quoteError,
@@ -72,6 +81,9 @@ class BookingReviewBodyWidget extends StatelessWidget {
         BookingPolicyAgreementCardWidget(
           agreedToPolicy: agreedToPolicy,
           onChanged: onAgreedChanged,
+          policy: state.policy,
+          isPolicyLoading: state.isPolicyLoading,
+          policySummary: state.quote?.policySummary ?? const [],
         ),
       ]),
     );

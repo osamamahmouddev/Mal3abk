@@ -11,6 +11,7 @@ import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/app_back_button_widget.dart';
 import '../../../../core/widgets/animated_brand_wordmark_widget.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
+import '../../../squad_promo/presentation/widgets/squad_promo_login_note_widget.dart';
 import '../../../venue_auth/presentation/widgets/owner_login_form_widget.dart';
 import '../widgets/login_account_role_switch_bloc_builder.dart';
 import '../widgets/login_step_bloc_builder.dart';
@@ -118,10 +119,12 @@ class LoginScreen extends HookWidget {
                                 hSpace(20),
                                 if (isOwner.value)
                                   const OwnerLoginFormWidget()
-                                else
+                                else ...[
+                                  const SquadPromoLoginNoteWidget(),
                                   LoginStepBlocBuilder(
                                     phoneController: phoneController,
                                   ),
+                                ],
                               ],
                             ),
                           ),

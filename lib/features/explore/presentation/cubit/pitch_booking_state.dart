@@ -1,6 +1,8 @@
+import '../../data/models/public_deposit_policy_model.dart';
 import '../../data/models/venue_availability_model.dart';
 import '../../../booking/data/models/booking_quote_response_model.dart';
 import '../../../booking/data/models/create_booking_response_model.dart';
+import '../../../squad_promo/data/models/squad_promo_reward_model.dart';
 import 'pitch_slot_filter.dart';
 
 sealed class PitchBookingState {
@@ -31,7 +33,21 @@ class PitchBookingLoaded extends PitchBookingState {
     this.slotFilter = PitchSlotFilter.all,
     this.selectedSlotTaken = false,
     this.selectedDurationMinutes = 60,
+    this.squadPromoReward,
+    this.isSquadPromoUsed = false,
+    this.policy,
+    this.isPolicyLoading = false,
   });
+
+  /// The venue's booking policy the player agrees to, once it is loaded.
+  final PublicDepositPolicyModel? policy;
+  final bool isPolicyLoading;
+
+  /// The squad discount the player can use on this booking, if any.
+  final SquadPromoRewardModel? squadPromoReward;
+
+  /// Whether the price is asked for with [squadPromoReward].
+  final bool isSquadPromoUsed;
 
   /// Someone else just held or booked [selectedSlot] (a live update): the
   /// player has to pick another time.
@@ -122,12 +138,18 @@ class PitchBookingLoaded extends PitchBookingState {
     bool clearQuoteError = false,
     bool? isBooking,
     CreateBookingResponseModel? createdBooking,
+    bool clearCreatedBooking = false,
     String? bookingError,
     bool clearBookingError = false,
     bool? isSlotsLoading,
     PitchSlotFilter? slotFilter,
     bool? selectedSlotTaken,
     int? selectedDurationMinutes,
+    SquadPromoRewardModel? squadPromoReward,
+    bool clearSquadPromoReward = false,
+    bool? isSquadPromoUsed,
+    PublicDepositPolicyModel? policy,
+    bool? isPolicyLoading,
   }) {
     return PitchBookingLoaded(
       availability: availability ?? this.availability,
@@ -140,7 +162,9 @@ class PitchBookingLoaded extends PitchBookingState {
       isQuoting: isQuoting ?? this.isQuoting,
       quoteError: clearQuoteError ? null : (quoteError ?? this.quoteError),
       isBooking: isBooking ?? this.isBooking,
-      createdBooking: createdBooking ?? this.createdBooking,
+      createdBooking: clearCreatedBooking
+          ? null
+          : (createdBooking ?? this.createdBooking),
       bookingError: clearBookingError
           ? null
           : (bookingError ?? this.bookingError),
@@ -148,6 +172,13 @@ class PitchBookingLoaded extends PitchBookingState {
       slotFilter: slotFilter ?? this.slotFilter,
       selectedDurationMinutes:
           selectedDurationMinutes ?? this.selectedDurationMinutes,
+      squadPromoReward: clearSquadPromoReward
+          ? null
+          : (squadPromoReward ?? this.squadPromoReward),
+      isSquadPromoUsed:
+          !clearSquadPromoReward && (isSquadPromoUsed ?? this.isSquadPromoUsed),
+      policy: policy ?? this.policy,
+      isPolicyLoading: isPolicyLoading ?? this.isPolicyLoading,
       // A different slot starts with no warning.
       selectedSlotTaken:
           selectedSlotTaken ??

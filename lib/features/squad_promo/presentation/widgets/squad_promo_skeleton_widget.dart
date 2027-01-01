@@ -3,7 +3,6 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/animations/turf_shimmer_widget.dart';
 import '../../../../core/app/app_spaces.dart';
-import '../../../../core/styles/app_colors.dart';
 
 /// Mirrors the team picker, progress and invite cards while squad data loads.
 class SquadPromoSkeletonWidget extends StatelessWidget {
@@ -11,8 +10,9 @@ class SquadPromoSkeletonWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final block = BoxDecoration(
-      color: AppColors.lightSurface,
+      color: colorScheme.surfaceContainerHighest,
       borderRadius: BorderRadius.circular(10.r),
     );
 
@@ -22,8 +22,9 @@ class SquadPromoSkeletonWidget extends StatelessWidget {
           Container(
             height: 82.h,
             decoration: BoxDecoration(
-              color: AppColors.lightSurface,
+              color: colorScheme.surface,
               borderRadius: BorderRadius.circular(20.r),
+              border: Border.all(color: colorScheme.outlineVariant),
             ),
             padding: EdgeInsets.all(16.r),
             child: Column(
@@ -39,8 +40,9 @@ class SquadPromoSkeletonWidget extends StatelessWidget {
           Container(
             height: 138.h,
             decoration: BoxDecoration(
-              color: AppColors.lightSurface,
+              color: colorScheme.surface,
               borderRadius: BorderRadius.circular(20.r),
+              border: Border.all(color: colorScheme.outlineVariant),
             ),
             padding: EdgeInsets.all(16.r),
             child: Column(
@@ -78,8 +80,9 @@ class SquadPromoSkeletonWidget extends StatelessWidget {
           Container(
             height: 154.h,
             decoration: BoxDecoration(
-              color: AppColors.lightSurface,
+              color: colorScheme.surface,
               borderRadius: BorderRadius.circular(20.r),
+              border: Border.all(color: colorScheme.outlineVariant),
             ),
             padding: EdgeInsets.all(16.r),
             child: Column(

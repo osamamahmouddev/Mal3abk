@@ -80,7 +80,7 @@ class MyBookingsBlocBuilder extends StatelessWidget {
               : 'booking.deposit_receipt'.tr(context: context),
           depositAmount: 'common.price_egp'.tr(
             context: context,
-            args: [booking.depositAmount.round().toLocalizedDigits(lang)],
+            args: [booking.depositAmount.toLocalizedAmount(lang)],
           ),
           noteText: isReceiptRejected
               ? rejectionReason == null || rejectionReason.isEmpty

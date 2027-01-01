@@ -6,6 +6,7 @@ import 'package:mal3abk/features/auth/domain/use_cases/verify_otp_use_case.dart'
 import 'package:mal3abk/features/auth/presentation/cubit/verify_otp_cubit.dart';
 import 'package:mal3abk/features/auth/presentation/cubit/verify_otp_state.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../helpers/auth_fixtures.dart';
 
@@ -16,6 +17,7 @@ void main() {
   late VerifyOtpCubit cubit;
 
   setUp(() {
+    SharedPreferences.setMockInitialValues({});
     PendingSquadPromoAttribution.clear();
     useCase = MockVerifyOtpUseCase();
     cubit = VerifyOtpCubit(verifyOtpUseCase: useCase);
@@ -74,7 +76,11 @@ void main() {
             squadPromoCode: 'campaign-code-123',
           ),
         ).called(1);
-        expect(PendingSquadPromoAttribution.code, isNull);
+        expect(
+          PendingSquadPromoAttribution.code,
+          'campaign-code-123',
+          reason: 'kept until the signed-in player is shown the team',
+        );
       },
     );
 

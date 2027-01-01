@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/network/api_result.dart';
-import '../../../../core/routes/invite_link.dart';
+import '../../../../core/routes/team_join_code.dart';
 import '../../../../core/utils/safe_emit_cubit_mixin.dart';
 import '../../domain/use_cases/preview_team_invite_use_case.dart';
 import 'team_invite_preview_state.dart';
@@ -19,7 +19,7 @@ class TeamInvitePreviewCubit extends Cubit<TeamInvitePreviewState>
 
   /// Called on every change of the code field.
   Future<void> codeChanged(String raw) async {
-    final code = InviteLink.normalize(raw);
+    final code = TeamJoinCode.normalize(raw);
     if (code == _code) return;
     _code = code;
     if (code == null) {

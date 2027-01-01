@@ -31,6 +31,7 @@ import '../../features/explore/presentation/cubit/pitch_booking_cubit.dart';
 import '../../features/explore/presentation/cubit/venue_profile_cubit.dart';
 import '../../features/explore/presentation/screens/explore_list_screen.dart';
 import '../../features/explore/presentation/screens/explore_map_screen.dart';
+import '../../features/explore/presentation/widgets/open_shell_after_sign_in_widget.dart';
 import '../../features/explore/presentation/screens/favorites_screen.dart';
 import '../../features/explore/presentation/screens/filters_and_sort_screen.dart';
 import '../../features/explore/presentation/screens/photo_gallery_screen.dart';
@@ -243,7 +244,11 @@ class AppRouter {
 
       case AppRoutes.login:
         return MaterialPageRoute(
-          settings: const RouteSettings(name: AppRoutes.login),
+          // The arguments say whether to go back to the page that asked.
+          settings: RouteSettings(
+            name: AppRoutes.login,
+            arguments: settings.arguments,
+          ),
           builder: (_) => MultiBlocProvider(
             providers: [
               BlocProvider<SendOtpCubit>(create: (_) => sl<SendOtpCubit>()),
@@ -360,7 +365,7 @@ class AppRouter {
                 create: (_) => sl<FavoriteToggleCubit>(),
               ),
             ],
-            child: const ExploreListScreen(),
+            child: const OpenShellAfterSignInWidget(child: ExploreListScreen()),
           ),
         );
 
@@ -369,7 +374,7 @@ class AppRouter {
           settings: settings,
           builder: (_) => BlocProvider<ExploreMapCubit>(
             create: (_) => sl<ExploreMapCubit>()..start(),
-            child: const ExploreMapScreen(),
+            child: const OpenShellAfterSignInWidget(child: ExploreMapScreen()),
           ),
         );
 

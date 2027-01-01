@@ -27,7 +27,7 @@ class BookingPassPaymentCardWidget extends StatelessWidget {
     final lang = context.locale.languageCode;
     String egp(double value) => 'common.price_egp'.tr(
       context: context,
-      args: [value.round().toLocalizedDigits(lang)],
+      args: [value.toLocalizedAmount(lang)],
     );
     String t(String key) => 'booking.details.$key'.tr(context: context);
 

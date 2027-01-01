@@ -79,9 +79,6 @@ class VerifyOtpCubit extends Cubit<VerifyOtpState>
       restoreAccount: shouldRestore ? true : null,
       squadPromoCode: PendingSquadPromoAttribution.code,
     );
-    if (result is Success<VerifyOtpResponseModel>) {
-      PendingSquadPromoAttribution.clear();
-    }
     _emitResult(result);
   }
 
@@ -121,7 +118,6 @@ class VerifyOtpCubit extends Cubit<VerifyOtpState>
       );
       if (result is Success<VerifyOtpResponseModel>) {
         _verificationId = null;
-        PendingSquadPromoAttribution.clear();
       }
       _emitResult(result);
     } catch (error, stackTrace) {
