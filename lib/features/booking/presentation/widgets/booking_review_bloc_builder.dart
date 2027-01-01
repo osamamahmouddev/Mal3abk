@@ -40,6 +40,12 @@ class BookingReviewBlocBuilder extends StatelessWidget {
     // why submission is blocked and can go back deliberately.
     return SlotTakenListenerWidget(
       child: BlocConsumer<PitchBookingCubit, PitchBookingState>(
+        // A live slot update after the booking must not open its page again.
+        listenWhen: (previous, current) =>
+            current is! PitchBookingLoaded ||
+            current.createdBooking == null ||
+            previous is! PitchBookingLoaded ||
+            previous.createdBooking == null,
         listener: (context, state) async {
           switch (state) {
             case PitchBookingLoaded(
@@ -66,10 +72,12 @@ class BookingReviewBlocBuilder extends StatelessWidget {
                 final bookingWithPitch = booking.copyWith(
                   pitchName: currentPitch?.name,
                 );
-                Navigator.of(context).pushReplacementNamed(
+                final cubit = context.read<PitchBookingCubit>();
+                await Navigator.of(context).pushReplacementNamed(
                   AppRoutes.depositInstructions,
                   arguments: bookingWithPitch,
                 );
+                await cubit.startNextBooking();
               }
             case PitchBookingInitial() || PitchBookingLoading():
             case PitchBookingError():

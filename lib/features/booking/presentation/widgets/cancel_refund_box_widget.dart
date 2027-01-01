@@ -56,8 +56,7 @@ class _CancelRefundBoxWidgetState extends State<CancelRefundBoxWidget> {
         : (AppColors.redLight, AppColors.redDark);
     String t(String key, [List<String>? args]) =>
         'booking.cancel.$key'.tr(context: context, args: args);
-    String amount(double value) =>
-        '${value.round().toLocalizedDigits(lang)} ج.م';
+    String amount(double value) => '${value.toLocalizedAmount(lang)} ج.م';
 
     final deadlineLabel = deadline == null
         ? ''
@@ -105,9 +104,9 @@ class _CancelRefundBoxWidgetState extends State<CancelRefundBoxWidget> {
             Text(
               hasRefund
                   ? t('refund_amount', [
-                      widget.preview.estimatedRefundAmount
-                          .round()
-                          .toLocalizedDigits(lang),
+                      widget.preview.estimatedRefundAmount.toLocalizedAmount(
+                        lang,
+                      ),
                       widget.preview.refundPercentage.round().toLocalizedDigits(
                         lang,
                       ),

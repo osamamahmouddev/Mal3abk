@@ -587,6 +587,31 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
     );
   }
 
+  /// Back on the slots after a booking was made: its slot, price and squad
+  /// discount are used up, so the next booking starts from a fresh day.
+  Future<void> startNextBooking() async {
+    final current = state;
+    if (isClosed ||
+        current is! PitchBookingLoaded ||
+        current.createdBooking == null) {
+      return;
+    }
+    // A price still on its way belongs to the booking that is done.
+    _quoteRequest++;
+    emitIfOpen(
+      current.copyWith(
+        clearCreatedBooking: true,
+        clearSelectedSlot: true,
+        clearQuote: true,
+        isQuoting: false,
+        clearQuoteError: true,
+        clearBookingError: true,
+        clearSquadPromoReward: true,
+      ),
+    );
+    await refreshSlots();
+  }
+
   /// Reloads the shown day's slots in place, keeping the player's choices
   /// (after a reconnect, or when the slot turned out to be taken).
   Future<void> refreshSlots() async {

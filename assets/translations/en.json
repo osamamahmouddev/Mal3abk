@@ -835,7 +835,7 @@
       "expired_header": "Free cancellation deadline passed ({})",
       "venue_booking": "{} — {}",
       "booking_reference": "{} · {}",
-      "remaining_time": "{} h {} min left before the deadline",
+      "remaining_time": "{} h {} min",
       "paid_deposit_amount": "Deposit paid",
       "refund_amount_short": "You'll get back",
       "late_refund_amount": "Deposit is non-refundable",

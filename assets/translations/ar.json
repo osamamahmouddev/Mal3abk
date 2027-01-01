@@ -835,7 +835,7 @@
       "expired_header": "عدّت مهلة الإلغاء المجاني ({})",
       "venue_booking": "{} — {}",
       "booking_reference": "{} · {}",
-      "remaining_time": "{} ساعة و{} دقيقة على المهلة",
+      "remaining_time": "{} ساعة و{} دقيقة",
       "paid_deposit_amount": "العربون المدفوع",
       "refund_amount_short": "هتسترد",
       "late_refund_amount": "العربون غير مسترد",

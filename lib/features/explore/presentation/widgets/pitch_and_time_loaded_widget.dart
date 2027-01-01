@@ -50,7 +50,7 @@ class PitchAndTimeLoadedWidget extends StatelessWidget {
     final quote = state.quote;
     String egp(double value) => 'common.price_egp'.tr(
       context: context,
-      args: [value.round().toLocalizedDigits(lang)],
+      args: [value.toLocalizedAmount(lang)],
     );
     String t(String key, [List<String>? args]) =>
         'explore.slots.$key'.tr(context: context, args: args);

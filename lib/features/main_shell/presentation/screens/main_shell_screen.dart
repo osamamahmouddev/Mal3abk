@@ -70,6 +70,9 @@ class MainShellScreen extends HookWidget {
 
         await Future<void>.delayed(const Duration(milliseconds: 650));
         if (cancelled || !context.mounted) return;
+        // An invite or a tapped push already opened its screen: the news waits
+        // for the next start instead of covering it.
+        if (ModalRoute.of(context)?.isCurrent == false) return;
 
         await WhatsNewDialog.show(context);
         if (!cancelled) {

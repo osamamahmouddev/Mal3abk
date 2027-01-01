@@ -65,7 +65,6 @@ class _GlowBorderCardWidgetState extends State<GlowBorderCardWidget>
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
-      label: widget.title,
       child: GestureDetector(
         onTap: widget.onTap,
         // The light repaints every frame; the page around it does not.

@@ -27,7 +27,7 @@ class BookingReviewPriceCardWidget extends StatelessWidget {
 
     String egp(double value) => 'common.price_egp'.tr(
       context: context,
-      args: [value.round().toLocalizedDigits(lang)],
+      args: [value.toLocalizedAmount(lang)],
     );
 
     return CustomCardWidget(

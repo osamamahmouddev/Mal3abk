@@ -131,6 +131,7 @@ class PitchBookingLoaded extends PitchBookingState {
     bool clearQuoteError = false,
     bool? isBooking,
     CreateBookingResponseModel? createdBooking,
+    bool clearCreatedBooking = false,
     String? bookingError,
     bool clearBookingError = false,
     bool? isSlotsLoading,
@@ -152,7 +153,9 @@ class PitchBookingLoaded extends PitchBookingState {
       isQuoting: isQuoting ?? this.isQuoting,
       quoteError: clearQuoteError ? null : (quoteError ?? this.quoteError),
       isBooking: isBooking ?? this.isBooking,
-      createdBooking: createdBooking ?? this.createdBooking,
+      createdBooking: clearCreatedBooking
+          ? null
+          : (createdBooking ?? this.createdBooking),
       bookingError: clearBookingError
           ? null
           : (bookingError ?? this.bookingError),

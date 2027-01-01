@@ -36,9 +36,11 @@ class SquadPromoBookingCardWidget extends StatelessWidget {
         ),
       },
     );
-    return CustomCardWidget(
-      padding: EdgeInsets.all(16.r),
-      child: MergeSemantics(
+    // One control for a screen reader: the card and its switch do the same.
+    return MergeSemantics(
+      child: CustomCardWidget(
+        padding: EdgeInsets.all(16.r),
+        onTap: enabled ? () => cubit.setSquadPromoUsed(!isUsed) : null,
         child: Row(
           children: [
             Expanded(

@@ -46,6 +46,16 @@ extension LocalizedArabicString on String {
   }
 }
 
+extension LocalizedAmount on num {
+  /// An amount of money exactly as the server has it: whole pounds stay whole
+  /// and piasters are kept, so the lines of a summary always add up.
+  String toLocalizedAmount(String languageCode) {
+    final isWhole = (this * 100).round() % 100 == 0;
+    final latin = isWhole ? round().toString() : toStringAsFixed(2);
+    return languageCode == 'ar' ? latin.toArabicDigits() : latin;
+  }
+}
+
 extension LocalizedDigits on int {
   static const _arabicDigits = [
     '٠',

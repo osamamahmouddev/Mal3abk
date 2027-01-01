@@ -52,9 +52,7 @@ class UploadProofBookingCardWidget extends StatelessWidget {
                 Text(
                   'booking.upload.amount_due'.tr(
                     context: context,
-                    args: [
-                      booking.depositAmount.round().toLocalizedDigits(lang),
-                    ],
+                    args: [booking.depositAmount.toLocalizedAmount(lang)],
                   ),
                   style: AppTextStyles.font13SemiBold,
                 ),
