@@ -3,6 +3,8 @@ import 'package:flutter/widgets.dart';
 import 'app_navigator.dart';
 import 'deep_link_resolver.dart';
 import 'invite_link.dart';
+import 'squad_promo_deep_link.dart';
+import '../local_storage/pending_squad_promo_attribution.dart';
 import 'routes.dart';
 
 /// Opens team invite links that arrive while the app is running. Registered
@@ -28,6 +30,14 @@ class InviteLinkObserver with WidgetsBindingObserver {
 
   @override
   Future<bool> didPushRouteInformation(RouteInformation routeInformation) {
+    final campaignCode = SquadPromoDeepLink.codeFrom(
+      routeInformation.uri.toString(),
+      webHosts: webHosts,
+    );
+    if (campaignCode != null) {
+      PendingSquadPromoAttribution.capture(campaignCode);
+      return Future.value(true);
+    }
     final target = targetFor(
       routeInformation.uri.toString(),
       webHosts: webHosts,

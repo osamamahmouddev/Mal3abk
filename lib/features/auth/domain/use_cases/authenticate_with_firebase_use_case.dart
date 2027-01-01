@@ -11,11 +11,13 @@ class AuthenticateWithFirebaseUseCase {
     required String idToken,
     String? fullName,
     bool restoreAccount = false,
+    String? squadPromoCode,
   }) async {
     final result = await authRepo.authenticateWithFirebase(
       idToken: idToken,
       fullName: fullName,
       restoreAccount: restoreAccount,
+      squadPromoCode: squadPromoCode,
     );
 
     if (result case Success(:final data)) {

@@ -64,6 +64,7 @@ class AuthRepoImpl implements AuthRepo {
     required String idToken,
     String? fullName,
     bool restoreAccount = false,
+    String? squadPromoCode,
   }) async {
     try {
       final response = await authApiService.firebaseAuth(
@@ -71,6 +72,7 @@ class AuthRepoImpl implements AuthRepo {
           idToken: idToken,
           fullName: fullName,
           restoreAccount: restoreAccount,
+          squadPromoCode: squadPromoCode,
         ),
       );
       return ApiResult.success(response);

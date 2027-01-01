@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mal3abk/core/local_storage/pending_squad_promo_attribution.dart';
 import 'package:mal3abk/core/network/api_result.dart';
 import 'package:mal3abk/core/network/app_api_failure.dart';
 import 'package:mal3abk/features/auth/domain/use_cases/verify_otp_use_case.dart';
@@ -15,11 +16,15 @@ void main() {
   late VerifyOtpCubit cubit;
 
   setUp(() {
+    PendingSquadPromoAttribution.clear();
     useCase = MockVerifyOtpUseCase();
     cubit = VerifyOtpCubit(verifyOtpUseCase: useCase);
   });
 
-  tearDown(() => cubit.close());
+  tearDown(() async {
+    PendingSquadPromoAttribution.clear();
+    await cubit.close();
+  });
 
   group('VerifyOtpCubit', () {
     test('initial state is VerifyOtpState.initial()', () {
@@ -45,6 +50,33 @@ void main() {
       await cubit.verifyOtp(phoneNumber: testPhoneNumber, code: testCode);
       await expectation;
     });
+
+    test(
+      'forwards external squad campaign attribution during registration',
+      () async {
+        PendingSquadPromoAttribution.capture('campaign-code-123');
+        when(
+          () => useCase(
+            phoneNumber: testPhoneNumber,
+            code: testCode,
+            restoreAccount: any(named: 'restoreAccount'),
+            squadPromoCode: 'campaign-code-123',
+          ),
+        ).thenAnswer((_) async => const ApiResult.success(verifyOtpResponse));
+
+        await cubit.verifyOtp(phoneNumber: testPhoneNumber, code: testCode);
+
+        verify(
+          () => useCase(
+            phoneNumber: testPhoneNumber,
+            code: testCode,
+            restoreAccount: null,
+            squadPromoCode: 'campaign-code-123',
+          ),
+        ).called(1);
+        expect(PendingSquadPromoAttribution.code, isNull);
+      },
+    );
 
     test('emits [loading, error] when the code is rejected', () async {
       when(

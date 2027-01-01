@@ -20,6 +20,7 @@ class VerifyOtpUseCase {
     required String phoneNumber,
     required String code,
     bool? restoreAccount,
+    String? squadPromoCode,
   }) async {
     final codeResult = validateOtpCodeUseCase(code);
     if (codeResult case ApiFailure(:final failure)) {
@@ -32,6 +33,7 @@ class VerifyOtpUseCase {
         phoneNumber: phoneNumber,
         code: validCode,
         restoreAccount: restoreAccount,
+        squadPromoCode: squadPromoCode,
       ),
     );
     if (verifyResult case ApiFailure(:final failure)) {

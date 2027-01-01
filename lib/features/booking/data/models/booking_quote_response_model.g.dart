@@ -29,6 +29,8 @@ BookingQuoteResponseModel _$BookingQuoteResponseModelFromJson(
   platformCommission: (json['platformCommission'] as num?)?.toDouble() ?? 0,
   onlineDepositAmount: (json['onlineDepositAmount'] as num?)?.toDouble() ?? 0,
   venuePayAmount: (json['venuePayAmount'] as num?)?.toDouble() ?? 0,
+  squadPromoTeamId: json['squadPromoTeamId'] as String?,
+  squadPromoDiscount: (json['squadPromoDiscount'] as num?)?.toDouble() ?? 0,
 );
 
 Map<String, dynamic> _$BookingQuoteResponseModelToJson(
@@ -50,4 +52,6 @@ Map<String, dynamic> _$BookingQuoteResponseModelToJson(
   'platformCommission': instance.platformCommission,
   'onlineDepositAmount': instance.onlineDepositAmount,
   'venuePayAmount': instance.venuePayAmount,
+  'squadPromoTeamId': instance.squadPromoTeamId,
+  'squadPromoDiscount': instance.squadPromoDiscount,
 };

@@ -13,6 +13,7 @@ VerifyOtpRequestBody _$VerifyOtpRequestBodyFromJson(
   code: json['code'] as String,
   fullName: json['fullName'] as String?,
   restoreAccount: json['restoreAccount'] as bool?,
+  squadPromoCode: json['squadPromoCode'] as String?,
 );
 
 Map<String, dynamic> _$VerifyOtpRequestBodyToJson(
@@ -22,4 +23,5 @@ Map<String, dynamic> _$VerifyOtpRequestBodyToJson(
   'code': instance.code,
   'fullName': ?instance.fullName,
   'restoreAccount': ?instance.restoreAccount,
+  'squadPromoCode': ?instance.squadPromoCode,
 };

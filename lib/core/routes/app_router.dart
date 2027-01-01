@@ -105,6 +105,8 @@ import '../../features/phone_change/presentation/screens/verify_old_phone_screen
 import '../../features/profile/presentation/cubit/profile_cubit.dart';
 import '../../features/profile/presentation/cubit/public_player_profile_cubit.dart';
 import '../../features/profile/presentation/screens/my_profile_screen.dart';
+import '../../features/squad_promo/presentation/cubit/squad_promo_cubit.dart';
+import '../../features/squad_promo/presentation/screens/squad_promo_screen.dart';
 import '../../features/profile/presentation/screens/public_player_profile_screen.dart';
 import '../../features/settings/presentation/screens/help_and_support_screen.dart';
 import '../../features/settings/presentation/screens/settings_screen.dart';
@@ -170,6 +172,8 @@ import '../config/env_config.dart';
 import '../di/service_locator.dart';
 import 'app_navigator.dart';
 import 'invite_link_observer.dart';
+import 'squad_promo_deep_link.dart';
+import '../local_storage/pending_squad_promo_attribution.dart';
 import 'routes.dart';
 import '../styles/app_colors.dart';
 
@@ -180,6 +184,15 @@ class AppRouter {
   /// launch starts at the splash screen. A team invite link waits there for
   /// sign-in and opens the join screen once the shell is shown.
   static List<Route<dynamic>> onGenerateInitialRoutes(String initialRoute) {
+    final campaignCode = SquadPromoDeepLink.codeFrom(
+      initialRoute,
+      webHosts: sl.isRegistered<EnvConfig>()
+          ? {Uri.parse(sl<EnvConfig>().baseUrl).host}
+          : const {},
+    );
+    if (campaignCode != null) {
+      PendingSquadPromoAttribution.capture(campaignCode);
+    }
     final invite = InviteLinkObserver.targetFor(
       initialRoute,
       webHosts: sl.isRegistered<EnvConfig>()
@@ -967,6 +980,15 @@ class AppRouter {
           builder: (_) => BlocProvider<ProfileCubit>(
             create: (_) => sl<ProfileCubit>()..fetchProfile(),
             child: const MyProfileScreen(),
+          ),
+        );
+
+      case AppRoutes.squadPromo:
+        return MaterialPageRoute(
+          settings: const RouteSettings(name: AppRoutes.squadPromo),
+          builder: (_) => BlocProvider<SquadPromoCubit>(
+            create: (_) => sl<SquadPromoCubit>()..load(),
+            child: SquadPromoScreen(shareBaseUrl: sl<EnvConfig>().baseUrl),
           ),
         );
 

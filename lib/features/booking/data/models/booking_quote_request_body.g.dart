@@ -12,6 +12,7 @@ BookingQuoteRequestBody _$BookingQuoteRequestBodyFromJson(
   pitchId: json['pitchId'] as String,
   startUtc: json['startUtc'] as String,
   endUtc: json['endUtc'] as String,
+  squadPromoTeamId: json['squadPromoTeamId'] as String?,
 );
 
 Map<String, dynamic> _$BookingQuoteRequestBodyToJson(
@@ -20,4 +21,5 @@ Map<String, dynamic> _$BookingQuoteRequestBodyToJson(
   'pitchId': instance.pitchId,
   'startUtc': instance.startUtc,
   'endUtc': instance.endUtc,
+  'squadPromoTeamId': instance.squadPromoTeamId,
 };

@@ -12,6 +12,7 @@ import '../../../booking/data/models/create_booking_request_body.dart';
 import '../../../booking/domain/use_cases/create_booking_use_case.dart';
 import '../../../booking/domain/use_cases/create_match_booking_use_case.dart';
 import '../../../booking/domain/use_cases/get_booking_quote_use_case.dart';
+import '../../../squad_promo/domain/use_cases/get_squad_promo_status_use_case.dart';
 import '../../data/models/venue_availability_model.dart';
 import '../../domain/use_cases/get_venue_availability_use_case.dart';
 import 'pitch_booking_state.dart';
@@ -24,6 +25,7 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
     required this.getBookingQuoteUseCase,
     required this.createBookingUseCase,
     this.createMatchBookingUseCase,
+    this.getSquadPromoStatusUseCase,
     this.realtime,
   }) : super(const PitchBookingInitial()) {
     _subscriptions = [
@@ -36,6 +38,7 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
   final GetBookingQuoteUseCase getBookingQuoteUseCase;
   final CreateBookingUseCase createBookingUseCase;
   final CreateMatchBookingUseCase? createMatchBookingUseCase;
+  final GetSquadPromoStatusUseCase? getSquadPromoStatusUseCase;
 
   /// Live slot changes; without it the screen still works, just not live.
   final RealtimeService? realtime;
@@ -395,11 +398,23 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
 
     emitIfOpen(current.copyWith(isQuoting: true, clearQuoteError: true));
 
+    var squadPromoTeamId = null as String?;
+    if (_teamId case final teamId?) {
+      final statusResult = await getSquadPromoStatusUseCase?.call(teamId);
+      statusResult?.when(
+        success: (status) {
+          if (status.canRedeem) squadPromoTeamId = teamId;
+        },
+        failure: (_) {},
+      );
+    }
+
     final result = await getBookingQuoteUseCase(
       BookingQuoteRequestBody(
         pitchId: pitch.pitchId,
         startUtc: slot.startUtc,
         endUtc: slot.endUtc,
+        squadPromoTeamId: squadPromoTeamId,
       ),
     );
 
