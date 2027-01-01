@@ -20,22 +20,32 @@ class VerifyOtpBlocListener extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocListener<VerifyOtpCubit, VerifyOtpState>(
-      listener: (context, state) {
+      listener: (context, state) async {
         switch (state) {
           case VerifyOtpSuccess(:final data) when data.isNewUser:
             final loginArguments = ModalRoute.of(context)?.settings.arguments;
+            if (loginArguments is LoginRouteArguments &&
+                loginArguments.resumesFor(asVenue: false)) {
+              // Login stays underneath: its result tells the page that asked
+              // that the player is signed in, once the profile is done.
+              final navigator = Navigator.of(context);
+              await navigator.pushNamed<Object?>(
+                AppRoutes.profileSetup,
+                arguments: const ProfileSetupRouteArguments(
+                  resumeCurrentRoute: true,
+                ),
+              );
+              if (context.mounted) navigator.pop(true);
+              return;
+            }
             context.pushReplacementNamed(
               AppRoutes.profileSetup,
-              arguments: ProfileSetupRouteArguments(
-                resumeCurrentRoute:
-                    loginArguments is LoginRouteArguments &&
-                    loginArguments.resumeCurrentRoute,
-              ),
+              arguments: const ProfileSetupRouteArguments(),
             );
           case VerifyOtpSuccess():
             final loginArguments = ModalRoute.of(context)?.settings.arguments;
             if (loginArguments is LoginRouteArguments &&
-                loginArguments.resumeCurrentRoute &&
+                loginArguments.resumesFor(asVenue: false) &&
                 Navigator.of(context).canPop()) {
               Navigator.of(context).pop(true);
             } else {

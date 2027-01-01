@@ -9,6 +9,7 @@ import '../../../../core/widgets/custom_card_widget.dart';
 import '../../../../core/widgets/empty_note_box_widget.dart';
 import '../../data/models/public_deposit_policy_model.dart';
 import '../../../../core/styles/app_icons.dart';
+import 'deposit_policy_text.dart';
 
 class VenuePoliciesTabWidget extends StatelessWidget {
   const VenuePoliciesTabWidget({required this.policy, super.key});
@@ -47,30 +48,19 @@ class VenuePoliciesTabWidget extends StatelessWidget {
         icon: AppIcons.publishedWithChangesRounded,
         iconColor: const Color(0xFF2563EB),
         iconBgColor: const Color(0xFFEFF6FF),
-        text: switch (p.refundEligibility) {
-          'NoRefund' => t('no_refund'),
-          'PartialRefund' => t('partial_refund', [
-            n(p.refundPercentage),
-            n(p.cancellationDeadlineHours),
-          ]),
-          _ => t('full_refund', [n(p.cancellationDeadlineHours)]),
-        },
+        text: p.refundText(context),
       ),
       _PolicyItem(
         icon: AppIcons.scheduleRounded,
         iconColor: const Color(0xFF0D9488),
         iconBgColor: const Color(0xFFF0FDFA),
-        text: t('late_grace', [n(p.lateArrivalGraceMinutes)]),
+        text: p.lateArrivalText(context),
       ),
       _PolicyItem(
         icon: AppIcons.personOffOutlined,
         iconColor: const Color(0xFFE11D48),
         iconBgColor: const Color(0xFFFFF1F2),
-        text: switch (p.noShowRule) {
-          'ForfeitFullAmount' => t('no_show_full'),
-          'NoPenalty' => t('no_show_none'),
-          _ => t('no_show_deposit'),
-        },
+        text: p.noShowText(context),
       ),
       if (p.allowReschedule)
         _PolicyItem(

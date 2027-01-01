@@ -595,6 +595,7 @@ Future<void> setupServiceLocator(EnvConfig envConfig) async {
       findSquadPromoRewardUseCase: sl<FindSquadPromoRewardUseCase>(),
       createBookingUseCase: sl<CreateBookingUseCase>(),
       createMatchBookingUseCase: sl<CreateMatchBookingUseCase>(),
+      getVenueDetailsUseCase: sl<GetVenueDetailsUseCase>(),
       realtime: sl<RealtimeService>(),
     ),
   );

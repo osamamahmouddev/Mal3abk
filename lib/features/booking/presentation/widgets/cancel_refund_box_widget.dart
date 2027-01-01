@@ -9,8 +9,10 @@ import '../../../../core/extensions/app_display_extensions.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/utils/cairo_time.dart';
+import '../../data/models/booking_status.dart';
 import '../../data/models/cancel_preview_model.dart';
 import '../../data/models/player_booking_detail_model.dart';
+import 'cancel_unpaid_box_widget.dart';
 
 class CancelRefundBoxWidget extends StatefulWidget {
   const CancelRefundBoxWidget({
@@ -46,6 +48,10 @@ class _CancelRefundBoxWidgetState extends State<CancelRefundBoxWidget> {
 
   @override
   Widget build(BuildContext context) {
+    // Nothing is paid until a receipt is sent, so nothing can come back.
+    if (widget.booking?.status == BookingStatus.pendingDeposit) {
+      return const CancelUnpaidBoxWidget();
+    }
     final lang = context.locale.languageCode;
     final deadline = widget.preview.cancellationDeadlineUtc?.toUtc();
     final remaining = deadline?.difference(_now);

@@ -16,6 +16,7 @@ import '../../../squad_promo/domain/use_cases/find_squad_promo_reward_use_case.d
 import '../../../squad_promo/domain/use_cases/get_squad_promo_status_use_case.dart';
 import '../../data/models/venue_availability_model.dart';
 import '../../domain/use_cases/get_venue_availability_use_case.dart';
+import '../../domain/use_cases/get_venue_details_use_case.dart';
 import 'pitch_booking_state.dart';
 import 'pitch_slot_filter.dart';
 
@@ -28,6 +29,7 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
     this.createMatchBookingUseCase,
     this.getSquadPromoStatusUseCase,
     this.findSquadPromoRewardUseCase,
+    this.getVenueDetailsUseCase,
     this.realtime,
   }) : super(const PitchBookingInitial()) {
     _subscriptions = [
@@ -42,6 +44,7 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
   final CreateMatchBookingUseCase? createMatchBookingUseCase;
   final GetSquadPromoStatusUseCase? getSquadPromoStatusUseCase;
   final FindSquadPromoRewardUseCase? findSquadPromoRewardUseCase;
+  final GetVenueDetailsUseCase? getVenueDetailsUseCase;
 
   /// Live slot changes; without it the screen still works, just not live.
   final RealtimeService? realtime;
@@ -400,6 +403,7 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
   /// the player's teams when there is one, and makes sure there is a price.
   /// Returns whether a discount changed the price the player was shown.
   Future<bool> prepareReview() async {
+    unawaited(_loadPolicy());
     final current = state;
     final findReward = findSquadPromoRewardUseCase;
     // A match booking already asks for its own team's discount.
@@ -431,6 +435,40 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
     }
     await fetchQuoteForSlot(slot);
     return true;
+  }
+
+  /// Kept outside the state: a day change answered from an older state must
+  /// not leave the policy loading for good.
+  bool _isPolicyRequested = false;
+
+  /// Loads the policy the player agrees to. Without it the review shows the
+  /// summary that came with the price.
+  Future<void> _loadPolicy() async {
+    final current = state;
+    final venueId = _currentVenueId;
+    final getDetails = getVenueDetailsUseCase;
+    if (current is! PitchBookingLoaded ||
+        venueId == null ||
+        getDetails == null ||
+        current.policy != null ||
+        _isPolicyRequested) {
+      return;
+    }
+    _isPolicyRequested = true;
+    emitIfOpen(current.copyWith(isPolicyLoading: true));
+    final result = await getDetails(venueId);
+    _isPolicyRequested = false;
+    final updated = state;
+    if (updated is! PitchBookingLoaded) return;
+    emitIfOpen(
+      updated.copyWith(
+        isPolicyLoading: false,
+        policy: result.maybeWhen(
+          success: (details) => details.depositPolicy,
+          orElse: () => null,
+        ),
+      ),
+    );
   }
 
   /// Uses the squad discount on this booking, or keeps it for another one.

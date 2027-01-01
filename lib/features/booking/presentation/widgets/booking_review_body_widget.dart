@@ -81,6 +81,9 @@ class BookingReviewBodyWidget extends StatelessWidget {
         BookingPolicyAgreementCardWidget(
           agreedToPolicy: agreedToPolicy,
           onChanged: onAgreedChanged,
+          policy: state.policy,
+          isPolicyLoading: state.isPolicyLoading,
+          policySummary: state.quote?.policySummary ?? const [],
         ),
       ]),
     );

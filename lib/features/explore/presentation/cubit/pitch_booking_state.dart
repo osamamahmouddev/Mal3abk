@@ -1,3 +1,4 @@
+import '../../data/models/public_deposit_policy_model.dart';
 import '../../data/models/venue_availability_model.dart';
 import '../../../booking/data/models/booking_quote_response_model.dart';
 import '../../../booking/data/models/create_booking_response_model.dart';
@@ -34,7 +35,13 @@ class PitchBookingLoaded extends PitchBookingState {
     this.selectedDurationMinutes = 60,
     this.squadPromoReward,
     this.isSquadPromoUsed = false,
+    this.policy,
+    this.isPolicyLoading = false,
   });
+
+  /// The venue's booking policy the player agrees to, once it is loaded.
+  final PublicDepositPolicyModel? policy;
+  final bool isPolicyLoading;
 
   /// The squad discount the player can use on this booking, if any.
   final SquadPromoRewardModel? squadPromoReward;
@@ -141,6 +148,8 @@ class PitchBookingLoaded extends PitchBookingState {
     SquadPromoRewardModel? squadPromoReward,
     bool clearSquadPromoReward = false,
     bool? isSquadPromoUsed,
+    PublicDepositPolicyModel? policy,
+    bool? isPolicyLoading,
   }) {
     return PitchBookingLoaded(
       availability: availability ?? this.availability,
@@ -168,6 +177,8 @@ class PitchBookingLoaded extends PitchBookingState {
           : (squadPromoReward ?? this.squadPromoReward),
       isSquadPromoUsed:
           !clearSquadPromoReward && (isSquadPromoUsed ?? this.isSquadPromoUsed),
+      policy: policy ?? this.policy,
+      isPolicyLoading: isPolicyLoading ?? this.isPolicyLoading,
       // A different slot starts with no warning.
       selectedSlotTaken:
           selectedSlotTaken ??

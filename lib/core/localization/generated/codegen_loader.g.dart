@@ -712,10 +712,6 @@ class CodegenLoader extends AssetLoader {
       "hold_notice":
           "لما تبعت الطلب، الميعاد بيتحجز لك مؤقتاً ٣٠ دقيقة لحد ما ترفع إيصال العربون. الحجز مش مؤكد غير بعد ما الملعب يراجع التحويل.",
       "policy_title": "سياسة الحجز",
-      "policy_rule_1":
-          "• إلغاء مجاني مع استرداد العربون لحد ٦ ساعات قبل الميعاد.",
-      "policy_rule_2":
-          "• عدم الحضور أو التأخير أكتر من ١٥ دقيقة بيفقدك العربون.",
       "agree_policy": "أوافق على سياسة الحجز والإلغاء",
       "deposit_receipt": "إيصال العربون",
       "receipt_rejected": "✕ الإيصال مرفوض",
@@ -917,6 +913,9 @@ class CodegenLoader extends AssetLoader {
         "refund_amount": "هيرجعلك {} ج.م ({}٪ من العربون)",
         "no_refund": "العربون مش هيرجع حسب سياسة الملعب.",
         "deadline": "آخر ميعاد للإلغاء باسترداد: {}",
+        "unpaid_title": "مفيش عربون متأكد لسه",
+        "unpaid_note":
+            "فمفيش مبلغ هيرجعلك مع الإلغاء. لو حوّلت العربون فعلاً، ارفع الإيصال قبل ما تلغي.",
         "free_remaining": "إلغاء مجاني — متبقي {} على المهلة",
         "expired_header": "عدّت مهلة الإلغاء المجاني ({})",
         "venue_booking": "{} — {}",
@@ -3895,9 +3894,6 @@ class CodegenLoader extends AssetLoader {
       "hold_notice":
           "When submitting the request, the slot is reserved temporarily for 30 minutes until you upload the receipt. Booking is not confirmed until verified by the venue.",
       "policy_title": "Booking Policy",
-      "policy_rule_1":
-          "• Free cancellation with deposit refund up to 6 hours before slot.",
-      "policy_rule_2": "• No-show or delay > 15 mins forfeits the deposit.",
       "agree_policy": "I agree to the booking and cancellation policy",
       "deposit_receipt": "Deposit Receipt",
       "receipt_rejected": "✕ Receipt Rejected",
@@ -4104,6 +4100,9 @@ class CodegenLoader extends AssetLoader {
         "refund_amount": "You'll get back EGP {} ({}% of the deposit)",
         "no_refund": "The deposit isn't refundable under the venue's policy.",
         "deadline": "Free cancellation until {}",
+        "unpaid_title": "No confirmed deposit yet",
+        "unpaid_note":
+            "So there's nothing to refund. If you already sent the deposit, upload the receipt before cancelling.",
         "free_remaining": "Free cancellation — {} left before the deadline",
         "expired_header": "Free cancellation deadline passed ({})",
         "venue_booking": "{} — {}",

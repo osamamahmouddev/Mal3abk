@@ -91,4 +91,9 @@ class LoginRouteArguments {
 
   final bool resumeCurrentRoute;
   final bool isVenueLogin;
+
+  /// Whether this sign-in goes back to the page that asked for it. Signing in
+  /// as the other role opens that role's own home instead.
+  bool resumesFor({required bool asVenue}) =>
+      resumeCurrentRoute && isVenueLogin == asVenue;
 }

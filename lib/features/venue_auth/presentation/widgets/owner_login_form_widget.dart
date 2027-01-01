@@ -44,7 +44,7 @@ class OwnerLoginFormWidget extends HookWidget {
         if (state is OwnerLoginSuccess) {
           final arguments = ModalRoute.of(context)?.settings.arguments;
           if (arguments is LoginRouteArguments &&
-              arguments.resumeCurrentRoute &&
+              arguments.resumesFor(asVenue: true) &&
               Navigator.of(context).canPop()) {
             Navigator.of(context).pop(true);
           } else {
