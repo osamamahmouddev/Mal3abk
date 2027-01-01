@@ -129,7 +129,7 @@ class ApiFailureMapper {
     'Team.JoinRequestAlreadyHandled':
         'errors.teams.join_request_already_handled',
     'Team.JoinRequestNotFound': 'errors.teams.join_request_not_found',
-    'Teams.SquadPromoDisabled': 'errors.teams.squad_promo_disabled',
+    'Teams.SquadPromoDisabled': 'squad_promo.status_disabled',
     'Teams.SquadPromoNotActiveMember': 'errors.teams.player_not_in_team',
     'Team.MaxPlayerTeamsExceeded': 'errors.teams.max_player_teams_exceeded',
     'Team.MemberNotFound': 'errors.teams.member_not_found',
@@ -139,7 +139,6 @@ class ApiFailureMapper {
     'Team.NotCaptain': 'errors.teams.not_captain',
     'Team.NotCaptainOrViceCaptain': 'errors.teams.not_captain_or_vice_captain',
     'Team.NotFound': 'errors.teams.not_found',
-    'Teams.SquadPromoDisabled': 'squad_promo.status_disabled',
     'Team.NotRecruiting': 'errors.teams.not_recruiting',
     'Team.PlayerAlreadyInTeam': 'errors.teams.player_already_in_team',
     'Team.PlayerNotInTeam': 'errors.teams.player_not_in_team',

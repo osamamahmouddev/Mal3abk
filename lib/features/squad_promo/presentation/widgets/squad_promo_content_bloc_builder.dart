@@ -5,12 +5,11 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/animations/ball_refresh_indicator.dart';
 import '../../../../core/app/app_spaces.dart';
-import '../../../../core/routes/routes.dart';
 import '../../../../core/widgets/custom_state_widget.dart';
 import '../cubit/squad_promo_cubit.dart';
 import '../cubit/squad_promo_state.dart';
-import 'squad_promo_action_card_widget.dart';
 import 'squad_promo_intro_card_widget.dart';
+import 'squad_promo_no_teams_widget.dart';
 import 'squad_promo_skeleton_widget.dart';
 import 'squad_promo_team_widget.dart';
 
@@ -42,14 +41,7 @@ class SquadPromoContentBlocBuilder extends StatelessWidget {
               hSpace(12),
               switch (state) {
                 SquadPromoTeamsLoaded(:final teams) when teams.isEmpty =>
-                  SquadPromoActionCardWidget(
-                    messageKey: 'squad_promo.no_teams',
-                    actionKey: 'squad_promo.open_teams',
-                    onAction: () async {
-                      await Navigator.of(context).pushNamed(AppRoutes.myTeams);
-                      await cubit.refresh();
-                    },
-                  ),
+                  const SquadPromoNoTeamsWidget(),
                 final SquadPromoTeamsLoaded loaded => SquadPromoTeamWidget(
                   state: loaded,
                   shareBaseUrl: shareBaseUrl,
