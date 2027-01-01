@@ -36,6 +36,7 @@ class TeamDashboardBlocBuilder extends StatelessWidget {
               padding: EdgeInsets.only(bottom: 16.h),
               children: [
                 TeamProfileHeaderSectionWidget(profile: dashboard.profile),
+                hSpace(10),
                 Padding(
                   padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
                   child: Column(

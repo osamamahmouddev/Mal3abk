@@ -7,6 +7,8 @@ enum MediaPurpose {
   avatar,
   @JsonValue(5)
   teamLogo,
+  @JsonValue(6)
+  teamStory,
 }
 
 @JsonSerializable()
@@ -20,6 +22,7 @@ class CreateUploadRequestBody {
         purpose: switch (json['purpose']) {
           2 => MediaPurpose.avatar,
           5 => MediaPurpose.teamLogo,
+          6 => MediaPurpose.teamStory,
           _ => throw ArgumentError.value(
             json['purpose'],
             'purpose',
@@ -32,6 +35,7 @@ class CreateUploadRequestBody {
     'purpose': switch (purpose) {
       MediaPurpose.avatar => 2,
       MediaPurpose.teamLogo => 5,
+      MediaPurpose.teamStory => 6,
     },
   };
 }

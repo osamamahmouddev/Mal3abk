@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
+import '../../../../core/app/app_spaces.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/utils/cairo_time.dart';
@@ -10,6 +11,7 @@ import '../../data/models/chat_action_message.dart';
 import 'chat_message_actions_sheet.dart';
 import 'chat_reaction_picker_widget.dart';
 import 'chat_reply_preview_widget.dart';
+import 'chat_message_body_widget.dart';
 import '../../../../core/styles/app_icons.dart';
 
 class ChatActionMessageCardWidget extends StatelessWidget {
@@ -166,11 +168,29 @@ class ChatMessageBubble extends StatelessWidget {
               if (!isMine)
                 Padding(
                   padding: EdgeInsets.only(bottom: 3.h),
-                  child: Text(
-                    message.senderName ?? 'chat.player_fallback'.tr(),
-                    style: AppTextStyles.font12SemiBold.copyWith(
-                      color: colorScheme.secondary,
-                    ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          message.senderName ?? 'chat.player_fallback'.tr(),
+                          style: AppTextStyles.font12SemiBold.copyWith(
+                            color: colorScheme.secondary,
+                          ),
+                        ),
+                      ),
+                      if (message.senderIsMalabakMemberVerified) ...[
+                        vSpace(4.w),
+                        Icon(
+                          AppIcons.verifiedRounded,
+                          size: 15.r,
+                          color: colorScheme.secondary,
+                          semanticLabel: 'chat.verified_member'.tr(
+                            context: context,
+                          ),
+                        ),
+                      ],
+                    ],
                   ),
                 ),
               if (actionMessage != null)
@@ -185,14 +205,12 @@ class ChatMessageBubble extends StatelessWidget {
                     isMine: isMine,
                     onTap: onReplyPreviewTap ?? () {},
                   ),
-                Text.rich(
-                  _messageSpan(
-                    textColor,
-                    mentionColor: isMine
-                        ? colorScheme.onPrimary.withValues(alpha: .9)
-                        : colorScheme.secondary,
-                  ),
-                  textAlign: TextAlign.start,
+                ChatMessageBodyWidget(
+                  body: message.body,
+                  textColor: textColor,
+                  mentionColor: isMine
+                      ? colorScheme.onPrimary.withValues(alpha: .9)
+                      : colorScheme.secondary,
                 ),
               ],
               SizedBox(height: 4.h),
@@ -265,44 +283,5 @@ class ChatMessageBubble extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  TextSpan _messageSpan(Color textColor, {required Color mentionColor}) {
-    final parts = RegExp(r'(@[^\s@]+)').allMatches(message.body);
-    if (parts.isEmpty) {
-      return TextSpan(
-        text: message.body,
-        style: AppTextStyles.font15Regular.copyWith(color: textColor),
-      );
-    }
-
-    final children = <TextSpan>[];
-    var cursor = 0;
-    for (final part in parts) {
-      if (part.start > cursor) {
-        children.add(
-          TextSpan(
-            text: message.body.substring(cursor, part.start),
-            style: AppTextStyles.font15Regular.copyWith(color: textColor),
-          ),
-        );
-      }
-      children.add(
-        TextSpan(
-          text: part.group(0),
-          style: AppTextStyles.font15SemiBold.copyWith(color: mentionColor),
-        ),
-      );
-      cursor = part.end;
-    }
-    if (cursor < message.body.length) {
-      children.add(
-        TextSpan(
-          text: message.body.substring(cursor),
-          style: AppTextStyles.font15Regular.copyWith(color: textColor),
-        ),
-      );
-    }
-    return TextSpan(children: children);
   }
 }

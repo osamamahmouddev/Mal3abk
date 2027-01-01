@@ -25,7 +25,7 @@ class ChatSettingsSheetWidget extends StatelessWidget {
     context: context,
     isScrollControlled: true,
     backgroundColor: AppColors.transparent,
-    barrierColor: AppColors.brandNavy.withValues(alpha: 0.48),
+    barrierColor: AppColors.brandSurface.withValues(alpha: 0.48),
     builder: (_) => args.isGlobal
         ? BlocProvider.value(
             value: context.read<GlobalChatCubit>(),

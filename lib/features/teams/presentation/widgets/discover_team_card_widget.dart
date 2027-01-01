@@ -10,6 +10,7 @@ import '../../../../core/routes/routes.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_shadows.dart';
 import '../../../../core/styles/app_text_styles.dart';
+import '../../../../core/utils/media_url.dart';
 import '../../../../core/widgets/app_badge_widget.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/initials_avatar_widget.dart';
@@ -21,11 +22,15 @@ class DiscoverTeamCardWidget extends StatelessWidget {
   const DiscoverTeamCardWidget({
     required this.team,
     required this.isMyTeam,
+    this.hasActiveStory = false,
+    this.storyPreviewUrl,
     super.key,
   });
 
   final TeamDiscoveryModel team;
   final bool isMyTeam;
+  final bool hasActiveStory;
+  final String? storyPreviewUrl;
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +49,7 @@ class DiscoverTeamCardWidget extends StatelessWidget {
       color: avatarColor,
       size: 46,
     );
-    final logoUrl = team.logoUrl?.trim();
+    final logoUrl = MediaUrl.resolve(team.logoUrl?.trim());
     final avatar = logoUrl == null || logoUrl.isEmpty
         ? fallbackAvatar
         : ClipOval(
@@ -55,6 +60,19 @@ class DiscoverTeamCardWidget extends StatelessWidget {
               fit: BoxFit.cover,
               placeholder: (_, _) => fallbackAvatar,
               errorWidget: (_, _, _) => fallbackAvatar,
+            ),
+          );
+    final resolvedStoryUrl = MediaUrl.resolve(storyPreviewUrl);
+    final storyPreview = resolvedStoryUrl == null
+        ? avatar
+        : ClipOval(
+            child: CachedNetworkImage(
+              imageUrl: resolvedStoryUrl,
+              width: 46.r,
+              height: 46.r,
+              fit: BoxFit.cover,
+              placeholder: (_, _) => avatar,
+              errorWidget: (_, _, _) => avatar,
             ),
           );
 
@@ -73,7 +91,29 @@ class DiscoverTeamCardWidget extends StatelessWidget {
           ),
           child: Row(
             children: [
-              avatar,
+              if (hasActiveStory)
+                Semantics(
+                  label: 'teams.list.story_available'.tr(context: context),
+                  child: Tooltip(
+                    message: 'teams.list.story_available'.tr(context: context),
+                    child: Container(
+                      width: 52.r,
+                      height: 52.r,
+                      padding: EdgeInsets.all(2.5.r),
+                      decoration: const BoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: LinearGradient(
+                          colors: [AppColors.accentGold, AppColors.brandRed],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                      ),
+                      child: ClipOval(child: storyPreview),
+                    ),
+                  ),
+                )
+              else
+                avatar,
               vSpace(10),
               Expanded(
                 child: Column(

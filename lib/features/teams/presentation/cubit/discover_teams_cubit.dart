@@ -15,10 +15,40 @@ class DiscoverTeamsCubit extends Cubit<DiscoverTeamsState>
   String? search;
   TeamDiscoveryFilters filters = const TeamDiscoveryFilters();
   bool loadingMore = false;
+  bool _defaultLocationResolved = false;
+  bool _loadedWithoutTeamLocation = false;
 
   /// Bumped by every new search, so an older answer that arrives late is
   /// dropped instead of replacing the newer one.
   int _generation = 0;
+
+  Future<void> loadForDefaultTeamLocation({
+    required String city,
+    required String governorate,
+    String? district,
+  }) async {
+    if (_defaultLocationResolved) return;
+    _defaultLocationResolved = true;
+    if (filters.hasValues) return;
+
+    final normalizedDistrict = district?.trim();
+    await load(
+      query: search,
+      nextFilters: TeamDiscoveryFilters(
+        city: city.trim().isEmpty ? null : city.trim(),
+        governorate: governorate.trim().isEmpty ? null : governorate.trim(),
+        district: normalizedDistrict == null || normalizedDistrict.isEmpty
+            ? null
+            : normalizedDistrict,
+      ),
+    );
+  }
+
+  Future<void> loadWithoutTeamLocation() async {
+    if (_defaultLocationResolved || _loadedWithoutTeamLocation) return;
+    _loadedWithoutTeamLocation = true;
+    await load(query: search);
+  }
 
   Future<void> load({String? query, TeamDiscoveryFilters? nextFilters}) async {
     final generation = ++_generation;

@@ -82,8 +82,12 @@ class _ChallengeLineupPitchWidgetState extends State<ChallengeLineupPitchWidget>
             return Stack(
               clipBehavior: Clip.hardEdge,
               children: [
-                const Positioned.fill(
-                  child: CustomPaint(painter: ChallengePitchMarkingsPainter()),
+                Positioned.fill(
+                  child: CustomPaint(
+                    painter: ChallengePitchMarkingsPainter(
+                      isDark: Theme.of(context).brightness == Brightness.dark,
+                    ),
+                  ),
                 ),
                 AnimatedBuilder(
                   animation: _lineupController,
@@ -130,7 +134,9 @@ class _ChallengeLineupPitchWidgetState extends State<ChallengeLineupPitchWidget>
 }
 
 class ChallengePitchMarkingsPainter extends CustomPainter {
-  const ChallengePitchMarkingsPainter();
+  const ChallengePitchMarkingsPainter({this.isDark = false});
+
+  final bool isDark;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -139,14 +145,20 @@ class ChallengePitchMarkingsPainter extends CustomPainter {
       canvas.drawRect(
         Rect.fromLTWH(0, stripe * stripeHeight, size.width, stripeHeight),
         Paint()
-          ..color = stripe.isEven
-              ? AppColors.pitchGreen
-              : AppColors.pitchGreenDark,
+          ..color = isDark
+              ? (stripe.isEven
+                    ? AppColors.darkPitchBase
+                    : AppColors.darkPitchStripe)
+              : (stripe.isEven
+                    ? AppColors.pitchGreen
+                    : AppColors.pitchGreenDark),
       );
     }
 
     final linePaint = Paint()
-      ..color = AppColors.white.withValues(alpha: 0.84)
+      ..color = (isDark ? AppColors.darkPitchLine : AppColors.white).withValues(
+        alpha: isDark ? 0.76 : 0.84,
+      )
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.5;
     final inset = size.shortestSide * 0.055;
@@ -212,5 +224,5 @@ class ChallengePitchMarkingsPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant ChallengePitchMarkingsPainter oldDelegate) =>
-      false;
+      oldDelegate.isDark != isDark;
 }

@@ -13,7 +13,7 @@ class ProfileHeaderSkeletonWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: AppColors.brandNavy,
+      color: AppColors.brandSurface,
       child: SafeArea(
         bottom: false,
         child: Padding(

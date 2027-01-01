@@ -114,9 +114,11 @@ class _BallLoaderState extends State<BallLoader>
                       child: Container(
                         width: diameter * (1 - lift / (diameter * 3)),
                         height: 5.h,
-                        decoration: const BoxDecoration(
-                          color: AppColors.brandNavy,
-                          borderRadius: BorderRadius.all(Radius.circular(100)),
+                        decoration: BoxDecoration(
+                          color: AppColors.brandSurface,
+                          borderRadius: const BorderRadius.all(
+                            Radius.circular(100),
+                          ),
                         ),
                       ),
                     ),

@@ -69,7 +69,7 @@ class TeamMatchupHeaderWidget extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 18.h),
       decoration: BoxDecoration(
-        color: AppColors.brandNavy,
+        color: AppColors.brandSurface,
         borderRadius: BorderRadius.circular(20.r),
       ),
       child: Column(
@@ -78,7 +78,7 @@ class TeamMatchupHeaderWidget extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              side(homeName, homeCaption, AppColors.brandPrimaryLight),
+              side(homeName, homeCaption, AppColors.brandSurfaceRaised),
               Padding(
                 padding: EdgeInsets.only(top: 14.h),
                 child: Column(
@@ -163,7 +163,7 @@ class TeamMatchupHeaderWidget extends StatelessWidget {
       SplitFlapTextWidget(
         text: goals,
         delay: delay,
-        tileColor: AppColors.brandPrimaryDark,
+        tileColor: AppColors.brandSurfaceDeep,
         radius: 8.r,
         padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
         style: AppTextStyles.font18Bold.copyWith(color: AppColors.accentGold),

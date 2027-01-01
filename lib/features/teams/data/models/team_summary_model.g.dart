@@ -21,6 +21,8 @@ TeamSummaryModel _$TeamSummaryModelFromJson(Map<String, dynamic> json) =>
       isRecruiting: json['isRecruiting'] as bool,
       isOpenForChallenges: json['isOpenForChallenges'] as bool,
       myRole: (json['myRole'] as num?)?.toInt(),
+      isPublic: json['isPublic'] as bool? ?? false,
+      district: json['district'] as String?,
     );
 
 Map<String, dynamic> _$TeamSummaryModelToJson(TeamSummaryModel instance) =>
@@ -38,4 +40,6 @@ Map<String, dynamic> _$TeamSummaryModelToJson(TeamSummaryModel instance) =>
       'isRecruiting': instance.isRecruiting,
       'isOpenForChallenges': instance.isOpenForChallenges,
       'myRole': instance.myRole,
+      'isPublic': instance.isPublic,
+      'district': instance.district,
     };

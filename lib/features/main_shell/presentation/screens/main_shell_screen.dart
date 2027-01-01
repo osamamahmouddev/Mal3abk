@@ -157,7 +157,7 @@ class MainShellScreen extends HookWidget {
                                 : 10 * progress,
                           ),
                           child: ColoredBox(
-                            color: AppColors.brandNavy.withValues(
+                            color: AppColors.brandSurface.withValues(
                               alpha: 0.18 * progress,
                             ),
                           ),

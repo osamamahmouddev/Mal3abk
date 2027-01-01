@@ -6,12 +6,11 @@ class AppThemePreference {
   AppThemePreference._();
 
   static const key = 'app_dark_mode';
-  static final mode = ValueNotifier<ThemeMode>(ThemeMode.light);
+  static final mode = ValueNotifier<ThemeMode>(ThemeMode.dark);
 
   static Future<void> load() async {
-    mode.value = await SharedPrefHelper.getBool(key)
-        ? ThemeMode.dark
-        : ThemeMode.light;
+    final isDark = await SharedPrefHelper.getNullableBool(key) ?? true;
+    mode.value = isDark ? ThemeMode.dark : ThemeMode.light;
   }
 
   static Future<void> setDark(bool enabled) async {

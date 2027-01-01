@@ -18,6 +18,8 @@ class TeamSummaryModel {
     required this.isRecruiting,
     required this.isOpenForChallenges,
     this.myRole,
+    this.isPublic = false,
+    this.district,
   });
 
   final String id;
@@ -33,6 +35,8 @@ class TeamSummaryModel {
   final bool isRecruiting;
   final bool isOpenForChallenges;
   final int? myRole;
+  final bool isPublic;
+  final String? district;
 
   bool get isCaptain => myRole == 1;
   bool get isLeader => myRole == 1 || myRole == 2;

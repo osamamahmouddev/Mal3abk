@@ -85,7 +85,7 @@ class _RankingsPodiumColumnWidgetState extends State<RankingsPodiumColumnWidget>
   @override
   Widget build(BuildContext context) {
     final avatarSize = (widget.isWinner ? 62 : 52).r;
-    final fg = widget.isWinner ? AppColors.brandNavy : AppColors.white;
+    final fg = widget.isWinner ? AppColors.brandSurface : AppColors.white;
     final resolvedLogo = MediaUrl.resolve(widget.logoUrl);
 
     return FadeTransition(
@@ -122,7 +122,7 @@ class _RankingsPodiumColumnWidgetState extends State<RankingsPodiumColumnWidget>
                         ? Text(
                             widget.initials,
                             style: AppTextStyles.font16Bold.copyWith(
-                              color: AppColors.brandNavy,
+                              color: AppColors.brandSurface,
                             ),
                           )
                         : CachedNetworkImage(
@@ -132,7 +132,7 @@ class _RankingsPodiumColumnWidgetState extends State<RankingsPodiumColumnWidget>
                             errorWidget: (_, _, _) => Text(
                               widget.initials,
                               style: AppTextStyles.font16Bold.copyWith(
-                                color: AppColors.brandNavy,
+                                color: AppColors.brandSurface,
                               ),
                             ),
                           ),

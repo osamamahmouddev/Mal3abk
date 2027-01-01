@@ -147,8 +147,14 @@ class _TacticalBoardBlocBuilderState extends State<TacticalBoardBlocBuilder>
                     final h = constraints.maxHeight;
                     return Stack(
                       children: [
-                        const Positioned.fill(
-                          child: CustomPaint(painter: TacticalPitchPainter()),
+                        Positioned.fill(
+                          child: CustomPaint(
+                            painter: TacticalPitchPainter(
+                              isDark:
+                                  Theme.of(context).brightness ==
+                                  Brightness.dark,
+                            ),
+                          ),
                         ),
                         AnimatedBuilder(
                           animation: _entranceController,

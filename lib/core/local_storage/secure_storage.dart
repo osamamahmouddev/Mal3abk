@@ -58,6 +58,11 @@ class SharedPrefHelper {
     return sharedPreferences.getBool(key) ?? false;
   }
 
+  static Future<bool?> getNullableBool(String key) async {
+    final sharedPreferences = await SharedPreferences.getInstance();
+    return sharedPreferences.getBool(key);
+  }
+
   static Future<double> getDouble(String key) async {
     final sharedPreferences = await SharedPreferences.getInstance();
     return sharedPreferences.getDouble(key) ?? 0.0;

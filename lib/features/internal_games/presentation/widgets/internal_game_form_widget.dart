@@ -69,71 +69,80 @@ class InternalGameFormWidgetState extends State<InternalGameFormWidget> {
   }
 
   @override
-  Widget build(BuildContext context) => ListView(
-    padding: EdgeInsets.all(16.w),
+  Widget build(BuildContext context) => Column(
     children: [
-      CustomTextFormField(
-        controller: title,
-        hintText: 'internal_games.name'.tr(context: context),
-        labelText: 'internal_games.name'.tr(context: context),
-      ),
-      hSpace(12),
-      CustomTextFormField(
-        controller: location,
-        hintText: 'internal_games.location'.tr(context: context),
-        labelText: 'internal_games.location'.tr(context: context),
-      ),
-      hSpace(12),
-      InternalGameDatetimeFieldWidget(
-        label: 'internal_games.starts_at',
-        value: start,
-        onChanged: (value) => setState(() {
-          start = value;
-          deadline ??= value;
-        }),
-      ),
-      hSpace(12),
-      InternalGameDatetimeFieldWidget(
-        label: 'internal_games.deadline',
-        value: deadline,
-        onChanged: (value) => setState(() => deadline = value),
-      ),
-      hSpace(12),
-      InternalGameOptionsWidget(
-        size: size,
-        duration: duration,
-        onSize: (value) => setState(() => size = value),
-        onDuration: (value) => setState(() => duration = value),
-      ),
-      hSpace(8),
-      CheckboxListTile(
-        contentPadding: EdgeInsets.zero,
-        value: pinStartTime,
-        title: Text(
-          'internal_games.pin_start_time'.tr(context: context),
-          style: AppTextStyles.font13SemiBold,
+      Expanded(
+        child: ListView(
+          padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 12.h),
+          children: [
+            CustomTextFormField(
+              controller: title,
+              hintText: 'internal_games.name'.tr(context: context),
+              labelText: 'internal_games.name'.tr(context: context),
+            ),
+            hSpace(12),
+            CustomTextFormField(
+              controller: location,
+              hintText: 'internal_games.location'.tr(context: context),
+              labelText: 'internal_games.location'.tr(context: context),
+            ),
+            hSpace(12),
+            InternalGameDatetimeFieldWidget(
+              label: 'internal_games.starts_at',
+              value: start,
+              onChanged: (value) => setState(() {
+                start = value;
+                deadline ??= value;
+              }),
+            ),
+            hSpace(12),
+            InternalGameDatetimeFieldWidget(
+              label: 'internal_games.deadline',
+              value: deadline,
+              onChanged: (value) => setState(() => deadline = value),
+            ),
+            hSpace(12),
+            InternalGameOptionsWidget(
+              size: size,
+              duration: duration,
+              onSize: (value) => setState(() => size = value),
+              onDuration: (value) => setState(() => duration = value),
+            ),
+            hSpace(8),
+            CheckboxListTile(
+              contentPadding: EdgeInsets.zero,
+              value: pinStartTime,
+              title: Text(
+                'internal_games.pin_start_time'.tr(context: context),
+                style: AppTextStyles.font13SemiBold,
+              ),
+              activeColor: Theme.of(context).colorScheme.secondary,
+              controlAffinity: ListTileControlAffinity.leading,
+              onChanged: (value) =>
+                  setState(() => pinStartTime = value ?? false),
+            ),
+            hSpace(16),
+            Text(
+              'internal_games.form_hint'.tr(context: context),
+              style: AppTextStyles.font12Regular,
+            ),
+          ],
         ),
-        activeColor: Theme.of(context).colorScheme.secondary,
-        controlAffinity: ListTileControlAffinity.leading,
-        onChanged: (value) => setState(() => pinStartTime = value ?? false),
       ),
-      hSpace(16),
-      Text(
-        'internal_games.form_hint'.tr(context: context),
-        style: AppTextStyles.font12Regular,
-      ),
-      hSpace(16),
-      InternalGameFormSubmitBlocBuilder(
-        onSubmit: () => context.read<InternalGameFormCubit>().submit(
-          teamId: widget.args.teamId,
-          title: title.text,
-          location: location.text,
-          start: start,
-          deadline: deadline,
-          duration: duration,
-          size: size,
-          original: widget.args.game,
-          pinStartTime: pinStartTime,
+      Padding(
+        padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 12.h),
+        child: InternalGameFormSubmitBlocBuilder(
+          onSubmit: () => context.read<InternalGameFormCubit>().submit(
+            teamId: widget.args.teamId,
+            title: title.text,
+            location: location.text,
+            start: start,
+            deadline: deadline,
+            duration: duration,
+            size: size,
+            original: widget.args.game,
+            pinStartTime: pinStartTime,
+          ),
         ),
       ),
     ],

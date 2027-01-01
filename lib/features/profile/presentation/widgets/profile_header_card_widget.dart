@@ -20,6 +20,7 @@ import '../../../onboarding/presentation/widgets/profile_setup_position_selector
 import '../../data/models/profile_overview_model.dart';
 import '../cubit/profile_cubit.dart';
 import 'profile_stat_widget.dart';
+import 'profile_squad_promo_focus_button_widget.dart';
 
 class ProfileHeaderCardWidget extends StatelessWidget {
   const ProfileHeaderCardWidget({required this.overview, super.key});
@@ -38,7 +39,7 @@ class ProfileHeaderCardWidget extends StatelessWidget {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: AppSystemUi.onDark,
       child: Container(
-        color: AppColors.brandNavy,
+        color: AppColors.brandSurface,
         child: Stack(
           children: [
             Positioned.fill(
@@ -144,6 +145,8 @@ class ProfileHeaderCardWidget extends StatelessWidget {
                         ),
                       ],
                     ),
+                    hSpace(14),
+                    const ProfileSquadPromoFocusButtonWidget(),
                   ],
                 ),
               ),

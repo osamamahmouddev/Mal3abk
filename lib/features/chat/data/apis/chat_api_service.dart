@@ -7,6 +7,7 @@ import '../../../../core/network/api_constants.dart';
 import '../models/chat_direct_room_model.dart';
 import '../models/chat_message_model.dart';
 import '../models/chat_message_page_model.dart';
+import '../models/global_chat_permissions_model.dart';
 import '../models/report_chat_message_request.dart';
 import '../models/send_chat_message_request.dart';
 
@@ -29,6 +30,13 @@ class ChatApiService {
       },
     );
     return ChatMessagePageModel.fromJson(response.data!);
+  }
+
+  Future<GlobalChatPermissionsModel> getGlobalPermissions() async {
+    final response = await _dio.get<Map<String, dynamic>>(
+      ApiConstants.globalChatPermissions,
+    );
+    return GlobalChatPermissionsModel.fromJson(response.data!);
   }
 
   Future<ChatMessageModel> sendGlobalMessage(

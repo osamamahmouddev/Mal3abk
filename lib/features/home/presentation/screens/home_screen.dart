@@ -105,7 +105,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
-        backgroundColor: AppColors.brandNavy,
+        backgroundColor: AppColors.brandSurface,
         body: SafeArea(
           bottom: false,
           child: ColoredBox(

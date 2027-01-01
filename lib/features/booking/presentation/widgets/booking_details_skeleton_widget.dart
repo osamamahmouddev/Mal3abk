@@ -33,7 +33,7 @@ class BookingDetailsSkeletonWidget extends StatelessWidget {
             Container(
               padding: EdgeInsets.all(16.r),
               decoration: BoxDecoration(
-                color: AppColors.brandNavy,
+                color: AppColors.brandSurface,
                 borderRadius: BorderRadius.circular(22.r),
               ),
               child: Column(

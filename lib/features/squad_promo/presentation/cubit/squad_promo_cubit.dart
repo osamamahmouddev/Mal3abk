@@ -40,13 +40,18 @@ class SquadPromoCubit extends Cubit<SquadPromoState>
           await _loadStatus(shown.selectedTeamId!);
           return;
         }
+        if (teams.isEmpty) {
+          emitIfOpen(const SquadPromoState.teamsLoaded(teams: []));
+          return;
+        }
+        final selectedTeamId = teams.first.id;
         emitIfOpen(
           SquadPromoState.teamsLoaded(
             teams: teams,
-            selectedTeamId: teams.firstOrNull?.id,
+            selectedTeamId: selectedTeamId,
           ),
         );
-        if (teams.isNotEmpty) await _loadStatus(teams.first.id);
+        await _loadStatus(selectedTeamId);
       },
       failure: (failure) async => emitIfOpen(
         shown?.copyWith(message: failure.message) ??
@@ -81,7 +86,7 @@ class SquadPromoCubit extends Cubit<SquadPromoState>
     final current = state;
     if (current is! SquadPromoTeamsLoaded || current.isCreatingInvite) return;
     final teamId = current.selectedTeamId;
-    if (teamId == null) return;
+    if (teamId == null || current.status?.featureEnabled != true) return;
     emitIfOpen(current.copyWith(isCreatingInvite: true, message: null));
 
     final result = await createSquadPromoInviteUseCase(teamId);

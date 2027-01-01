@@ -48,7 +48,7 @@ class AppTopSnackBar {
           message,
           style: AppTextStyles.font14Medium.copyWith(color: AppColors.white),
         ),
-        backgroundColor: AppColors.brandNavy,
+        backgroundColor: AppColors.brandSurface,
         behavior: SnackBarBehavior.floating,
         duration: const Duration(seconds: 5),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),

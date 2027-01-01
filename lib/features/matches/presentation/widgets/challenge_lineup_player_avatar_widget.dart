@@ -25,7 +25,7 @@ class ChallengeLineupPlayerAvatarWidget extends StatelessWidget {
       child: Text(
         name.trim().isEmpty ? '؟' : name.trim().substring(0, 1),
         style: AppTextStyles.font11Bold.copyWith(
-          color: isGoalkeeper ? AppColors.brandNavy : AppColors.white,
+          color: isGoalkeeper ? AppColors.brandSurface : AppColors.white,
         ),
       ),
     );

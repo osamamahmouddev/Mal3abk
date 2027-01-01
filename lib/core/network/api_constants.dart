@@ -183,6 +183,12 @@ class ApiConstants {
   static const String teamNameAvailability = '/api/v1/teams/name-availability';
   static const String teamDetail = '/api/v1/teams/{id}';
   static const String teamProfile = '/api/v1/teams/{id}/profile';
+  static const String activeTeamStories = '/api/v1/teams/stories/active';
+  static const String teamStories = '/api/v1/teams/{id}/stories';
+  static const String teamStory = '/api/v1/teams/{id}/stories/{storyId}';
+  static const String teamFollow = '/api/v1/teams/{id}/follow';
+  static const String teamFollowers = '/api/v1/teams/{id}/followers';
+  static const String myFollowedTeams = '/api/v1/me/teams/following';
   static const String teamFairPlayReport = '/api/v1/teams/{id}/report';
   static const String updateTeamProfile = '/api/v1/teams/{id}/profile';
   static const String teamTactics = '/api/v1/teams/{id}/tactics';
@@ -217,6 +223,7 @@ class ApiConstants {
   static const String teamChallenges = '/api/v1/teams/{id}/challenges';
   static const String teamAvailability = '/api/v1/teams/{id}/availability';
   static const String globalChatMessages = '/api/v1/chat/global/messages';
+  static const String globalChatPermissions = '/api/v1/chat/global/permissions';
   static const String globalChatMute = '/api/v1/chat/global/mute';
   static const String globalChatRead = '/api/v1/chat/global/read';
   static const String chatUnreadSummary = '/api/v1/chat/unread-summary';

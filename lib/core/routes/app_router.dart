@@ -120,6 +120,7 @@ import '../../features/splash/presentation/screens/force_update_screen.dart';
 import '../../features/splash/presentation/screens/splash_screen.dart';
 import '../../features/reference/presentation/cubit/governorates_cubit.dart';
 import '../../features/teams/data/models/team_profile_model.dart';
+import '../../features/teams/presentation/models/team_stories_route_args.dart';
 import '../../features/teams/presentation/cubit/create_team_cubit.dart';
 import '../../features/teams/presentation/cubit/edit_team_profile_cubit.dart';
 import '../../features/teams/presentation/cubit/team_name_availability_cubit.dart';
@@ -131,6 +132,7 @@ import '../../features/teams/presentation/cubit/my_teams_cubit.dart';
 import '../../features/teams/presentation/cubit/tactical_board_cubit.dart';
 import '../../features/teams/presentation/cubit/team_action_cubit.dart';
 import '../../features/teams/presentation/cubit/team_dashboard_cubit.dart';
+import '../../features/teams/presentation/cubit/team_social_cubit.dart';
 import '../../features/teams/presentation/cubit/team_invite_cubit.dart';
 import '../../features/teams/presentation/screens/tactical_board_screen.dart';
 import '../../features/teams/presentation/screens/create_team_screen.dart';
@@ -142,6 +144,7 @@ import '../../features/teams/presentation/screens/manage_members_screen.dart';
 import '../../features/teams/presentation/screens/my_teams_screen.dart';
 import '../../features/teams/presentation/screens/rankings_screen.dart';
 import '../../features/teams/presentation/screens/team_profile_screen.dart';
+import '../../features/teams/presentation/screens/team_stories_screen.dart';
 import '../../features/chat/presentation/screens/team_chat_screen.dart';
 import '../../features/chat/presentation/screens/global_chat_screen.dart';
 import '../../features/chat/presentation/screens/chat_settings_args.dart';
@@ -437,7 +440,7 @@ class AppRouter {
           settings: settings,
           opaque: false,
           barrierDismissible: true,
-          barrierColor: AppColors.brandNavy.withValues(alpha: 0.48),
+          barrierColor: AppColors.brandSurface.withValues(alpha: 0.48),
           barrierLabel: 'reviews.submit.dismiss'.tr(),
           transitionDuration: AppAnimations.slow,
           reverseTransitionDuration: AppAnimations.base,
@@ -598,7 +601,7 @@ class AppRouter {
                 create: (_) => sl<MyTeamsCubit>()..load(),
               ),
               BlocProvider<DiscoverTeamsCubit>(
-                create: (_) => sl<DiscoverTeamsCubit>()..load(),
+                create: (_) => sl<DiscoverTeamsCubit>(),
               ),
               BlocProvider<AllChallengesCubit>(
                 create: (_) => sl<AllChallengesCubit>()..load(),
@@ -606,6 +609,9 @@ class AppRouter {
               BlocProvider<JoinTeamCubit>(create: (_) => sl<JoinTeamCubit>()),
               BlocProvider<NotificationsCubit>(
                 create: (_) => sl<NotificationsCubit>()..load(),
+              ),
+              BlocProvider<TeamSocialCubit>(
+                create: (_) => sl<TeamSocialCubit>()..loadStories(),
               ),
             ],
             child: const MyTeamsScreen(),
@@ -628,8 +634,31 @@ class AppRouter {
               BlocProvider<MyTeamsCubit>(
                 create: (_) => sl<MyTeamsCubit>()..load(),
               ),
+              BlocProvider<TeamSocialCubit>(
+                create: (_) => sl<TeamSocialCubit>()
+                  ..loadStories()
+                  ..loadFollowedTeams(),
+              ),
             ],
             child: TeamProfileScreen(teamId: teamId),
+          ),
+        );
+
+      case AppRoutes.teamStories:
+        final args = settings.arguments;
+        if (args is! TeamStoriesRouteArgs) {
+          return _errorRoute('Missing team stories');
+        }
+        return MaterialPageRoute(
+          settings: settings,
+          fullscreenDialog: true,
+          builder: (_) => BlocProvider<TeamSocialCubit>(
+            create: (_) => sl<TeamSocialCubit>(),
+            child: TeamStoriesScreen(
+              stories: args.stories,
+              initialIndex: args.initialIndex,
+              manageableTeamId: args.manageableTeamId,
+            ),
           ),
         );
 

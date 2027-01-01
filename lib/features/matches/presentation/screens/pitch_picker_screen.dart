@@ -123,7 +123,7 @@ class PitchPickerScreen extends HookWidget {
         child: CustomButton(
           text: t('add_other'),
           type: CustomButtonType.outline,
-          height: 74.h,
+          height: 56.h,
           borderRadius: 20,
           dashedBorder: true,
           borderColor: AppColors.borderInput,

@@ -112,9 +112,12 @@ class InternalGameLineupWidgetState extends State<InternalGameLineupWidget> {
                   Positioned.fill(
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(16.r),
-                      child: const CustomPaint(
-                        painter: TacticalPitchPainter(),
-                        child: DecoratedBox(decoration: BoxDecoration()),
+                      child: CustomPaint(
+                        painter: TacticalPitchPainter(
+                          isDark:
+                              Theme.of(context).brightness == Brightness.dark,
+                        ),
+                        child: const DecoratedBox(decoration: BoxDecoration()),
                       ),
                     ),
                   ),

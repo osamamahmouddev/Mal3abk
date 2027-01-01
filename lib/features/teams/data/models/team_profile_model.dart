@@ -32,6 +32,8 @@ class TeamProfileModel {
     this.upcomingMatches = const [],
     this.tactics,
     this.pendingInviteCode,
+    this.isFollowedByCallerTeams = false,
+    this.followerTeamCount = 0,
   });
 
   final String id;
@@ -56,6 +58,8 @@ class TeamProfileModel {
   final List<MatchSummaryModel> upcomingMatches;
   final TacticsBoardModel? tactics;
   final String? pendingInviteCode;
+  final bool isFollowedByCallerTeams;
+  final int followerTeamCount;
 
   bool get isCaptain => callerRole == 1;
   bool get isLeader => callerRole == 1 || callerRole == 2;

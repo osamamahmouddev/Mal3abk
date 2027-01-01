@@ -61,8 +61,8 @@ class HomeLocationHeaderWidget extends StatelessWidget {
     final content = Container(
       decoration: BoxDecoration(
         color: overlapsContent
-            ? AppColors.brandNavy.withValues(alpha: 0.9)
-            : AppColors.brandNavy,
+            ? AppColors.brandSurface.withValues(alpha: 0.9)
+            : AppColors.brandSurface,
         border: overlapsContent
             ? Border(
                 bottom: BorderSide(

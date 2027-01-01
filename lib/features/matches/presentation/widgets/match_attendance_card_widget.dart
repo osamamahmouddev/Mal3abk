@@ -72,7 +72,7 @@ class _SuccessCard extends StatelessWidget {
                 height: 40.r,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: AppColors.brandPrimaryLight.withValues(alpha: .1),
+                  color: AppColors.brandSurfaceRaised.withValues(alpha: .1),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(

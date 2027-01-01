@@ -62,7 +62,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.brandNavy,
+      backgroundColor: AppColors.brandSurface,
       body: Stack(
         fit: StackFit.expand,
         children: [

@@ -19,4 +19,5 @@ Map<String, dynamic> _$CreateUploadRequestBodyToJson(
 const _$MediaPurposeEnumMap = {
   MediaPurpose.avatar: 2,
   MediaPurpose.teamLogo: 5,
+  MediaPurpose.teamStory: 6,
 };

@@ -218,6 +218,7 @@ import '../../features/teams/domain/repos/tactics_repo.dart';
 import '../../features/teams/presentation/cubit/tactical_board_cubit.dart';
 import '../../features/teams/domain/repos/teams_repo.dart';
 import '../../features/teams/domain/use_cases/create_team_use_case.dart';
+import '../../features/teams/domain/use_cases/create_team_story_use_case.dart';
 import '../../features/teams/domain/use_cases/update_team_profile_use_case.dart';
 import '../../features/teams/domain/use_cases/get_leaderboard_use_case.dart';
 import '../../features/teams/domain/use_cases/get_team_dashboard_use_case.dart';
@@ -235,6 +236,7 @@ import '../../features/teams/presentation/cubit/my_teams_cubit.dart';
 import '../../features/teams/presentation/cubit/team_action_cubit.dart';
 import '../../features/teams/presentation/cubit/team_dashboard_cubit.dart';
 import '../../features/teams/presentation/cubit/team_invite_cubit.dart';
+import '../../features/teams/presentation/cubit/team_social_cubit.dart';
 import '../../features/chat/presentation/cubit/team_chat_cubit.dart';
 import '../../features/chat/presentation/cubit/global_chat_cubit.dart';
 import '../../features/chat/presentation/cubit/chat_unread_cubit.dart';
@@ -906,6 +908,9 @@ Future<void> setupServiceLocator(EnvConfig envConfig) async {
   sl.registerLazySingleton<CreateTeamUseCase>(
     () => CreateTeamUseCase(teamsRepo: sl<TeamsRepo>()),
   );
+  sl.registerLazySingleton<CreateTeamStoryUseCase>(
+    () => CreateTeamStoryUseCase(teamsRepo: sl<TeamsRepo>()),
+  );
   sl.registerLazySingleton<UpdateTeamProfileUseCase>(
     () => UpdateTeamProfileUseCase(teamsRepo: sl<TeamsRepo>()),
   );
@@ -927,6 +932,12 @@ Future<void> setupServiceLocator(EnvConfig envConfig) async {
   sl.registerFactory<TeamDashboardCubit>(
     () => TeamDashboardCubit(
       getTeamDashboardUseCase: sl<GetTeamDashboardUseCase>(),
+    ),
+  );
+  sl.registerFactory<TeamSocialCubit>(
+    () => TeamSocialCubit(
+      teamsRepo: sl<TeamsRepo>(),
+      createTeamStoryUseCase: sl<CreateTeamStoryUseCase>(),
     ),
   );
   sl.registerFactory<CreateTeamCubit>(

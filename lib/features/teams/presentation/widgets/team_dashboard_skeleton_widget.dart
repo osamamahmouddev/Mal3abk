@@ -29,7 +29,7 @@ class TeamDashboardSkeletonWidget extends StatelessWidget {
         children: [
           TurfShimmerWidget(
             child: Container(
-              color: AppColors.brandNavy,
+              color: AppColors.brandSurface,
               padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 18.h),
               child: Column(
                 children: [

@@ -92,7 +92,7 @@ class VenueOccupancyCardWidget extends HookWidget {
                                 .clamp(2, 100.h)
                                 .toDouble(),
                             decoration: BoxDecoration(
-                              color: AppColors.brandNavy,
+                              color: AppColors.brandSurface,
                               borderRadius: BorderRadius.vertical(
                                 top: Radius.circular(6.r),
                               ),
@@ -155,7 +155,7 @@ class _RangeChip extends StatelessWidget {
                         : AppTextStyles.font11Regular)
                     .copyWith(
                       color: selected
-                          ? AppColors.brandNavy
+                          ? AppColors.brandSurface
                           : AppColors.textSecondary,
                     ),
           ),

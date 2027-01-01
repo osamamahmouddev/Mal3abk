@@ -44,7 +44,7 @@ class ChallengeLineupPlayerPositionWidget extends StatelessWidget {
                     border: Border.all(color: AppColors.white, width: 2),
                     boxShadow: [
                       BoxShadow(
-                        color: AppColors.brandNavy.withValues(alpha: 0.2),
+                        color: AppColors.brandSurface.withValues(alpha: 0.2),
                         blurRadius: 5.r,
                         offset: Offset(0, 2.h),
                       ),
@@ -71,8 +71,8 @@ class ChallengeLineupPlayerPositionWidget extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: AppTextStyles.font11Bold.copyWith(
                     color: AppColors.white,
-                    shadows: const [
-                      Shadow(color: AppColors.brandNavy, blurRadius: 3),
+                    shadows: [
+                      Shadow(color: AppColors.brandSurface, blurRadius: 3),
                     ],
                   ),
                 ),

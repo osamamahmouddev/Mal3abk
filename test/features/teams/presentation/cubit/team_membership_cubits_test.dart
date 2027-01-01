@@ -9,6 +9,7 @@ import 'package:mal3abk/features/teams/data/models/captaincy_offer_model.dart';
 import 'package:mal3abk/features/teams/data/models/team_detail_model.dart';
 import 'package:mal3abk/features/teams/data/models/team_discovery_model.dart';
 import 'package:mal3abk/features/teams/data/models/team_discovery_page_model.dart';
+import 'package:mal3abk/features/teams/data/models/team_discovery_filters.dart';
 import 'package:mal3abk/features/teams/data/models/team_invitation_model.dart';
 import 'package:mal3abk/features/teams/data/models/update_team_settings_request_body.dart';
 import 'package:mal3abk/features/teams/domain/repos/teams_repo.dart';
@@ -115,7 +116,10 @@ Future<List<S>> statesOf<S>(
 void main() {
   late MockTeamsRepo repo;
 
-  setUpAll(() => registerFallbackValue(_createBody));
+  setUpAll(() {
+    registerFallbackValue(_createBody);
+    registerFallbackValue(const TeamDiscoveryFilters());
+  });
 
   setUp(() => repo = MockTeamsRepo());
 
@@ -663,6 +667,83 @@ void main() {
       expect(state.page, 1);
       expect(state.hasMore, isTrue);
     });
+
+    test('applies the default team district once', () async {
+      when(
+        () => repo.discoverTeams(
+          search: null,
+          filters: any(named: 'filters'),
+          page: any(named: 'page'),
+        ),
+      ).thenAnswer((_) async => ApiResult.success(_page(['nearby'])));
+
+      await cubit.loadForDefaultTeamLocation(
+        city: 'Cairo',
+        governorate: 'Cairo',
+        district: 'Helwan',
+      );
+      await cubit.loadForDefaultTeamLocation(
+        city: 'Alexandria',
+        governorate: 'Alexandria',
+        district: 'Sidi Gaber',
+      );
+
+      expect(cubit.filters.city, 'Cairo');
+      expect(cubit.filters.governorate, 'Cairo');
+      expect(cubit.filters.district, 'Helwan');
+      verify(
+        () => repo.discoverTeams(
+          search: null,
+          filters: any(
+            named: 'filters',
+            that: isA<TeamDiscoveryFilters>().having(
+              (filters) => filters.district,
+              'district',
+              'Helwan',
+            ),
+          ),
+          page: any(named: 'page'),
+        ),
+      ).called(1);
+    });
+
+    test('keeps a filter chosen by the player', () async {
+      const chosenFilters = TeamDiscoveryFilters(district: 'Maadi');
+      when(
+        () => repo.discoverTeams(search: null, filters: chosenFilters),
+      ).thenAnswer((_) async => ApiResult.success(_page(['chosen'])));
+      await cubit.load(nextFilters: chosenFilters);
+
+      await cubit.loadForDefaultTeamLocation(
+        city: 'Cairo',
+        governorate: 'Cairo',
+        district: 'Helwan',
+      );
+
+      expect(cubit.filters.district, 'Maadi');
+    });
+
+    test(
+      'applies the team location after an initially empty team list',
+      () async {
+        when(
+          () => repo.discoverTeams(
+            search: null,
+            filters: any(named: 'filters'),
+            page: any(named: 'page'),
+          ),
+        ).thenAnswer((_) async => ApiResult.success(_page(['nearby'])));
+
+        await cubit.loadWithoutTeamLocation();
+        await cubit.loadForDefaultTeamLocation(
+          city: 'Cairo',
+          governorate: 'Cairo',
+          district: 'Helwan',
+        );
+
+        expect(cubit.filters.district, 'Helwan');
+      },
+    );
 
     test('a blank search is sent as no search', () async {
       await cubit.load(query: '   ');

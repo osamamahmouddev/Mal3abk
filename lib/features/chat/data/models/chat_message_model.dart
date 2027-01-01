@@ -12,6 +12,7 @@ class ChatMessageModel {
     this.mentions = const [],
     this.reactions = const [],
     this.seenCount = 0,
+    this.senderIsMalabakMemberVerified = false,
   });
 
   factory ChatMessageModel.fromJson(Map<String, dynamic> json) =>
@@ -34,6 +35,8 @@ class ChatMessageModel {
             .map(ChatReactionModel.fromJson)
             .toList(),
         seenCount: (json['seenCount'] as num?)?.toInt() ?? 0,
+        senderIsMalabakMemberVerified:
+            json['senderIsMalabakMemberVerified'] as bool? ?? false,
       );
 
   final String id;
@@ -48,6 +51,7 @@ class ChatMessageModel {
   final List<ChatMentionModel> mentions;
   final List<ChatReactionModel> reactions;
   final int seenCount;
+  final bool senderIsMalabakMemberVerified;
 
   ChatMessageModel copyWithReactions(List<ChatReactionModel> value) =>
       ChatMessageModel(
@@ -63,6 +67,7 @@ class ChatMessageModel {
         mentions: mentions,
         reactions: value,
         seenCount: seenCount,
+        senderIsMalabakMemberVerified: senderIsMalabakMemberVerified,
       );
 
   ChatMessageModel copyWithSeenCount(int value) => ChatMessageModel(
@@ -78,6 +83,7 @@ class ChatMessageModel {
     mentions: mentions,
     reactions: reactions,
     seenCount: value,
+    senderIsMalabakMemberVerified: senderIsMalabakMemberVerified,
   );
 
   Map<String, dynamic> toJson() => {
@@ -93,6 +99,7 @@ class ChatMessageModel {
     'mentions': mentions.map((mention) => mention.toJson()).toList(),
     'reactions': reactions.map((reaction) => reaction.toJson()).toList(),
     'seenCount': seenCount,
+    'senderIsMalabakMemberVerified': senderIsMalabakMemberVerified,
   };
 }
 

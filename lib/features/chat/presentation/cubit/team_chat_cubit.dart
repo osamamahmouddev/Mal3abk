@@ -299,6 +299,7 @@ class TeamChatCubit extends Cubit<TeamChatState>
                 ),
               )
               .toList(growable: false),
+          senderIsMalabakMemberVerified: message.senderIsMalabakMemberVerified,
         ),
       );
       emitIfOpen(state.copyWith(isSending: false, clearReply: true));
@@ -441,6 +442,7 @@ class TeamChatCubit extends Cubit<TeamChatState>
             ),
           )
           .toList(growable: false),
+      senderIsMalabakMemberVerified: update.senderIsMalabakMemberVerified,
     );
     emitIfOpen(state.copyWith(messages: [...state.messages, message]));
     if (!update.isMine) {

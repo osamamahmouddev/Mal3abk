@@ -69,7 +69,7 @@ class SubmitResultScreen extends HookWidget {
               Container(
                 padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 8.w),
                 decoration: BoxDecoration(
-                  color: AppColors.brandNavy,
+                  color: AppColors.brandSurface,
                   borderRadius: BorderRadius.circular(22.r),
                 ),
                 child: Row(
@@ -78,7 +78,7 @@ class SubmitResultScreen extends HookWidget {
                     ScoreStepperWidget(
                       teamName: match.homeTeamName,
                       score: homeScore.value,
-                      color: AppColors.brandPrimaryLight,
+                      color: AppColors.brandSurfaceRaised,
                       onChanged: (value) => homeScore.value = value,
                     ),
                     Padding(

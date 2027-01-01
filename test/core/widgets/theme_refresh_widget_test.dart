@@ -18,6 +18,7 @@ void main() {
   testWidgets('an open page takes the new colours when the mode changes', (
     tester,
   ) async {
+    AppThemePreference.mode.value = ThemeMode.light;
     await tester.pumpWidget(
       ValueListenableBuilder<ThemeMode>(
         valueListenable: AppThemePreference.mode,

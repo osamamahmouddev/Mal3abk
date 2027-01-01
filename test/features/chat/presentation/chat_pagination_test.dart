@@ -7,6 +7,7 @@ import 'package:mal3abk/core/utils/cairo_time.dart';
 import 'package:mal3abk/features/chat/data/apis/chat_api_service.dart';
 import 'package:mal3abk/features/chat/data/models/chat_message_model.dart';
 import 'package:mal3abk/features/chat/data/models/chat_message_page_model.dart';
+import 'package:mal3abk/features/chat/data/models/global_chat_permissions_model.dart';
 import 'package:mal3abk/features/chat/presentation/cubit/global_chat_cubit.dart';
 import 'package:mal3abk/features/chat/presentation/widgets/chat_message_list.dart';
 import 'package:mocktail/mocktail.dart';
@@ -50,6 +51,9 @@ void main() {
       when(
         () => api.getGlobalMute(),
       ).thenAnswer((_) async => const ChatMuteModel(isMuted: false));
+      when(() => api.getGlobalPermissions()).thenAnswer(
+        (_) async => const GlobalChatPermissionsModel(canSendLinks: false),
+      );
       when(() => api.markGlobalRead()).thenAnswer((_) async {});
       when(() => realtime.joinGlobalChat()).thenAnswer((_) async {});
     });

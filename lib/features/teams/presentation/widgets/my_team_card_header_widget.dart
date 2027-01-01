@@ -7,6 +7,7 @@ import '../../../../core/app/app_spaces.dart';
 import '../../../../core/extensions/app_display_extensions.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
+import '../../../../core/utils/media_url.dart';
 import '../../../../core/widgets/app_badge_widget.dart';
 import '../../../../core/widgets/initials_avatar_widget.dart';
 import '../../data/models/team_summary_model.dart';
@@ -20,15 +21,16 @@ class MyTeamCardHeaderWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final lang = context.locale.languageCode;
+    final logoUrl = MediaUrl.resolve(team.logoUrl?.trim());
 
     return Padding(
       padding: EdgeInsets.all(14.r),
       child: Row(
         children: [
           ClipOval(
-            child: team.logoUrl?.trim().isNotEmpty == true
+            child: logoUrl != null
                 ? CachedNetworkImage(
-                    imageUrl: team.logoUrl!,
+                    imageUrl: logoUrl,
                     width: 48.r,
                     height: 48.r,
                     fit: BoxFit.cover,

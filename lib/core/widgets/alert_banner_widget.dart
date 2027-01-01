@@ -38,7 +38,7 @@ class AlertBannerWidget extends StatelessWidget {
         bg = isDark
             ? colorScheme.surfaceContainerHighest
             : AppColors.lightSurface;
-        fg = isDark ? colorScheme.onSurface : AppColors.brandNavy;
+        fg = isDark ? colorScheme.onSurface : AppColors.brandSurface;
         defaultIcon = AppIcons.infoOutlineRounded;
         break;
       case AlertBannerType.warning:

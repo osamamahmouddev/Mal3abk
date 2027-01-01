@@ -21,8 +21,8 @@ class InternalGameInfoWidget extends StatelessWidget {
       context.locale.languageCode,
     );
     return CustomCardWidget(
-      backgroundColor: AppColors.brandNavy,
-      borderColor: AppColors.brandNavy,
+      backgroundColor: AppColors.brandSurface,
+      borderColor: AppColors.brandSurface,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

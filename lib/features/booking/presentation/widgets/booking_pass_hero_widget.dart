@@ -41,7 +41,7 @@ class BookingPassHeroWidget extends StatelessWidget {
       child: Container(
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
-          color: AppColors.brandNavy,
+          color: AppColors.brandSurface,
           borderRadius: BorderRadius.circular(22.r),
         ),
         child: Stack(

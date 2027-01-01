@@ -29,7 +29,7 @@ class VenueTopBarWidget extends StatelessWidget implements PreferredSizeWidget {
         final ready = state is VenueSessionReady ? state : null;
         final canSwitch = (ready?.venues.length ?? 0) > 1;
         return AppBar(
-          backgroundColor: AppColors.brandNavy,
+          backgroundColor: AppColors.brandSurface,
           surfaceTintColor: AppColors.transparent,
           scrolledUnderElevation: 0,
           centerTitle: false,

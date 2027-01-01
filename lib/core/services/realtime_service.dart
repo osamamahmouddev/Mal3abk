@@ -90,6 +90,7 @@ class ChatMessageUpdate {
     this.teamId,
     this.replyToMessageId,
     this.mentions = const [],
+    this.senderIsMalabakMemberVerified = false,
   });
 
   static ChatMessageUpdate? fromHub(Object? payload) {
@@ -129,6 +130,8 @@ class ChatMessageUpdate {
             ),
           )
           .toList(growable: false),
+      senderIsMalabakMemberVerified:
+          payload['senderIsMalabakMemberVerified'] as bool? ?? false,
     );
   }
 
@@ -143,6 +146,7 @@ class ChatMessageUpdate {
   final String? teamId;
   final String? replyToMessageId;
   final List<ChatMentionUpdate> mentions;
+  final bool senderIsMalabakMemberVerified;
 }
 
 class ChatReactionUpdate {

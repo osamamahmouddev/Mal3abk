@@ -180,15 +180,15 @@ class _PlayerIdentityCard extends StatelessWidget {
             child: Stack(
               clipBehavior: Clip.none,
               children: [
-                const Positioned.fill(
+                Positioned.fill(
                   child: DecoratedBox(
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                         colors: [
-                          AppColors.brandNavy,
-                          AppColors.brandPrimaryLight,
+                          AppColors.brandSurface,
+                          AppColors.brandSurfaceRaised,
                         ],
                       ),
                     ),

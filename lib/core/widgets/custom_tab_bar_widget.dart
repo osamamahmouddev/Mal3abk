@@ -117,7 +117,7 @@ class CustomTabBarWidget extends StatelessWidget {
                                       color: isSelected
                                           ? (isDark
                                                 ? colorScheme.secondary
-                                                : AppColors.brandNavy)
+                                                : AppColors.brandSurface)
                                           : colorScheme.outlineVariant,
                                       shape: BoxShape.circle,
                                     ),

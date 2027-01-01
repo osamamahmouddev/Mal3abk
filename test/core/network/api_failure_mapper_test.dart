@@ -8,6 +8,43 @@ import '../../helpers/dio_errors.dart';
 
 void main() {
   group('ApiFailureMapper', () {
+    test('maps a disabled squad promo response to its feature message', () {
+      final failure = ApiFailureMapper.map(
+        badResponse(404, {
+          'title': 'Teams.SquadPromoDisabled',
+          'detail': 'Squad promo is disabled.',
+          'status': 404,
+        }),
+      );
+
+      expect(failure.message, 'squad_promo.status_disabled');
+      expect(failure.code, 'Teams.SquadPromoDisabled');
+    });
+
+    test('maps an expired media upload to a retryable upload message', () {
+      final failure = ApiFailureMapper.map(
+        badResponse(409, {'title': 'Media.UploadExpired'}),
+      );
+
+      expect(failure.message, 'errors.media.upload_expired');
+      expect(failure.code, 'Media.UploadExpired');
+    });
+
+    test(
+      'maps an unfinished story upload separately from a missing media item',
+      () {
+        final notReady = ApiFailureMapper.map(
+          badResponse(409, {'title': 'Media.UploadNotReady'}),
+        );
+        final missing = ApiFailureMapper.map(
+          badResponse(404, {'title': 'Media.NotFound'}),
+        );
+
+        expect(notReady.message, 'errors.media.upload_not_ready');
+        expect(missing.message, 'errors.media.not_found');
+      },
+    );
+
     test('maps an identity ProblemDetails title to its localization key', () {
       final failure = ApiFailureMapper.map(
         badResponse(400, {

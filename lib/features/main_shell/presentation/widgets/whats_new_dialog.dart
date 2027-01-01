@@ -20,7 +20,7 @@ class WhatsNewDialog extends StatefulWidget {
     context: context,
     barrierDismissible: true,
     barrierLabel: 'whats_new.dismiss'.tr(context: context),
-    barrierColor: AppColors.brandNavy.withValues(alpha: 0.72),
+    barrierColor: AppColors.brandSurface.withValues(alpha: 0.72),
     transitionDuration: AppAnimations.base,
     pageBuilder: (_, _, _) => const WhatsNewDialog(),
     transitionBuilder: (context, animation, _, child) {
