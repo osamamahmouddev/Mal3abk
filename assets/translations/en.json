@@ -167,7 +167,8 @@
       "self_removal_must_transfer_captaincy": "Hand over the captaincy before leaving.",
       "captaincy_offer_already_pending": "There is already a pending captaincy offer for this team.",
       "captaincy_offer_expired": "This captaincy offer is no longer available.",
-      "captaincy_offer_not_recipient": "Only the receiving player can respond to this offer."
+      "captaincy_offer_not_recipient": "Only the receiving player can respond to this offer.",
+      "squad_promo_disabled": "Squad discounts are not available right now."
     },
     "matches": {
       "cannot_challenge_self": "You can't challenge your own team.",
@@ -212,7 +213,8 @@
       "price_changed": "The price changed. Check the new price before booking.",
       "quote_expired": "This price expired. Open the slot again.",
       "slot_taken": "Someone just took this slot. Pick another one.",
-      "no_price": "This pitch has no price for this time yet. Try another time or pitch."
+      "no_price": "This pitch has no price for this time yet. Try another time or pitch.",
+      "squad_promo_gone": "The squad discount was used or is no longer available. This is the price without it."
     },
     "venue_auth": {
       "invalid_credentials": "The email or password is incorrect.",
@@ -2914,25 +2916,32 @@
     "profile_entry": "Squad promo code",
     "title": "Squad promo code",
     "intro_title": "Play together, save together",
-    "intro_body": "Complete a squad of five, including the captain, with four new players joining from an external invite link. Your team gets 15% off one booking.",
+    "intro_body": "Build a squad of at least 5 players including the captain, with 4 new players who signed up from the invite link, and get 15% off your next booking.",
     "choose_team": "Choose a team",
-    "no_teams": "Create or join a team to start your squad reward.",
-    "progress": "Team progress",
-    "members": "Active team members",
-    "external_members": "New players from links",
+    "no_teams": "Create or join a team to start gathering players.",
+    "progress": "Your squad so far",
+    "members": "Team players",
+    "external_members": "New players from the link",
     "status_in_progress": "Invite new players to complete your squad.",
     "status_issuing": "Your reward is being prepared.",
     "status_available": "Your team reward is ready.",
     "status_consumed": "Your team has used its reward.",
-    "status_disabled": "Squad rewards are temporarily unavailable.",
+    "status_disabled": "Squad discounts are not available right now.",
     "status_unavailable": "Reward status is unavailable. Try again.",
-    "reward_ready": "Your team can save {percent}% on one booking.",
+    "reward_ready": "The next booking by any player in the team gets {percent}% off. You will find it on the booking review page.",
     "invite_title": "Invite new players",
-    "invite_body": "Share this external link with a new player. Regular team invites do not count toward the reward.",
+    "invite_body": "Send the link to someone who has not signed up yet. They need to install the app and open the link before signing up to be counted. Regular team invites do not count.",
     "create_invite": "Create invite link",
-    "share_invite": "Share invite link",
-    "share_text": "Join our squad on Mal3abk and help us unlock a team booking reward.",
-    "share_failed": "Could not open sharing options. Please try again.",
-    "booking_discount": "Squad booking discount"
+    "share_invite": "Send the link",
+    "share_text": "Come play with us on Mal3abk. When the squad is complete we get 15% off a booking.\n1. Install the app\n2. Open this link before you sign up: {}",
+    "share_failed": "Could not open sharing. Copy the link and send it instead.",
+    "booking_discount": "Squad booking discount",
+    "profile_subtitle": "Get 5 players together and save 15% on your next booking",
+    "open_teams": "Open my teams",
+    "login_note": "You have a team invite. Sign in with your number, then see the team and join it.",
+    "join_title": "Invite from a squad discount link",
+    "join_note": "Check the team and tap join. If you had a Mal3abk account before this link you can still join, but you will not count toward the squad discount.",
+    "booking_use": "Use the {percent}% discount of {team}",
+    "booking_use_note": "It works once for the whole team and is not returned if the booking is cancelled."
   }
 }

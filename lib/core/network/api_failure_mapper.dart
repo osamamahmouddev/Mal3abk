@@ -127,6 +127,8 @@ class ApiFailureMapper {
     'Team.JoinRequestAlreadyHandled':
         'errors.teams.join_request_already_handled',
     'Team.JoinRequestNotFound': 'errors.teams.join_request_not_found',
+    'Teams.SquadPromoDisabled': 'errors.teams.squad_promo_disabled',
+    'Teams.SquadPromoNotActiveMember': 'errors.teams.player_not_in_team',
     'Team.MaxPlayerTeamsExceeded': 'errors.teams.max_player_teams_exceeded',
     'Team.MemberNotFound': 'errors.teams.member_not_found',
     'Team.NameAlreadyExists': 'errors.teams.name_already_exists',
@@ -185,6 +187,9 @@ class ApiFailureMapper {
     'Quote.Expired': 'errors.booking.quote_expired',
     'Quote.InvalidToken': 'errors.booking.quote_expired',
     'Booking.SlotOverlap': 'errors.booking.slot_taken',
+    'Booking.SquadPromoAlreadyRedeemed': 'errors.booking.squad_promo_gone',
+    'Booking.SquadPromoUnavailable': 'errors.booking.squad_promo_gone',
+    'Quote.SquadPromoUnavailable': 'errors.booking.squad_promo_gone',
     'Quote.SlotUnavailable': 'errors.booking.slot_taken',
     'Pricing.NoBasePrice': 'errors.booking.no_price',
     'Match.SubmissionExpired': 'errors.matches.submission_expired',

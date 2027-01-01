@@ -12,6 +12,7 @@ import '../../../booking/data/models/create_booking_request_body.dart';
 import '../../../booking/domain/use_cases/create_booking_use_case.dart';
 import '../../../booking/domain/use_cases/create_match_booking_use_case.dart';
 import '../../../booking/domain/use_cases/get_booking_quote_use_case.dart';
+import '../../../squad_promo/domain/use_cases/find_squad_promo_reward_use_case.dart';
 import '../../../squad_promo/domain/use_cases/get_squad_promo_status_use_case.dart';
 import '../../data/models/venue_availability_model.dart';
 import '../../domain/use_cases/get_venue_availability_use_case.dart';
@@ -26,6 +27,7 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
     required this.createBookingUseCase,
     this.createMatchBookingUseCase,
     this.getSquadPromoStatusUseCase,
+    this.findSquadPromoRewardUseCase,
     this.realtime,
   }) : super(const PitchBookingInitial()) {
     _subscriptions = [
@@ -39,6 +41,7 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
   final CreateBookingUseCase createBookingUseCase;
   final CreateMatchBookingUseCase? createMatchBookingUseCase;
   final GetSquadPromoStatusUseCase? getSquadPromoStatusUseCase;
+  final FindSquadPromoRewardUseCase? findSquadPromoRewardUseCase;
 
   /// Live slot changes; without it the screen still works, just not live.
   final RealtimeService? realtime;
@@ -47,6 +50,14 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
   static const Set<String> slotTakenCodes = {
     'Booking.SlotOverlap',
     'Quote.SlotUnavailable',
+  };
+
+  /// Errors meaning the squad discount can no longer be used, for example
+  /// because a teammate just used it.
+  static const Set<String> squadPromoGoneCodes = {
+    'Quote.SquadPromoUnavailable',
+    'Booking.SquadPromoUnavailable',
+    'Booking.SquadPromoAlreadyRedeemed',
   };
 
   final IdempotencyKeys _idempotencyKeys = IdempotencyKeys();
@@ -385,6 +396,54 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
     await fetchQuoteForSlot(slot);
   }
 
+  /// Gets the booking ready to confirm: offers the squad discount of one of
+  /// the player's teams when there is one, and makes sure there is a price.
+  /// Returns whether a discount changed the price the player was shown.
+  Future<bool> prepareReview() async {
+    final current = state;
+    final findReward = findSquadPromoRewardUseCase;
+    // A match booking already asks for its own team's discount.
+    if (current is! PitchBookingLoaded ||
+        findReward == null ||
+        _teamId != null ||
+        current.squadPromoReward != null) {
+      await ensureQuote();
+      return false;
+    }
+
+    // Any price on its way is asked for again once the discount is known.
+    _quoteRequest++;
+    emitIfOpen(current.copyWith(isQuoting: true, clearBookingError: true));
+    final reward = await findReward();
+    final updated = state;
+    if (updated is! PitchBookingLoaded) return false;
+    emitIfOpen(
+      updated.copyWith(
+        isQuoting: false,
+        squadPromoReward: reward,
+        isSquadPromoUsed: reward != null,
+      ),
+    );
+    final slot = updated.selectedSlot;
+    if (reward == null || slot == null) {
+      await ensureQuote();
+      return false;
+    }
+    await fetchQuoteForSlot(slot);
+    return true;
+  }
+
+  /// Uses the squad discount on this booking, or keeps it for another one.
+  Future<void> setSquadPromoUsed(bool isUsed) async {
+    final current = state;
+    if (current is! PitchBookingLoaded || current.squadPromoReward == null) {
+      return;
+    }
+    emitIfOpen(current.copyWith(isSquadPromoUsed: isUsed));
+    final slot = current.selectedSlot;
+    if (slot != null) await fetchQuoteForSlot(slot);
+  }
+
   /// Bumped per quote request; only the latest request's answer is kept, so a
   /// slow answer for a slot the player already left never lands on another.
   int _quoteRequest = 0;
@@ -396,9 +455,17 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
     if (pitch == null) return;
     final request = ++_quoteRequest;
 
-    emitIfOpen(current.copyWith(isQuoting: true, clearQuoteError: true));
+    emitIfOpen(
+      current.copyWith(
+        isQuoting: true,
+        clearQuoteError: true,
+        clearBookingError: true,
+      ),
+    );
 
-    var squadPromoTeamId = null as String?;
+    var squadPromoTeamId = current.isSquadPromoUsed
+        ? current.squadPromoReward?.teamId
+        : null;
     if (_teamId case final teamId?) {
       final statusResult = await getSquadPromoStatusUseCase?.call(teamId);
       statusResult?.when(
@@ -430,6 +497,13 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
         emitIfOpen(updated.copyWith(quote: quote, isQuoting: false));
       },
       failure: (failure) {
+        // The discount is gone: show the normal price instead of an error.
+        if (updated.isSquadPromoUsed &&
+            squadPromoGoneCodes.contains(failure.code)) {
+          emitIfOpen(updated.copyWith(clearSquadPromoReward: true));
+          unawaited(fetchQuoteForSlot(slot));
+          return;
+        }
         emitIfOpen(
           updated.copyWith(isQuoting: false, quoteError: failure.message),
         );
@@ -496,6 +570,18 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
         );
         // Someone booked it first: show the day as it is now.
         if (taken) unawaited(refreshSlots());
+        // The discount went first: show the price without it.
+        if (squadPromoGoneCodes.contains(failure.code)) {
+          emitIfOpen(
+            updated.copyWith(
+              isBooking: false,
+              clearBookingError: true,
+              clearQuote: true,
+              clearSquadPromoReward: true,
+            ),
+          );
+          unawaited(fetchQuoteForSlot(slot));
+        }
         return false;
       },
     );

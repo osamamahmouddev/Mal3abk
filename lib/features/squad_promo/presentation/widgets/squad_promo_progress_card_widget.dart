@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/app/app_spaces.dart';
+import '../../../../core/extensions/app_display_extensions.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
@@ -28,10 +29,12 @@ class SquadPromoProgressCardWidget extends StatelessWidget {
         children: [
           Text(
             'squad_promo.progress'.tr(context: context),
+            textAlign: TextAlign.center,
             style: AppTextStyles.font16Bold,
           ),
           hSpace(12),
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
                 child: SquadPromoProgressColumnWidget(
@@ -55,7 +58,7 @@ class SquadPromoProgressCardWidget extends StatelessWidget {
             textAlign: TextAlign.center,
             style: AppTextStyles.font14Medium.copyWith(
               color: status.canRedeem
-                  ? AppColors.success
+                  ? AppColors.successGreen
                   : AppColors.textSecondary,
             ),
           ),
@@ -64,7 +67,11 @@ class SquadPromoProgressCardWidget extends StatelessWidget {
             Text(
               'squad_promo.reward_ready'.tr(
                 context: context,
-                namedArgs: {'percent': '${status.discountPercent}'},
+                namedArgs: {
+                  'percent': status.discountPercent.toLocalizedDigits(
+                    context.locale.languageCode,
+                  ),
+                },
               ),
               textAlign: TextAlign.center,
               style: AppTextStyles.font14Bold,

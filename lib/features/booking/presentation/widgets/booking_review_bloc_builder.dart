@@ -52,11 +52,12 @@ class BookingReviewBlocBuilder extends StatelessWidget {
                   context,
                   descriptionKey: 'auth.login_required.booking_description',
                 );
-                if (signedIn && context.mounted) {
-                  await context.read<PitchBookingCubit>().createBookingHold(
-                    bookForTeam: bookingForTeam,
-                  );
-                }
+                if (!signedIn || !context.mounted) return;
+                final cubit = context.read<PitchBookingCubit>();
+                // A squad discount changes the price: the player sees it
+                // before booking.
+                if (await cubit.prepareReview()) return;
+                await cubit.createBookingHold(bookForTeam: bookingForTeam);
               } else if (bookingError case final error?) {
                 HapticFeedback.heavyImpact();
                 AppTopSnackBar.showError(context, error.tr(context: context));

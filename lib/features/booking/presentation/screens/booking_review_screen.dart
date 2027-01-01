@@ -15,10 +15,11 @@ class BookingReviewScreen extends HookWidget {
   Widget build(BuildContext context) {
     final agreedToPolicy = useState(false);
     final bookingForTeam = useState(false);
-    // The price may still be missing (slow or lost answer): ask again rather
-    // than wait on a quote nobody is fetching.
+    // Offers the team's squad discount. The price may also still be missing
+    // (slow or lost answer): ask again rather than wait on a quote nobody is
+    // fetching.
     useEffect(() {
-      cubit.ensureQuote();
+      cubit.prepareReview();
       return null;
     }, [cubit]);
     return BlocProvider<PitchBookingCubit>.value(

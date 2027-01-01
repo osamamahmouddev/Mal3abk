@@ -4,17 +4,19 @@ import 'app_navigator.dart';
 import 'deep_link_resolver.dart';
 import 'invite_link.dart';
 import 'squad_promo_deep_link.dart';
-import '../local_storage/pending_squad_promo_attribution.dart';
 import 'routes.dart';
 
 /// Opens team invite links that arrive while the app is running. Registered
 /// before the app's own route handling, it takes only invite links and hands
 /// every other link on unchanged.
 class InviteLinkObserver with WidgetsBindingObserver {
-  InviteLinkObserver({required this.webHosts});
+  InviteLinkObserver({required this.webHosts, required this.onSquadPromoCode});
 
   /// Hosts whose `/join/<CODE>` web links are trusted (the API host).
   final Set<String> webHosts;
+
+  /// Takes the code of a squad campaign link.
+  final void Function(String code) onSquadPromoCode;
 
   /// The join screen for an invite link, or null for any other location.
   static DeepLinkTarget? targetFor(
@@ -35,7 +37,7 @@ class InviteLinkObserver with WidgetsBindingObserver {
       webHosts: webHosts,
     );
     if (campaignCode != null) {
-      PendingSquadPromoAttribution.capture(campaignCode);
+      onSquadPromoCode(campaignCode);
       return Future.value(true);
     }
     final target = targetFor(

@@ -1,6 +1,6 @@
 import '../../../../core/network/api_result.dart';
 import '../../../../core/network/app_api_failure.dart';
-import '../../../../core/routes/invite_link.dart';
+import '../../../../core/routes/team_join_code.dart';
 import '../../data/models/team_invite_preview_model.dart';
 import '../repos/teams_repo.dart';
 
@@ -12,7 +12,7 @@ class PreviewTeamInviteUseCase {
   final TeamsRepo teamsRepo;
 
   Future<ApiResult<TeamInvitePreviewModel>> call(String rawCode) {
-    final code = InviteLink.normalize(rawCode);
+    final code = TeamJoinCode.normalize(rawCode);
     if (code == null) {
       return Future.value(
         const ApiResult.failure(

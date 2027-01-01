@@ -1,6 +1,7 @@
 import '../../data/models/venue_availability_model.dart';
 import '../../../booking/data/models/booking_quote_response_model.dart';
 import '../../../booking/data/models/create_booking_response_model.dart';
+import '../../../squad_promo/data/models/squad_promo_reward_model.dart';
 import 'pitch_slot_filter.dart';
 
 sealed class PitchBookingState {
@@ -31,7 +32,15 @@ class PitchBookingLoaded extends PitchBookingState {
     this.slotFilter = PitchSlotFilter.all,
     this.selectedSlotTaken = false,
     this.selectedDurationMinutes = 60,
+    this.squadPromoReward,
+    this.isSquadPromoUsed = false,
   });
+
+  /// The squad discount the player can use on this booking, if any.
+  final SquadPromoRewardModel? squadPromoReward;
+
+  /// Whether the price is asked for with [squadPromoReward].
+  final bool isSquadPromoUsed;
 
   /// Someone else just held or booked [selectedSlot] (a live update): the
   /// player has to pick another time.
@@ -128,6 +137,9 @@ class PitchBookingLoaded extends PitchBookingState {
     PitchSlotFilter? slotFilter,
     bool? selectedSlotTaken,
     int? selectedDurationMinutes,
+    SquadPromoRewardModel? squadPromoReward,
+    bool clearSquadPromoReward = false,
+    bool? isSquadPromoUsed,
   }) {
     return PitchBookingLoaded(
       availability: availability ?? this.availability,
@@ -148,6 +160,11 @@ class PitchBookingLoaded extends PitchBookingState {
       slotFilter: slotFilter ?? this.slotFilter,
       selectedDurationMinutes:
           selectedDurationMinutes ?? this.selectedDurationMinutes,
+      squadPromoReward: clearSquadPromoReward
+          ? null
+          : (squadPromoReward ?? this.squadPromoReward),
+      isSquadPromoUsed:
+          !clearSquadPromoReward && (isSquadPromoUsed ?? this.isSquadPromoUsed),
       // A different slot starts with no warning.
       selectedSlotTaken:
           selectedSlotTaken ??

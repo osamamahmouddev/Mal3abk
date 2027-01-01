@@ -1,31 +1,34 @@
-/// Campaign links carry attribution only. They never grant team membership.
+import 'invite_link.dart';
+
+/// Squad campaign links: `https://<api host>/squad-promo/<CODE>` to share, and
+/// `malabak://app/squad-promo/<CODE>` from the web page that hands the code to
+/// the app.
+///
+/// A link attributes an account created after it was opened, and shows its
+/// team: the player still taps join themselves, signed in.
 class SquadPromoDeepLink {
   const SquadPromoDeepLink._();
 
-  static const Set<String> appSchemes = {
-    'malabak',
-    'malabak-dev',
-    'malabak-staging',
-  };
+  static const String segment = 'squad-promo';
+
   static final RegExp _codePattern = RegExp(r'^[A-F0-9]{32}$');
 
-  static String? codeFrom(String? location, {Set<String> webHosts = const {}}) {
-    if (location == null || location.isEmpty) return null;
-    final uri = Uri.tryParse(location);
-    if (uri == null || uri.userInfo.isNotEmpty) return null;
-    final scheme = uri.scheme.toLowerCase();
-    final trusted =
-        uri.hasScheme &&
-        (appSchemes.contains(scheme)
-            ? uri.host == 'app'
-            : (scheme == 'https' || scheme == 'http') &&
-                  webHosts.contains(uri.host));
-    if (!trusted) return null;
-    final segments = uri.pathSegments
-        .where((segment) => segment.isNotEmpty)
-        .toList();
-    if (segments.length != 2 || segments.first != 'squad-promo') return null;
-    final code = segments.last.toUpperCase();
-    return _codePattern.hasMatch(code) ? code : null;
+  /// [raw] trimmed and upper-cased when it has the campaign-code shape, else
+  /// null.
+  static String? normalize(String? raw) {
+    final code = raw?.trim().toUpperCase();
+    return code != null && _codePattern.hasMatch(code) ? code : null;
   }
+
+  static String? codeFrom(String? location, {Set<String> webHosts = const {}}) {
+    final uri = InviteLink.trustedUri(location, webHosts: webHosts);
+    if (uri == null) return null;
+    final segments = uri.pathSegments.where((s) => s.isNotEmpty).toList();
+    if (segments.length != 2 || segments.first != segment) return null;
+    return normalize(segments.last);
+  }
+
+  /// The link to share for [code] on the API host of [baseUrl].
+  static String share(String baseUrl, String code) =>
+      InviteLink.build(baseUrl, '/$segment/$code');
 }

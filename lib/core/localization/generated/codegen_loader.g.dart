@@ -203,6 +203,7 @@ class CodegenLoader extends AssetLoader {
         "captaincy_offer_expired": "عرض الكابتنية ده مبقاش متاح.",
         "captaincy_offer_not_recipient":
             "اللاعب المستلم للعرض بس هو اللي يقدر يرد عليه.",
+        "squad_promo_disabled": "خصم الفرق مش متاح دلوقتي.",
       },
       "matches": {
         "cannot_challenge_self": "مينفعش تتحدى فريقك.",
@@ -252,6 +253,8 @@ class CodegenLoader extends AssetLoader {
         "slot_taken": "الميعاد ده اتحجز لسه. اختار ميعاد تاني.",
         "no_price":
             "الملعب ده لسه محددش سعر للميعاد ده. جرّب ميعاد أو ملعب تاني.",
+        "squad_promo_gone":
+            "خصم الفريق اتستخدم أو مبقاش متاح. ده السعر من غيره.",
       },
       "venue_auth": {
         "invalid_credentials": "الإيميل أو كلمة السر غلط.",
@@ -3115,27 +3118,39 @@ class CodegenLoader extends AssetLoader {
       "title": "كود خصم الفريق",
       "intro_title": "العبوا مع بعض ووفروا مع بعض",
       "intro_body":
-          "كمّلوا فريق من خمسة لاعبين، بينهم الكابتن، مع أربعة لاعبين جدد من رابط دعوة خارجي. فريقكم يحصل على خصم ١٥٪ على حجز واحد.",
+          "كمّلوا فريق من ٥ لاعبين على الأقل بالكابتن، منهم ٤ لاعبين جدد سجّلوا من لينك الدعوة، وخدوا خصم ١٥٪ على الحجز اللي جاي.",
       "choose_team": "اختار الفريق",
-      "no_teams": "أنشئ فريق أو انضم لفريق عشان تبدأ تجمع المكافأة.",
-      "progress": "تقدم الفريق",
-      "members": "أعضاء الفريق النشطون",
-      "external_members": "لاعبون جدد من الرابط",
+      "no_teams": "اعمل فريق أو انضم لفريق عشان تبدأ تجمع لاعيبة.",
+      "progress": "الفريق وصل لفين",
+      "members": "لاعيبة الفريق",
+      "external_members": "لاعيبة جدد من اللينك",
       "status_in_progress": "ادعوا لاعبين جدد عشان يكتمل الفريق.",
       "status_issuing": "بنجهز مكافأة الفريق.",
       "status_available": "مكافأة الفريق جاهزة.",
       "status_consumed": "الفريق استخدم المكافأة.",
-      "status_disabled": "مكافآت الفرق غير متاحة مؤقتاً.",
+      "status_disabled": "خصم الفرق مش متاح دلوقتي.",
       "status_unavailable": "حالة المكافأة غير متاحة. جرّب مرة تانية.",
-      "reward_ready": "فريقكم يقدر يوفر {percent}٪ على حجز واحد.",
+      "reward_ready":
+          "أول حجز جاي لأي لاعب في الفريق عليه خصم {percent}٪. هتلاقيه في صفحة مراجعة الحجز.",
       "invite_title": "ادعوا لاعبين جدد",
       "invite_body":
-          "شاركوا الرابط الخارجي مع لاعب جديد. دعوات الفريق العادية لا تدخل ضمن شروط المكافأة.",
-      "create_invite": "إنشاء رابط دعوة",
-      "share_invite": "مشاركة رابط الدعوة",
-      "share_text": "انضم لفريقنا على ملعبك وساعدنا نفتح مكافأة حجز للفريق.",
-      "share_failed": "تعذر فتح قائمة المشاركة. حاول مرة أخرى.",
+          "ابعت اللينك لحد لسه ما سجّلش في ملعبك. لازم ينزّل التطبيق ويفتح اللينك قبل ما يسجّل عشان يتحسب. دعوات الفريق العادية مش بتتحسب.",
+      "create_invite": "اعمل لينك دعوة",
+      "share_invite": "ابعت اللينك",
+      "share_text":
+          "تعالى العب معانا على ملعبك، ولما الفريق يكمل هناخد خصم ١٥٪ على الحجز.\n١- نزّل التطبيق\n٢- افتح اللينك ده قبل ما تسجّل: {}",
+      "share_failed": "معرفناش نفتح المشاركة. انسخ اللينك وابعته.",
       "booking_discount": "خصم حجز الفريق",
+      "profile_subtitle": "كمّلوا ٥ لاعبين وخدوا خصم ١٥٪ على الحجز اللي جاي",
+      "open_teams": "افتح فرقي",
+      "login_note":
+          "معاك دعوة لفريق. سجّل برقمك، وبعدها هتشوف الفريق وتنضم له.",
+      "join_title": "دعوة من لينك خصم الفريق",
+      "join_note":
+          "راجع الفريق واضغط انضم. لو كان عندك حساب على ملعبك قبل اللينك تقدر تنضم عادي، بس مش هتتحسب في خصم الفريق.",
+      "booking_use": "استخدم خصم {percent}٪ بتاع {team}",
+      "booking_use_note":
+          "الخصم مرة واحدة للفريق كله، ومش بيرجع لو الحجز اتلغى.",
     },
   };
   static const Map<String, dynamic> _en = {
@@ -3349,6 +3364,7 @@ class CodegenLoader extends AssetLoader {
             "This captaincy offer is no longer available.",
         "captaincy_offer_not_recipient":
             "Only the receiving player can respond to this offer.",
+        "squad_promo_disabled": "Squad discounts are not available right now.",
       },
       "matches": {
         "cannot_challenge_self": "You can't challenge your own team.",
@@ -3406,6 +3422,8 @@ class CodegenLoader extends AssetLoader {
         "slot_taken": "Someone just took this slot. Pick another one.",
         "no_price":
             "This pitch has no price for this time yet. Try another time or pitch.",
+        "squad_promo_gone":
+            "The squad discount was used or is no longer available. This is the price without it.",
       },
       "venue_auth": {
         "invalid_credentials": "The email or password is incorrect.",
@@ -6335,28 +6353,41 @@ class CodegenLoader extends AssetLoader {
       "title": "Squad promo code",
       "intro_title": "Play together, save together",
       "intro_body":
-          "Complete a squad of five, including the captain, with four new players joining from an external invite link. Your team gets 15% off one booking.",
+          "Build a squad of at least 5 players including the captain, with 4 new players who signed up from the invite link, and get 15% off your next booking.",
       "choose_team": "Choose a team",
-      "no_teams": "Create or join a team to start your squad reward.",
-      "progress": "Team progress",
-      "members": "Active team members",
-      "external_members": "New players from links",
+      "no_teams": "Create or join a team to start gathering players.",
+      "progress": "Your squad so far",
+      "members": "Team players",
+      "external_members": "New players from the link",
       "status_in_progress": "Invite new players to complete your squad.",
       "status_issuing": "Your reward is being prepared.",
       "status_available": "Your team reward is ready.",
       "status_consumed": "Your team has used its reward.",
-      "status_disabled": "Squad rewards are temporarily unavailable.",
+      "status_disabled": "Squad discounts are not available right now.",
       "status_unavailable": "Reward status is unavailable. Try again.",
-      "reward_ready": "Your team can save {percent}% on one booking.",
+      "reward_ready":
+          "The next booking by any player in the team gets {percent}% off. You will find it on the booking review page.",
       "invite_title": "Invite new players",
       "invite_body":
-          "Share this external link with a new player. Regular team invites do not count toward the reward.",
+          "Send the link to someone who has not signed up yet. They need to install the app and open the link before signing up to be counted. Regular team invites do not count.",
       "create_invite": "Create invite link",
-      "share_invite": "Share invite link",
+      "share_invite": "Send the link",
       "share_text":
-          "Join our squad on Mal3abk and help us unlock a team booking reward.",
-      "share_failed": "Could not open sharing options. Please try again.",
+          "Come play with us on Mal3abk. When the squad is complete we get 15% off a booking.\n1. Install the app\n2. Open this link before you sign up: {}",
+      "share_failed":
+          "Could not open sharing. Copy the link and send it instead.",
       "booking_discount": "Squad booking discount",
+      "profile_subtitle":
+          "Get 5 players together and save 15% on your next booking",
+      "open_teams": "Open my teams",
+      "login_note":
+          "You have a team invite. Sign in with your number, then see the team and join it.",
+      "join_title": "Invite from a squad discount link",
+      "join_note":
+          "Check the team and tap join. If you had a Mal3abk account before this link you can still join, but you will not count toward the squad discount.",
+      "booking_use": "Use the {percent}% discount of {team}",
+      "booking_use_note":
+          "It works once for the whole team and is not returned if the booking is cancelled.",
     },
   };
   static const Map<String, Map<String, dynamic>> mapLocales = {

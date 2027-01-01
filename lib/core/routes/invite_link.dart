@@ -31,10 +31,18 @@ class InviteLink {
   }
 
   /// The code of an invite link, or null when [location] is not one.
-  ///
-  /// [location] is a route (`/join/ABC234`) or a full link. Full web links
-  /// must be on one of [webHosts]; app links must be `malabak://app/...`.
   static String? codeFrom(String? location, {Set<String> webHosts = const {}}) {
+    final uri = trustedUri(location, webHosts: webHosts);
+    if (uri == null) return null;
+    final parts = uri.pathSegments.where((s) => s.isNotEmpty).toList();
+    if (parts.length != 2 || parts.first != segment) return null;
+    return normalize(parts.last);
+  }
+
+  /// [location] when it can carry an invite: a route (`/join/ABC234`) or a
+  /// full link. Full web links must be on one of [webHosts]; app links must be
+  /// `malabak://app/...`.
+  static Uri? trustedUri(String? location, {Set<String> webHosts = const {}}) {
     if (location == null || location.isEmpty) return null;
     final uri = Uri.tryParse(location);
     if (uri == null || uri.userInfo.isNotEmpty) return null;
@@ -51,20 +59,21 @@ class InviteLink {
     } else if (uri.hasAuthority) {
       return null;
     }
-
-    final parts = uri.pathSegments.where((s) => s.isNotEmpty).toList();
-    if (parts.length != 2 || parts.first != segment) return null;
-    return normalize(parts.last);
+    return uri;
   }
 
   /// The link to share for [code] on the API host of [baseUrl].
-  static String share(String baseUrl, String code) {
+  static String share(String baseUrl, String code) =>
+      build(baseUrl, '/$segment/$code');
+
+  /// [path] on the API host of [baseUrl], with any path of its own dropped.
+  static String build(String baseUrl, String path) {
     final base = Uri.parse(baseUrl);
     return Uri(
       scheme: base.scheme,
       host: base.host,
       port: base.hasPort ? base.port : null,
-      path: '/$segment/$code',
+      path: path,
     ).toString();
   }
 }
