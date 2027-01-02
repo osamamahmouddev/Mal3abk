@@ -63,7 +63,9 @@ class _CouponSurfacePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final path = _couponPath(size, borderRadius, notchRadius);
     final bounds = Offset.zero & size;
-    canvas.drawShadow(path, shadowColor, shadowElevation, false);
+    if (shadowElevation > 0) {
+      canvas.drawShadow(path, shadowColor, shadowElevation, false);
+    }
     final fill = Paint()
       ..shader = LinearGradient(
         begin: Alignment.centerLeft,

@@ -128,7 +128,7 @@ class SquadPromoCouponBannerWidget extends StatelessWidget {
       colors: couponColors,
       borderColor: couponBorder,
       shadowColor: couponShadow,
-      shadowElevation: compact ? 3.r : 7.r,
+      shadowElevation: compact ? 3.r : 0,
       borderRadius: compact ? 21.r : 25.r,
       notchRadius: showNotches ? 11.r : 0,
       child: Material(

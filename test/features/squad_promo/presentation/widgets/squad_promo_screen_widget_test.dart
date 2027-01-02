@@ -12,6 +12,7 @@ import 'package:mal3abk/features/squad_promo/presentation/cubit/squad_promo_stat
 import 'package:mal3abk/features/squad_promo/presentation/screens/squad_promo_screen.dart';
 import 'package:mal3abk/features/squad_promo/presentation/widgets/squad_promo_skeleton_widget.dart';
 import 'package:mal3abk/features/squad_promo/presentation/widgets/squad_promo_coupon_banner_widget.dart';
+import 'package:mal3abk/features/squad_promo/presentation/widgets/squad_promo_coupon_surface_widget.dart';
 import 'package:mal3abk/core/widgets/app_back_button_widget.dart';
 import 'package:mal3abk/core/widgets/custom_app_bar_widget.dart';
 import 'package:mal3abk/features/teams/domain/repos/teams_repo.dart';
@@ -90,6 +91,10 @@ void main() {
         }
         expect(find.byType(SquadPromoSkeletonWidget), findsOneWidget);
         expect(find.byType(SquadPromoCouponBannerWidget), findsOneWidget);
+        final couponSurface = tester.widget<SquadPromoCouponSurfaceWidget>(
+          find.byType(SquadPromoCouponSurfaceWidget),
+        );
+        expect(couponSurface.shadowElevation, 0);
         expect(find.text('squad_promo.coupon_title'.tr()), findsOneWidget);
         expect(
           find.text('squad_promo.coupon_booking_details'.tr()),
