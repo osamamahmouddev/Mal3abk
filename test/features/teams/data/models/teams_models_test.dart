@@ -250,6 +250,17 @@ void main() {
       expect(p.inviteCode, isNull);
     });
 
+    test('profile reads reciprocal team follows from the API', () {
+      final profile = TeamProfileModel.fromJson({
+        ...teamProfile().toJson(),
+        'stats': teamStats.toJson(),
+        'roster': <Object>[],
+        'isFollowingCallerTeams': true,
+      });
+
+      expect(profile.isFollowingCallerTeams, isTrue);
+    });
+
     test('profile round-trips through json', () {
       final original = teamProfile(callerRole: 2);
       final copy = TeamProfileModel.fromJson({

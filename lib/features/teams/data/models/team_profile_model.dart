@@ -34,6 +34,7 @@ class TeamProfileModel {
     this.pendingInviteCode,
     this.isFollowedByCallerTeams = false,
     this.followerTeamCount = 0,
+    this.isFollowingCallerTeams = false,
   });
 
   final String id;
@@ -60,6 +61,7 @@ class TeamProfileModel {
   final String? pendingInviteCode;
   final bool isFollowedByCallerTeams;
   final int followerTeamCount;
+  final bool isFollowingCallerTeams;
 
   bool get isCaptain => callerRole == 1;
   bool get isLeader => callerRole == 1 || callerRole == 2;
