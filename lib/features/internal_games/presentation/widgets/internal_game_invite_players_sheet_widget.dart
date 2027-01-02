@@ -1,5 +1,3 @@
-import 'dart:ui' as ui;
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
@@ -215,11 +213,9 @@ class InternalGameInvitePlayersSheetWidgetState
           hSpace(14),
           CustomButton(
             text: 'internal_games.send_invites'.tr(context: context),
-            icon: Transform.flip(
-              key: const ValueKey('internal_game_send_icon_direction'),
-              flipX: Directionality.of(context) == ui.TextDirection.rtl,
-              child: Icon(Icons.send_rounded, size: 17.r),
-            ),
+            // A people-plus icon reads as an invitation in both directions.
+            // A directional send arrow looked reversed in the Arabic layout.
+            icon: Icon(Icons.person_add_alt_1_rounded, size: 17.r),
             enabled: !isSubmitting && widget.players.isNotEmpty,
             isLoading: isSubmitting,
             onTap: submit,

@@ -245,10 +245,14 @@ void main() {
       findsOneWidget,
     );
     expect(find.widgetWithText(CustomButton, 'إرسال الدعوات'), findsOneWidget);
-    final sendIconTransform = tester.widget<Transform>(
-      find.byKey(const ValueKey('internal_game_send_icon_direction')),
+    expect(find.text('internal_games.invite_players'), findsNothing);
+    expect(find.text('internal_games.invite_players_hint'), findsNothing);
+    expect(find.text('internal_games.send_invites'), findsNothing);
+    final inviteButton = tester.widget<CustomButton>(
+      find.widgetWithText(CustomButton, 'إرسال الدعوات'),
     );
-    expect(sendIconTransform.transform.storage[0], -1);
+    expect(inviteButton.icon, isA<Icon>());
+    expect((inviteButton.icon! as Icon).icon, Icons.person_add_alt_1_rounded);
 
     await tester.tap(find.text('Hassan').last);
     await tester.pumpAndSettle();
