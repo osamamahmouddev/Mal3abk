@@ -93,6 +93,8 @@ class TeamFollowCardWidget extends StatelessWidget {
                           text:
                               (followed
                                       ? 'teams.profile.unfollow_team'
+                                      : profile.isFollowingCallerTeams
+                                      ? 'teams.profile.follow_back'
                                       : 'teams.profile.follow_team')
                                   .tr(context: context),
                           type: followed
