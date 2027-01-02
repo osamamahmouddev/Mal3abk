@@ -2937,7 +2937,7 @@ class CodegenLoader extends AssetLoader{
     "no_new_invites": "مافيش دعوات جديدة اتبعتت.",
     "invite_sent": "بعتنا الدعوة لـ{} لاعب.",
     "invite_screen_title": "ادعُ لاعبين للماتش",
-    "invite_squad": "ادعُ الفريق",
+    "invite_squad": "ادعُ لاعبي الفريق",
     "invite_search_hint": "ابحث عن لاعب...",
     "invite_coming_count": "{} جايين",
     "invite_selected_count": "{} محدد",
@@ -2946,10 +2946,10 @@ class CodegenLoader extends AssetLoader{
     "invite_tentative": "محتمل",
     "invite_declined": "مش جاي",
     "invite_send_count": "إرسال الدعوات ({})",
-    "invite_select_prompt": "اختار أصحابك الأول",
+    "invite_select_prompt": "اختار لاعبين الأول",
     "invite_sent_button": "تم إرسال الدعوات ✓",
-    "invite_no_results": "مفيش لاعبين بالاسم ده",
-    "invite_empty": "مفيش لاعبين متاحين للدعوة."
+    "invite_no_results": "مفيش لاعبين مطابقين للبحث",
+    "invite_empty": "مفيش أعضاء لعرضهم"
   },
   "venue_recommendation": {
     "title": "رشّح ملعب",
@@ -5941,19 +5941,19 @@ static const Map<String,dynamic> _en = {
     "no_new_invites": "No new invitations were sent.",
     "invite_sent": "Invited {} players.",
     "invite_screen_title": "Invite players to the match",
-    "invite_squad": "Invite the squad",
-    "invite_search_hint": "Search players...",
+    "invite_squad": "Invite your squad",
+    "invite_search_hint": "Search for a player...",
     "invite_coming_count": "{} coming",
     "invite_selected_count": "{} selected",
     "invite_coming": "Coming",
     "invite_pending": "Pending",
     "invite_tentative": "Maybe",
-    "invite_declined": "Declined",
+    "invite_declined": "Not coming",
     "invite_send_count": "Send invitations ({})",
     "invite_select_prompt": "Pick your friends first",
-    "invite_sent_button": "Invite sent ✓",
-    "invite_no_results": "No players found",
-    "invite_empty": "No players are available to invite."
+    "invite_sent_button": "Invitations sent ✓",
+    "invite_no_results": "No players match this search",
+    "invite_empty": "There are no teammates to show"
   },
   "venue_recommendation": {
     "title": "Recommend a venue",
