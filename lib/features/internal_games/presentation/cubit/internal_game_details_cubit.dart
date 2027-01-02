@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/utils/safe_emit_cubit_mixin.dart';
 import '../../../../core/network/api_result.dart';
 import '../../data/models/internal_game_model.dart';
+import '../../data/models/internal_game_invite_request_body.dart';
 import '../../domain/repos/internal_games_repo.dart';
 import '../../domain/use_cases/assign_internal_game_player_use_case.dart';
 import 'internal_game_details_state.dart';
@@ -37,6 +38,34 @@ class InternalGameDetailsCubit extends Cubit<InternalGameDetailsState>
           positionIndex: positionIndex,
         ),
       );
+  Future<int?> invitePlayers(List<String> playerIds) async {
+    final game = switch (state) {
+      InternalGameDetailsSuccess(:final game, busy: false) => game,
+      _ => null,
+    };
+    if (game == null || playerIds.isEmpty) return null;
+    emitIfOpen(InternalGameDetailsState.success(game, busy: true));
+    final result = await repo.invite(
+      game.id,
+      InternalGameInviteRequestBody(
+        version: game.version,
+        playerIds: playerIds,
+      ),
+    );
+    if (isClosed) return null;
+    switch (result) {
+      case Success(:final data):
+        emitIfOpen(InternalGameDetailsState.success(game));
+        return data.invitedCount;
+      case ApiFailure(:final failure):
+        emitIfOpen(
+          InternalGameDetailsState.success(game, message: failure.message),
+        );
+        return null;
+    }
+    return null;
+  }
+
   Future<void> finalize() =>
       perform((g) => repo.finalize(g.id, {'version': g.version}));
   Future<void> cancel(String reason) => perform(

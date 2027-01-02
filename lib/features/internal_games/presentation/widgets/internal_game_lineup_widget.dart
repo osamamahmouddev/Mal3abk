@@ -5,6 +5,8 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/styles/app_text_styles.dart';
+import '../../../../core/widgets/app_top_snack_bar.dart';
+import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
 import '../../../teams/data/models/formation_model.dart';
 import '../../../teams/presentation/widgets/tactical_pitch_painter.dart';
@@ -13,6 +15,7 @@ import '../../data/models/internal_game_participant_model.dart';
 import '../cubit/internal_game_details_cubit.dart';
 import 'internal_game_pitch_slot_widget.dart';
 import 'internal_game_attendance_player_grid_widget.dart';
+import 'internal_game_invite_players_sheet_widget.dart';
 
 class InternalGameLineupWidget extends StatefulWidget {
   const InternalGameLineupWidget({
@@ -42,10 +45,15 @@ class InternalGameLineupWidgetState extends State<InternalGameLineupWidget> {
     setState(() => selectedPlayerId = null);
   }
 
-  void tapPlayer(InternalGameParticipantModel? player, int side, int index) {
+  Future<void> tapPlayer(
+    InternalGameParticipantModel? player,
+    int side,
+    int index,
+  ) async {
     if (!widget.game.canManage || widget.busy) return;
     if (selectedPlayerId == null) {
       if (player != null) setState(() => selectedPlayerId = player.playerId);
+      if (player == null) await invitePlayers();
       return;
     }
     if (player?.playerId == selectedPlayerId) {
@@ -56,6 +64,43 @@ class InternalGameLineupWidgetState extends State<InternalGameLineupWidget> {
       (item) => item.playerId == selectedPlayerId,
     );
     if (selected.isNotEmpty) movePlayer(selected.first, side, index);
+  }
+
+  Future<void> invitePlayers() async {
+    if (!widget.game.canManage || widget.busy) return;
+    final players = widget.game.participants
+        .where((player) => player.attendance == null && !player.isMe)
+        .toList(growable: false);
+    final invitedCount = await showModalBottomSheet<int>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: Colors.transparent,
+      builder: (sheetContext) => InternalGameInvitePlayersSheetWidget(
+        players: players,
+        onInvite: (playerIds) =>
+            context.read<InternalGameDetailsCubit>().invitePlayers(playerIds),
+      ),
+    );
+    if (!mounted || invitedCount == null) return;
+    if (invitedCount == 0) {
+      AppTopSnackBar.showInfo(
+        context,
+        'internal_games.no_new_invites'.tr(context: context),
+      );
+      return;
+    }
+    AppTopSnackBar.showSuccess(
+      context,
+      'internal_games.invite_sent'.tr(
+        context: context,
+        args: [
+          NumberFormat.decimalPattern(
+            context.locale.languageCode,
+          ).format(invitedCount),
+        ],
+      ),
+    );
   }
 
   void dragPlayer(int fromSlot, int toSlot, int playersPerSide) {
@@ -103,6 +148,20 @@ class InternalGameLineupWidgetState extends State<InternalGameLineupWidget> {
             style: AppTextStyles.font11Regular,
           ),
           hSpace(12),
+          if (widget.game.canManage) ...[
+            CustomButton(
+              text: 'internal_games.invite_players'.tr(context: context),
+              type: CustomButtonType.outline,
+              height: 44.h,
+              borderRadius: 12,
+              borderColor: colorScheme.primary,
+              foregroundColor: colorScheme.primary,
+              icon: Icon(Icons.person_add_alt_1_rounded, size: 18.r),
+              enabled: !widget.busy,
+              onTap: invitePlayers,
+            ),
+            hSpace(12),
+          ],
           AspectRatio(
             aspectRatio: 0.72,
             child: LayoutBuilder(

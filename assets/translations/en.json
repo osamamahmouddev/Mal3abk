@@ -988,6 +988,7 @@
       "accept_invitation": "Accept invitation",
       "follow_team": "Follow team",
       "unfollow_team": "Unfollow",
+      "message_team": "Message",
       "followed_by_your_teams": "Followed by your teams",
       "following_list": "Teams your teams follow",
       "following": "Following",
@@ -2861,6 +2862,8 @@
     "form": "Organize an internal game",
     "create": "Create internal game",
     "empty": "No internal games yet.",
+    "empty_title": "No matches yet",
+    "empty_description": "Create a new internal game and invite your teammates to confirm their attendance.",
     "previous": "Previous",
     "next": "Next",
     "status_1": "Open for responses",
@@ -2908,7 +2911,15 @@
     "closed": "The game is closed or its RSVP deadline has passed.",
     "stale": "The game changed. Details were refreshed; review them and try again.",
     "reason_required": "Enter a cancellation reason of up to 500 characters.",
-    "confirmed_count": "Confirmed attendees: {}"
+    "confirmed_count": "Confirmed attendees: {}",
+    "invite_players": "Invite players",
+    "invite_players_hint": "Choose teammates who haven't responded to this game yet.",
+    "no_players_to_invite": "Everyone has already responded.",
+    "send_invites": "Send invitations",
+    "select_players_to_invite": "Select at least one player.",
+    "invite_failed": "Couldn't send the invitations. Try again.",
+    "no_new_invites": "No new invitations were sent.",
+    "invite_sent": "Invited {} players."
   },
   "venue_recommendation": {
     "title": "Recommend a venue",

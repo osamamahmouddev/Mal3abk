@@ -3,6 +3,8 @@ import '../../../../core/network/api_failure_mapper.dart';
 import '../../domain/repos/internal_games_repo.dart';
 import '../apis/internal_games_api_service.dart';
 import '../models/internal_game_model.dart';
+import '../models/internal_game_invite_request_body.dart';
+import '../models/internal_game_invite_result_model.dart';
 import '../models/internal_game_page_model.dart';
 import '../models/internal_game_request_body.dart';
 
@@ -59,6 +61,18 @@ class InternalGamesRepoImpl implements InternalGamesRepo {
   ) async {
     try {
       return ApiResult.success(await api.respond(id, body));
+    } catch (e, st) {
+      return ApiResult.failure(ApiFailureMapper.map(e, st));
+    }
+  }
+
+  @override
+  Future<ApiResult<InternalGameInviteResultModel>> invite(
+    String id,
+    InternalGameInviteRequestBody body,
+  ) async {
+    try {
+      return ApiResult.success(await api.invite(id, body));
     } catch (e, st) {
       return ApiResult.failure(ApiFailureMapper.map(e, st));
     }

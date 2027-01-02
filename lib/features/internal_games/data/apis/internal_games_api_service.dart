@@ -1,6 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 import '../models/internal_game_model.dart';
+import '../models/internal_game_invite_request_body.dart';
+import '../models/internal_game_invite_result_model.dart';
 import '../models/internal_game_page_model.dart';
 import '../models/internal_game_request_body.dart';
 
@@ -36,6 +38,12 @@ abstract class InternalGamesApiService {
   Future<InternalGameModel> respond(
     @Path('id') String id,
     @Body() Map<String, dynamic> body,
+  );
+
+  @POST('/api/v1/internal-games/{id}/invite')
+  Future<InternalGameInviteResultModel> invite(
+    @Path('id') String id,
+    @Body() InternalGameInviteRequestBody body,
   );
 
   @PUT('/api/v1/internal-games/{id}/squads')

@@ -203,8 +203,12 @@ import '../../features/squad_promo/domain/use_cases/find_squad_promo_reward_use_
 import '../../features/squad_promo/domain/use_cases/get_squad_promo_status_use_case.dart';
 import '../../features/squad_promo/presentation/cubit/squad_promo_cubit.dart';
 import '../../features/splash/data/repos/splash_repo_impl.dart';
+import '../../features/splash/data/apis/platform_status_api_service.dart';
+import '../../features/splash/data/repos/app_version_repo_impl.dart';
 import '../../features/splash/domain/repos/splash_repo.dart';
+import '../../features/splash/domain/repos/app_version_repo.dart';
 import '../../features/splash/domain/use_cases/check_auth_status_use_case.dart';
+import '../../features/splash/domain/use_cases/get_minimum_supported_version_use_case.dart';
 import '../../features/splash/presentation/cubit/splash_cubit.dart';
 import '../../features/reference/data/apis/reference_api_service.dart';
 import '../../features/reference/data/repos/reference_repo_impl.dart';
@@ -352,9 +356,20 @@ Future<void> setupServiceLocator(EnvConfig envConfig) async {
   sl.registerLazySingleton<CheckAuthStatusUseCase>(
     () => CheckAuthStatusUseCase(splashRepo: sl<SplashRepo>()),
   );
+  sl.registerLazySingleton<PlatformStatusApiService>(
+    () => PlatformStatusApiService(sl<Dio>()),
+  );
+  sl.registerLazySingleton<AppVersionRepo>(
+    () => AppVersionRepoImpl(api: sl<PlatformStatusApiService>()),
+  );
+  sl.registerLazySingleton<GetMinimumSupportedVersionUseCase>(
+    () => GetMinimumSupportedVersionUseCase(repo: sl<AppVersionRepo>()),
+  );
   sl.registerFactory<SplashCubit>(
     () => SplashCubit(
       checkAuthStatusUseCase: sl<CheckAuthStatusUseCase>(),
+      getMinimumSupportedVersionUseCase:
+          sl<GetMinimumSupportedVersionUseCase>(),
       biometricLock: sl<BiometricLock>(),
     ),
   );

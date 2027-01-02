@@ -1,4 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import '../../../../core/app/app_spaces.dart';
@@ -10,14 +12,38 @@ import '../../../../core/widgets/soccer_ball_icon_widget.dart';
 import 'internal_game_info_pill_widget.dart';
 import '../../data/models/internal_game_model.dart';
 
-class InternalGameInfoWidget extends StatelessWidget {
+class InternalGameInfoWidget extends StatefulWidget {
   const InternalGameInfoWidget({required this.game, super.key});
   final InternalGameModel game;
+
+  @override
+  State<InternalGameInfoWidget> createState() => InternalGameInfoWidgetState();
+}
+
+class InternalGameInfoWidgetState extends State<InternalGameInfoWidget>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController ballBounceController;
+
+  @override
+  void initState() {
+    super.initState();
+    ballBounceController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 760),
+    )..forward();
+  }
+
+  @override
+  void dispose() {
+    ballBounceController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    final start = CairoTime.fromUtc(game.startsAtUtc);
+    final start = CairoTime.fromUtc(widget.game.startsAtUtc);
     final date = CairoTime.dayAndTime(
-      game.startsAtUtc,
+      widget.game.startsAtUtc,
       context.locale.languageCode,
     );
     return CustomCardWidget(
@@ -56,13 +82,28 @@ class InternalGameInfoWidget extends StatelessWidget {
                   shape: BoxShape.circle,
                   border: Border.all(color: AppColors.white30),
                 ),
-                child: SoccerBallIconWidget(size: 34.r),
+                child: AnimatedBuilder(
+                  animation: ballBounceController,
+                  child: SoccerBallIconWidget(size: 34.r),
+                  builder: (context, child) {
+                    final bounce = math.sin(
+                      math.pi * ballBounceController.value,
+                    );
+                    return Transform.translate(
+                      offset: Offset(0, -8.h * bounce),
+                      child: Transform.scale(
+                        scale: 0.96 + (0.04 * bounce),
+                        child: child,
+                      ),
+                    );
+                  },
+                ),
               ),
             ],
           ),
           hSpace(10),
           Text(
-            game.title,
+            widget.game.title,
             style: AppTextStyles.font18Bold.copyWith(color: AppColors.white),
           ),
           hSpace(5),
@@ -78,12 +119,12 @@ class InternalGameInfoWidget extends StatelessWidget {
             runSpacing: 7.h,
             children: [
               InternalGameInfoPillWidget(
-                text: 'internal_games.status_${game.status}'.tr(
+                text: 'internal_games.status_${widget.game.status}'.tr(
                   context: context,
                 ),
                 icon: Icons.event_available_rounded,
               ),
-              if (game.location case final location?
+              if (widget.game.location case final location?
                   when location.trim().isNotEmpty)
                 InternalGameInfoPillWidget(
                   text: location,
@@ -97,7 +138,7 @@ class InternalGameInfoWidget extends StatelessWidget {
               context: context,
               args: [
                 CairoTime.dayAndTime(
-                  game.responseDeadlineUtc,
+                  widget.game.responseDeadlineUtc,
                   context.locale.languageCode,
                 ),
               ],
@@ -113,7 +154,7 @@ class InternalGameInfoWidget extends StatelessWidget {
               color: AppColors.onNavyMuted,
             ),
           ),
-          if (game.cancellationReason case final reason?) ...[
+          if (widget.game.cancellationReason case final reason?) ...[
             hSpace(7),
             Text(
               reason,

@@ -1,6 +1,8 @@
 class ApiConstants {
   const ApiConstants._();
 
+  static const String platformStatus = '/api/v1/platform/status';
+
   static const String sendOtp = '/api/v1/auth/otp/send';
   static const String verifyOtp = '/api/v1/auth/otp/verify';
   static const String firebaseAuth = '/api/v1/auth/firebase';
@@ -24,6 +26,7 @@ class ApiConstants {
   /// Endpoints that never carry an access token and must not trigger a
   /// token refresh when they answer 401.
   static const List<String> anonymousPaths = [
+    platformStatus,
     sendOtp,
     verifyOtp,
     firebaseAuth,

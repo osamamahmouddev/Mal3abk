@@ -1,5 +1,3 @@
-import 'dart:convert';
-import 'dart:io';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -7,26 +5,25 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mal3abk/core/network/api_result.dart';
+import 'package:mal3abk/core/localization/generated/codegen_loader.g.dart';
 import 'package:mal3abk/core/utils/cairo_time.dart';
 import 'package:mal3abk/core/widgets/custom_button.dart';
 import 'package:mal3abk/features/internal_games/data/models/internal_game_model.dart';
+import 'package:mal3abk/features/internal_games/data/models/internal_game_page_model.dart';
+import 'package:mal3abk/features/internal_games/data/models/internal_game_invite_request_body.dart';
+import 'package:mal3abk/features/internal_games/data/models/internal_game_invite_result_model.dart';
 import 'package:mal3abk/features/internal_games/domain/repos/internal_games_repo.dart';
 import 'package:mal3abk/features/internal_games/domain/use_cases/assign_internal_game_player_use_case.dart';
 import 'package:mal3abk/features/internal_games/presentation/cubit/internal_game_details_cubit.dart';
 import 'package:mal3abk/features/internal_games/presentation/widgets/internal_game_details_bloc_builder.dart';
+import 'package:mal3abk/features/internal_games/presentation/widgets/internal_game_invite_players_sheet_widget.dart';
 import 'package:mal3abk/features/internal_games/presentation/widgets/internal_game_list_card_widget.dart';
+import 'package:mal3abk/features/internal_games/presentation/screens/internal_games_screen.dart';
+import 'package:mal3abk/features/internal_games/data/models/internal_games_route_model.dart';
+import 'package:mal3abk/features/internal_games/presentation/cubit/internal_games_cubit.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 class WidgetGamesRepo extends Mock implements InternalGamesRepo {}
-
-class InternalGamesAssetLoader extends AssetLoader {
-  const InternalGamesAssetLoader();
-
-  @override
-  Future<Map<String, dynamic>> load(String path, Locale locale) async =>
-      jsonDecode(File('assets/translations/ar.json').readAsStringSync())
-          as Map<String, dynamic>;
-}
 
 Future<void> pumpGameDetails(WidgetTester tester, Widget child) async {
   tester.view.physicalSize = const Size(390, 2400);
@@ -39,7 +36,7 @@ Future<void> pumpGameDetails(WidgetTester tester, Widget child) async {
       startLocale: const Locale('ar'),
       fallbackLocale: const Locale('ar'),
       saveLocale: false,
-      assetLoader: const InternalGamesAssetLoader(),
+      assetLoader: const CodegenLoader(),
       child: ScreenUtilPlusInit(
         designSize: const Size(390, 844),
         builder: (context, _) => MaterialApp(
@@ -55,32 +52,69 @@ Future<void> pumpGameDetails(WidgetTester tester, Widget child) async {
   expect(find.text('Friday game'), findsOneWidget);
 }
 
-InternalGameModel memberGame({int? attendance, bool leader = false}) =>
-    InternalGameModel.fromJson({
-      'id': 'game-1',
-      'teamId': 'team-1',
-      'title': 'Friday game',
-      'startsAtUtc': '2027-01-01T18:00:00Z',
-      'responseDeadlineUtc': '2027-01-01T17:00:00Z',
-      'durationMinutes': 60,
-      'playersPerSide': 5,
-      'status': 1,
-      'version': 2,
-      'canManage': leader,
-      'canRespond': true,
-      'participants': [
-        {
-          'playerId': 'me',
-          'playerName': 'Mona',
-          'isMe': true,
-          'attendance': attendance,
-        },
-        {'playerId': 'other', 'playerName': 'Ali', 'attendance': 1, 'side': 1},
-      ],
-    });
+Future<void> pumpEmptyInternalGamesScreen(
+  WidgetTester tester,
+  Widget child,
+) async {
+  tester.view.physicalSize = const Size(390, 2400);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(
+    EasyLocalization(
+      supportedLocales: const [Locale('ar')],
+      path: 'assets/translations',
+      startLocale: const Locale('ar'),
+      fallbackLocale: const Locale('ar'),
+      saveLocale: false,
+      assetLoader: const CodegenLoader(),
+      child: ScreenUtilPlusInit(
+        designSize: const Size(390, 844),
+        builder: (context, _) => MaterialApp(
+          localizationsDelegates: context.localizationDelegates,
+          supportedLocales: context.supportedLocales,
+          locale: context.locale,
+          home: child,
+        ),
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
+InternalGameModel memberGame({
+  int? attendance,
+  bool leader = false,
+  bool includePending = false,
+}) => InternalGameModel.fromJson({
+  'id': 'game-1',
+  'teamId': 'team-1',
+  'title': 'Friday game',
+  'startsAtUtc': '2027-01-01T18:00:00Z',
+  'responseDeadlineUtc': '2027-01-01T17:00:00Z',
+  'durationMinutes': 60,
+  'playersPerSide': 5,
+  'status': 1,
+  'version': 2,
+  'canManage': leader,
+  'canRespond': true,
+  'participants': [
+    {
+      'playerId': 'me',
+      'playerName': 'Mona',
+      'isMe': true,
+      'attendance': attendance,
+    },
+    {'playerId': 'other', 'playerName': 'Ali', 'attendance': 1, 'side': 1},
+    if (includePending)
+      {'playerId': 'pending', 'playerName': 'Hassan', 'attendance': null},
+  ],
+});
 
 void main() {
   setUpAll(() async {
+    registerFallbackValue(
+      const InternalGameInviteRequestBody(version: 1, playerIds: []),
+    );
     SharedPreferences.setMockInitialValues({});
     CairoTime.initialize();
     await EasyLocalization.ensureInitialized();
@@ -169,5 +203,89 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     expect(find.text('اعتماد المجموعات'), findsOneWidget);
+  });
+
+  testWidgets('captain can invite an unanswered teammate to the game', (
+    tester,
+  ) async {
+    final repo = WidgetGamesRepo();
+    when(() => repo.get('game-1')).thenAnswer(
+      (_) async =>
+          ApiResult.success(memberGame(leader: true, includePending: true)),
+    );
+    when(() => repo.invite('game-1', any())).thenAnswer(
+      (_) async => const ApiResult.success(
+        InternalGameInviteResultModel(invitedCount: 1),
+      ),
+    );
+    final cubit = InternalGameDetailsCubit(
+      repo: repo,
+      assign: AssignInternalGamePlayerUseCase(repo: repo),
+    );
+    addTearDown(cubit.close);
+    await cubit.load('game-1');
+    await pumpGameDetails(
+      tester,
+      BlocProvider.value(
+        value: cubit,
+        child: const InternalGameDetailsBlocBuilder(id: 'game-1'),
+      ),
+    );
+
+    await tester.scrollUntilVisible(
+      find.widgetWithText(CustomButton, 'ادعُ لاعبين'),
+      240,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.widgetWithText(CustomButton, 'ادعُ لاعبين'));
+    await tester.pumpAndSettle();
+    expect(find.text('Hassan'), findsNWidgets(3));
+    expect(
+      find.text('اختار لاعبين من الفريق لسه ما ردّوش على التقسيمة.'),
+      findsOneWidget,
+    );
+    expect(find.widgetWithText(CustomButton, 'إرسال الدعوات'), findsOneWidget);
+    final sendIconTransform = tester.widget<Transform>(
+      find.byKey(const ValueKey('internal_game_send_icon_direction')),
+    );
+    expect(sendIconTransform.transform.storage[0], -1);
+
+    await tester.tap(find.text('Hassan').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(CustomButton, 'إرسال الدعوات'));
+    await tester.pumpAndSettle();
+
+    final request =
+        verify(() => repo.invite('game-1', captureAny())).captured.single
+            as InternalGameInviteRequestBody;
+    expect(request.version, 2);
+    expect(request.playerIds, ['pending']);
+    expect(find.byType(InternalGameInvitePlayersSheetWidget), findsNothing);
+  });
+
+  testWidgets('empty internal games show centered empty state and one CTA', (
+    tester,
+  ) async {
+    final repo = WidgetGamesRepo();
+    when(
+      () => repo.list('team-1', 1),
+    ).thenAnswer((_) async => const ApiResult.success(InternalGamePageModel()));
+    final cubit = InternalGamesCubit(repo: repo);
+    addTearDown(cubit.close);
+    await cubit.load('team-1');
+
+    await pumpEmptyInternalGamesScreen(
+      tester,
+      BlocProvider.value(
+        value: cubit,
+        child: const InternalGamesScreen(
+          args: InternalGamesRouteModel(teamId: 'team-1', canCreate: true),
+        ),
+      ),
+    );
+
+    expect(find.text('لسه مفيش تقسيمات'), findsOneWidget);
+    expect(find.textContaining('ادعُ أعضاء فريقك'), findsOneWidget);
+    expect(find.widgetWithText(CustomButton, 'إنشاء تقسيمة'), findsOneWidget);
   });
 }

@@ -4,7 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import '../../../../core/app/app_spaces.dart';
 
-import '../../../../core/styles/app_text_styles.dart';
 import 'internal_game_list_card_widget.dart';
 import 'internal_games_pagination_widget.dart';
 import '../../../../core/routes/routes.dart';
@@ -13,6 +12,7 @@ import '../../../../core/widgets/mal3abak_loading_widget.dart';
 import '../../data/models/internal_games_route_model.dart';
 import '../cubit/internal_games_cubit.dart';
 import '../cubit/internal_games_state.dart';
+import 'internal_games_empty_state_widget.dart';
 
 class InternalGamesBlocBuilder extends StatelessWidget {
   const InternalGamesBlocBuilder({required this.args, super.key});
@@ -21,6 +21,8 @@ class InternalGamesBlocBuilder extends StatelessWidget {
   Widget build(BuildContext context) =>
       BlocBuilder<InternalGamesCubit, InternalGamesState>(
         builder: (context, state) => switch (state) {
+          InternalGamesSuccess(:final data) when data.items.isEmpty =>
+            InternalGamesEmptyStateWidget(args: args),
           InternalGamesSuccess(:final data) => RefreshIndicator(
             onRefresh: () => context.read<InternalGamesCubit>().load(
               args.teamId,
@@ -30,11 +32,6 @@ class InternalGamesBlocBuilder extends StatelessWidget {
               padding: EdgeInsets.all(16.w),
               physics: const AlwaysScrollableScrollPhysics(),
               children: [
-                if (data.items.isEmpty)
-                  Text(
-                    'internal_games.empty'.tr(context: context),
-                    style: AppTextStyles.font14Regular,
-                  ),
                 for (final game in data.items) ...[
                   InternalGameListCardWidget(
                     onTap: () async {
