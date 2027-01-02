@@ -6,7 +6,6 @@ import '../../../../core/app/app_spaces.dart';
 import '../../../../core/routes/routes.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
-import '../../../squad_promo/presentation/widgets/squad_promo_profile_card_widget.dart';
 import '../widgets/profile_header_bloc_builder.dart';
 import '../widgets/profile_nav_tile_widget.dart';
 import '../widgets/profile_teams_tile_bloc_builder.dart';
@@ -99,8 +98,6 @@ class MyProfileScreen extends StatelessWidget {
                     ),
                     hSpace(14),
                     const ProfileVenueOwnerCardWidget(),
-                    hSpace(14),
-                    const SquadPromoProfileCardWidget(),
                     hSpace(24),
                   ],
                 ),

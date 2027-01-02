@@ -7,6 +7,7 @@ import 'package:mal3abk/features/teams/data/models/team_profile_model.dart';
 import 'package:mal3abk/features/teams/data/models/team_stats_model.dart';
 import 'package:mal3abk/features/teams/domain/repos/teams_repo.dart';
 import 'package:mal3abk/features/teams/domain/use_cases/create_team_story_use_case.dart';
+import 'package:mal3abk/features/teams/presentation/cubit/my_teams_cubit.dart';
 import 'package:mal3abk/features/teams/presentation/cubit/team_social_cubit.dart';
 import 'package:mal3abk/features/teams/presentation/widgets/team_follow_card_widget.dart';
 import 'package:mocktail/mocktail.dart';
@@ -52,7 +53,9 @@ void main() {
         teamsRepo: repo,
         createTeamStoryUseCase: CreateTeamStoryUseCase(teamsRepo: repo),
       );
+      final myTeamsCubit = MyTeamsCubit(teamsRepo: repo);
       addTearDown(socialCubit.close);
+      addTearDown(myTeamsCubit.close);
 
       await tester.pumpWidget(
         EasyLocalization(
@@ -68,8 +71,11 @@ void main() {
               supportedLocales: context.supportedLocales,
               locale: context.locale,
               home: Scaffold(
-                body: BlocProvider.value(
-                  value: socialCubit,
+                body: MultiBlocProvider(
+                  providers: [
+                    BlocProvider.value(value: socialCubit),
+                    BlocProvider.value(value: myTeamsCubit),
+                  ],
                   child: TeamFollowCardWidget(profile: _profile()),
                 ),
               ),
@@ -84,6 +90,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('تابع الفريق'), findsOneWidget);
+      expect(find.text('راسل الفريق'), findsOneWidget);
       expect(find.text('المتابعون'), findsOneWidget);
       expect(find.text('يتابع'), findsOneWidget);
       expect(tester.takeException(), isNull);

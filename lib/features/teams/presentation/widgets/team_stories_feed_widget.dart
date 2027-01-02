@@ -19,8 +19,15 @@ import '../cubit/team_social_cubit.dart';
 import '../cubit/team_social_state.dart';
 import '../models/team_stories_route_args.dart';
 
-class TeamStoriesFeedWidget extends StatelessWidget {
+class TeamStoriesFeedWidget extends StatefulWidget {
   const TeamStoriesFeedWidget({super.key});
+
+  @override
+  State<TeamStoriesFeedWidget> createState() => _TeamStoriesFeedWidgetState();
+}
+
+class _TeamStoriesFeedWidgetState extends State<TeamStoriesFeedWidget> {
+  final Set<String> _viewedStoryTeamIds = {};
 
   @override
   Widget build(BuildContext context) {
@@ -63,6 +70,23 @@ class TeamStoriesFeedWidget extends StatelessWidget {
                   a.value.first.createdAtUtc,
                 ),
               );
+            TeamSummaryModel? primaryStoryTeam;
+            for (final team in publishableTeams) {
+              if (grouped.containsKey(team.id)) {
+                primaryStoryTeam = team;
+                break;
+              }
+            }
+            primaryStoryTeam ??= publishableTeams.isEmpty
+                ? null
+                : publishableTeams.first;
+            final primaryStories = primaryStoryTeam == null
+                ? null
+                : grouped[primaryStoryTeam.id];
+            final otherStoryTeams = storyTeams
+                .where((entry) => entry.key != primaryStoryTeam?.id)
+                .toList(growable: false);
+            final storyOwner = primaryStoryTeam;
 
             return Padding(
               padding: EdgeInsets.only(top: 8.h, bottom: 4.h),
@@ -128,33 +152,65 @@ class TeamStoriesFeedWidget extends StatelessWidget {
                               ),
                             ),
                           ),
-                        if (publishableTeams.isNotEmpty)
+                        if (storyOwner != null)
                           _TeamStoryBubble(
-                            label: 'teams.profile.add_story'.tr(
-                              context: context,
-                            ),
-                            imageUrl: publishableTeams.first.logoUrl,
-                            colorHex: publishableTeams.first.teamColor,
-                            isAdd: true,
+                            label: primaryStories == null
+                                ? 'teams.profile.add_story'.tr(context: context)
+                                : storyOwner.name,
+                            imageUrl: storyOwner.logoUrl,
+                            colorHex: storyOwner.teamColor,
+                            isAdd: primaryStories == null,
                             isBusy: state.isSubmittingStory,
-                            onTap: () =>
+                            showAddIcon: true,
+                            isViewed: _viewedStoryTeamIds.contains(
+                              storyOwner.id,
+                            ),
+                            onTap: () {
+                              if (primaryStories == null) {
+                                _selectTeamAndUpload(context, publishableTeams);
+                              } else if (_viewedStoryTeamIds.contains(
+                                storyOwner.id,
+                              )) {
+                                Navigator.of(context).pushNamed(
+                                  AppRoutes.teamProfile,
+                                  arguments: storyOwner.id,
+                                );
+                              } else {
+                                _openStories(
+                                  context,
+                                  primaryStories,
+                                  manageableTeamId: storyOwner.id,
+                                );
+                              }
+                            },
+                            onAddStory: () =>
                                 _selectTeamAndUpload(context, publishableTeams),
                           ),
-                        for (final entry in storyTeams)
+                        for (final entry in otherStoryTeams)
                           _TeamStoryBubble(
                             label: entry.value.first.teamName,
                             imageUrl: entry.value.first.teamLogoUrl,
                             isBusy: false,
-                            onTap: () => _openStories(
-                              context,
-                              entry.value,
-                              manageableTeamId:
-                                  publishableTeams.any(
-                                    (team) => team.id == entry.key,
-                                  )
-                                  ? entry.key
-                                  : null,
-                            ),
+                            isViewed: _viewedStoryTeamIds.contains(entry.key),
+                            onTap: () {
+                              if (_viewedStoryTeamIds.contains(entry.key)) {
+                                Navigator.of(context).pushNamed(
+                                  AppRoutes.teamProfile,
+                                  arguments: entry.key,
+                                );
+                              } else {
+                                _openStories(
+                                  context,
+                                  entry.value,
+                                  manageableTeamId:
+                                      publishableTeams.any(
+                                        (team) => team.id == entry.key,
+                                      )
+                                      ? entry.key
+                                      : null,
+                                );
+                              }
+                            },
                           ),
                         if (state.isLoadingStories && storyTeams.isEmpty)
                           for (var i = 0; i < 3; i++)
@@ -326,7 +382,9 @@ class TeamStoriesFeedWidget extends StatelessWidget {
         manageableTeamId: manageableTeamId,
       ),
     );
-    if (context.mounted) await context.read<TeamSocialCubit>().loadStories();
+    if (!mounted || !context.mounted) return;
+    setState(() => _viewedStoryTeamIds.add(stories.first.teamId));
+    await context.read<TeamSocialCubit>().loadStories();
   }
 }
 
@@ -336,8 +394,11 @@ class _TeamStoryBubble extends StatelessWidget {
     required this.imageUrl,
     required this.isBusy,
     required this.onTap,
+    this.onAddStory,
     this.colorHex,
     this.isAdd = false,
+    this.showAddIcon = false,
+    this.isViewed = false,
   });
 
   final String label;
@@ -345,7 +406,10 @@ class _TeamStoryBubble extends StatelessWidget {
   final String? colorHex;
   final bool isBusy;
   final bool isAdd;
+  final bool showAddIcon;
+  final bool isViewed;
   final VoidCallback onTap;
+  final VoidCallback? onAddStory;
 
   @override
   Widget build(BuildContext context) {
@@ -355,17 +419,72 @@ class _TeamStoryBubble extends StatelessWidget {
         width: 66.w,
         child: Column(
           children: [
-            Semantics(
-              button: true,
-              label: label,
-              child: InkWell(
-                onTap: isBusy ? null : onTap,
-                customBorder: const CircleBorder(),
-                child: _TeamStoryAvatar(
-                  imageUrl: imageUrl,
-                  colorHex: colorHex,
-                  isAdd: isAdd,
-                ),
+            SizedBox.square(
+              dimension: 60.r,
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Positioned.fill(
+                    child: Semantics(
+                      button: true,
+                      label: label,
+                      child: InkWell(
+                        onTap: isBusy ? null : onTap,
+                        customBorder: const CircleBorder(),
+                        child: _TeamStoryAvatar(
+                          imageUrl: imageUrl,
+                          colorHex: colorHex,
+                          isAdd: isAdd,
+                          isViewed: isViewed,
+                        ),
+                      ),
+                    ),
+                  ),
+                  if (isBusy)
+                    Positioned.fill(
+                      child: IgnorePointer(
+                        child: Padding(
+                          padding: EdgeInsets.all(1.r),
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2.5.r,
+                            color: AppColors.primaryAction,
+                            backgroundColor: AppColors.white25,
+                          ),
+                        ),
+                      ),
+                    ),
+                  if (showAddIcon)
+                    PositionedDirectional(
+                      top: -2.r,
+                      end: -2.r,
+                      child: Semantics(
+                        button: true,
+                        label: 'teams.profile.add_story'.tr(context: context),
+                        child: GestureDetector(
+                          onTap: isBusy ? null : onAddStory,
+                          child: Container(
+                            width: 22.r,
+                            height: 22.r,
+                            decoration: BoxDecoration(
+                              color: AppColors.primaryAction,
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: Theme.of(
+                                  context,
+                                ).scaffoldBackgroundColor,
+                                width: 2.r,
+                              ),
+                            ),
+                            child: Icon(
+                              Icons.add_rounded,
+                              color: AppColors.white,
+                              size: 15.r,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
               ),
             ),
             SizedBox(height: 5.h),
@@ -390,6 +509,7 @@ class _TeamStoryAvatar extends StatelessWidget {
     this.size = 60,
     this.ring = true,
     this.isAdd = false,
+    this.isViewed = false,
   });
 
   final String? imageUrl;
@@ -397,6 +517,7 @@ class _TeamStoryAvatar extends StatelessWidget {
   final double size;
   final bool ring;
   final bool isAdd;
+  final bool isViewed;
 
   @override
   Widget build(BuildContext context) {
@@ -445,7 +566,9 @@ class _TeamStoryAvatar extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         gradient: LinearGradient(
-          colors: isAdd
+          colors: isViewed
+              ? [AppColors.white30, AppColors.white30]
+              : isAdd
               ? [AppColors.darkAccent, AppColors.primaryAction]
               : [AppColors.accentGold, AppColors.brandRed],
           begin: Alignment.topLeft,
