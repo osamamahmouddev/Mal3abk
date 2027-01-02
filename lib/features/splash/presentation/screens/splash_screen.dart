@@ -27,8 +27,11 @@ class SplashScreen extends StatelessWidget {
               case SplashAuthenticated():
                 context.openMainShell();
               case SplashUnauthenticated():
+                final splashCubit = context.read<SplashCubit>();
                 context.pushReplacementNamed(
-                  context.read<SplashCubit>().shouldShowFirstRunOnboarding
+                  splashCubit.forceUpdateRequired
+                      ? AppRoutes.forceUpdate
+                      : splashCubit.shouldShowFirstRunOnboarding
                       ? AppRoutes.welcome
                       : AppRoutes.login,
                 );

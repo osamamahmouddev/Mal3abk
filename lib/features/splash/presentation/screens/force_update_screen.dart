@@ -12,7 +12,7 @@ class ForceUpdateScreen extends StatelessWidget {
 
   static const String _playStoreUrl =
       'https://play.google.com/store/apps/details?id=com.malabak.app';
-  static const String _appStoreUrl = 'https://apps.apple.com/app/id6470000000';
+  static const String _appStoreUrl = 'https://apps.apple.com/app/id6835570535';
 
   Future<void> _openStore() async {
     final urlString =
