@@ -69,14 +69,16 @@ class InternalGameLineupWidgetState extends State<InternalGameLineupWidget> {
   Future<void> invitePlayers() async {
     if (!widget.game.canManage || widget.busy) return;
     final players = widget.game.participants
-        .where((player) => player.attendance == null && !player.isMe)
+        .where((player) => !player.isMe)
         .toList(growable: false);
     final invitedCount = await showModalBottomSheet<int>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
       backgroundColor: Colors.transparent,
-      builder: (sheetContext) => InternalGameInvitePlayersSheetWidget(
+      barrierColor: Colors.black.withValues(alpha: 0.62),
+      builder: (_) => InternalGameInvitePlayersSheetWidget(
+        game: widget.game,
         players: players,
         onInvite: (playerIds) =>
             context.read<InternalGameDetailsCubit>().invitePlayers(playerIds),

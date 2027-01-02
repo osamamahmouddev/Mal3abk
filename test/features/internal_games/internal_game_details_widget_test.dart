@@ -240,23 +240,20 @@ void main() {
     await tester.tap(find.widgetWithText(CustomButton, 'ادعُ لاعبين'));
     await tester.pumpAndSettle();
     expect(find.text('Hassan'), findsNWidgets(3));
-    expect(
-      find.text('اختار لاعبين من الفريق لسه ما ردّوش على التقسيمة.'),
-      findsOneWidget,
-    );
-    expect(find.widgetWithText(CustomButton, 'إرسال الدعوات'), findsOneWidget);
+    expect(find.text('ادعُ لاعبين للماتش'), findsOneWidget);
+    expect(find.text('ادعُ لاعبي الفريق'), findsOneWidget);
+    expect(find.text('ابحث عن لاعب...'), findsOneWidget);
+    expect(find.textContaining('جايين'), findsOneWidget);
+    expect(find.text('اختار لاعبين الأول'), findsOneWidget);
     expect(find.text('internal_games.invite_players'), findsNothing);
     expect(find.text('internal_games.invite_players_hint'), findsNothing);
     expect(find.text('internal_games.send_invites'), findsNothing);
-    final inviteButton = tester.widget<CustomButton>(
-      find.widgetWithText(CustomButton, 'إرسال الدعوات'),
-    );
-    expect(inviteButton.icon, isA<Icon>());
-    expect((inviteButton.icon! as Icon).icon, Icons.person_add_alt_1_rounded);
 
     await tester.tap(find.text('Hassan').last);
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(CustomButton, 'إرسال الدعوات'));
+    expect(find.text('1 محدد'), findsOneWidget);
+    expect(find.textContaining('إرسال الدعوات'), findsOneWidget);
+    await tester.tap(find.byType(CustomButton).last);
     await tester.pumpAndSettle();
 
     final request =
@@ -264,6 +261,11 @@ void main() {
             as InternalGameInviteRequestBody;
     expect(request.version, 2);
     expect(request.playerIds, ['pending']);
+    expect(find.text('تم إرسال الدعوات ✓'), findsOneWidget);
+    expect(find.text('بانتظار الرد'), findsOneWidget);
+    expect(find.byType(InternalGameInvitePlayersSheetWidget), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.close_rounded).last);
+    await tester.pumpAndSettle();
     expect(find.byType(InternalGameInvitePlayersSheetWidget), findsNothing);
   });
 
