@@ -57,7 +57,7 @@ class MyTeamsScreen extends HookWidget {
                 ],
               ),
             ),
-            const TeamStoriesFeedWidget(),
+            if (selectedTab.value == 0) const TeamStoriesFeedWidget(),
             Expanded(
               child: FadeIndexedStackWidget(
                 index: selectedTab.value,
