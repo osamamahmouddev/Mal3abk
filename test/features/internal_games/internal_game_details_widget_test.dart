@@ -248,6 +248,13 @@ void main() {
     expect(find.text('internal_games.invite_players'), findsNothing);
     expect(find.text('internal_games.invite_players_hint'), findsNothing);
     expect(find.text('internal_games.send_invites'), findsNothing);
+    final ballCenter = tester.getCenter(
+      find.byKey(const ValueKey('internal-game-invite-hero-ball')),
+    );
+    final checkCenter = tester.getCenter(
+      find.byKey(const ValueKey('internal-game-invite-hero-check')),
+    );
+    expect(checkCenter.dx, greaterThan(ballCenter.dx));
 
     await tester.tap(find.text('Hassan').last);
     await tester.pumpAndSettle();

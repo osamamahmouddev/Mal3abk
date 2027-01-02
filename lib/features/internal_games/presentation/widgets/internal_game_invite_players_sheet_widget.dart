@@ -316,43 +316,51 @@ class _InviteHeroIcon extends StatelessWidget {
   final Color color;
 
   @override
-  Widget build(BuildContext context) => SizedBox(
-    width: 62.r,
-    height: 62.r,
-    child: Stack(
-      clipBehavior: Clip.none,
-      children: [
-        Center(
-          child: Container(
-            width: 58.r,
-            height: 58.r,
-            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-            child: Icon(
-              Icons.sports_soccer_rounded,
-              size: 30.r,
-              color: Theme.of(context).colorScheme.onPrimary,
+  Widget build(BuildContext context) => Align(
+    alignment: Alignment.center,
+    child: SizedBox(
+      width: 62.r,
+      height: 62.r,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Center(
+            child: Container(
+              key: const ValueKey('internal-game-invite-hero-circle'),
+              width: 58.r,
+              height: 58.r,
+              decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+              child: Icon(
+                Icons.sports_soccer_rounded,
+                key: const ValueKey('internal-game-invite-hero-ball'),
+                size: 30.r,
+                color: Theme.of(context).colorScheme.onPrimary,
+              ),
             ),
           ),
-        ),
-        PositionedDirectional(
-          end: -1.r,
-          bottom: -1.r,
-          child: Container(
-            width: 22.r,
-            height: 22.r,
-            decoration: BoxDecoration(
-              color: AppColors.successGreen,
-              shape: BoxShape.circle,
-              border: Border.all(color: Theme.of(context).colorScheme.surface),
-            ),
-            child: Icon(
-              Icons.check_rounded,
-              size: 14.r,
-              color: AppColors.black,
+          Positioned(
+            right: -1.r,
+            bottom: -1.r,
+            child: Container(
+              width: 22.r,
+              height: 22.r,
+              decoration: BoxDecoration(
+                color: AppColors.successGreen,
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: Theme.of(context).colorScheme.surface,
+                ),
+              ),
+              child: Icon(
+                Icons.check_rounded,
+                key: const ValueKey('internal-game-invite-hero-check'),
+                size: 14.r,
+                color: AppColors.black,
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     ),
   );
 }
