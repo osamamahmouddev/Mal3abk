@@ -5,7 +5,7 @@
 		<key>CFBundleDevelopmentRegion</key>
 		<string>$(DEVELOPMENT_LANGUAGE)</string>
 		<key>CFBundleDisplayName</key>
-		<string>Mal3abk</string>
+		<string>mal3abk</string>
 		<key>CFBundleExecutable</key>
 		<string>$(EXECUTABLE_NAME)</string>
 		<key>CFBundleIdentifier</key>
@@ -14,6 +14,39 @@
 		<string>6.0</string>
 		<key>CFBundleName</key>
 		<string>mal3abk</string>
+		<key>CFBundleLocalizations</key>
+		<array>
+			<string>ar</string>
+			<string>en</string>
+		</array>
+		<key>NSAppTransportSecurity</key>
+		<dict>
+			<key>NSAllowsArbitraryLoads</key>
+			<false/>
+			<key>NSAllowsLocalNetworking</key>
+			<true/>
+			<key>NSExceptionDomains</key>
+			<dict>
+				<key>runasp.net</key>
+				<dict>
+					<key>NSIncludesSubdomains</key>
+					<true/>
+					<key>NSTemporaryExceptionAllowsInsecureHTTPLoads</key>
+					<true/>
+				</dict>
+				<key>siteasp.net</key>
+				<dict>
+					<key>NSIncludesSubdomains</key>
+					<true/>
+					<key>NSTemporaryExceptionAllowsInsecureHTTPLoads</key>
+					<true/>
+				</dict>
+			</dict>
+		</dict>
+		<key>UIBackgroundModes</key>
+		<array>
+			<string>remote-notification</string>
+		</array>
 		<key>CFBundlePackageType</key>
 		<string>APPL</string>
 		<key>CFBundleShortVersionString</key>
@@ -47,5 +80,34 @@
 		<true/>
 		<key>UIStatusBarHidden</key>
 		<false/>
+		<key>NSCameraUsageDescription</key>
+		<string>Malabak uses the camera to take your profile photo and payment receipts.</string>
+		<key>NSPhotoLibraryUsageDescription</key>
+		<string>Malabak lets you choose a profile photo or payment receipt from your photos.</string>
+		<key>NSFaceIDUsageDescription</key>
+		<string>Malabak uses Face ID to unlock the app.</string>
+		<key>NSCalendarsUsageDescription</key>
+		<string>Malabak adds your pitch bookings to your calendar.</string>
+		<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
+		<string>Malabak adds your pitch bookings to your calendar.</string>
+		<key>NSContactsUsageDescription</key>
+		<string>Malabak opens the calendar event editor, which can suggest invitees from your contacts.</string>
+		<key>GMSApiKey</key>
+		<string>$(MAPS_API_KEY)</string>
+		<key>NSLocationWhenInUseUsageDescription</key>
+		<string>نستخدم موقعك لعرض الملاعب القريبة منك وحساب المسافة بدقة / Malabak uses your location to show pitches near you and calculate distance accurately.</string>
+		<key>CFBundleURLTypes</key>
+		<array>
+			<dict>
+				<key>CFBundleURLName</key>
+				<string>com.malabak.app.invite</string>
+				<key>CFBundleURLSchemes</key>
+				<array>
+					<string>malabak</string>
+					<string>malabak-dev</string>
+					<string>malabak-staging</string>
+				</array>
+			</dict>
+		</array>
 	</dict>
 </plist>

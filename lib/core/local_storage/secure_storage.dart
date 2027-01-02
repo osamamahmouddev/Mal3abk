@@ -10,6 +10,9 @@ class SharedPrefHelper {
           KeyCipherAlgorithm.RSA_ECB_OAEPwithSHA_256andMGF1Padding,
       storageCipherAlgorithm: StorageCipherAlgorithm.AES_GCM_NoPadding,
     ),
+    iOptions: IOSOptions(
+      accessibility: KeychainAccessibility.first_unlock_this_device,
+    ),
   );
 
   static Future<void> removeData(String key) async {
@@ -55,6 +58,11 @@ class SharedPrefHelper {
     return sharedPreferences.getBool(key) ?? false;
   }
 
+  static Future<bool?> getNullableBool(String key) async {
+    final sharedPreferences = await SharedPreferences.getInstance();
+    return sharedPreferences.getBool(key);
+  }
+
   static Future<double> getDouble(String key) async {
     final sharedPreferences = await SharedPreferences.getInstance();
     return sharedPreferences.getDouble(key) ?? 0.0;
@@ -76,6 +84,10 @@ class SharedPrefHelper {
 
   static Future<String> getSecuredString(String key) async {
     return _secureStorage.read(key: key).then((value) => value ?? '');
+  }
+
+  static Future<void> removeSecuredData(String key) async {
+    await _secureStorage.delete(key: key);
   }
 
   static Future<void> clearAllSecuredData() async {

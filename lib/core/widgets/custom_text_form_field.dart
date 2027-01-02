@@ -2,17 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
-import '../styles/app_colors.dart';
+import '../app/app_spaces.dart';
 import '../styles/app_text_styles.dart';
 
 class CustomTextFormField extends StatelessWidget {
   const CustomTextFormField({
     required this.hintText,
     super.key,
+    this.labelText,
     this.obscureText = false,
     this.suffixIcon,
     this.prefixIcon,
     this.textAlign = TextAlign.start,
+    this.textDirection,
     this.controller,
     this.initialValue,
     this.onChanged,
@@ -37,13 +39,20 @@ class CustomTextFormField extends StatelessWidget {
     this.hintStyle,
     this.errorText,
     this.inputFormatters,
+    this.autofillHints,
+    this.textInputAction = TextInputAction.next,
   });
 
   final String hintText;
+  final String? labelText;
   final bool obscureText;
   final Widget? suffixIcon;
   final Widget? prefixIcon;
   final TextAlign textAlign;
+
+  /// Forces the text direction, e.g. [TextDirection.ltr] for phone numbers
+  /// inside an RTL screen; null follows the screen.
+  final TextDirection? textDirection;
   final TextEditingController? controller;
   final String? initialValue;
   final ValueChanged<String>? onChanged;
@@ -69,80 +78,107 @@ class CustomTextFormField extends StatelessWidget {
   final String? errorText;
   final List<TextInputFormatter>? inputFormatters;
 
+  /// Lets the system offer saved accounts and one-time codes.
+  final Iterable<String>? autofillHints;
+  final TextInputAction textInputAction;
+
   @override
   Widget build(BuildContext context) {
-    final effectiveBorderRadius = BorderRadius.circular((borderRadius ?? 10).r);
+    final effectiveBorderRadius = BorderRadius.circular((borderRadius ?? 12).r);
+    final colorScheme = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final effectiveFillColor =
+        fillColor ??
+        (isDark ? colorScheme.surfaceContainerHighest : colorScheme.surface);
+    final effectiveTextStyle = (style ?? AppTextStyles.font14Medium).copyWith(
+      color: colorScheme.onSurface,
+    );
+    final effectiveHintStyle = (hintStyle ?? AppTextStyles.font14Regular)
+        .copyWith(color: colorScheme.onSurfaceVariant);
 
-    return TextFormField(
-      controller: controller,
-      initialValue: initialValue,
-      focusNode: focusNode,
-      keyboardType: keyboardType,
-      textInputAction: TextInputAction.next,
-      textAlign: textAlign,
-      autofocus: autofocus,
-      readOnly: readOnly,
-      enabled: enabled,
-      obscureText: obscureText,
-      minLines: minLines,
-      maxLines: maxLines,
-      onChanged: onChanged,
-      onTap: onTap,
-      onFieldSubmitted: onFieldSubmitted,
-      validator: validator,
-      autovalidateMode: autovalidateMode,
-      inputFormatters: inputFormatters,
-      style: style ?? AppTextStyles.font14Medium,
-      decoration: InputDecoration(
-        hintText: hintText,
-        hintStyle: hintStyle ?? AppTextStyles.font14Regular,
-        errorText: errorText,
-        prefixIcon: prefixIcon,
-        suffixIcon: suffixIcon,
-        isDense: isDense ?? true,
-        filled: true,
-        fillColor: fillColor ?? AppColors.white,
-        contentPadding: contentPadding ??
-            EdgeInsets.symmetric(
-              horizontal: 16.w,
-              vertical: 14.h,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (labelText != null) ...[
+          Text(
+            labelText!,
+            style: AppTextStyles.font14SemiBold.copyWith(
+              color: colorScheme.onSurface,
             ),
-        border: OutlineInputBorder(
-          borderRadius: effectiveBorderRadius,
-          borderSide: BorderSide(
-            color: borderColor ?? AppColors.border,
-            width: 1.w,
+          ),
+          vSpace(8),
+        ],
+        Directionality(
+          textDirection: textDirection ?? Directionality.of(context),
+          child: TextFormField(
+            controller: controller,
+            initialValue: initialValue,
+            focusNode: focusNode,
+            keyboardType: keyboardType,
+            textInputAction: textInputAction,
+            autofillHints: autofillHints,
+            textAlign: textAlign,
+            textDirection: textDirection,
+            autofocus: autofocus,
+            readOnly: readOnly,
+            enabled: enabled,
+            obscureText: obscureText,
+            minLines: minLines,
+            maxLines: maxLines,
+            onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
+            onChanged: onChanged,
+            onTap: onTap,
+            onFieldSubmitted: onFieldSubmitted,
+            validator: validator,
+            autovalidateMode: autovalidateMode,
+            inputFormatters: inputFormatters,
+            style: effectiveTextStyle,
+            decoration: InputDecoration(
+              hintText: hintText,
+              hintStyle: effectiveHintStyle,
+              errorText: errorText,
+              prefixIcon: prefixIcon,
+              suffixIcon: suffixIcon,
+              filled: true,
+              fillColor: effectiveFillColor,
+              isDense: isDense,
+              contentPadding:
+                  contentPadding ??
+                  EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+              border: OutlineInputBorder(
+                borderRadius: effectiveBorderRadius,
+                borderSide: BorderSide(
+                  color: borderColor ?? colorScheme.outline,
+                  width: 1,
+                ),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: effectiveBorderRadius,
+                borderSide: BorderSide(
+                  color: borderColor ?? colorScheme.outline,
+                  width: 1,
+                ),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: effectiveBorderRadius,
+                borderSide: BorderSide(
+                  color: focusedBorderColor ?? colorScheme.primary,
+                  width: 1.5,
+                ),
+              ),
+              errorBorder: OutlineInputBorder(
+                borderRadius: effectiveBorderRadius,
+                borderSide: BorderSide(color: colorScheme.error, width: 1),
+              ),
+              focusedErrorBorder: OutlineInputBorder(
+                borderRadius: effectiveBorderRadius,
+                borderSide: BorderSide(color: colorScheme.error, width: 1.5),
+              ),
+            ),
           ),
         ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: effectiveBorderRadius,
-          borderSide: BorderSide(
-            color: borderColor ?? AppColors.border,
-            width: 1.w,
-          ),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: effectiveBorderRadius,
-          borderSide: BorderSide(
-            color: focusedBorderColor ?? AppColors.focusedBorder,
-            width: 1.5.w,
-          ),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: effectiveBorderRadius,
-          borderSide: BorderSide(
-            color: AppColors.error,
-            width: 1.w,
-          ),
-        ),
-        focusedErrorBorder: OutlineInputBorder(
-          borderRadius: effectiveBorderRadius,
-          borderSide: BorderSide(
-            color: AppColors.error,
-            width: 1.5.w,
-          ),
-        ),
-      ),
+      ],
     );
   }
 }

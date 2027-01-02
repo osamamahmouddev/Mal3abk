@@ -40,7 +40,7 @@ The Mal3abk brand mark combines a **location pin (Red Pin)** representing *"Find
 
 ### Typography
 * **Wordmark & Logo:** Tajawal ExtraBold (800)
-* **App Body & Headings:** IBM Plex Sans Arabic & Fustat (configured under `assets/Fonts/`)
+* **App Body & Headings:** Thmanyah Sans for Arabic and Clash Display for Latin text (configured under `assets/Fonts/`)
 
 ---
 
@@ -146,7 +146,7 @@ lib/
 │   └── home/                       # Home screen & field booking overview
 │
 ├── assets/
-│   ├── Fonts/                      # IBMPlexSansArabic and Fustat font assets
+│   ├── Fonts/                      # Thmanyah Sans and Clash Display font assets
 │   ├── images/
 │   │   ├── pngs/                   # App icons, marks, and horizontal/stacked logos
 │   │   └── svgs/                   # Scalable vector assets
@@ -181,11 +181,12 @@ dart run build_runner build --delete-conflicting-outputs --force-jit
 ### 4. Running the Application
 * **Development Environment:**
   ```bash
-  flutter run -t lib/main_dev.dart
+  flutter run --flavor dev -t lib/main_dev.dart   # Android (iOS: drop --flavor)
   ```
+  In VS Code / Android Studio pick **Dev - local API** from the run list (`.vscode/launch.json`, `.run/`); a physical phone needs `--dart-define=BASE_URL=http://<your-pc-ip>:5000`.
 * **Production Environment:**
   ```bash
-  flutter run -t lib/main_prod.dart
+  flutter run --flavor prod -t lib/main_prod.dart  # Android (iOS: drop --flavor)
   ```
 
 ---
@@ -210,3 +211,15 @@ flutter test
 ## 📜 Development Guidelines
 
 For in-depth coding standards, architectural constraints, and repository conventions, please consult [`rules.md`](file:///home/osama/Desktop/Mal3abk/rules.md) in the project root.
+
+### Translation updates in OTA patches
+
+The translation JSON files remain the source of truth. Production uses Easy Localization's generated Dart loader so updated Arabic/English copy reaches releases that cannot patch Flutter assets. After editing translations, regenerate and commit the loader:
+
+```bash
+dart run easy_localization:generate -S assets/translations -O lib/core/localization/generated -o codegen_loader.g.dart
+dart format lib/core/localization/generated/codegen_loader.g.dart
+flutter test test/core/localization/codegen_loader_test.dart
+```
+
+Do not allow arbitrary native/asset differences when patching. New plugins, native resources, or fonts still require a store release.

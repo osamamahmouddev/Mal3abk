@@ -1,0 +1,16 @@
+enum TeamActionType {
+  approveRequest,
+  declineRequest,
+  removeMember,
+  transferCaptaincy,
+  offerCaptaincy,
+  acceptCaptaincyOffer,
+  declineCaptaincyOffer,
+  cancelCaptaincyOffer,
+  makeViceCaptain,
+  makeMember,
+  leaveTeam,
+  disbandTeam,
+  updateSettings,
+  requestToJoin,
+}
