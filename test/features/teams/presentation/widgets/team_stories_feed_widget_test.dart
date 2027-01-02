@@ -71,7 +71,8 @@ void main() {
 
       expect(find.text('حالات الفرق'), findsOneWidget);
       expect(find.text('أضف ستوري'), findsOneWidget);
-      await tester.tap(find.byType(InkWell).first);
+      expect(find.byIcon(Icons.add_rounded), findsOneWidget);
+      await tester.tap(find.byIcon(Icons.add_rounded));
       await tester.pumpAndSettle();
 
       expect(find.text('هتنزل الحالة باسم أنهي فريق؟'), findsOneWidget);
@@ -117,7 +118,6 @@ void main() {
       addTearDown(socialCubit.close);
       await myTeamsCubit.load();
       await socialCubit.loadStories();
-
       await pumpLocalized(
         tester,
         MultiBlocProvider(

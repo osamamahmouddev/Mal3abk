@@ -4,14 +4,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
+import '../../../../core/app/app_spaces.dart';
 import '../../../../core/extensions/app_display_extensions.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/utils/media_url.dart';
+import '../../../../core/widgets/custom_button.dart';
 import '../../data/models/team_followed_model.dart';
 import '../../data/models/team_profile_model.dart';
 import '../cubit/team_dashboard_cubit.dart';
 import '../cubit/team_social_cubit.dart';
 import '../cubit/team_social_state.dart';
+import 'team_profile_chat_action_widget.dart';
 
 class TeamFollowCardWidget extends StatelessWidget {
   const TeamFollowCardWidget({required this.profile, super.key});
@@ -40,57 +43,71 @@ class TeamFollowCardWidget extends StatelessWidget {
             borderRadius: BorderRadius.circular(16.r),
             border: Border.all(color: colors.outlineVariant),
           ),
-          child: Row(
+          child: Column(
             children: [
-              Expanded(
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: _TeamSocialCount(
-                        label: 'teams.profile.followers'.tr(context: context),
-                        count: profile.followerTeamCount.toLocalizedDigits(
-                          lang,
-                        ),
-                        icon: Icons.groups_outlined,
-                        onTap: profile.followerTeamCount == 0
-                            ? null
-                            : () => _showTeamList(
-                                context,
-                                title: 'teams.profile.followers'.tr(
-                                  context: context,
-                                ),
-                                emptyMessage: 'teams.profile.followers_empty'
-                                    .tr(context: context),
-                                load: () => context
-                                    .read<TeamSocialCubit>()
-                                    .loadTeamFollowers(profile.id),
+              Row(
+                children: [
+                  Expanded(
+                    child: _TeamSocialCount(
+                      label: 'teams.profile.followers'.tr(context: context),
+                      count: profile.followerTeamCount.toLocalizedDigits(lang),
+                      icon: Icons.groups_outlined,
+                      onTap: profile.followerTeamCount == 0
+                          ? null
+                          : () => _showTeamList(
+                              context,
+                              title: 'teams.profile.followers'.tr(
+                                context: context,
                               ),
-                      ),
+                              emptyMessage: 'teams.profile.followers_empty'.tr(
+                                context: context,
+                              ),
+                              load: () => context
+                                  .read<TeamSocialCubit>()
+                                  .loadTeamFollowers(profile.id),
+                            ),
                     ),
-                    Container(
-                      width: 1,
-                      height: 38.h,
-                      color: colors.outlineVariant,
+                  ),
+                  Container(
+                    width: 1,
+                    height: 38.h,
+                    color: colors.outlineVariant,
+                  ),
+                  Expanded(
+                    child: _TeamSocialCount(
+                      label: 'teams.profile.following'.tr(context: context),
+                      count: state.followedTeamsCount.toLocalizedDigits(lang),
+                      icon: Icons.group_add_outlined,
+                      onTap: () => _showFollowing(context),
                     ),
-                    Expanded(
-                      child: _TeamSocialCount(
-                        label: 'teams.profile.following'.tr(context: context),
-                        count: state.followedTeamsCount.toLocalizedDigits(lang),
-                        icon: Icons.group_add_outlined,
-                        onTap: () => _showFollowing(context),
-                      ),
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-              if (canFollow) ...[
-                SizedBox(width: 12.w),
-                SizedBox(
-                  width: 116.w,
-                  child: OutlinedButton.icon(
-                    onPressed: busy
-                        ? null
-                        : () async {
+              if (canFollow || !profile.isCallerMember) ...[
+                vSpace(12),
+                Row(
+                  children: [
+                    if (canFollow)
+                      Expanded(
+                        child: CustomButton(
+                          text:
+                              (followed
+                                      ? 'teams.profile.unfollow_team'
+                                      : 'teams.profile.follow_team')
+                                  .tr(context: context),
+                          type: followed
+                              ? CustomButtonType.outline
+                              : CustomButtonType.primary,
+                          height: 42.h,
+                          borderRadius: 12,
+                          backgroundColor: followed
+                              ? Colors.transparent
+                              : AppColors.primaryAction,
+                          foregroundColor: AppColors.white,
+                          borderColor: colors.outlineVariant,
+                          isLoading: busy,
+                          enabled: !busy,
+                          onTap: () async {
                             final cubit = context.read<TeamSocialCubit>();
                             final success = followed
                                 ? await cubit.unfollowTeam(profile.id)
@@ -101,38 +118,14 @@ class TeamFollowCardWidget extends StatelessWidget {
                               );
                             }
                           },
-                    icon: busy
-                        ? SizedBox.square(
-                            dimension: 14.r,
-                            child: const CircularProgressIndicator(
-                              strokeWidth: 2,
-                            ),
-                          )
-                        : Icon(
-                            followed ? Icons.check_rounded : Icons.add_rounded,
-                            size: 17.r,
-                          ),
-                    label: Text(
-                      (followed
-                              ? 'teams.profile.unfollow_team'
-                              : 'teams.profile.follow_team')
-                          .tr(context: context),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: followed
-                          ? colors.onSurfaceVariant
-                          : colors.primary,
-                      visualDensity: VisualDensity.compact,
-                      minimumSize: Size(0, 42.h),
-                      padding: EdgeInsets.symmetric(horizontal: 8.w),
-                      side: BorderSide(color: colors.outlineVariant),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12.r),
+                        ),
                       ),
-                    ),
-                  ),
+                    if (canFollow && !profile.isCallerMember) hSpace(8),
+                    if (!profile.isCallerMember)
+                      Expanded(
+                        child: TeamProfileChatActionWidget(profile: profile),
+                      ),
+                  ],
                 ),
               ],
             ],

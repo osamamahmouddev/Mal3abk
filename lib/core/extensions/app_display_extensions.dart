@@ -3,6 +3,37 @@ extension StringNullOrEmpty on String? {
   bool get isNotNullOrEmpty => !isNullOrEmpty;
 }
 
+extension DisplaySafeString on String {
+  /// Replaces unpaired UTF-16 surrogates while preserving valid Unicode text.
+  ///
+  /// API or realtime text can contain malformed surrogate code units. Flutter's
+  /// paragraph builder rejects those values, so sanitize untrusted text before
+  /// passing it to a text widget.
+  String toDisplaySafeString() {
+    final buffer = StringBuffer();
+    final units = codeUnits;
+    for (var index = 0; index < units.length; index++) {
+      final unit = units[index];
+      if (unit >= 0xD800 && unit <= 0xDBFF) {
+        if (index + 1 < units.length &&
+            units[index + 1] >= 0xDC00 &&
+            units[index + 1] <= 0xDFFF) {
+          final codePoint =
+              0x10000 + ((unit - 0xD800) << 10) + (units[++index] - 0xDC00);
+          buffer.writeCharCode(codePoint);
+        } else {
+          buffer.writeCharCode(0xFFFD);
+        }
+      } else if (unit >= 0xDC00 && unit <= 0xDFFF) {
+        buffer.writeCharCode(0xFFFD);
+      } else {
+        buffer.writeCharCode(unit);
+      }
+    }
+    return buffer.toString();
+  }
+}
+
 extension ListNullOrEmpty<T> on List<T>? {
   bool get isNullOrEmpty => this == null || this!.isEmpty;
   bool get isNotNullOrEmpty => !isNullOrEmpty;

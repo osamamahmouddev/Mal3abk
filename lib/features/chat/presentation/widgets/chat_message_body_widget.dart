@@ -2,6 +2,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../../core/extensions/app_display_extensions.dart';
 import '../../../../core/styles/app_text_styles.dart';
 
 class ChatMessageBodyWidget extends StatefulWidget {
@@ -51,17 +52,18 @@ class _ChatMessageBodyWidgetState extends State<ChatMessageBodyWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final body = widget.body.toDisplaySafeString();
     for (final recognizer in _recognizers) {
       recognizer.dispose();
     }
     _recognizers.clear();
     final children = <TextSpan>[];
     var cursor = 0;
-    for (final match in _partsPattern.allMatches(widget.body)) {
+    for (final match in _partsPattern.allMatches(body)) {
       if (match.start > cursor) {
         children.add(
           TextSpan(
-            text: widget.body.substring(cursor, match.start),
+            text: body.substring(cursor, match.start),
             style: AppTextStyles.font15Regular.copyWith(
               color: widget.textColor,
             ),
@@ -87,10 +89,10 @@ class _ChatMessageBodyWidgetState extends State<ChatMessageBodyWidget> {
       children.add(TextSpan(text: value, style: style, recognizer: recognizer));
       cursor = match.end;
     }
-    if (cursor < widget.body.length || children.isEmpty) {
+    if (cursor < body.length || children.isEmpty) {
       children.add(
         TextSpan(
-          text: widget.body.substring(cursor),
+          text: body.substring(cursor),
           style: AppTextStyles.font15Regular.copyWith(color: widget.textColor),
         ),
       );
